@@ -21,8 +21,6 @@ jobs:
       fail-fast: false
       matrix:
         task: [boot-review, coding-example]
-        qwen_variant: [qwen35, empero38-distill]
     uses: ./.github/workflows/puppy50-hermes-qwen.yml
     with:
       task: ${{ matrix.task }}
-      qwen_variant: ${{ matrix.qwen_variant }}

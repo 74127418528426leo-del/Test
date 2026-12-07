@@ -9,20 +9,7 @@ from urllib.request import urlopen
 
 BASE_URL = "http://127.0.0.1:18080/v1"
 CONTEXT_TOKENS = 65_536
-MODELS = {
-    "qwen35": "Qwen3.5-4B",
-    "empero38-distill": "Empero-Qwen3.8-4B-Distill",
-}
-
-
-def select_model(variant):
-    try:
-        return MODELS[variant]
-    except KeyError as exc:
-        raise ValueError(f"Unknown Qwen variant: {variant!r}") from exc
-
-
-MODEL = select_model(os.environ.get("P50_QWEN_VARIANT", "qwen35"))
+MODEL = "Qwen3.5-4B"
 
 
 @contextmanager

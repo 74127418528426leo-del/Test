@@ -33,19 +33,15 @@ Hermes Agent v0.23.6 is pinned to its upstream release commit
 and the unchanged Qwen3.5-4B model passed both boot-review views locally,
 with four real model calls. The existing v0.23.3 branch remains available.
 The separate upgrade-check workflow runs the boot review and the sandboxed
-coding example for both options on GitHub's free public-repository CPU
-runners.
+coding example on GitHub's free public-repository CPU runners.
 
-The workflow also offers `empero38-distill`, an experimental third-party
-fine-tune of the Qwen3.5-4B architecture, trained by Empero using Qwen3.8
-teacher traces. It is not an official Qwen4 or Qwen3.8 release. The exact
-GGUF revision and SHA-256 are pinned. It passed both boot-review views locally
-with four real model calls, but this narrow test does not establish that it
-is better or more reliable than the default. Its first GitHub coding test
-passed only 11 of 59 checks on each of two submissions. A follow-up test
-enables a bounded reasoning budget for that model's coding task; do not
-promote the variant unless the independent coding checks pass. Select it
-explicitly through the `qwen_variant` input. Unknown variants fail closed.
+We also tested Empero's community Qwen3.8-4B distillation, a third-party
+fine-tune based on Qwen3.5-4B, not an official Qwen4 release. It passed the
+boot reviews, but scored only 11/59 coding checks on each of two submissions;
+a separate run with bounded reasoning scored 18/59 on both submissions.
+Those results do not justify replacing the current model. The failed trials
+remain available in [run 1](https://github.com/74127418528426leo-del/Test/actions/runs/47754039078)
+and [run 2](https://github.com/74127418528426leo-del/Test/actions/runs/47754629147).
 
 Qwen4-35B-A3B is a newer official release, but its published GGUF weight
 files exceed the disk and memory available to this standard runner. The
