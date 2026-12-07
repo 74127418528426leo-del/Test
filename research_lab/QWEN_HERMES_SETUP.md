@@ -75,6 +75,16 @@ download. The free GPU provided a fresh 1,216 × 896 PNG with an
 The [run receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47815205180/artifacts/16056828596)
 includes the selected routes, result counts, and image checksum.
 
+The coding brief identifies the sandbox's forbidden statements, and the
+grader names the specific statement it rejects. In the
+[latest full run](https://github.com/74127418528426leo-del/Test/actions/runs/47818210571),
+the first coding submission passed 29 checks. Hermes used the grader's
+feedback in one repair, which passed all 59 checks. Coding used four Qwen
+calls across both submissions, and the paired boot review passed in one.
+The 1,216 × 896 PNG took 8.72 seconds for the GPU request and 9.69 seconds
+through verification. The [combined receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47818210571/artifacts/16059742780)
+records the timings and final image checksum.
+
 ## GitHub Actions boot review
 
 [Puppy50 Hermes and Qwen Boot Review](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-hermes-qwen.yml)
