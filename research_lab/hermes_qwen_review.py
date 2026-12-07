@@ -153,10 +153,8 @@ def review_batches(batches):
             quiet_mode=True,
             max_iterations=4,
             max_tokens=192,
-            run_budget_seconds=165 if MODEL == "Qwen3.8-27B" else 150,
-            request_overrides={
-                "temperature": 0, "tool_choice": "auto", "timeout": 135 if MODEL == "Qwen3.8-27B" else 105,
-            },
+            run_budget_seconds=150,
+            request_overrides={"temperature": 0, "tool_choice": "auto", "timeout": 105},
             tool_complete_callback=constrain_reply,
         )
         if agent.valid_tool_names != {TOOL}:

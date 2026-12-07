@@ -3,7 +3,7 @@
 ## GitHub Actions boot review
 
 [Puppy50 Hermes and Qwen Boot Review](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-hermes-qwen.yml)
-runs Hermes Agent v0.23.6 and open-weight Qwen3.5-4B on the same CPU runner.
+runs Hermes Agent v0.23.6 and Qwen3.6-35B-A3B on the same CPU runner.
 GitHub starts llama.cpp on loopback with a 65,536-token context. The
 workflow verifies the downloaded model and runtime by SHA-256. It needs
 no GPU or inference credentials.
@@ -15,7 +15,7 @@ Each review requires Qwen to select the tool and accurately report the
 candidate, slowest Firefox frame time, and next step it receives. After
 the tool runs, llama.cpp constrains the reply to the review's JSON schema.
 The Actions summary shows the checks. Each
-`puppy50-hermes-qwen-review-attempt-*` artifact contains the input revision,
+`puppy50-hermes-qwen-boot-review-attempt-*` artifact contains the input revision,
 tool calls, and model replies.
 
 Use the boot review workflow or choose `run_hermes` in **Puppy50 Real
@@ -26,31 +26,27 @@ for experiments and independent verification.
 The same CPU setup can run the [VM scheduler coding example](coding_example/README.md)
 through the workflow's **Task** input.
 
-### Version update and limits (December 6, 2026)
+### Version update and limits (December 7, 2026)
 
-Hermes Agent v0.23.6 is pinned to its upstream release commit
-`a6d60eda2aa6d0bf59189a79647ca8e35600a141`; its locked Python environment
-and the unchanged Qwen3.5-4B model passed both boot-review views locally,
-with four real model calls. The existing v0.23.3 branch remains available.
-The separate upgrade-check workflow runs the boot review and the sandboxed
-coding example on GitHub's free public-repository CPU runners.
+Hermes v0.23.6 uses the lockfile from the pinned upstream release commit.
+The default is Unsloth's 11.5 GB `UD-IQ2_M` quantization of the official
+Qwen3.6-35B-A3B model. It passed both boot reviews and all 59 tests in the
+sandboxed coding challenge on a standard GitHub CPU runner.
+[First passing run](https://github.com/74127418528426leo-del/Test/actions/runs/47759125630).
+Select `Qwen3.5-4B` through the workflow's **Qwen model to run** input when
+a smaller download matters.
 
-We also tested Empero's community Qwen3.8-4B distillation, a third-party
-fine-tune based on Qwen3.5-4B, not an official Qwen4 release. It passed the
-boot reviews, but scored only 11/59 coding checks on each of two submissions;
-a separate run with bounded reasoning scored 18/59 on both submissions.
-Those results do not justify replacing the current model. The failed trials
-remain available in [run 1](https://github.com/74127418528426leo-del/Test/actions/runs/47754039078)
-and [run 2](https://github.com/74127418528426leo-del/Test/actions/runs/47754629147).
+The compressed Qwen3.8-27B model loaded and exceeded the boot review's
+six-minute limit. The same run reproduced a coding failure with Qwen3.5-4B
+under both Hermes releases. [Comparison run](https://github.com/74127418528426leo-del/Test/actions/runs/47758065701).
 
-Qwen4-35B-A3B is a newer official release, but its published GGUF weight
-files exceed the disk and memory available to this standard runner. The
-current Qwen3.5-4B quantized file remains at the latest revision of its
-model repository and is unchanged. A larger model is not enabled by default.
+The published Qwen4-35B-A3B GGUF files exceed the storage budget of the
+standard runner.
 
 Sources: https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6,
 https://github.com/QwenLM/Qwen4,
-https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF,
+https://huggingface.co/Qwen/Qwen3.6-35B-A3B,
+https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF,
 https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main,
 https://docs.github.com/en/actions/reference/runners/github-hosted-runners.
 

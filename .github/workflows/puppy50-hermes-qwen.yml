@@ -18,6 +18,11 @@ on:
         type: choice
         options: [boot-review, coding-example]
         default: boot-review
+      model:
+        description: Qwen model to run
+        type: choice
+        options: [Qwen3.6-35B-A3B, Qwen3.5-4B]
+        default: Qwen3.6-35B-A3B
   workflow_call:
     inputs:
       task:
@@ -26,19 +31,15 @@ on:
         default: boot-review
         required: false
       model:
-        description: Pinned Qwen model to evaluate
+        description: Qwen model to run
         type: string
-        default: Qwen3.5-4B
-      hermes_release:
-        description: Hermes release to evaluate
-        type: string
-        default: '0.23.6'
+        default: Qwen3.6-35B-A3B
 
 permissions:
   contents: read
 
 concurrency:
-  group: puppy50-hermes-qwen-${{ github.ref }}-${{ inputs.task || 'push' }}-${{ inputs.hermes_release || '0.23.6' }}-${{ inputs.model || 'Qwen3.5-4B' }}
+  group: puppy50-hermes-qwen-${{ github.ref }}-${{ inputs.task || 'push' }}-${{ inputs.model || 'Qwen3.6-35B-A3B' }}
   cancel-in-progress: false
 
 jobs:
@@ -48,8 +49,7 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       P50_HERMES_TASK: ${{ (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-coding-example') && 'coding-example' || inputs.task || 'boot-review' }}
-      P50_HERMES_RELEASE: ${{ inputs.hermes_release || '0.23.6' }}
-      P50_QWEN_MODEL: ${{ inputs.model || 'Qwen3.5-4B' }}
+      P50_QWEN_MODEL: ${{ inputs.model || 'Qwen3.6-35B-A3B' }}
     steps:
       - name: Check out Puppy50
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -66,20 +66,11 @@ jobs:
           persist-credentials: false
           sparse-checkout: /experiments/puppy50-autolab/state.json
           sparse-checkout-cone-mode: false
-      - name: Select the pinned Hermes release
-        id: hermes
-        shell: bash
-        run: |
-          case "$P50_HERMES_RELEASE" in
-            0.23.3) echo 'ref=caafe5389ae585ef77387a962aee05b1bcf17029' ;;
-            0.23.6) echo 'ref=a6d60eda2aa6d0bf59189a79647ca8e35600a141' ;;
-            *) echo 'Unsupported Hermes release' >&2; exit 1 ;;
-          esac >> "$GITHUB_OUTPUT"
-      - name: Check out Hermes Agent v${{ env.P50_HERMES_RELEASE }}
+      - name: Check out Hermes Agent v0.23.6
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NousResearch/hermes-agent
-          ref: ${{ steps.hermes.outputs.ref }}
+          ref: a6d60eda2aa6d0bf59189a79647ca8e35600a141
           path: hermes-upstream
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
@@ -110,12 +101,6 @@ jobs:
               free -m
               df -h .
               ;;
-            Qwen3.8-27B)
-              url='https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/resolve/d562806dbafae37109975e970aae91b43e73b440/Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf?download=true'
-              checksum='63f29a2189a6b4cc31f81e093d3856ad293a5583114439f41ae1ed7af4093262'
-              free -m
-              df -h .
-              ;;
             *) echo 'Unsupported Qwen model' >&2; exit 1 ;;
           esac
           curl -fsSL --retry 2 --connect-timeout 20 --max-time 360 "$url" -o qwen.gguf
@@ -132,10 +117,6 @@ jobs:
           options=()
           if [[ "$P50_QWEN_MODEL" == Qwen3.6-35B-A3B ]]; then
             options=(--flash-attn on --cache-type-k q8_0 --cache-type-v q8_0)
-          elif [[ "$P50_QWEN_MODEL" == Qwen3.8-27B ]]; then
-            options=(--flash-attn on --cache-type-k q8_0 --cache-type-v q8_0
-              --spec-type draft-mtp --spec-draft-n-max 2
-              --spec-draft-type-k q8_0 --spec-draft-type-v q8_0)
           fi
           "$runtime/llama/llama-server" --model "$runtime/qwen.gguf" \
             --alias "$P50_QWEN_MODEL" --host 127.0.0.1 --port 18080 \
@@ -176,7 +157,7 @@ jobs:
         shell: bash
         run: |
           {
-            echo "## Hermes Agent v$P50_HERMES_RELEASE with $P50_QWEN_MODEL"
+            echo "## Hermes Agent v0.23.6 with $P50_QWEN_MODEL"
             if [[ -f hermes-qwen-proof/coding-example.json ]]; then
               jq -r '.challenge, "",
                 "| Submission | Tests passed | Brief reads | Qwen calls | Inference seconds |",
@@ -209,7 +190,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: puppy50-hermes-${{ env.P50_HERMES_RELEASE }}-${{ env.P50_QWEN_MODEL }}-${{ env.P50_HERMES_TASK }}-attempt-${{ github.run_attempt }}
+          name: puppy50-hermes-qwen-${{ env.P50_HERMES_TASK }}-attempt-${{ github.run_attempt }}
           path: hermes-qwen-proof/
           retention-days: 7
           if-no-files-found: ignore

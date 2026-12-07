@@ -72,7 +72,6 @@ def generate_source(brief, feedback):
         handler=read_project,
     )
 
-    api_timeout = 280 if MODEL == "Qwen3.8-27B" else 210
     agent = AIAgent(
         provider="custom",
         api_mode="chat_completions",
@@ -86,8 +85,8 @@ def generate_source(brief, feedback):
         quiet_mode=True,
         max_iterations=3,
         max_tokens=1300,
-        run_budget_seconds=315 if MODEL == "Qwen3.8-27B" else 255,
-        request_overrides={"temperature": 0, "tool_choice": "auto", "timeout": api_timeout},
+        run_budget_seconds=255,
+        request_overrides={"temperature": 0, "tool_choice": "auto", "timeout": 210},
         tool_complete_callback=constrain_reply,
     )
     if agent.valid_tool_names != {TOOL}:
