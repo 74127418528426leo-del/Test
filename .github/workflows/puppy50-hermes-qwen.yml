@@ -119,10 +119,14 @@ jobs:
             empero38-distill) model_alias='Empero-Qwen3.8-4B-Distill' ;;
             *) echo 'Unknown Qwen variant' >&2; exit 1 ;;
           esac
+          reasoning_args=(--reasoning off)
+          if [[ "$P50_QWEN_VARIANT" == empero38-distill && "$P50_HERMES_TASK" == coding-example ]]; then
+            reasoning_args=(--reasoning on --reasoning-budget 256)
+          fi
           "$runtime/llama/llama-server" --model "$runtime/qwen.gguf" \
             --alias "$model_alias" --host 127.0.0.1 --port 18080 \
             --ctx-size 65536 --parallel 1 --threads 4 --n-gpu-layers 0 --jinja \
-            --reasoning off --no-ui \
+            "${reasoning_args[@]}" --no-ui \
             >hermes-qwen-proof/llama-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT

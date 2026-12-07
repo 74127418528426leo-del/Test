@@ -41,8 +41,11 @@ fine-tune of the Qwen3.5-4B architecture, trained by Empero using Qwen3.8
 teacher traces. It is not an official Qwen4 or Qwen3.8 release. The exact
 GGUF revision and SHA-256 are pinned. It passed both boot-review views locally
 with four real model calls, but this narrow test does not establish that it
-is better or more reliable than the default. Select it explicitly through
-the `qwen_variant` workflow input. Unknown variants fail closed.
+is better or more reliable than the default. Its first GitHub coding test
+passed only 11 of 59 checks on each of two submissions. A follow-up test
+enables a bounded reasoning budget for that model's coding task; do not
+promote the variant unless the independent coding checks pass. Select it
+explicitly through the `qwen_variant` input. Unknown variants fail closed.
 
 Qwen4-35B-A3B is a newer official release, but its published GGUF weight
 files exceed the disk and memory available to this standard runner. The

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import time
@@ -81,7 +82,7 @@ def generate_source(brief, feedback):
         skip_background_review=True,
         quiet_mode=True,
         max_iterations=3,
-        max_tokens=1300,
+        max_tokens=1600 if os.environ.get("P50_QWEN_VARIANT") == "empero38-distill" else 1300,
         run_budget_seconds=255,
         request_overrides={"temperature": 0, "tool_choice": "auto", "timeout": 210},
         tool_complete_callback=constrain_reply,
