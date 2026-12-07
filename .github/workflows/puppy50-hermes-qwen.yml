@@ -76,7 +76,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.benchmark && 32 || inputs.task == 'engineering' && 26 || 18 }}
+    timeout-minutes: ${{ inputs.task == 'engineering' && 26 || 18 }}
     outputs:
       model_bytes: ${{ steps.model.outputs.model_bytes }}
       model_setup_seconds: ${{ steps.model.outputs.model_setup_seconds }}
@@ -103,8 +103,8 @@ jobs:
             boot-review|coding-example|engineering) ;;
             *) echo 'Unsupported Hermes task' >&2; exit 1 ;;
           esac
-          if [[ "$P50_BENCHMARK" == true && "$P50_HERMES_TASK" != engineering ]]; then
-            echo 'The comparison requires the engineering task' >&2
+          if [[ "$P50_BENCHMARK" == true && "$P50_HERMES_TASK" != boot-review ]]; then
+            echo 'The comparison requires the boot-review task' >&2
             exit 1
           fi
           python3 -m unittest discover -s research_lab -p 'test_hermes_qwen_*.py'
@@ -273,7 +273,7 @@ jobs:
                     (.interactive.review_calls | tostring) + " → " +
                     (.prepared.review_calls | tostring) + ". Measured review time " +
                     (.interactive.review_seconds | tostring) + " s → " +
-                    (.prepared.review_seconds | tostring) + " s. Coding passed " + .coding.score + "."
+                    (.prepared.review_seconds | tostring) + " s."
                 else "The run did not meet the comparison requirements." end' \
                 hermes-qwen-proof/benchmark.json
             fi

@@ -3,7 +3,7 @@
 ## Agent pipeline
 
 The [Puppy50 agent pipeline](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-agent-pipeline.yml)
-has three scopes. `full` starts engineering and image rendering at the same
+has four scopes. `full` starts engineering and image rendering at the same
 time. `engineering` runs the boot review and coding challenge on one runner
 with one pinned Qwen download and one inference server. `image` goes straight
 to Qwen-Image-2.1-Turbo on the public ZeroGPU Space.
@@ -13,6 +13,7 @@ to Qwen-Image-2.1-Turbo on the public ZeroGPU Space.
 | `full` | Engineering plus GPU rendering in parallel | Boot and code reports, PNG, combined receipt |
 | `engineering` | Hermes and Qwen review the AutoLab snapshot and generate the example scheduler | Two boot views checked against the source data, Docker grader results |
 | `image` | Render a prepared public prompt with the GPU | PNG, dimensions, seed, request and verification times, SHA-256 |
+| `boot-benchmark` | Compare the two boot-review modes on one runner | Matching boot facts, Qwen calls, and review durations |
 
 ChatGPT or a human can prepare a public prompt and inspect the resulting
 reports. The runner can use that prompt directly or render the checked-in
@@ -40,10 +41,9 @@ runners and sends one image request to the pinned free GPU Space.
 Matching pushes to `puppy50-agent-pipeline-benchmark` compare the two boot
 review modes on a single runner. They share the verified model, AutoLab
 snapshot, and disabled prompt cache. The benchmark requires both boot
-reviews to pass with matching facts and runs the coding grader once.
-`benchmark.json` contains the resulting request counts and durations. The
-manual benchmark option adds the same comparison to an engineering or
-full run.
+reviews to pass with matching facts. `benchmark.json` contains the resulting
+request counts and durations. Coding is verified in the regular full and
+engineering scopes.
 
 The [first full run](https://github.com/74127418528426leo-del/Test/actions/runs/47806545720)
 used Hermes Agent v0.23.6 and Qwen3.6-35B-A3B. It downloaded and verified
@@ -61,6 +61,14 @@ An experiment prepared both boot and coding evidence. In the
 the one-call coding answer generated 1,296 tokens, up from 449 with
 interactive coding. Preparing just the boot evidence preserved the
 measured review savings and let coding use the verified tool-driven route.
+
+The [full run with the selected routes](https://github.com/74127418528426leo-del/Test/actions/runs/47815205180)
+passed both boot views in one Qwen call and all 59 coding checks in the
+first submission using two calls. Both tasks shared one verified model
+download. The free GPU provided a fresh 1,216 × 896 PNG with an
+8.77-second request and 9.64 seconds through render and verification.
+The [run receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47815205180/artifacts/16056828596)
+includes the selected routes, result counts, and image checksum.
 
 ## GitHub Actions boot review
 

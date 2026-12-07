@@ -17,17 +17,13 @@ on:
       scope:
         description: Which tasks to run
         type: choice
-        options: [full, engineering, image]
+        options: [full, engineering, image, boot-benchmark]
         default: full
       model:
         description: Qwen model for engineering
         type: choice
         options: [Qwen3.6-35B-A3B, Qwen3.5-4B]
         default: Qwen3.6-35B-A3B
-      benchmark:
-        description: Compare boot-review modes on one runner and grade coding once
-        type: boolean
-        default: false
       image_prompt:
         description: Public prompt for Qwen Image, or leave blank for the Puppy50 scene
         type: string
@@ -49,12 +45,12 @@ jobs:
     if: inputs.scope != 'image'
     uses: ./.github/workflows/puppy50-hermes-qwen.yml
     with:
-      task: engineering
+      task: ${{ (inputs.scope == 'boot-benchmark' || (github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark')) && 'boot-review' || 'engineering' }}
       model: ${{ inputs.model || 'Qwen3.6-35B-A3B' }}
-      benchmark: ${{ inputs.benchmark || github.ref_name == 'puppy50-agent-pipeline-benchmark' }}
+      benchmark: ${{ inputs.scope == 'boot-benchmark' || (github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark') }}
 
   image:
-    if: inputs.scope != 'engineering' && !(github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark')
+    if: inputs.scope != 'engineering' && inputs.scope != 'boot-benchmark' && !(github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark')
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     outputs:
@@ -110,7 +106,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     env:
-      P50_SCOPE: ${{ inputs.scope || (github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark' && 'engineering') || 'full' }}
+      P50_SCOPE: ${{ inputs.scope || (github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark' && 'boot-benchmark') || 'full' }}
       P50_ENGINEERING_STATUS: ${{ needs.engineering.result }}
       P50_IMAGE_STATUS: ${{ needs.image.result }}
       P50_MODEL: ${{ inputs.model || 'Qwen3.6-35B-A3B' }}
@@ -142,7 +138,7 @@ jobs:
           engineering_status = env['P50_ENGINEERING_STATUS']
           image_status = env['P50_IMAGE_STATUS']
           passed = engineering_status == ('skipped' if scope == 'image' else 'success') and \
-              image_status == ('skipped' if scope == 'engineering' else 'success')
+              image_status == ('success' if scope in ('full', 'image') else 'skipped')
 
           def value(name):
               return env.get(name) or None

@@ -27,23 +27,6 @@ def evidence(directory, mode):
     }
 
 
-def coding_evidence(path):
-    if not path.is_file():
-        return {"passed": False, "missing_report": path.name}
-    coding = json.loads(path.read_text(encoding="utf-8"))
-    attempts = coding["submissions"]
-    final = attempts[-1]
-    calls = [attempt["qwen_calls"] for attempt in attempts]
-    return {
-        "model": coding["model"],
-        "context_tokens": coding["context_tokens"],
-        "score": f"{final['passed']}/{final['total']}",
-        "passed": coding["passed"],
-        "coding_calls": sum(calls) if all(type(count) is int for count in calls) else None,
-        "coding_seconds": round(sum(attempt["elapsed_seconds"] for attempt in attempts), 2),
-    }
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepared", type=Path, required=True)
@@ -51,16 +34,13 @@ def main():
     args = parser.parse_args()
     prepared = evidence(args.prepared, "prepared")
     interactive = evidence(args.interactive, "interactive")
-    coding = coding_evidence(args.prepared / "coding-example.json")
-    runtime_keys = ("model", "context_tokens")
-    matched_keys = (*runtime_keys, "state_revision", "boot_views")
+    matched_keys = ("model", "context_tokens", "state_revision", "boot_views")
     comparable = (
-        prepared["passed"] and interactive["passed"] and coding["passed"]
+        prepared["passed"] and interactive["passed"]
         and all(type(mode["review_calls"]) is int for mode in (interactive, prepared))
         and all(prepared[key] == interactive[key] for key in matched_keys)
-        and all(prepared[key] == coding[key] for key in runtime_keys)
     )
-    report = {"comparable": comparable, "prepared": prepared, "interactive": interactive, "coding": coding}
+    report = {"comparable": comparable, "prepared": prepared, "interactive": interactive}
     if comparable:
         report["calls_saved"] = interactive["review_calls"] - prepared["review_calls"]
         report["seconds_saved"] = round(interactive["review_seconds"] - prepared["review_seconds"], 2)
