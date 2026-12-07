@@ -1,5 +1,48 @@
 # Qwen and Hermes in Puppy50 AutoLab
 
+## Agent pipeline
+
+The [Puppy50 agent pipeline](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-agent-pipeline.yml)
+has three scopes. `full` starts engineering and image rendering at the same
+time. `engineering` runs the boot review and coding challenge on one runner
+with one pinned Qwen download and one inference server. `image` goes straight
+to Qwen-Image-2.1-Turbo on the public ZeroGPU Space.
+
+| Scope | Work performed | Verified outputs |
+| --- | --- | --- |
+| `full` | Engineering plus GPU rendering in parallel | Boot and code reports, PNG, combined receipt |
+| `engineering` | Hermes and Qwen review the AutoLab snapshot and generate the example scheduler | Two boot views checked against the source data, Docker grader results |
+| `image` | Render a prepared public prompt with the GPU | PNG, dimensions, seed, request and verification times, SHA-256 |
+
+ChatGPT or a human can prepare a public prompt and inspect the resulting
+reports. The runner can use that prompt directly or render the checked-in
+Puppy50 scene. The text model stays on the GitHub runner. The image request
+uses a quota-limited public service and sends only the image prompt and render
+settings. The seed in the receipt can reproduce the same input settings.
+
+The boot review requests both views in one tool call and verifies both values.
+If the paired reply fails validation, it attempts the two views individually
+under the same wall-clock limit. The coding task uses the existing 59 checks
+in its isolated grader. `pipeline.json` records which jobs succeeded and the
+measured model bytes, text requests, coding score, and GPU time. The Actions
+artifacts include each stage's full evidence, even when engineering fails.
+
+Matching pushes to `puppy50-agent-pipeline-20261207` exercise the full draft
+on GitHub. The manual scopes use `workflow_dispatch` once the workflow is
+present on the default branch. The pipeline runs on standard public GitHub
+runners and sends one image request to the pinned free GPU Space.
+
+The [first full run](https://github.com/74127418528426leo-del/Test/actions/runs/47806545720)
+used Hermes Agent v0.23.6 and Qwen3.6-35B-A3B. It downloaded and verified
+11,522,702,304 bytes of model weights once. Running the older boot-review
+and coding jobs separately required two copies of those weights. The paired
+boot review passed both views using two Qwen calls. The first coding
+submission passed all 59 checks using two more calls. The separate GPU job
+produced a verified 1,216 × 896 PNG with zero text-model calls. The GPU
+request took 10.71 seconds, and the render stage took 11.24 seconds through
+PNG verification. The [run receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47806545720/artifacts/16054625584)
+records the exact times and image checksum.
+
 ## GitHub Actions boot review
 
 [Puppy50 Hermes and Qwen Boot Review](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-hermes-qwen.yml)
