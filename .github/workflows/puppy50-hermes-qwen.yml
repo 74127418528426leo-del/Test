@@ -104,6 +104,12 @@ jobs:
               url='https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf?download=true'
               checksum='217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14'
               ;;
+            Qwen3.6-35B-A3B)
+              url='https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/resolve/a483e9e6cbd595906af30beda3187c2663a1118c/Qwen3.6-35B-A3B-UD-IQ2_M.gguf?download=true'
+              checksum='2be7ef1ed7e1af8b10d3829102cf9a6c2bd5ddb64d675b4ece23a60799403d43'
+              free -m
+              df -h .
+              ;;
             Qwen3.8-27B)
               url='https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/resolve/d562806dbafae37109975e970aae91b43e73b440/Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf?download=true'
               checksum='63f29a2189a6b4cc31f81e093d3856ad293a5583114439f41ae1ed7af4093262'
@@ -124,7 +130,9 @@ jobs:
           runtime="$RUNNER_TEMP/puppy50-inference"
           mkdir -p hermes-qwen-proof "$runtime/home"
           options=()
-          if [[ "$P50_QWEN_MODEL" == Qwen3.8-27B ]]; then
+          if [[ "$P50_QWEN_MODEL" == Qwen3.6-35B-A3B ]]; then
+            options=(--flash-attn on --cache-type-k q8_0 --cache-type-v q8_0)
+          elif [[ "$P50_QWEN_MODEL" == Qwen3.8-27B ]]; then
             options=(--flash-attn on --cache-type-k q8_0 --cache-type-v q8_0
               --spec-type draft-mtp --spec-draft-n-max 2
               --spec-draft-type-k q8_0 --spec-draft-type-v q8_0)
