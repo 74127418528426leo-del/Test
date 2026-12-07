@@ -17,7 +17,12 @@ Each job is a dict with four keys.
 2. In that order, add every job that fits in the remaining RAM for the wave. Skip a job that does not fit and keep checking the rest. Every new wave starts with the full memory limit.
 3. After the wave, mark its jobs complete. Repeat until every job is scheduled once.
 
-Raise `ValueError` for a nonpositive memory limit, duplicate job IDs, a job with nonpositive RAM or RAM above the limit, an unknown prerequisite, or a dependency cycle (including self-dependency). An empty job list with a positive limit returns `[]`. Job order in the input does not break ties. Preserve all input data.
+Raise `ValueError` for a nonpositive memory limit, duplicate job IDs, a job with nonpositive RAM or RAM above the limit, an unknown prerequisite, or a dependency cycle (including self-dependency). An empty job list with a positive limit returns `[]`. Preserve all input data.
+
+The input can list a dependent job before its prerequisites. Collect all job
+IDs before checking for unknown prerequisites. A prerequisite is a string job
+ID, and counts as completed only after its wave has finished. Input order
+must have no effect on the result.
 
 Inputs otherwise follow the types in the table. Use built-in Python functions and data structures, with no imports or other external dependencies.
 
@@ -40,6 +45,6 @@ jobs = [
     {"id": "network", "ram": 4, "priority": 5, "needs": []},
     {"id": "report", "ram": 2, "priority": 20, "needs": ["bios"]},
 ]
-plan_runs(jobs, 10)
+plan_runs(list(reversed(jobs)), 10)
 # [["bios", "network"], ["report", "uefi"]]
 ```
