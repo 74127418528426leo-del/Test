@@ -111,6 +111,13 @@ def validate_approval(envelope, state, revision):
     return computed
 
 
+def measurement_key(proposal):
+    # An identical experiment can be proposed by more than one review.
+    fields = ("schema", "factor", "base_iso_sha256", "reference_run_id",
+              "candidate", "control", "test", "prefetch_mib")
+    return fingerprint({field: proposal[field] for field in fields})
+
+
 def measured_result(proposal, report, run_id):
     pair = report["matched_compression_control"]
     if (pair.get("base_iso_sha256") != BASE_ISO
@@ -185,8 +192,10 @@ def main():
     proposal = validate_approval(load(args.approval), state, args.revision)
     ledger = Ledger(os.environ.get("GH_TOKEN"))
     if args.command == "plan":
-        prior = ledger.read("experiments", proposal["id"])
-        if prior is not None and (prior.get("status") != "measured" or prior.get("proposal") != proposal):
+        key = measurement_key(proposal)
+        prior = ledger.read("experiments", key) or ledger.read("experiments", proposal["id"])
+        if prior is not None and (prior.get("status") != "measured"
+                                  or measurement_key(prior["proposal"]) != key):
             raise ValueError("The experiment result does not match the approved plan")
         save(args.output, {"proposal": proposal, "previous_result": prior})
         outputs({
@@ -206,6 +215,9 @@ def main():
         record = ledger.put_once("experiments", proposal["id"], result)
         if record.get("proposal") != proposal or record.get("status") != "measured":
             raise ValueError("The existing result has an inconsistent identity")
+        indexed = ledger.put_once("experiments", measurement_key(proposal), result)
+        if indexed.get("status") != "measured" or measurement_key(indexed["proposal"]) != measurement_key(proposal):
+            raise ValueError("The matched comparison index has an inconsistent identity")
     ledger.put_once("experiment-attempts", attempt_id, result)
     save(args.output, result)
     print(json.dumps(result, indent=2))

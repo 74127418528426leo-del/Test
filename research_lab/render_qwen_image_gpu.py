@@ -73,7 +73,7 @@ def call_gpu(prompt, seed):
     raise RuntimeError("The public GPU demo closed the request before returning an image")
 
 
-def render(out, prepared_prompt, seed):
+def render_inputs(prepared_prompt, seed):
     prompt = prepared_prompt.strip()
     source = "operator" if prompt else "preset"
     if not prompt:
@@ -82,6 +82,50 @@ def render(out, prepared_prompt, seed):
         raise ValueError("The image prompt must contain 40–1100 characters")
     if type(seed) is not int or not 0 <= seed < 2**31:
         raise ValueError("The seed must be an integer from 0 to 2147483647")
+    return prompt, source
+
+
+def image_key(prepared_prompt, seed):
+    prompt, source = render_inputs(prepared_prompt, seed)
+    inputs = (prompt, source, seed, MODEL, SPACE_REVISION, SIZE,
+              hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    return "puppy50-image-" + hashlib.sha256(json.dumps(inputs).encode()).hexdigest()
+
+
+def reuse_image(out, prepared_prompt, seed):
+    started = time.monotonic()
+    receipt = out / "image-example.json"
+    path = out / "puppy50-qwen-image.png"
+    if not (receipt.is_file() and path.is_file()):
+        return False
+    prompt, source = render_inputs(prepared_prompt, seed)
+    try:
+        saved = json.loads(receipt.read_text(encoding="utf-8"))
+        if (saved.get("passed") is not True or saved.get("status") != "rendered"
+                or saved.get("image_model") != MODEL or saved.get("space_revision") != SPACE_REVISION
+                or saved.get("prompt") != prompt or saved.get("prompt_source") != source
+                or saved.get("seed") != seed or saved.get("render_key") != image_key(prepared_prompt, seed)
+                or path.stat().st_size > MAX_IMAGE_BYTES
+                or hashlib.sha256(path.read_bytes()).hexdigest() != saved.get("sha256")):
+            raise ValueError("Restored image identity or checksum differed")
+        with Image.open(path) as image:
+            if image.size != SIZE or image.format != "PNG":
+                raise ValueError("Restored image has the wrong size or format")
+            image.verify()
+    except (OSError, ValueError, KeyError, TypeError):
+        print("The restored image could not be verified. Requesting a fresh render.")
+        path.unlink(missing_ok=True)
+        receipt.unlink(missing_ok=True)
+        return False
+    saved.update(status="reused", original_gpu_request_seconds=saved["gpu_request_seconds"],
+                 gpu_request_seconds=0, render_stage_seconds=round(time.monotonic() - started, 3))
+    receipt.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8")
+    print("Reused a verified PNG for the same prompt, seed, and model.")
+    return True
+
+
+def render(out, prepared_prompt, seed):
+    prompt, source = render_inputs(prepared_prompt, seed)
 
     out.mkdir(parents=True, exist_ok=True)
     receipt = out / "image-example.json"
@@ -125,6 +169,8 @@ def render(out, prepared_prompt, seed):
         gpu_request_seconds=request_seconds,
         render_stage_seconds=round(time.monotonic() - started, 3),
         sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+        render_key=image_key(prepared_prompt, seed),
+        origin_run_id=os.environ.get("GITHUB_RUN_ID"),
         status="rendered",
         passed=True,
     )
@@ -151,9 +197,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--cache-key", action="store_true")
+    parser.add_argument("--reuse", action="store_true")
     args = parser.parse_args()
     try:
-        render(args.output, os.environ.get("P50_IMAGE_PROMPT", ""), args.seed)
+        prompt = os.environ.get("P50_IMAGE_PROMPT", "")
+        if args.cache_key:
+            print(image_key(prompt, args.seed))
+            return
+        if args.reuse and reuse_image(args.output, prompt, args.seed):
+            return
+        render(args.output, prompt, args.seed)
     except ZeroGPUQuotaExceeded as error:
         write_failure(args.output, args.seed, "quota_exhausted")
         parser.exit(1, f"{error}.\n")

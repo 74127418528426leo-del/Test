@@ -40,6 +40,10 @@ on:
         description: Compare boot-review evidence modes on one runner
         type: boolean
         default: false
+      durable:
+        description: Reuse verified task checkpoints from the draft ledger
+        type: boolean
+        default: false
     outputs:
       model_bytes:
         description: Bytes in the verified Qwen weight file
@@ -65,6 +69,18 @@ on:
       benchmark_result:
         description: Matched comparison of verified engineering modes, when requested
         value: ${{ jobs.review.outputs.benchmark_result }}
+      reuse:
+        description: Original run provenance for restored task receipts
+        value: ${{ jobs.review.outputs.reuse }}
+      state_revision:
+        description: Exact AutoLab commit used by the review
+        value: ${{ jobs.review.outputs.state_revision }}
+      experiment_decision:
+        description: Approved experiment handoff status
+        value: ${{ jobs.review.outputs.experiment_decision }}
+      metrics:
+        description: First pass, repair count, and measured stage times
+        value: ${{ jobs.review.outputs.metrics }}
 
 permissions:
   contents: read
@@ -78,14 +94,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.task == 'engineering' && 26 || 18 }}
     outputs:
-      model_bytes: ${{ steps.model.outputs.model_bytes }}
-      model_setup_seconds: ${{ steps.model.outputs.model_setup_seconds }}
+      model_bytes: ${{ steps.model.outputs.model_bytes || (steps.resume.outputs.needs_model == 'false' && '0') || (env.P50_HERMES_TASK == 'facts' && '0') || '' }}
+      model_setup_seconds: ${{ steps.model.outputs.model_setup_seconds || (steps.resume.outputs.needs_model == 'false' && '0') || (env.P50_HERMES_TASK == 'facts' && '0') || '' }}
       review_calls: ${{ steps.evidence.outputs.review_calls }}
       review_strategy: ${{ steps.evidence.outputs.review_strategy }}
       coding_calls: ${{ steps.evidence.outputs.coding_calls }}
       coding_score: ${{ steps.evidence.outputs.coding_score }}
       read_modes: ${{ steps.evidence.outputs.read_modes }}
       benchmark_result: ${{ steps.evidence.outputs.benchmark_result }}
+      reuse: ${{ steps.evidence.outputs.reuse }}
+      state_revision: ${{ steps.snapshot.outputs.revision }}
+      experiment_decision: ${{ steps.evidence.outputs.experiment_decision }}
+      metrics: ${{ steps.evidence.outputs.metrics }}
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       P50_HERMES_TASK: ${{ (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-coding-example') && 'coding-example' || inputs.task || 'boot-review' }}
@@ -100,7 +120,7 @@ jobs:
         shell: bash
         run: |
           case "$P50_HERMES_TASK" in
-            boot-review|coding-example|engineering|qualification) ;;
+            boot-review|coding-example|engineering|qualification|facts) ;;
             *) echo 'Unsupported Hermes task' >&2; exit 1 ;;
           esac
           if [[ "$P50_BENCHMARK" == true && "$P50_HERMES_TASK" != boot-review ]]; then
@@ -121,7 +141,30 @@ jobs:
           persist-credentials: false
           sparse-checkout: /experiments/puppy50-autolab/state.json
           sparse-checkout-cone-mode: false
+      - name: Identify the exact AutoLab snapshot
+        if: env.P50_HERMES_TASK != 'coding-example'
+        id: snapshot
+        run: echo "revision=$(git -C autolab-snapshot rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Restore verified task checkpoints
+        id: resume
+        if: inputs.durable && !inputs.benchmark && env.P50_HERMES_TASK != 'qualification' && env.P50_HERMES_TASK != 'facts'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE_REVISION: ${{ steps.snapshot.outputs.revision }}
+        run: |
+          python3 research_lab/pipeline_checkpoints.py restore \
+            --task "$P50_HERMES_TASK" --model "$P50_QWEN_MODEL" --revision "$STATE_REVISION" \
+            --state autolab-snapshot/experiments/puppy50-autolab/state.json --proof hermes-qwen-proof
+      - name: Calculate exact recorded boot facts
+        if: env.P50_HERMES_TASK == 'facts'
+        env:
+          STATE_REVISION: ${{ steps.snapshot.outputs.revision }}
+        run: |
+          python3 research_lab/pipeline_checkpoints.py facts \
+            --task facts --model "$P50_QWEN_MODEL" --revision "$STATE_REVISION" \
+            --state autolab-snapshot/experiments/puppy50-autolab/state.json --proof hermes-qwen-proof
       - name: Check out Hermes Agent v0.23.6
+        if: env.P50_HERMES_TASK != 'facts' && steps.resume.outputs.needs_model != 'false'
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NousResearch/hermes-agent
@@ -129,13 +172,16 @@ jobs:
           path: hermes-upstream
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        if: env.P50_HERMES_TASK != 'facts' && steps.resume.outputs.needs_model != 'false'
         with:
           version: '0.13.9'
           enable-cache: false
       - name: Install Hermes from the upstream Python lockfile
+        if: env.P50_HERMES_TASK != 'facts' && steps.resume.outputs.needs_model != 'false'
         working-directory: hermes-upstream
         run: uv sync --python 3.14.10 --frozen --no-dev
       - name: Download and verify llama.cpp and the Qwen weights
+        if: env.P50_HERMES_TASK != 'facts' && steps.resume.outputs.needs_model != 'false'
         id: model
         shell: bash
         run: |
@@ -170,6 +216,10 @@ jobs:
             printf 'model_setup_seconds=%s\n' "$SECONDS"
           } >> "$GITHUB_OUTPUT"
       - name: Run the selected task with Hermes and local Qwen
+        if: env.P50_HERMES_TASK != 'facts' && steps.resume.outputs.needs_model != 'false'
+        env:
+          REVIEW_REUSED: ${{ steps.resume.outputs.review_reused }}
+          CODING_REUSED: ${{ steps.resume.outputs.coding_reused }}
         shell: bash
         run: |
           set -euo pipefail
@@ -223,14 +273,14 @@ jobs:
             exit
           fi
           failed=0
-          if [[ "$P50_HERMES_TASK" != coding-example ]]; then
+          if [[ "$P50_HERMES_TASK" != coding-example && "$REVIEW_REUSED" != true ]]; then
             state_revision="$(git -C autolab-snapshot rev-parse HEAD)"
             if [[ "$P50_BENCHMARK" == true ]]; then
               run_review interactive hermes-qwen-proof/interactive || failed=1
             fi
             run_review prepared hermes-qwen-proof || failed=1
           fi
-          if [[ "$P50_HERMES_TASK" != boot-review ]]; then
+          if [[ "$P50_HERMES_TASK" != boot-review && "$CODING_REUSED" != true ]]; then
             run_task 11m research_lab/hermes_qwen_example.py --output hermes-qwen-proof || failed=1
           fi
           if [[ "$P50_BENCHMARK" == true ]]; then
@@ -238,13 +288,40 @@ jobs:
               --interactive hermes-qwen-proof/interactive --prepared hermes-qwen-proof || failed=1
           fi
           exit "$failed"
+      - name: Capture completed tasks independently of other stages
+        if: always() && !cancelled() && inputs.durable && !inputs.benchmark && env.P50_HERMES_TASK != 'facts' && env.P50_HERMES_TASK != 'qualification'
+        env:
+          STATE_REVISION: ${{ steps.snapshot.outputs.revision }}
+        run: |
+          python3 research_lab/pipeline_checkpoints.py capture \
+            --task "$P50_HERMES_TASK" --model "$P50_QWEN_MODEL" --revision "$STATE_REVISION" \
+            --state autolab-snapshot/experiments/puppy50-autolab/state.json --proof hermes-qwen-proof
+      - name: Return measured VM results or prepare a new reviewed proposal
+        if: always() && !cancelled() && inputs.durable && !inputs.benchmark && env.P50_HERMES_TASK != 'facts' && env.P50_HERMES_TASK != 'qualification'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE_REVISION: ${{ steps.snapshot.outputs.revision }}
+        run: |
+          python3 research_lab/pipeline_dispatch.py feedback \
+            --review hermes-qwen-proof/review.json --state autolab-snapshot/experiments/puppy50-autolab/state.json \
+            --revision "$STATE_REVISION" --output hermes-qwen-proof/experiment-feedback.json
       - name: Summarize the results
         id: evidence
         if: always()
+        env:
+          REVIEW_REUSED: ${{ steps.resume.outputs.review_reused }}
+          CODING_REUSED: ${{ steps.resume.outputs.coding_reused }}
         shell: bash
         run: |
           {
-            echo "## Hermes Agent v0.23.6 with $P50_QWEN_MODEL"
+            if [[ "$P50_HERMES_TASK" == facts ]]; then
+              echo "## Deterministic Puppy50 boot facts"
+            else
+              echo "## Hermes Agent v0.23.6 with $P50_QWEN_MODEL"
+            fi
+            if [[ -f hermes-qwen-proof/reuse.json ]]; then
+              jq -r 'to_entries[] | "Reused " + .key + " proof from run " + .value.run_id' hermes-qwen-proof/reuse.json
+            fi
             if [[ -f hermes-qwen-proof/coding-example.json ]]; then
               jq -r '.challenge, "",
                 "| Submission | Tests passed | Evidence read | Qwen calls | Inference seconds |",
@@ -296,16 +373,32 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
           if [[ -f hermes-qwen-proof/review.json ]]; then
-            jq -r '"review_calls=\(.model_api_calls // "")", "review_strategy=\(.strategy)"' \
+            jq -r --arg reuse "$REVIEW_REUSED" '"review_calls=\(if $reuse == "true" then 0 else .model_api_calls // "" end)",
+                "review_strategy=\(.strategy)"' \
               hermes-qwen-proof/review.json >> "$GITHUB_OUTPUT"
           fi
           if [[ -f hermes-qwen-proof/coding-example.json ]]; then
-            jq -r '
-              (if all(.submissions[]; (.qwen_calls | type) == "number")
+            jq -r --arg reuse "$CODING_REUSED" '
+              (if $reuse == "true" then "coding_calls=0"
+                elif all(.submissions[]; (.qwen_calls | type) == "number")
                 then "coding_calls=\([.submissions[].qwen_calls] | add // 0)" else empty end),
               ([.submissions[] | select(.total != null)] | max_by(.passed) | select(. != null)
                 | "coding_score=\(.passed)/\(.total)")' \
               hermes-qwen-proof/coding-example.json >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -f hermes-qwen-proof/reuse.json ]]; then
+            jq -r '"reuse=" + tojson' hermes-qwen-proof/reuse.json >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -f hermes-qwen-proof/experiment-feedback.json ]]; then
+            jq -r '"experiment_decision=" + .decision' hermes-qwen-proof/experiment-feedback.json >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -f hermes-qwen-proof/coding-example.json ]]; then
+            jq -cr --arg reuse "$CODING_REUSED" '"metrics=" + ({
+              first_submission_passed: (if $reuse == "true" then null
+                else .submissions[0].passed == .submissions[0].total and .submissions[0].total != null end),
+              repair_attempts: (if $reuse == "true" then 0 else .submissions | length - 1 end),
+              coding_seconds: (if $reuse == "true" then 0 else [.submissions[].elapsed_seconds] | add end)
+            } | tojson)' hermes-qwen-proof/coding-example.json >> "$GITHUB_OUTPUT"
           fi
           review_mode=
           coding_mode=

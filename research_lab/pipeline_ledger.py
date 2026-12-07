@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 REPOSITORY = "74127418528426leo-del/Test"
 BRANCH = "puppy50-agent-ledger-20261207"
 MAX_BYTES = 65536
-KINDS = {"checkpoints", "runs", "experiments", "experiment-attempts", "qualifications"}
+KINDS = {"checkpoints", "runs", "experiments", "experiment-attempts", "qualifications", "phone-receipts"}
 
 
 def canonical(record):
