@@ -1,9 +1,17 @@
 """Check the limited evidence returned by the separate Android GitHub worker."""
 
+import argparse
+import base64
+from hashlib import sha256
+import json
 import math
+from pathlib import Path
 import re
+import secrets
 
 from pipeline_ledger import fingerprint, valid_id
+
+MAX_PAYLOAD = 16384
 
 
 def number(value, maximum):
@@ -47,3 +55,53 @@ def validate_receipt(receipt):
     else:
         raise ValueError("Unknown phone task or evidence level")
     return receipt
+
+
+def digest_task(payload, nonce):
+    if not 1 <= len(payload) <= MAX_PAYLOAD or not valid_id(nonce):
+        raise ValueError("Invalid phone receipt challenge")
+    return {"protocol": 2, "task": "receipt_digest", "nonce": nonce,
+            "payload_b64": base64.b64encode(payload).decode(), "expected_sha256": sha256(payload).hexdigest()}
+
+
+def digest_receipt(task, reply, issue, comment, observed_at):
+    encoded = task.get("payload_b64")
+    if not isinstance(encoded, str) or len(encoded) > 4 * ((MAX_PAYLOAD + 2) // 3):
+        raise ValueError("Receipt challenge is missing or oversized")
+    payload = base64.b64decode(encoded, validate=True)
+    if digest_task(payload, task.get("nonce")) != task:
+        raise ValueError("Receipt challenge does not match the declared bytes and digest")
+    expected = {"protocol": 2, "task": "receipt_digest", "request_id": fingerprint(task),
+                "status": "SUCCESS", "sha256": task["expected_sha256"], "bytes": len(payload)}
+    if expected != reply or type(reply.get("bytes")) is not int:
+        raise ValueError("The worker response does not match this receipt challenge")
+    record = {
+        "schema": 1, "status": "digest_verified", "task": "receipt_digest",
+        "transport": "private_github_worker", "request_id": expected["request_id"],
+        "sha256": expected["sha256"], "issue": issue, "comment": comment, "observed_at": observed_at,
+    }
+    return validate_receipt({**record, "id": fingerprint(record)})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("challenge").add_argument("receipt", type=Path)
+    verify = commands.add_parser("verify")
+    verify.add_argument("--task", type=Path, required=True)
+    verify.add_argument("--reply", type=Path, required=True)
+    verify.add_argument("--issue", type=int, required=True)
+    verify.add_argument("--comment", type=int, required=True)
+    verify.add_argument("--observed-at", required=True)
+    args = parser.parse_args()
+    if args.command == "challenge":
+        with args.receipt.open("rb") as stream:
+            result = digest_task(stream.read(MAX_PAYLOAD + 1), secrets.token_hex(32))
+    else:
+        result = digest_receipt(json.loads(args.task.read_text()), json.loads(args.reply.read_text()),
+                                args.issue, args.comment, args.observed_at)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

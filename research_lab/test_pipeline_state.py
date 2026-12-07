@@ -3,9 +3,9 @@ import json
 import unittest
 
 from hermes_qwen_review import boot_batches, expected_review
-from phone_evidence import legacy_receipt, validate_receipt
+from phone_evidence import digest_receipt, digest_task, legacy_receipt, validate_receipt
 from pipeline_checkpoints import identity, pack, verified_record
-from pipeline_ledger import REPOSITORY
+from pipeline_ledger import REPOSITORY, fingerprint
 from pipeline_routing import BOOT_CASES, CODER, SMALL, qualification_key, route, runtime_identity
 
 
@@ -49,3 +49,12 @@ class PipelineStateTests(unittest.TestCase):
         self.assertEqual(validate_receipt(record), record)
         with self.assertRaises(ValueError):
             legacy_receipt(task, {**reply, "iterations": 99}, 1, 1, record["observed_at"])
+
+    def test_phone_digest_is_bound_to_the_exact_request_and_bytes(self):
+        task = digest_task(b"pipeline receipt", "a" * 64)
+        reply = {"protocol": 2, "task": "receipt_digest", "request_id": fingerprint(task),
+                 "status": "SUCCESS", "sha256": task["expected_sha256"], "bytes": 16}
+        receipt = digest_receipt(task, reply, 3, 1, "2026-12-07T17:00:00Z")
+        self.assertEqual(receipt["status"], "digest_verified")
+        with self.assertRaises(ValueError):
+            digest_receipt({**task, "nonce": "b" * 64}, reply, 3, 1, receipt["observed_at"])
