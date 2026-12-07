@@ -31,8 +31,9 @@ through the workflow's **Task** input.
 Hermes v0.23.6 uses the lockfile from the pinned upstream release commit.
 The default is Unsloth's 11.5 GB `UD-IQ2_M` quantization of the official
 Qwen3.6-35B-A3B model. It passed both boot reviews and all 59 tests in the
-sandboxed coding challenge on a standard GitHub CPU runner.
-[First passing run](https://github.com/74127418528426leo-del/Test/actions/runs/47759125630).
+sandboxed coding challenge on two fresh standard GitHub CPU runners per task.
+[First run](https://github.com/74127418528426leo-del/Test/actions/runs/47759125630)
+and [default configuration repeat](https://github.com/74127418528426leo-del/Test/actions/runs/47759888291).
 Select `Qwen3.5-4B` through the workflow's **Qwen model to run** input when
 a smaller download matters.
 
@@ -40,8 +41,9 @@ The compressed Qwen3.8-27B model loaded and exceeded the boot review's
 six-minute limit. The same run reproduced a coding failure with Qwen3.5-4B
 under both Hermes releases. [Comparison run](https://github.com/74127418528426leo-del/Test/actions/runs/47758065701).
 
-The published Qwen4-35B-A3B GGUF files exceed the storage budget of the
-standard runner.
+Even the published Q2_K build of Qwen4-35B-A3B has about 28 GB of weights,
+above the standard runner's 16 GB of RAM. The CPU workflow uses the tested
+11.5 GB Qwen3.6 build.
 
 Sources: https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6,
 https://github.com/QwenLM/Qwen4,
