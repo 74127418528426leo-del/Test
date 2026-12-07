@@ -9,9 +9,51 @@ from urllib.request import urlopen
 
 BASE_URL = "http://127.0.0.1:18080/v1"
 CONTEXT_TOKENS = 65_536
+READ_MODES = ("prepared", "interactive")
 MODEL = os.environ.get("P50_QWEN_MODEL", "Qwen3.6-35B-A3B")
 if MODEL not in {"Qwen3.6-35B-A3B", "Qwen3.5-4B"}:
     raise ValueError(f"Unknown Qwen model: {MODEL!r}")
+
+
+def task_agent(toolset=None, tool=None, **options):
+    from run_agent import AIAgent
+
+    agent = AIAgent(
+        provider="custom",
+        api_mode="chat_completions",
+        base_url=BASE_URL,
+        api_key="local-only",
+        model=MODEL,
+        enabled_toolsets=[toolset] if toolset else [],
+        skip_context_files=True,
+        skip_memory=True,
+        skip_background_review=True,
+        quiet_mode=True,
+        **options,
+    )
+    allowed_tools = {tool} if tool else set()
+    if agent.valid_tool_names != allowed_tools:
+        raise RuntimeError(f"Unexpected Hermes tool surface: {sorted(agent.valid_tool_names)}")
+    return agent
+
+
+def answer_from_evidence(request, evidence, system_prompt, schema, *, max_tokens, timeout):
+    agent = task_agent(
+        max_iterations=1,
+        max_tokens=max_tokens,
+        run_budget_seconds=timeout + 30,
+        request_overrides={
+            "temperature": 0,
+            "tools": [],
+            "tool_choice": "none",
+            "timeout": timeout,
+            "response_format": schema,
+        },
+    )
+    return agent.run_conversation(
+        f"{request}\n\nRead-only tool result (JSON):\n{evidence}",
+        system_message=system_prompt,
+    )
 
 
 @contextmanager

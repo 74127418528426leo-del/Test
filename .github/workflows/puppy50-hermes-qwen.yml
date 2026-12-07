@@ -9,6 +9,8 @@ on:
       - 'research_lab/hermes_qwen_runtime.py'
       - 'research_lab/test_hermes_qwen_review.py'
       - 'research_lab/hermes_qwen_example.py'
+      - 'research_lab/hermes_qwen_benchmark.py'
+      - 'research_lab/test_hermes_qwen_example.py'
       - 'research_lab/coding_example/PROJECT.md'
       - 'research_lab/coding_example/grade.py'
   workflow_dispatch:
@@ -34,6 +36,10 @@ on:
         description: Qwen model to run
         type: string
         default: Qwen3.6-35B-A3B
+      benchmark:
+        description: Compare prepared evidence with interactive tool requests on one runner
+        type: boolean
+        default: false
     outputs:
       model_bytes:
         description: Bytes in the verified Qwen weight file
@@ -53,6 +59,12 @@ on:
       coding_score:
         description: Best score on the independently graded challenge
         value: ${{ jobs.review.outputs.coding_score }}
+      read_modes:
+        description: Evidence preparation modes used in the boot review and coding
+        value: ${{ jobs.review.outputs.read_modes }}
+      benchmark_result:
+        description: Matched comparison of verified engineering modes, when requested
+        value: ${{ jobs.review.outputs.benchmark_result }}
 
 permissions:
   contents: read
@@ -64,7 +76,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.task == 'engineering' && 26 || 18 }}
+    timeout-minutes: ${{ inputs.benchmark && 40 || inputs.task == 'engineering' && 26 || 18 }}
     outputs:
       model_bytes: ${{ steps.model.outputs.model_bytes }}
       model_setup_seconds: ${{ steps.model.outputs.model_setup_seconds }}
@@ -72,10 +84,13 @@ jobs:
       review_strategy: ${{ steps.evidence.outputs.review_strategy }}
       coding_calls: ${{ steps.evidence.outputs.coding_calls }}
       coding_score: ${{ steps.evidence.outputs.coding_score }}
+      read_modes: ${{ steps.evidence.outputs.read_modes }}
+      benchmark_result: ${{ steps.evidence.outputs.benchmark_result }}
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       P50_HERMES_TASK: ${{ (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-coding-example') && 'coding-example' || inputs.task || 'boot-review' }}
       P50_QWEN_MODEL: ${{ inputs.model || 'Qwen3.6-35B-A3B' }}
+      P50_BENCHMARK: ${{ inputs.benchmark || false }}
     steps:
       - name: Check out Puppy50
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -88,7 +103,11 @@ jobs:
             boot-review|coding-example|engineering) ;;
             *) echo 'Unsupported Hermes task' >&2; exit 1 ;;
           esac
-          python3 -m unittest discover -s research_lab -p test_hermes_qwen_review.py
+          if [[ "$P50_BENCHMARK" == true && "$P50_HERMES_TASK" != engineering ]]; then
+            echo 'The comparison requires the engineering task' >&2
+            exit 1
+          fi
+          python3 -m unittest discover -s research_lab -p 'test_hermes_qwen_*.py'
       - name: Read the current AutoLab state revision
         if: env.P50_HERMES_TASK != 'coding-example'
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -156,6 +175,9 @@ jobs:
           if [[ "$P50_QWEN_MODEL" == Qwen3.6-35B-A3B ]]; then
             options=(--flash-attn on --cache-type-k q8_0 --cache-type-v q8_0)
           fi
+          if [[ "$P50_BENCHMARK" == true ]]; then
+            options+=(--no-cache-prompt)
+          fi
           "$runtime/llama/llama-server" --model "$runtime/qwen.gguf" \
             --alias "$P50_QWEN_MODEL" --host 127.0.0.1 --port 18080 \
             --ctx-size 65536 --parallel 1 --threads 4 --n-gpu-layers 0 --jinja \
@@ -184,15 +206,31 @@ jobs:
               P50_QWEN_MODEL="$P50_QWEN_MODEL" \
               hermes-upstream/.venv/bin/python "$@"
           }
-          failed=0
+          state_revision=
           if [[ "$P50_HERMES_TASK" != coding-example ]]; then
             state_revision="$(git -C autolab-snapshot rev-parse HEAD)"
-            run_task 6m research_lab/hermes_qwen_review.py \
-              --state autolab-snapshot/experiments/puppy50-autolab/state.json \
-              --state-revision "$state_revision" --output hermes-qwen-proof/review.json || failed=1
           fi
-          if [[ "$P50_HERMES_TASK" != boot-review ]]; then
-            run_task 11m research_lab/hermes_qwen_example.py --output hermes-qwen-proof || failed=1
+          run_suite() {
+            local mode="$1" output="$2" failed=0
+            if [[ "$P50_HERMES_TASK" != coding-example ]]; then
+              run_task 6m research_lab/hermes_qwen_review.py --read-mode "$mode" \
+                --state autolab-snapshot/experiments/puppy50-autolab/state.json \
+                --state-revision "$state_revision" --output "$output/review.json" || failed=1
+            fi
+            if [[ "$P50_HERMES_TASK" != boot-review ]]; then
+              run_task 11m research_lab/hermes_qwen_example.py --read-mode "$mode" \
+                --output "$output" || failed=1
+            fi
+            return "$failed"
+          }
+          failed=0
+          if [[ "$P50_BENCHMARK" == true ]]; then
+            run_suite interactive hermes-qwen-proof/interactive || failed=1
+          fi
+          run_suite prepared hermes-qwen-proof || failed=1
+          if [[ "$P50_BENCHMARK" == true ]]; then
+            python3 research_lab/hermes_qwen_benchmark.py \
+              --interactive hermes-qwen-proof/interactive --prepared hermes-qwen-proof || failed=1
           fi
           exit "$failed"
       - name: Summarize the results
@@ -204,12 +242,12 @@ jobs:
             echo "## Hermes Agent v0.23.6 with $P50_QWEN_MODEL"
             if [[ -f hermes-qwen-proof/coding-example.json ]]; then
               jq -r '.challenge, "",
-                "| Submission | Tests passed | Brief reads | Qwen calls | Inference seconds |",
-                "|---|---:|---:|---:|---:|",
+                "| Submission | Tests passed | Evidence read | Qwen calls | Inference seconds |",
+                "|---|---:|---|---:|---:|",
                 (.submissions[] | [
                   (.number | tostring),
                   ((.passed | tostring) + "/" + (.total // "—" | tostring)),
-                  (.tool_reads | length | tostring),
+                  .read_mode,
                   (.qwen_calls // "—" | tostring),
                   (.elapsed_seconds | tostring)
                 ] | "| " + join(" | ") + " |"),
@@ -221,7 +259,8 @@ jobs:
             fi
             if [[ -f hermes-qwen-proof/review.json ]]; then
               jq -r '"AutoLab state revision `" + .state_revision + "`", "",
-                "Review requests " + (.model_api_calls // "unavailable" | tostring) + " · " + .strategy, "",
+                "Review requests " + (.model_api_calls // "unavailable" | tostring) + " · " + .strategy
+                  + " · " + .paired_attempt.read_mode, "",
                 "| Batch | Candidate | Slowest recorded frame (s) | Next step | Review check |",
                 "|---|---|---:|---|---|",
                 (.reviews | to_entries[] | [
@@ -232,6 +271,14 @@ jobs:
                 ] | "| " + join(" | ") + " |")' hermes-qwen-proof/review.json
             elif [[ "$P50_HERMES_TASK" != coding-example ]]; then
               echo 'The boot review ended before it produced a results file.'
+            fi
+            if [[ -f hermes-qwen-proof/benchmark.json ]]; then
+              jq -r '"", "### Same-runner comparison", "",
+                if .comparable then
+                  "Both modes passed. Measured savings from prepared evidence: " + (.calls_saved | tostring)
+                    + " Qwen calls, " + (.seconds_saved | tostring) + " seconds."
+                else "The two reports did not pass the comparison requirements." end' \
+                hermes-qwen-proof/benchmark.json
             fi
           } >> "$GITHUB_STEP_SUMMARY"
           if [[ -f hermes-qwen-proof/review.json ]]; then
@@ -245,6 +292,22 @@ jobs:
               ([.submissions[] | select(.total != null)] | max_by(.passed) | select(. != null)
                 | "coding_score=\(.passed)/\(.total)")' \
               hermes-qwen-proof/coding-example.json >> "$GITHUB_OUTPUT"
+          fi
+          review_mode=
+          coding_mode=
+          if [[ -f hermes-qwen-proof/review.json ]]; then
+            review_mode="$(jq -r '.paired_attempt.read_mode' hermes-qwen-proof/review.json)"
+          fi
+          if [[ -f hermes-qwen-proof/coding-example.json ]]; then
+            coding_mode="$(jq -r '.submissions[-1].read_mode' hermes-qwen-proof/coding-example.json)"
+          fi
+          jq -cnr --arg review "$review_mode" --arg coding "$coding_mode" \
+            '"read_modes=" + ({review: ($review | select(length > 0) // null),
+                              coding: ($coding | select(length > 0) // null)} | tojson)' \
+            >> "$GITHUB_OUTPUT"
+          if [[ -f hermes-qwen-proof/benchmark.json ]]; then
+            jq -r '"benchmark_result=" + (del(.prepared.boot_views, .interactive.boot_views) | tojson)' \
+              hermes-qwen-proof/benchmark.json >> "$GITHUB_OUTPUT"
           fi
       - name: Upload task evidence
         if: always()

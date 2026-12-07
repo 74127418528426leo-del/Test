@@ -2,12 +2,12 @@ name: Puppy50 agent pipeline
 
 on:
   push:
-    branches: [puppy50-agent-pipeline-20261207]
+    branches: [puppy50-agent-pipeline-20261207, puppy50-agent-pipeline-benchmark]
     paths:
       - '.github/workflows/puppy50-agent-pipeline.yml'
       - '.github/workflows/puppy50-hermes-qwen.yml'
       - 'research_lab/hermes_qwen_*.py'
-      - 'research_lab/test_hermes_qwen_review.py'
+      - 'research_lab/test_hermes_qwen_*.py'
       - 'research_lab/coding_example/PROJECT.md'
       - 'research_lab/coding_example/grade.py'
       - 'research_lab/render_qwen_image_gpu.py'
@@ -24,6 +24,10 @@ on:
         type: choice
         options: [Qwen3.6-35B-A3B, Qwen3.5-4B]
         default: Qwen3.6-35B-A3B
+      benchmark:
+        description: Run both engineering modes on one runner for a measured comparison
+        type: boolean
+        default: false
       image_prompt:
         description: Public prompt for Qwen Image, or leave blank for the Puppy50 scene
         type: string
@@ -47,6 +51,7 @@ jobs:
     with:
       task: engineering
       model: ${{ inputs.model || 'Qwen3.6-35B-A3B' }}
+      benchmark: ${{ inputs.benchmark || github.ref_name == 'puppy50-agent-pipeline-benchmark' }}
 
   image:
     if: inputs.scope != 'engineering'
@@ -105,6 +110,8 @@ jobs:
       P50_REVIEW_STRATEGY: ${{ needs.engineering.outputs.review_strategy }}
       P50_CODING_CALLS: ${{ needs.engineering.outputs.coding_calls }}
       P50_CODING_SCORE: ${{ needs.engineering.outputs.coding_score }}
+      P50_READ_MODES: ${{ needs.engineering.outputs.read_modes }}
+      P50_BENCHMARK_RESULT: ${{ needs.engineering.outputs.benchmark_result }}
       P50_GPU_SECONDS: ${{ needs.image.outputs.request_seconds }}
       P50_RENDER_SECONDS: ${{ needs.image.outputs.render_seconds }}
       P50_IMAGE_SHA256: ${{ needs.image.outputs.sha256 }}
@@ -128,7 +135,7 @@ jobs:
           def value(name):
               return env.get(name) or None
 
-          def number(name):
+          def decoded(name):
               raw = value(name)
               return json.loads(raw) if raw else None
 
@@ -137,13 +144,14 @@ jobs:
               'attempt': int(env['GITHUB_RUN_ATTEMPT']), 'scope': scope, 'passed': passed,
               'engineering': {
                   'status': engineering_status, 'model': value('P50_MODEL') if scope != 'image' else None,
-                  'weight_bytes': number('P50_MODEL_BYTES'), 'setup_seconds': number('P50_MODEL_SETUP_SECONDS'),
-                  'review_calls': number('P50_REVIEW_CALLS'), 'review_strategy': value('P50_REVIEW_STRATEGY'),
-                  'coding_calls': number('P50_CODING_CALLS'), 'coding_score': value('P50_CODING_SCORE'),
+                  'weight_bytes': decoded('P50_MODEL_BYTES'), 'setup_seconds': decoded('P50_MODEL_SETUP_SECONDS'),
+                  'review_calls': decoded('P50_REVIEW_CALLS'), 'review_strategy': value('P50_REVIEW_STRATEGY'),
+                  'coding_calls': decoded('P50_CODING_CALLS'), 'coding_score': value('P50_CODING_SCORE'),
+                  'read_modes': decoded('P50_READ_MODES'), 'benchmark': decoded('P50_BENCHMARK_RESULT'),
               },
               'image': {
-                  'status': image_status, 'gpu_request_seconds': number('P50_GPU_SECONDS'),
-                  'render_seconds': number('P50_RENDER_SECONDS'), 'seed': number('P50_IMAGE_SEED'),
+                  'status': image_status, 'gpu_request_seconds': decoded('P50_GPU_SECONDS'),
+                  'render_seconds': decoded('P50_RENDER_SECONDS'), 'seed': decoded('P50_IMAGE_SEED'),
                   'sha256': value('P50_IMAGE_SHA256'),
               },
           }
