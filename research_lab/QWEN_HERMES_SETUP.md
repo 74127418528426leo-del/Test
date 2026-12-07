@@ -20,12 +20,12 @@ Puppy50 scene. The text model stays on the GitHub runner. The image request
 uses a quota-limited public service and sends only the image prompt and render
 settings. The seed in the receipt can reproduce the same input settings.
 
-Hermes retrieves the two boot views and the coding brief before asking Qwen
-to work on each task. The prepared request exposes no tools to Qwen. If the
-paired boot reply fails verification, Hermes asks for individual reviews
-with the read-only tool. If the first coding submission fails the isolated
-59-check grader, Hermes uses the project tool to pass the grader's feedback
-to a second, bounded attempt.
+Hermes retrieves the two boot views before asking Qwen to review them. The
+prepared review request exposes no tools to Qwen. If the paired reply
+fails verification, Hermes asks for individual reviews with the read-only
+tool. Coding uses Hermes's interactive project tool. If the first submission
+fails the isolated 59-check grader, Hermes passes the feedback to one
+bounded repair attempt.
 
 `pipeline.json` records job outcomes, model bytes, text requests, the coding
 score, and GPU time. A provider quota refusal gets a failure receipt with the
@@ -37,13 +37,13 @@ on GitHub. The manual scopes use `workflow_dispatch` once the workflow is
 present on the default branch. The pipeline runs on standard public GitHub
 runners and sends one image request to the pinned free GPU Space.
 
-Matching pushes to `puppy50-agent-pipeline-benchmark` run an engineering
-comparison on a single runner. Both modes load the same verified weights
-and read the same AutoLab snapshot with prompt caching disabled. A
-comparison requires matching boot facts and coding scores after both
-modes pass. `benchmark.json` contains the request counts and stage durations.
-The manual benchmark option adds the same comparison to an engineering
-or full run.
+Matching pushes to `puppy50-agent-pipeline-benchmark` compare the two boot
+review modes on a single runner. They share the verified model, AutoLab
+snapshot, and disabled prompt cache. The benchmark requires both boot
+reviews to pass with matching facts and runs the coding grader once.
+`benchmark.json` contains the resulting request counts and durations. The
+manual benchmark option adds the same comparison to an engineering or
+full run.
 
 The [first full run](https://github.com/74127418528426leo-del/Test/actions/runs/47806545720)
 used Hermes Agent v0.23.6 and Qwen3.6-35B-A3B. It downloaded and verified
@@ -56,13 +56,11 @@ request took 10.71 seconds, and the render stage took 11.24 seconds through
 PNG verification. The [run receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47806545720/artifacts/16054625584)
 records the exact times and image checksum.
 
-The [prepared-evidence full run](https://github.com/74127418528426leo-del/Test/actions/runs/47811213352)
-passed both boot reviews in one Qwen call and the first coding submission
-passed all 59 checks in one call. The two tasks shared one 11,522,702,304-byte
-download. Qwen-Image-2.1-Turbo generated a fresh verified 1,216 × 896 PNG
-in parallel. Its GPU request took 11.02 seconds and the render stage took
-11.92 seconds through PNG verification. The [combined receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47811213352/artifacts/16054798866)
-records the exact values.
+An experiment prepared both boot and coding evidence. In the
+[same-runner comparison](https://github.com/74127418528426leo-del/Test/actions/runs/47811155634/artifacts/16055299319),
+the one-call coding answer generated 1,296 tokens, up from 449 with
+interactive coding. Preparing just the boot evidence preserved the
+measured review savings and let coding use the verified tool-driven route.
 
 ## GitHub Actions boot review
 

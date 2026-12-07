@@ -37,7 +37,7 @@ on:
         type: string
         default: Qwen3.6-35B-A3B
       benchmark:
-        description: Compare prepared evidence with interactive tool requests on one runner
+        description: Compare boot-review evidence modes on one runner
         type: boolean
         default: false
     outputs:
@@ -76,7 +76,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.benchmark && 40 || inputs.task == 'engineering' && 26 || 18 }}
+    timeout-minutes: ${{ inputs.benchmark && 32 || inputs.task == 'engineering' && 26 || 18 }}
     outputs:
       model_bytes: ${{ steps.model.outputs.model_bytes }}
       model_setup_seconds: ${{ steps.model.outputs.model_setup_seconds }}
@@ -206,28 +206,22 @@ jobs:
               P50_QWEN_MODEL="$P50_QWEN_MODEL" \
               hermes-upstream/.venv/bin/python "$@"
           }
-          state_revision=
-          if [[ "$P50_HERMES_TASK" != coding-example ]]; then
-            state_revision="$(git -C autolab-snapshot rev-parse HEAD)"
-          fi
-          run_suite() {
-            local mode="$1" output="$2" failed=0
-            if [[ "$P50_HERMES_TASK" != coding-example ]]; then
-              run_task 6m research_lab/hermes_qwen_review.py --read-mode "$mode" \
-                --state autolab-snapshot/experiments/puppy50-autolab/state.json \
-                --state-revision "$state_revision" --output "$output/review.json" || failed=1
-            fi
-            if [[ "$P50_HERMES_TASK" != boot-review ]]; then
-              run_task 11m research_lab/hermes_qwen_example.py --read-mode "$mode" \
-                --output "$output" || failed=1
-            fi
-            return "$failed"
+          run_review() {
+            run_task 6m research_lab/hermes_qwen_review.py --read-mode "$1" \
+              --state autolab-snapshot/experiments/puppy50-autolab/state.json \
+              --state-revision "$state_revision" --output "$2/review.json"
           }
           failed=0
-          if [[ "$P50_BENCHMARK" == true ]]; then
-            run_suite interactive hermes-qwen-proof/interactive || failed=1
+          if [[ "$P50_HERMES_TASK" != coding-example ]]; then
+            state_revision="$(git -C autolab-snapshot rev-parse HEAD)"
+            if [[ "$P50_BENCHMARK" == true ]]; then
+              run_review interactive hermes-qwen-proof/interactive || failed=1
+            fi
+            run_review prepared hermes-qwen-proof || failed=1
           fi
-          run_suite prepared hermes-qwen-proof || failed=1
+          if [[ "$P50_HERMES_TASK" != boot-review ]]; then
+            run_task 11m research_lab/hermes_qwen_example.py --output hermes-qwen-proof || failed=1
+          fi
           if [[ "$P50_BENCHMARK" == true ]]; then
             python3 research_lab/hermes_qwen_benchmark.py \
               --interactive hermes-qwen-proof/interactive --prepared hermes-qwen-proof || failed=1
@@ -275,13 +269,12 @@ jobs:
             if [[ -f hermes-qwen-proof/benchmark.json ]]; then
               jq -r '"", "### Same-runner comparison", "",
                 if .comparable then
-                  "Both modes passed. Qwen calls " +
-                    ((.interactive.review_calls + .interactive.coding_calls) | tostring) + " → " +
-                    ((.prepared.review_calls + .prepared.coding_calls) | tostring) + ". " +
-                    "Measured stage time " +
-                    ((.interactive.review_seconds + .interactive.coding_seconds) | tostring) + " s → " +
-                    ((.prepared.review_seconds + .prepared.coding_seconds) | tostring) + " s."
-                else "The two reports did not pass the comparison requirements." end' \
+                  "Both boot reviews passed with matching facts. Qwen calls " +
+                    (.interactive.review_calls | tostring) + " → " +
+                    (.prepared.review_calls | tostring) + ". Measured review time " +
+                    (.interactive.review_seconds | tostring) + " s → " +
+                    (.prepared.review_seconds | tostring) + " s. Coding passed " + .coding.score + "."
+                else "The run did not meet the comparison requirements." end' \
                 hermes-qwen-proof/benchmark.json
             fi
           } >> "$GITHUB_STEP_SUMMARY"

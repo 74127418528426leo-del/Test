@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from uuid import uuid4
 
-from hermes_qwen_runtime import MODEL, READ_MODES, answer_from_evidence, local_hermes_profile, task_agent
+from hermes_qwen_runtime import MODEL, local_hermes_profile, task_agent
 
 EXAMPLE = Path(__file__).resolve().with_name("coding_example")
 TOOL = "read_project"
@@ -27,22 +27,15 @@ RESPONSE_FORMAT = {
         },
     },
 }
-SUBMISSION_PROMPT = """Return only a JSON object with one field, "source", containing the complete Python
-module as plain text. Use no imports, no decorators, and no executable code at
-module scope. Keep the solution concise.
-"""
 SYSTEM_PROMPT = """Implement the Puppy50 VM test scheduler in Python.
 Call read_project with part "brief" to get the requirements and any grader feedback.
-""" + SUBMISSION_PROMPT.rstrip() + " If the grader provided feedback, fix it.\n"
-PREPARED_SYSTEM_PROMPT = SUBMISSION_PROMPT + """Inputs follow the types in the brief.
-Validate the error cases it lists. Collect every job ID before checking prerequisites.
-Use a single scheduling loop. After prerequisite and RAM validation, an empty wave
-while jobs remain is enough to detect a cycle. Keep the code readable with short
-error messages and no explanatory comments or separate graph traversal.
+Return only a JSON object with one field, "source", containing the complete Python
+module as plain text. Use no imports, no decorators, and no executable code at
+module scope. Keep the solution concise. If the grader provided feedback, fix it.
 """
 
 
-def generate_source(brief, feedback, read_mode):
+def generate_source(brief, feedback):
     from tools.registry import registry
 
     reads = []
@@ -69,19 +62,6 @@ def generate_source(brief, feedback, read_mode):
         handler=read_project,
     )
 
-    started = time.monotonic()
-    if read_mode == "prepared":
-        result = answer_from_evidence(
-            "Implement the Puppy50 VM test scheduler as specified in the supplied brief.",
-            registry.dispatch(TOOL, {"part": "brief"}),
-            PREPARED_SYSTEM_PROMPT, RESPONSE_FORMAT, max_tokens=900, timeout=210,
-        )
-    else:
-        result = ask_interactively(reads, feedback)
-    return verified_source(result, reads, read_mode, time.monotonic() - started)
-
-
-def ask_interactively(reads, feedback):
     def constrain_reply(_call_id, name, _args, _result):
         if name == TOOL and reads == ["brief"]:
             agent.request_overrides.update(
@@ -105,20 +85,21 @@ def ask_interactively(reads, feedback):
             'Read the brief and grader feedback. Revise the failed implementation to fix the '
             'underlying problem, then return the complete revised scheduler in the JSON "source" field.'
         )
-    return agent.run_conversation(request, system_message=SYSTEM_PROMPT)
+    started = time.monotonic()
+    result = agent.run_conversation(request, system_message=SYSTEM_PROMPT)
+    return verified_source(result, reads, time.monotonic() - started)
 
 
-def verified_source(result, reads, read_mode, elapsed):
+def verified_source(result, reads, elapsed):
     evidence = {
-        "read_mode": read_mode,
+        "read_mode": "interactive",
         "tool_reads": reads,
         "qwen_calls": result.get("api_calls"),
         "elapsed_seconds": round(elapsed, 2),
     }
     reply = result.get("final_response")
     calls = evidence["qwen_calls"]
-    min_calls = 1 if read_mode == "prepared" else 2
-    if result.get("completed") is not True or reads != ["brief"] or type(calls) is not int or calls < min_calls:
+    if result.get("completed") is not True or reads != ["brief"] or type(calls) is not int or calls < 2:
         return "", evidence, "Hermes did not complete the required project read and submission"
     try:
         answer = json.loads(reply)
@@ -160,9 +141,7 @@ def grade(source_file):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--read-mode", choices=READ_MODES, default="prepared")
-    args = parser.parse_args()
-    output = args.output.resolve()
+    output = parser.parse_args().output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     brief = (EXAMPLE / "PROJECT.md").read_text(encoding="utf-8")
     subprocess.run(["docker", "pull", IMAGE], check=True, timeout=100)
@@ -171,8 +150,7 @@ def main():
     with local_hermes_profile() as context:
         report["context_tokens"] = context
         for number in (1, 2):
-            read_mode = args.read_mode if number == 1 else "interactive"
-            source, evidence, error = generate_source(brief, feedback, read_mode)
+            source, evidence, error = generate_source(brief, feedback)
             if error:
                 result = {"passed": 0, "total": None, "failures": [error]}
             else:
@@ -185,7 +163,7 @@ def main():
             report["passed"] = result["total"] is not None and result["passed"] == result["total"]
             (output / "coding-example.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
             mark = "PASS" if report["passed"] else "FAIL"
-            print(f"Submission {number} ({read_mode}): {mark} ({result['passed']}/{result['total']} checks)", flush=True)
+            print(f"Submission {number}: {mark} ({result['passed']}/{result['total']} checks)", flush=True)
             if report["passed"]:
                 break
             feedback = {"grader_feedback": result["failures"][:6]}

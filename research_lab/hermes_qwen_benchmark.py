@@ -1,4 +1,4 @@
-"""Compare two verified engineering runs on the same GitHub Actions runner."""
+"""Compare verified boot reports on the same GitHub Actions runner."""
 
 import argparse
 import json
@@ -7,33 +7,39 @@ from pathlib import Path
 
 def evidence(directory, mode):
     review_path = directory / "review.json"
-    coding_path = directory / "coding-example.json"
-    missing = [path.name for path in (review_path, coding_path) if not path.is_file()]
-    if missing:
-        return {"passed": False, "missing_reports": missing}
+    if not review_path.is_file():
+        return {"passed": False, "missing_report": review_path.name}
     review = json.loads(review_path.read_text(encoding="utf-8"))
-    coding = json.loads(coding_path.read_text(encoding="utf-8"))
     pair = review["paired_attempt"]
-    attempts = coding["submissions"]
-    if pair["read_mode"] != mode or attempts[0]["read_mode"] != mode:
-        raise ValueError(f"Reports did not start in {mode} mode")
-    if review["model"] != coding["model"] or review["context_tokens"] != coding["context_tokens"]:
-        raise ValueError("Both engineering tasks must use the same inference setup")
-    final = attempts[-1]
+    if pair["read_mode"] != mode:
+        raise ValueError(f"Boot review did not start in {mode} mode")
     review_seconds = pair["elapsed_seconds"]
     if not pair["passed"]:
         review_seconds += sum(view["elapsed_seconds"] for view in review["reviews"].values())
-    coding_calls = [attempt["qwen_calls"] for attempt in attempts]
     return {
         "model": review["model"],
         "context_tokens": review["context_tokens"],
         "state_revision": review["state_revision"],
         "boot_views": {view: batch["expected_review"] for view, batch in review["reviews"].items()},
-        "score": f"{final['passed']}/{final['total']}",
-        "passed": review["passed"] and coding["passed"],
+        "passed": review["passed"],
         "review_calls": review["model_api_calls"],
-        "coding_calls": sum(coding_calls) if all(type(count) is int for count in coding_calls) else None,
         "review_seconds": round(review_seconds, 2),
+    }
+
+
+def coding_evidence(path):
+    if not path.is_file():
+        return {"passed": False, "missing_report": path.name}
+    coding = json.loads(path.read_text(encoding="utf-8"))
+    attempts = coding["submissions"]
+    final = attempts[-1]
+    calls = [attempt["qwen_calls"] for attempt in attempts]
+    return {
+        "model": coding["model"],
+        "context_tokens": coding["context_tokens"],
+        "score": f"{final['passed']}/{final['total']}",
+        "passed": coding["passed"],
+        "coding_calls": sum(calls) if all(type(count) is int for count in calls) else None,
         "coding_seconds": round(sum(attempt["elapsed_seconds"] for attempt in attempts), 2),
     }
 
@@ -45,18 +51,19 @@ def main():
     args = parser.parse_args()
     prepared = evidence(args.prepared, "prepared")
     interactive = evidence(args.interactive, "interactive")
-    matched_keys = ("model", "context_tokens", "state_revision", "boot_views", "score")
-    call_keys = ("review_calls", "coding_calls")
+    coding = coding_evidence(args.prepared / "coding-example.json")
+    runtime_keys = ("model", "context_tokens")
+    matched_keys = (*runtime_keys, "state_revision", "boot_views")
     comparable = (
-        prepared["passed"] and interactive["passed"]
-        and all(type(mode[key]) is int for mode in (interactive, prepared) for key in call_keys)
+        prepared["passed"] and interactive["passed"] and coding["passed"]
+        and all(type(mode["review_calls"]) is int for mode in (interactive, prepared))
         and all(prepared[key] == interactive[key] for key in matched_keys)
+        and all(prepared[key] == coding[key] for key in runtime_keys)
     )
-    report = {"comparable": comparable, "prepared": prepared, "interactive": interactive}
+    report = {"comparable": comparable, "prepared": prepared, "interactive": interactive, "coding": coding}
     if comparable:
-        report["calls_saved"] = sum(interactive[key] - prepared[key] for key in call_keys)
-        report["seconds_saved"] = round(sum(interactive[k] - prepared[k]
-                                            for k in ("review_seconds", "coding_seconds")), 2)
+        report["calls_saved"] = interactive["review_calls"] - prepared["review_calls"]
+        report["seconds_saved"] = round(interactive["review_seconds"] - prepared["review_seconds"], 2)
     (args.prepared / "benchmark.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0 if comparable else 1

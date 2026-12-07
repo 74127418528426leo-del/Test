@@ -25,7 +25,7 @@ on:
         options: [Qwen3.6-35B-A3B, Qwen3.5-4B]
         default: Qwen3.6-35B-A3B
       benchmark:
-        description: Run both engineering modes on one runner for a measured comparison
+        description: Compare boot-review modes on one runner and grade coding once
         type: boolean
         default: false
       image_prompt:
