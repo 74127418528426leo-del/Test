@@ -18,13 +18,29 @@ on:
         type: choice
         options: [boot-review, coding-example]
         default: boot-review
-  workflow_call: {}
+      qwen_variant:
+        description: Qwen model (the Empero distillation is experimental)
+        type: choice
+        options: [qwen35, empero38-distill]
+        default: qwen35
+  workflow_call:
+    inputs:
+      task:
+        description: Task to run with Hermes and Qwen
+        type: string
+        default: boot-review
+        required: false
+      qwen_variant:
+        description: Qwen model variant
+        type: string
+        default: qwen35
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: puppy50-hermes-qwen-${{ github.ref }}
+  group: puppy50-hermes-qwen-${{ github.ref }}-${{ inputs.task || 'push' }}-${{ inputs.qwen_variant || 'qwen35' }}
   cancel-in-progress: false
 
 jobs:
@@ -34,6 +50,7 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       P50_HERMES_TASK: ${{ (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-coding-example') && 'coding-example' || inputs.task || 'boot-review' }}
+      P50_QWEN_VARIANT: ${{ inputs.qwen_variant || 'qwen35' }}
     steps:
       - name: Check out Puppy50
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -50,11 +67,11 @@ jobs:
           persist-credentials: false
           sparse-checkout: /experiments/puppy50-autolab/state.json
           sparse-checkout-cone-mode: false
-      - name: Check out Hermes Agent v0.23.3
+      - name: Check out Hermes Agent v0.23.6
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: NousResearch/hermes-agent
-          ref: caafe5389ae585ef77387a962aee05b1bcf17029
+          ref: a6d60eda2aa6d0bf59189a79647ca8e35600a141
           path: hermes-upstream
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
@@ -64,7 +81,7 @@ jobs:
       - name: Install Hermes from the upstream Python lockfile
         working-directory: hermes-upstream
         run: uv sync --python 3.14.10 --frozen --no-dev
-      - name: Download and verify llama.cpp and the Qwen3.5-4B weights
+      - name: Download and verify llama.cpp and the selected Qwen weights
         shell: bash
         run: |
           set -euo pipefail
@@ -74,13 +91,22 @@ jobs:
           curl -fsSL --retry 2 --connect-timeout 20 --max-time 90 \
             https://github.com/ggml-org/llama.cpp/releases/download/b12359/llama-b12359-bin-ubuntu-x64.tar.gz \
             -o llama.tar.gz
-          curl -fsSL --retry 2 --connect-timeout 20 --max-time 360 \
-            'https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf?download=true' \
-            -o qwen.gguf
+          case "$P50_QWEN_VARIANT" in
+            qwen35)
+              model_url='https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf?download=true'
+              model_sha='217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14'
+              ;;
+            empero38-distill)
+              model_url='https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF/resolve/391fc7d103e3942a408def3e4f51c2f85d464417/Qwen3.8-4B-Q4_K_M.gguf?download=true'
+              model_sha='dec96e8cf2e11b613bb46513dec485377f9ca5a351e71712ee0e244f287c6790'
+              ;;
+            *) echo 'Unknown Qwen variant' >&2; exit 1 ;;
+          esac
+          curl -fsSL --retry 2 --connect-timeout 20 --max-time 360 "$model_url" -o qwen.gguf
           sha256sum --check <<'CHECKSUMS'
           0bc1f091e8916102b6d8f2cf944233a620e90a0f856c72d0ce41150c65c2e72e  llama.tar.gz
-          217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14  qwen.gguf
           CHECKSUMS
+          printf '%s  qwen.gguf\n' "$model_sha" | sha256sum --check
           tar -xzf llama.tar.gz --strip-components=1 -C llama
       - name: Run the selected task with Hermes and local Qwen
         shell: bash
@@ -88,8 +114,13 @@ jobs:
           set -euo pipefail
           runtime="$RUNNER_TEMP/puppy50-inference"
           mkdir -p hermes-qwen-proof "$runtime/home"
+          case "$P50_QWEN_VARIANT" in
+            qwen35) model_alias='Qwen3.5-4B' ;;
+            empero38-distill) model_alias='Empero-Qwen3.8-4B-Distill' ;;
+            *) echo 'Unknown Qwen variant' >&2; exit 1 ;;
+          esac
           "$runtime/llama/llama-server" --model "$runtime/qwen.gguf" \
-            --alias Qwen3.5-4B --host 127.0.0.1 --port 18080 \
+            --alias "$model_alias" --host 127.0.0.1 --port 18080 \
             --ctx-size 65536 --parallel 1 --threads 4 --n-gpu-layers 0 --jinja \
             --reasoning off --no-ui \
             >hermes-qwen-proof/llama-server.log 2>&1 &
@@ -120,13 +151,14 @@ jobs:
           fi
           timeout --kill-after=5s "$limit" env -i PATH=/usr/bin:/bin \
             HOME="$runtime/home" LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
+            P50_QWEN_VARIANT="$P50_QWEN_VARIANT" \
             hermes-upstream/.venv/bin/python "${task[@]}"
       - name: Summarize the results
         if: always()
         shell: bash
         run: |
           {
-            echo '## Hermes Agent v0.23.3 with Qwen3.5-4B'
+            echo "## Hermes Agent v0.23.6 with $P50_QWEN_VARIANT"
             if [[ -f hermes-qwen-proof/coding-example.json ]]; then
               jq -r '.challenge, "",
                 "| Submission | Tests passed | Brief reads | Qwen calls | Inference seconds |",
@@ -159,7 +191,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: puppy50-hermes-qwen-${{ env.P50_HERMES_TASK }}-attempt-${{ github.run_attempt }}
+          name: puppy50-hermes-qwen-${{ env.P50_HERMES_TASK }}-${{ env.P50_QWEN_VARIANT }}-attempt-${{ github.run_attempt }}
           path: hermes-qwen-proof/
           retention-days: 7
           if-no-files-found: ignore

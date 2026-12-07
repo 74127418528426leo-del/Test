@@ -3,7 +3,7 @@
 ## GitHub Actions boot review
 
 [Puppy50 Hermes and Qwen Boot Review](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-hermes-qwen.yml)
-runs Hermes Agent v0.23.3 and open-weight Qwen3.5-4B on the same CPU runner.
+runs Hermes Agent v0.23.6 and open-weight Qwen3.5-4B on the same CPU runner.
 GitHub starts llama.cpp on loopback with a 65,536-token context. The
 workflow verifies the downloaded model and runtime by SHA-256. It needs
 no GPU or inference credentials.
@@ -25,6 +25,35 @@ for experiments and independent verification.
 
 The same CPU setup can run the [VM scheduler coding example](coding_example/README.md)
 through the workflow's **Task** input.
+
+### Version update and limits (December 6, 2026)
+
+Hermes Agent v0.23.6 is pinned to its upstream release commit
+`a6d60eda2aa6d0bf59189a79647ca8e35600a141`; its locked Python environment
+and the unchanged Qwen3.5-4B model passed both boot-review views locally,
+with four real model calls. The existing v0.23.3 branch remains available.
+The separate upgrade-check workflow runs the boot review and the sandboxed
+coding example for both options on GitHub's free public-repository CPU
+runners.
+
+The workflow also offers `empero38-distill`, an experimental third-party
+fine-tune of the Qwen3.5-4B architecture, trained by Empero using Qwen3.8
+teacher traces. It is not an official Qwen4 or Qwen3.8 release. The exact
+GGUF revision and SHA-256 are pinned. It passed both boot-review views locally
+with four real model calls, but this narrow test does not establish that it
+is better or more reliable than the default. Select it explicitly through
+the `qwen_variant` workflow input. Unknown variants fail closed.
+
+Qwen4-35B-A3B is a newer official release, but its published GGUF weight
+files exceed the disk and memory available to this standard runner. The
+current Qwen3.5-4B quantized file remains at the latest revision of its
+model repository and is unchanged. A larger model is not enabled by default.
+
+Sources: https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6,
+https://github.com/QwenLM/Qwen4,
+https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF,
+https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main,
+https://docs.github.com/en/actions/reference/runners/github-hosted-runners.
 
 ## External GPU research (November 15, 2026 model notes)
 - **Qwen/Qwen3.8-27B** — current open-weight general-purpose agentic/reasoning

@@ -2,9 +2,14 @@ import json
 import unittest
 
 from hermes_qwen_review import expected_review, review_passed
+from hermes_qwen_runtime import select_model
 
 
 class ReviewTests(unittest.TestCase):
+    def test_unknown_model_variant_fails_closed(self):
+        with self.assertRaises(ValueError):
+            select_model("unexpected-model")
+
     def setUp(self):
         self.expected = {
             "candidate": "nice-10_zstd3",
