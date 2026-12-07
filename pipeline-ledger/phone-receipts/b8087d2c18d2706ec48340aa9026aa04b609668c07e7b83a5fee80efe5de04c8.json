@@ -1,0 +1,1 @@
+{"schema":1,"status":"worker_reported","task":"sha256_benchmark","transport":"private_github_worker","iterations":1000000,"seconds":2.745,"hashes_per_second":364279,"issue":1,"comment":7488219244,"observed_at":"2026-12-07T16:11:48Z","id":"b8087d2c18d2706ec48340aa9026aa04b609668c07e7b83a5fee80efe5de04c8"}
