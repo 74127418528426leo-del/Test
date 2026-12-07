@@ -26,6 +26,10 @@ MAX_IMAGE_BYTES = 16 * 1024 * 1024
 DEFAULT_PROMPT = Path(__file__).with_name("pipeline_image_prompt.txt")
 
 
+class ZeroGPUQuotaExceeded(RuntimeError):
+    pass
+
+
 def call_gpu(prompt, seed):
     metadata_url = f"https://huggingface.co/api/spaces/{SPACE}"
     with urlopen(metadata_url, timeout=20) as response:
@@ -56,6 +60,12 @@ def call_gpu(prompt, seed):
                 continue
             data = line.removeprefix("data:").strip()
             if event == "error":
+                try:
+                    details = json.loads(data)
+                except ValueError:
+                    details = None
+                if isinstance(details, dict) and details.get("title") == "ZeroGPU quota exceeded":
+                    raise ZeroGPUQuotaExceeded("Hugging Face rejected the render because the ZeroGPU quota was exhausted")
                 raise RuntimeError(f"Public ZeroGPU request ended with an error ({data[:400]})")
             if event == "complete":
                 file_data = json.loads(data)[0]
@@ -115,10 +125,26 @@ def render(out, prepared_prompt, seed):
         gpu_request_seconds=request_seconds,
         render_stage_seconds=round(time.monotonic() - started, 3),
         sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+        status="rendered",
         passed=True,
     )
     receipt.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Verified {SIZE[0]}x{SIZE[1]} Qwen Turbo image. GPU request took {request_seconds:.2f}s.")
+
+
+def write_failure(output, seed, reason):
+    output.mkdir(parents=True, exist_ok=True)
+    report = {
+        "image_model": MODEL,
+        "space": SPACE,
+        "space_revision": SPACE_REVISION,
+        "seed": seed,
+        "text_model_calls": 0,
+        "status": "blocked" if reason in {"quota_exhausted", "rate_limited"} else "failed",
+        "reason": reason,
+        "passed": False,
+    }
+    (output / "image-example.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
@@ -128,9 +154,14 @@ def main():
     args = parser.parse_args()
     try:
         render(args.output, os.environ.get("P50_IMAGE_PROMPT", ""), args.seed)
+    except ZeroGPUQuotaExceeded as error:
+        write_failure(args.output, args.seed, "quota_exhausted")
+        parser.exit(1, f"{error}.\n")
     except HTTPError as error:
-        parser.exit(1, f"Free GPU request failed with HTTP {error.code}. See the public Space quota.\n")
+        write_failure(args.output, args.seed, "rate_limited" if error.code == 429 else "http_error")
+        parser.exit(1, f"Free GPU request failed with HTTP {error.code}.\n")
     except (RuntimeError, ValueError, OSError, KeyError) as error:
+        write_failure(args.output, args.seed, "render_error")
         parser.exit(1, f"Free GPU render failed: {error}\n")
 
 

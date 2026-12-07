@@ -20,17 +20,30 @@ Puppy50 scene. The text model stays on the GitHub runner. The image request
 uses a quota-limited public service and sends only the image prompt and render
 settings. The seed in the receipt can reproduce the same input settings.
 
-The boot review requests both views in one tool call and verifies both values.
-If the paired reply fails validation, it attempts the two views individually
-under the same wall-clock limit. The coding task uses the existing 59 checks
-in its isolated grader. `pipeline.json` records which jobs succeeded and the
-measured model bytes, text requests, coding score, and GPU time. The Actions
-artifacts include each stage's full evidence, even when engineering fails.
+Hermes retrieves the two boot views and the coding brief before asking Qwen
+to work on each task. The prepared request exposes no tools to Qwen. If the
+paired boot reply fails verification, Hermes asks for individual reviews
+with the read-only tool. If the first coding submission fails the isolated
+59-check grader, Hermes uses the project tool to pass the grader's feedback
+to a second, bounded attempt.
+
+`pipeline.json` records job outcomes, model bytes, text requests, the coding
+score, and GPU time. A provider quota refusal gets a failure receipt with the
+reason. It leaves both the engineering evidence and the actual image
+outcome visible.
 
 Matching pushes to `puppy50-agent-pipeline-20261207` exercise the full draft
 on GitHub. The manual scopes use `workflow_dispatch` once the workflow is
 present on the default branch. The pipeline runs on standard public GitHub
 runners and sends one image request to the pinned free GPU Space.
+
+Matching pushes to `puppy50-agent-pipeline-benchmark` run an engineering
+comparison on a single runner. Both modes load the same verified weights
+and read the same AutoLab snapshot with prompt caching disabled. A
+comparison requires matching boot facts and coding scores after both
+modes pass. `benchmark.json` contains the request counts and stage durations.
+The manual benchmark option adds the same comparison to an engineering
+or full run.
 
 The [first full run](https://github.com/74127418528426leo-del/Test/actions/runs/47806545720)
 used Hermes Agent v0.23.6 and Qwen3.6-35B-A3B. It downloaded and verified
