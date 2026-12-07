@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from hermes_qwen_review import expected_review, review_passed
+from hermes_qwen_review import expected_review, pair_passed, review_passed
 
 
 class ReviewTests(unittest.TestCase):
@@ -36,6 +36,17 @@ class ReviewTests(unittest.TestCase):
             with self.subTest(update=update):
                 result = dict(self.result, **update)
                 self.assertFalse(review_passed(result, ["best"], "best", self.expected))
+
+    def test_combined_review_requires_both_correct_views_from_one_batch_read(self):
+        latest = {"candidate": None, "worst_seconds": None, "next_step": "measure"}
+        expected = {"latest": latest, "best": self.expected}
+        result = dict(self.result, final_response=json.dumps(expected))
+        self.assertTrue(pair_passed(result, ["both"], expected))
+        self.assertFalse(pair_passed(result, ["latest", "best"], expected))
+        result["final_response"] = json.dumps({"latest": latest, "best": dict(self.expected, worst_seconds=True)})
+        self.assertFalse(pair_passed(result, ["both"], expected))
+        result["final_response"] = json.dumps({"best": self.expected})
+        self.assertFalse(pair_passed(result, ["both"], expected))
 
     def test_report_recommends_optimization_at_the_strict_threshold(self):
         batch = {

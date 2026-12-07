@@ -14,6 +14,7 @@ from status import REPOSITORY, snapshot
 
 TOOL = "read_boot_batch"
 VIEWS = {"latest": "the latest VM trial", "best": "the fastest complete VM batch"}
+PAIR = "both"
 SYSTEM_PROMPT = """You report recorded Puppy50 QEMU Firefox boot tests.
 Call read_boot_batch with the requested view to retrieve the results.
 Return only JSON with the tool's candidate, worst_seconds, and next_step.
@@ -32,6 +33,19 @@ RESPONSE_FORMAT = {
                 "next_step": {"enum": ["measure", "optimize", "diagnose", "verified", "replicate"]},
             },
             "required": ["candidate", "worst_seconds", "next_step"],
+            "additionalProperties": False,
+        },
+    },
+}
+PAIR_RESPONSE_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "puppy50_boot_reviews",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {view: RESPONSE_FORMAT["json_schema"]["schema"] for view in VIEWS},
+            "required": list(VIEWS),
             "additionalProperties": False,
         },
     },
@@ -85,17 +99,32 @@ def expected_review(batch):
     }
 
 
-def review_passed(result, tool_reads, view, expected):
+def verified_reply(result, tool_reads, view):
     calls = result.get("api_calls")
     if result.get("completed") is not True or tool_reads != [view]:
-        return False
+        return None
     if type(calls) is not int or calls < 2:
-        return False
+        return None
     try:
-        answer = json.loads(result.get("final_response"))
+        return json.loads(result.get("final_response"))
     except (TypeError, ValueError):
-        return False
+        return None
+
+
+def matches_review(answer, expected):
     return answer == expected and type(answer["worst_seconds"]) is not bool
+
+
+def review_passed(result, tool_reads, view, expected):
+    return matches_review(verified_reply(result, tool_reads, view), expected)
+
+
+def pair_passed(result, tool_reads, expected):
+    answer = verified_reply(result, tool_reads, PAIR)
+    return (
+        isinstance(answer, dict) and answer.keys() == expected.keys()
+        and all(matches_review(answer[view], expected[view]) for view in VIEWS)
+    )
 
 
 def review_batches(batches):
@@ -108,20 +137,20 @@ def review_batches(batches):
 
     def read_batch(args, **_):
         view = args.get("view")
-        if not isinstance(view, str) or view not in VIEWS:
-            return json.dumps({"error": "Select latest or best"})
+        if set(args) != {"view"} or not isinstance(view, str) or view not in (*VIEWS, PAIR):
+            return json.dumps({"error": "Select both, latest, or best"})
         reads.append(view)
-        return json.dumps(expected[view])
+        return json.dumps(expected if view == PAIR else expected[view])
 
     registry.register(
         name=TOOL,
         toolset="puppy50_review",
         schema={
             "name": TOOL,
-            "description": "Read the latest Puppy50 VM trial or the fastest complete four-boot batch and its recommended next step.",
+            "description": "Read both Puppy50 boot reviews together, or select one view and its recommended next step.",
             "parameters": {
                 "type": "object",
-                "properties": {"view": {"type": "string", "enum": list(VIEWS)}},
+                "properties": {"view": {"type": "string", "enum": [PAIR, *VIEWS]}},
                 "required": ["view"],
                 "additionalProperties": False,
             },
@@ -129,15 +158,14 @@ def review_batches(batches):
         handler=read_batch,
     )
 
-    reviews = {}
-    for view, description in VIEWS.items():
+    def ask(view, request, schema):
         reads.clear()
 
         def constrain_reply(_call_id, name, _args, _result):
             if name == TOOL and reads == [view]:
                 # Tool selection remains automatic. Once the data arrives, request a typed answer.
                 agent.request_overrides.update(
-                    tools=[], tool_choice="none", response_format=RESPONSE_FORMAT
+                    tools=[], tool_choice="none", response_format=schema
                 )
 
         agent = AIAgent(
@@ -152,7 +180,7 @@ def review_batches(batches):
             skip_background_review=True,
             quiet_mode=True,
             max_iterations=4,
-            max_tokens=192,
+            max_tokens=256 if view == PAIR else 192,
             run_budget_seconds=150,
             request_overrides={"temperature": 0, "tool_choice": "auto", "timeout": 105},
             tool_complete_callback=constrain_reply,
@@ -160,21 +188,48 @@ def review_batches(batches):
         if agent.valid_tool_names != {TOOL}:
             raise RuntimeError(f"Unexpected Hermes tool surface: {sorted(agent.valid_tool_names)}")
         started = time.monotonic()
-        result = agent.run_conversation(
-            f"Report {description} (view: {view}). Return only the JSON object.",
-            system_message=SYSTEM_PROMPT,
+        guidance = (
+            'Call read_boot_batch with view "both" once to read both reports. '
+            'Return one JSON object with keys "latest" and "best". '
+            'Copy each view\'s candidate, worst_seconds and next_step exactly, including null values.'
+            if view == PAIR else SYSTEM_PROMPT
         )
-        reply = result.get("final_response") or ""
-        reviews[view] = {
-            "passed": review_passed(result, reads, view, expected[view]),
+        result = agent.run_conversation(request, system_message=guidance)
+        attempt = {
             "tool_reads": list(reads),
             "model_api_calls": result.get("api_calls"),
             "elapsed_seconds": round(time.monotonic() - started, 2),
+        }
+        return result, attempt
+
+    paired, pair_attempt = ask(PAIR, 'Report both the latest and best boot results. Select view "both".', PAIR_RESPONSE_FORMAT)
+    pair_attempt["passed"] = pair_passed(paired, pair_attempt["tool_reads"], expected)
+    reply = paired.get("final_response")
+    pair_attempt["model_reply"] = reply[:2400] if isinstance(reply, str) else None
+    if pair_attempt["passed"]:
+        answer = json.loads(reply)
+        return {
+            view: {
+                "passed": True,
+                "observed_batch": batches[view],
+                "expected_review": expected[view],
+                "model_reply": json.dumps(answer[view]),
+            }
+            for view in VIEWS
+        }, pair_attempt
+
+    reviews = {}
+    for view, description in VIEWS.items():
+        result, attempt = ask(view, f"Report {description} (view: {view}). Return only the JSON object.", RESPONSE_FORMAT)
+        reply = result.get("final_response")
+        reviews[view] = {
+            "passed": review_passed(result, attempt["tool_reads"], view, expected[view]),
+            **attempt,
             "observed_batch": batches[view],
             "expected_review": expected[view],
             "model_reply": reply[:1200] if isinstance(reply, str) else None,
         }
-    return reviews
+    return reviews, pair_attempt
 
 
 def main():
@@ -188,21 +243,30 @@ def main():
 
     batches = boot_batches(json.loads(args.state.read_text(encoding="utf-8")))
     with local_hermes_profile() as context:
-        reviews = review_batches(batches)
+        reviews, pair_attempt = review_batches(batches)
     passed = all(review["passed"] for review in reviews.values())
+    strategy = "paired" if pair_attempt["passed"] else "individual fallback"
+    calls = [pair_attempt["model_api_calls"]]
+    if not pair_attempt["passed"]:
+        calls.extend(review["model_api_calls"] for review in reviews.values())
+    total_calls = sum(calls) if all(type(c) is int for c in calls) else None
     report = {
         "source_repository": REPOSITORY,
         "state_revision": args.state_revision,
         "model": MODEL,
         "context_tokens": context,
         "passed": passed,
+        "strategy": strategy,
+        "model_api_calls": total_calls,
+        "paired_attempt": pair_attempt,
         "reviews": reviews,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     for view, review in reviews.items():
         verdict = "PASS" if review["passed"] else "FAIL"
-        print(f"{view} review: {verdict} ({review['model_api_calls']} Qwen calls)")
+        print(f"{view} review: {verdict}")
+    print(f"{strategy} boot review: {total_calls} Qwen calls")
     return 0 if passed else 1
 
 
