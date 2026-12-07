@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Verified same-host structural experiment control builder.
-# The preserved source hook was copied AFTER niceness patch, BEFORE any
-# prefetch modification. This recreates otherwise-identical ISO prefetch=256.
+# Same-host control for either prefetch depth or one approved compression level.
 set -euo pipefail
 
 : "${P50_PREFETCH_MIB:?P50_PREFETCH_MIB required}"
 : "${P50_ZSTD_LEVEL:?P50_ZSTD_LEVEL required}"
-test "$P50_PREFETCH_MIB" != "256" || { echo "No separate control needed"; exit 0; }
+control_zstd="${P50_CONTROL_ZSTD:-$P50_ZSTD_LEVEL}"
+case "$control_zstd" in
+  [1-8]) ;;
+  *) echo "Unsupported control compression level" >&2; exit 1 ;;
+esac
+test "$P50_PREFETCH_MIB" != "256" || test "$control_zstd" != "$P50_ZSTD_LEVEL" || exit 0
 
 test -f out/matched-control-hook.sh
 test -f out/v151.iso
@@ -15,15 +18,24 @@ test -f out/v149.manifest
 test -f out/early-prefix
 test -f out/original-full.initrd
 test -f out/original.squashfs
-sudo cp out/matched-control-hook.sh out/main/usr/lib/live/boot/9990-main.sh
-sudo sh -n out/main/usr/lib/live/boot/9990-main.sh
-grep -Fq 'P50_V133_PREFETCH_256MB_STARTED' out/matched-control-hook.sh
-grep -Fq 'count=256' out/matched-control-hook.sh
-grep -Fq 'P50_V149_WEBRENDER_USERJS_READY' out/matched-control-hook.sh
-
-(cd out/main && sudo find . -print0 | LC_ALL=C sort -z |
-  sudo cpio -o --null -H newc --quiet) >out/matched-control.cpio
-zstd -q -"${P50_ZSTD_LEVEL}" -T2 -o out/matched-control.cpio.zst out/matched-control.cpio
+if [[ "$control_zstd" != "$P50_ZSTD_LEVEL" ]]; then
+  test "$P50_PREFETCH_MIB" = "256"
+  # Recompress the identical CPIO bytes so only the Zstd level differs.
+  cp out/v151.cpio out/matched-control.cpio
+else
+  sudo cp out/matched-control-hook.sh out/main/usr/lib/live/boot/9990-main.sh
+  sudo sh -n out/main/usr/lib/live/boot/9990-main.sh
+  grep -Fq 'P50_V133_PREFETCH_256MB_STARTED' out/matched-control-hook.sh
+  grep -Fq 'count=256' out/matched-control-hook.sh
+  grep -Fq 'P50_V149_WEBRENDER_USERJS_READY' out/matched-control-hook.sh
+  (cd out/main && sudo find . -print0 | LC_ALL=C sort -z |
+    sudo cpio -o --null -H newc --quiet) >out/matched-control.cpio
+fi
+zstd -q -"$control_zstd" -T2 -o out/matched-control.cpio.zst out/matched-control.cpio
+if [[ "$control_zstd" != "$P50_ZSTD_LEVEL" ]]; then
+  zstd -q -dc out/v151.cpio.zst | cmp out/v151.cpio -
+  zstd -q -dc out/matched-control.cpio.zst | cmp out/v151.cpio -
+fi
 cat out/early-prefix out/matched-control.cpio.zst >out/matched-control.initrd
 cmp -n 36154880 out/original.initrd out/matched-control.initrd
 
@@ -67,4 +79,4 @@ cmp out/original.squashfs out/matched-control-check/root
 cmp out/matched-control.manifest out/matched-control-check/manifest
 sha256sum out/matched-control.iso out/v151.iso \
   >out/reports/matched-control-and-candidate-sha256.txt
-echo "P50_MATCHED_SAME_HOST_256MB_CONTROL_REBUILT_AND_AUDITED"
+echo "P50_MATCHED_SAME_HOST_CONTROL_REBUILT_AND_AUDITED"

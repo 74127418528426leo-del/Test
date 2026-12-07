@@ -1,9 +1,10 @@
 name: Puppy50 autonomous guarded VM experimentation
 on:
   push:
-    branches: [main]
+    branches: [main, puppy50-reviewed-vm-20261207]
     paths:
       - '.github/workflows/puppy50-autonomous-research.yml'
+      - 'research_lab/reviewed_experiment_approval.json'
   schedule:
     # Four independent experimental batches per UTC day. GitHub may delay jobs.
     - cron: '17 1,7,13,19 * * *'
@@ -11,25 +12,57 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: puppy50-autolab-single-vm-experiment
+  group: ${{ github.ref_name == 'puppy50-reviewed-vm-20261207' && 'puppy50-autolab-reviewed-draft' || 'puppy50-autolab-single-vm-experiment' }}
   cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     outputs:
-      should_run: ${{ steps.plan.outputs.should_run }}
-      candidate_id: ${{ steps.plan.outputs.candidate_id }}
-      nice: ${{ steps.plan.outputs.nice }}
-      zstd: ${{ steps.plan.outputs.zstd }}
-      prefetch: ${{ steps.plan.outputs.prefetch }}
+      should_run: ${{ steps.reviewed.outputs.should_run || steps.plan.outputs.should_run }}
+      candidate_id: ${{ steps.reviewed.outputs.candidate_id || steps.plan.outputs.candidate_id }}
+      nice: ${{ steps.reviewed.outputs.nice || steps.plan.outputs.nice }}
+      zstd: ${{ steps.reviewed.outputs.zstd || steps.plan.outputs.zstd }}
+      control_zstd: ${{ steps.reviewed.outputs.control_zstd }}
+      prefetch: ${{ steps.reviewed.outputs.prefetch || steps.plan.outputs.prefetch }}
+      state_revision: ${{ steps.reviewed.outputs.state_revision }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Select next unverified candidate from persistent history
+        if: github.ref_name != 'puppy50-reviewed-vm-20261207'
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 experiments/puppy50-autolab/controller.py plan
+      - name: Read the AutoLab revision for the reviewed proposal
+        if: github.ref_name == 'puppy50-reviewed-vm-20261207'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: puppy50-autolab-state
+          path: autolab-snapshot
+          sparse-checkout: /experiments/puppy50-autolab/state.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Validate and queue the single reviewed proposal
+        id: reviewed
+        if: github.ref_name == 'puppy50-reviewed-vm-20261207'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 research_lab/reviewed_experiment.py plan \
+            --approval research_lab/reviewed_experiment_approval.json \
+            --state autolab-snapshot/experiments/puppy50-autolab/state.json \
+            --revision "$(git -C autolab-snapshot rev-parse HEAD)" --output reviewed-plan.json
+      - name: Save the proposal plan or resumed result
+        if: github.ref_name == 'puppy50-reviewed-vm-20261207' && success()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: puppy50-reviewed-vm-plan
+          path: reviewed-plan.json
+          if-no-files-found: error
+          retention-days: 7
   compare:
     needs: plan
     if: needs.plan.outputs.should_run == 'true'
@@ -40,20 +73,24 @@ jobs:
       P50_NONCE: P50-${{ github.run_id }}
       P50_NICE: ${{ needs.plan.outputs.nice }}
       P50_ZSTD_LEVEL: ${{ needs.plan.outputs.zstd }}
+      P50_CONTROL_ZSTD: ${{ needs.plan.outputs.control_zstd }}
       P50_PREFETCH_MIB: ${{ needs.plan.outputs.prefetch }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           path: lab-control
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           ref: 604786a8bce8768ae0cd6bcf11cfc7b07e1825ee
           path: input/source
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: puppy50-v159-verified-browser-httpsafe-experimental
+          ref: a9e73787e1dca62e9b733e36b8fe2dabfa985f05 # puppy50-v159-verified-browser-httpsafe-experimental
           path: input/patches
+          persist-credentials: false
       - name: Install isolated VM and ISO tools
         run: |
           set -euo pipefail
@@ -473,8 +510,8 @@ jobs:
           cmp out/v151.manifest out/v151-check/manifest
           sha256sum out/v149.iso out/v151.iso >out/reports/v151-ISO-SHA256.txt
           echo P50_V151_IDENTICAL_FIREFOX_KERNEL_ROOT_SANDBOX_RECOVERY_ONLY_PRIORITY_CHANGED
-      - name: Build checksum-audited same-host 256 MiB control ISO for structural trials
-        if: env.P50_PREFETCH_MIB != '256'
+      - name: Build the checksum-audited same-host control ISO
+        if: env.P50_PREFETCH_MIB != '256' || env.P50_CONTROL_ZSTD != ''
         timeout-minutes: 8
         run: |
           set -euo pipefail
@@ -522,7 +559,7 @@ jobs:
         timeout-minutes: 34
         run: |
           set -euo pipefail
-          if [ "$P50_PREFETCH_MIB" = "256" ]; then
+          if [ "$P50_PREFETCH_MIB" = "256" ] && [ -z "$P50_CONTROL_ZSTD" ]; then
             order="bios1 uefi1 bios2 uefi2"
           else
             # ABBA-like ordering across two firmware families on same host.
@@ -572,7 +609,8 @@ jobs:
               d[n]=r
           log=Path('out/reports/fixture-after.log').read_text()
           hits=re.findall(r'GET /after\.html\?nonce='+re.escape(os.environ['P50_NONCE'])+r' HTTP/1\.1" 200 ',log)
-          expected_hits=8 if os.environ['P50_PREFETCH_MIB']!='256' else 4
+          has_control=os.environ['P50_PREFETCH_MIB']!='256' or bool(os.environ['P50_CONTROL_ZSTD'])
+          expected_hits=8 if has_control else 4
           assert len(hits)==expected_hits,('missing real browser HTTP 200 after eject',len(hits),expected_hits)
           iso=Path('out/v151.iso')
           report={
@@ -587,7 +625,7 @@ jobs:
             'physical_Acer_i3_540_tested':False,
             'full_RAM_in_384MiB_possible':False
           }
-          if os.environ['P50_PREFETCH_MIB']!='256':
+          if has_control:
               controls={}
               paired={}
               for n in names:
@@ -597,7 +635,7 @@ jobs:
                   assert cr['first_home_seen_seconds'] is not None,(cn,'missing actual frame')
                   assert cr['staged_ram_ready_seconds'] is not None,(cn,'missing RAM READY')
                   assert cr.get('post_eject_browser_http200_confirmed') is True,(cn,'missing browser HTTP200')
-                  assert cr['media_ejected'] and cr['qemu_running_at_end'] and not cr['errors'],(cn,'broken control')
+                  assert cr['media_ejected'] and cr['input_sent_after_eject'] and cr['qemu_running_at_end'] and not cr['errors'],(cn,'broken control')
                   serial=(Path('out')/cn/'serial.log').read_text(errors='replace')
                   assert 'P50_V133_PREFETCH_256MB_STARTED' in serial,(cn,'not actual 256MiB baseline')
                   controls[n]=cr
@@ -624,9 +662,23 @@ jobs:
                 'not_randomized_across_hosts':True,
                 'interpretation':'Positive paired differences favor candidate in this one nonblinded, same-host sequential test; independent reproduction required.'
               }
-              report['matched_prefetch_control']=matched
-              Path('out/reports/matched-prefetch-AB.json').write_text(json.dumps(matched,indent=2)+'\n')
-              print('P50_SAME_HOST_MATCHED_PREFETCH_AB',json.dumps(matched,indent=2))
+              if os.environ['P50_CONTROL_ZSTD']:
+                  matched.update({
+                      'base_iso_sha256':hashlib.sha256(Path('input/base.iso').read_bytes()).hexdigest(),
+                      'reference_zstd_level':int(os.environ['P50_CONTROL_ZSTD']),
+                      'candidate_zstd_level':int(os.environ['P50_ZSTD_LEVEL']),
+                      'fixed_prefetch_mib':256,
+                      'shared_cpio_sha256':hashlib.sha256(Path('out/v151.cpio').read_bytes()).hexdigest(),
+                      'paired_run_id':os.environ['GITHUB_RUN_ID'],
+                  })
+                  matched.pop('fixed_zstd_level')
+                  report['matched_compression_control']=matched
+                  name='matched-compression-AB.json'
+              else:
+                  report['matched_prefetch_control']=matched
+                  name='matched-prefetch-AB.json'
+              Path('out/reports',name).write_text(json.dumps(matched,indent=2)+'\n')
+              print('P50_SAME_HOST_MATCHED_AB',json.dumps(matched,indent=2))
           Path('out/reports/v159-exact-ISO-release-smoke.json').write_text(json.dumps(report,indent=2)+'\n')
           print('P50_V159_EXACT_ISO_RELEASE_GATE_PASS',json.dumps(report,indent=2))
           PY
@@ -649,7 +701,7 @@ jobs:
 
   record:
     needs: [plan, compare]
-    if: ${{ always() && needs.plan.outputs.should_run == 'true' }}
+    if: ${{ always() && needs.plan.outputs.should_run == 'true' && github.ref_name != 'puppy50-reviewed-vm-20261207' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -683,3 +735,44 @@ jobs:
             --candidate "$CANDIDATE_ID" --run-id "$RUN_ID" \
             --success "$success" --report "$report" \
             --partial recorded/partial-vm.json
+
+  record-reviewed:
+    needs: [plan, compare]
+    if: ${{ always() && !cancelled() && needs.plan.outputs.should_run == 'true' && github.ref_name == 'puppy50-reviewed-vm-20261207' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.plan.outputs.state_revision }}
+          path: autolab-snapshot
+          sparse-checkout: /experiments/puppy50-autolab/state.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: needs.compare.result == 'success'
+        with:
+          name: puppy50-autolab-four-boot-evidence
+          path: downloaded
+      - name: Publish an immutable proposal outcome to the draft ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATCHED: ${{ needs.compare.result == 'success' }}
+        run: |
+          python3 research_lab/reviewed_experiment.py record \
+            --approval research_lab/reviewed_experiment_approval.json \
+            --state autolab-snapshot/experiments/puppy50-autolab/state.json \
+            --revision "$(git -C autolab-snapshot rev-parse HEAD)" \
+            --report downloaded/reports/v159-exact-ISO-release-smoke.json \
+            --success "$MATCHED" --output reviewed-result.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: puppy50-reviewed-vm-result
+          path: reviewed-result.json
+          if-no-files-found: error
+          retention-days: 7
