@@ -100,11 +100,15 @@ jobs:
         shell: bash
         run: |
           case "$P50_HERMES_TASK" in
-            boot-review|coding-example|engineering) ;;
+            boot-review|coding-example|engineering|qualification) ;;
             *) echo 'Unsupported Hermes task' >&2; exit 1 ;;
           esac
           if [[ "$P50_BENCHMARK" == true && "$P50_HERMES_TASK" != boot-review ]]; then
             echo 'The comparison requires the boot-review task' >&2
+            exit 1
+          fi
+          if [[ "$P50_HERMES_TASK" == qualification && "$P50_QWEN_MODEL" != Qwen3.5-4B ]]; then
+            echo 'Qualification is for Qwen3.5-4B' >&2
             exit 1
           fi
           python3 -m unittest discover -s research_lab -p 'test_hermes_qwen_*.py'
@@ -211,6 +215,13 @@ jobs:
               --state autolab-snapshot/experiments/puppy50-autolab/state.json \
               --state-revision "$state_revision" --output "$2/review.json"
           }
+          if [[ "$P50_HERMES_TASK" == qualification ]]; then
+            run_task 6m research_lab/hermes_qwen_qualification.py \
+              --state autolab-snapshot/experiments/puppy50-autolab/state.json \
+              --state-revision "$(git -C autolab-snapshot rev-parse HEAD)" \
+              --run-id "$GITHUB_RUN_ID" --report hermes-qwen-proof/qualification.json
+            exit
+          fi
           failed=0
           if [[ "$P50_HERMES_TASK" != coding-example ]]; then
             state_revision="$(git -C autolab-snapshot rev-parse HEAD)"
@@ -248,7 +259,7 @@ jobs:
                 "",
                 if .passed then "All grading checks passed." else "The coding challenge did not pass." end' \
                 hermes-qwen-proof/coding-example.json
-            elif [[ "$P50_HERMES_TASK" != boot-review ]]; then
+            elif [[ "$P50_HERMES_TASK" == engineering || "$P50_HERMES_TASK" == coding-example ]]; then
               echo 'The coding challenge ended before it produced a results file.'
             fi
             if [[ -f hermes-qwen-proof/review.json ]]; then
@@ -263,8 +274,14 @@ jobs:
                   (if .value.passed then .value.expected_review.next_step else "—" end),
                   (if .value.passed then "Passed" else "Failed" end)
                 ] | "| " + join(" | ") + " |")' hermes-qwen-proof/review.json
-            elif [[ "$P50_HERMES_TASK" != coding-example ]]; then
+            elif [[ "$P50_HERMES_TASK" == engineering || "$P50_HERMES_TASK" == boot-review ]]; then
               echo 'The boot review ended before it produced a results file.'
+            fi
+            if [[ -f hermes-qwen-proof/qualification.json ]]; then
+              jq -r '"", "### Small model qualification", "",
+                ([.cases[] | select(.passed)] | length | tostring) + " / "
+                + (.cases | length | tostring) + " boot-review cases passed in one model call per case."' \
+                hermes-qwen-proof/qualification.json
             fi
             if [[ -f hermes-qwen-proof/benchmark.json ]]; then
               jq -r '"", "### Same-runner comparison", "",

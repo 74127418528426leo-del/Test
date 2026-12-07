@@ -127,7 +127,7 @@ def pair_passed(result, tool_reads, expected, *, min_calls=2):
     )
 
 
-def review_batches(batches, read_mode):
+def review_batches(batches, read_mode, *, fallback=True):
     from tools.registry import registry
 
     expected = {view: expected_review(batch) for view, batch in batches.items()}
@@ -222,6 +222,8 @@ def review_batches(batches, read_mode):
             }
             for view in VIEWS
         }, pair_attempt
+    if not fallback:
+        return {}, pair_attempt
 
     reviews = {}
     for view, description in VIEWS.items():
