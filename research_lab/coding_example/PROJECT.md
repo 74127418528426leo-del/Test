@@ -21,6 +21,14 @@ Raise `ValueError` for a nonpositive memory limit, duplicate job IDs, a job with
 
 Inputs otherwise follow the types in the table. Use built-in Python functions and data structures, with no imports or other external dependencies.
 
+The coding sandbox permits only these built-ins: `ValueError`, `all`, `any`,
+`bool`, `dict`, `enumerate`, `int`, `isinstance`, `len`, `list`, `max`, `min`,
+`range`, `reversed`, `set`, `sorted`, `str`, `sum`, `tuple`, and `zip`. The
+only permitted attribute methods are `add`, `append`, `clear`, `copy`,
+`difference`, `discard`, `extend`, `get`, `intersection`, `issubset`, `items`,
+`keys`, `pop`, `remove`, `sort`, `update`, and `values`. Other methods are
+rejected even when they are valid Python.
+
 ## Example
 
 Given a limit of 10 MiB:
