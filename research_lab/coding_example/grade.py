@@ -21,6 +21,14 @@ SAFE_METHODS = {
     "add", "append", "clear", "copy", "difference", "discard", "extend", "get",
     "intersection", "issubset", "items", "keys", "pop", "remove", "sort", "update", "values",
 }
+FORBIDDEN_STATEMENTS = {
+    ast.Import: "import",
+    ast.ImportFrom: "from ... import",
+    ast.ClassDef: "class",
+    ast.Delete: "del",
+    ast.Global: "global",
+    ast.Nonlocal: "nonlocal",
+}
 Case = namedtuple("Case", "label jobs limit expected")
 
 
@@ -32,8 +40,8 @@ def load_scheduler(source):
     if "plan_runs" not in names:
         raise ValueError("missing plan_runs(jobs, memory_limit)")
     for node in ast.walk(tree):
-        if isinstance(node, (ast.Import, ast.ImportFrom, ast.ClassDef, ast.Delete, ast.Global, ast.Nonlocal)):
-            raise ValueError("use only functions and Python built-in data structures")
+        if statement := FORBIDDEN_STATEMENTS.get(type(node)):
+            raise ValueError(f"the sandbox rejects {statement!r} statements. Use the constructs in the brief.")
         if isinstance(node, ast.Attribute) and node.attr not in SAFE_METHODS:
             raise ValueError(f"unsupported method {node.attr!r}; use the methods listed in the brief")
         if isinstance(node, ast.Name) and node.id.startswith("__"):

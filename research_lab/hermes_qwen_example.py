@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from uuid import uuid4
 
-from hermes_qwen_runtime import BASE_URL, MODEL, local_hermes_profile
+from hermes_qwen_runtime import MODEL, local_hermes_profile, task_agent
 
 EXAMPLE = Path(__file__).resolve().with_name("coding_example")
 TOOL = "read_project"
@@ -36,7 +36,6 @@ module scope. Keep the solution concise. If the grader provided feedback, fix it
 
 
 def generate_source(brief, feedback):
-    from run_agent import AIAgent
     from tools.registry import registry
 
     reads = []
@@ -46,15 +45,6 @@ def generate_source(brief, feedback):
             return json.dumps({"error": 'Use part "brief"'})
         reads.append("brief")
         return json.dumps({"brief": brief, **feedback})
-
-    def constrain_reply(_call_id, name, _args, _result):
-        if name == TOOL and reads == ["brief"]:
-            agent.request_overrides.update(
-                tools=[], tool_choice="none", response_format=RESPONSE_FORMAT
-            )
-            if feedback:
-                # Use a distinct, bounded decoding attempt after the grader rejects a submission.
-                agent.request_overrides.update(temperature=0.25, seed=42)
 
     registry.register(
         name=TOOL,
@@ -72,46 +62,52 @@ def generate_source(brief, feedback):
         handler=read_project,
     )
 
-    agent = AIAgent(
-        provider="custom",
-        api_mode="chat_completions",
-        base_url=BASE_URL,
-        api_key="local-only",
-        model=MODEL,
-        enabled_toolsets=["puppy50_coding_example"],
-        skip_context_files=True,
-        skip_memory=True,
-        skip_background_review=True,
-        quiet_mode=True,
+    def constrain_reply(_call_id, name, _args, _result):
+        if name == TOOL and reads == ["brief"]:
+            agent.request_overrides.update(
+                tools=[], tool_choice="none", response_format=RESPONSE_FORMAT
+            )
+            if feedback:
+                # Keep a distinct, bounded repair attempt after a rejected submission.
+                agent.request_overrides.update(temperature=0.25, seed=42)
+
+    agent = task_agent(
+        "puppy50_coding_example", TOOL,
         max_iterations=3,
         max_tokens=1300,
         run_budget_seconds=255,
         request_overrides={"temperature": 0, "tool_choice": "auto", "timeout": 210},
         tool_complete_callback=constrain_reply,
     )
-    if agent.valid_tool_names != {TOOL}:
-        raise RuntimeError(f"Unexpected Hermes tool surface: {sorted(agent.valid_tool_names)}")
-    started = time.monotonic()
     request = 'Read the project brief, then deliver the completed scheduler in the JSON "source" field.'
     if feedback:
         request = (
             'Read the brief and grader feedback. Revise the failed implementation to fix the '
             'underlying problem, then return the complete revised scheduler in the JSON "source" field.'
         )
+    started = time.monotonic()
     result = agent.run_conversation(request, system_message=SYSTEM_PROMPT)
+    return verified_source(result, reads, time.monotonic() - started)
+
+
+def verified_source(result, reads, elapsed):
     evidence = {
+        "read_mode": "interactive",
         "tool_reads": reads,
         "qwen_calls": result.get("api_calls"),
-        "elapsed_seconds": round(time.monotonic() - started, 2),
+        "elapsed_seconds": round(elapsed, 2),
     }
     reply = result.get("final_response")
     calls = evidence["qwen_calls"]
     if result.get("completed") is not True or reads != ["brief"] or type(calls) is not int or calls < 2:
         return "", evidence, "Hermes did not complete the required project read and submission"
     try:
-        source = json.loads(reply)["source"]
-    except (TypeError, ValueError, KeyError):
+        answer = json.loads(reply)
+    except (TypeError, ValueError):
+        answer = None
+    if not isinstance(answer, dict) or answer.keys() != {"source"}:
         return "", evidence, "Return a JSON object with Python code in the source string"
+    source = answer["source"]
     if not isinstance(source, str) or not source.strip() or len(source.encode("utf-8")) > 12_000:
         return "", evidence, "Submit a nonempty Python source string below 12,000 bytes"
     if fence := re.fullmatch(r"\s*```(?:python)?\s*\n(.*?)\n```\s*", source, re.DOTALL):

@@ -34,6 +34,9 @@ only permitted attribute methods are `add`, `append`, `clear`, `copy`,
 `keys`, `pop`, `remove`, `sort`, `update`, and `values`. Other methods are
 rejected even when they are valid Python.
 
+Use `dict.pop` or `set.discard` to remove scheduled jobs. The sandbox rejects
+`del`, `class`, `global`, and `nonlocal` statements.
+
 ## Example
 
 Given a limit of 10 MiB:
