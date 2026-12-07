@@ -3,7 +3,7 @@
 ## Agent pipeline
 
 The [Puppy50 agent pipeline](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-agent-pipeline.yml)
-has four scopes. `full` starts engineering and image rendering at the same
+has six scopes. `full` starts engineering and image rendering at the same
 time. `engineering` runs the boot review and coding challenge on one runner
 with one pinned Qwen download and one inference server. `image` goes straight
 to Qwen-Image-2.1-Turbo on the public ZeroGPU Space.
@@ -13,6 +13,8 @@ to Qwen-Image-2.1-Turbo on the public ZeroGPU Space.
 | `full` | Engineering plus GPU rendering in parallel | Boot and code reports, PNG, combined receipt |
 | `engineering` | Hermes and Qwen review the AutoLab snapshot and generate the example scheduler | Two boot views checked against the source data, Docker grader results |
 | `image` | Render a prepared public prompt with the GPU | PNG, dimensions, seed, request and verification times, SHA-256 |
+| `facts` | Compute latest and best boot facts from the recorded snapshot | Exact values with zero inference calls |
+| `boot-review` | Run a prepared review with the qualified small Qwen when available | Two validated views and the selected model |
 | `boot-benchmark` | Compare the two boot-review modes on one runner | Matching boot facts, Qwen calls, and review durations |
 
 ChatGPT or a human can prepare a public prompt and inspect the resulting
@@ -84,6 +86,68 @@ calls across both submissions, and the paired boot review passed in one.
 The 1,216 × 896 PNG took 8.72 seconds for the GPU request and 9.69 seconds
 through verification. The [combined receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47818210571/artifacts/16059742780)
 records the timings and final image checksum.
+
+## Closed-loop draft
+
+The pipeline derives one numeric Zstd hypothesis from both verified review
+views and the recorded evidence. It links the proposal to its review run,
+AutoLab revision, recently measured control, and earlier supporting runs.
+An operator reviews the proposal before committing its approval as
+`research_lab/reviewed_experiment_approval.json` on the reviewed VM branch.
+The guarded workflow revalidates the proposal and uses the existing
+AutoLab ISO builder. Both ISOs contain the same uncompressed initramfs
+payload, Firefox priority, and prefetch depth. The paired test runs four
+cold boots per ISO on the same runner.
+
+The draft ledger records each VM attempt. A complete matched outcome
+requires the browser frame, RAM, eject, and guest HTTP evidence. The
+next review reads that outcome by comparison identity. A faster matched
+result calls for independent replication. Mixed evidence calls for
+reviewing the tradeoff or testing another factor. The five-second VM
+target keeps its two independent runs requirement.
+
+The run ledger and verified engineering checkpoints are small, immutable
+JSON records on `puppy50-agent-ledger-20261207`. Review keys include the
+AutoLab snapshot. Coding keys include the exact brief, grader, and task
+code. Both bind the pinned runtime, weights and model. Each verified
+stage is recoverable independently. A restored success skips model setup
+when all requested CPU work has completed. Counters show new requests
+and preserve the original run IDs for reused evidence.
+
+The image cache revalidates PNG format, dimensions, SHA-256, prompt,
+seed, and model revision. A retry retains its seed. An unrelated fresh
+run gets a new seed. Provide an explicit seed for replay across runs.
+The GitHub Actions cache holds PNG bytes, with a fresh request on a
+cache miss. Durable run receipts retain the image checksum and outcome.
+Choose `reuse: false` during a manual run to execute fresh work.
+
+The model qualification runs a recorded snapshot and three holdout cases
+through the pinned Qwen3.5-4B with exactly one call each. The router uses
+its passing receipt for that prepared boot-review capability. Automatic
+full engineering uses the verified Qwen3.6 coding route. Failed engineering
+validation produces an escalation receipt for Codex to review on demand.
+
+The Android integration consumes a sanitized receipt from the private
+GitHub worker. The existing benchmark supplies worker-reported throughput.
+The draft worker can independently digest an exact pipeline receipt, and
+Puppy50 checks both its digest and request identity before it accepts that
+proof. The phone executes a submitted job when its Termux worker runs.
+
+### Verified pilot results
+
+- The isolated Zstd experiment preserved a shared initramfs payload and
+  exercised both ISOs on one host. The first attempt stopped at a UEFI
+  post-eject browser HTTP gate. The retry passed all eight functional
+  boot checks. Level 2 averaged 0.458 seconds slower than level 4 across
+  the matched Firefox frames. Its slowest frame was 11.10 seconds.
+  [VM outcome](https://github.com/74127418528426leo-del/Test/actions/runs/47837782113/artifacts/16079214753)
+- The full workflow passed the isolated 59-check coding grader. Its
+  replay restored the review, coding proof, and identical PNG with zero
+  model bytes downloaded and zero inference or GPU requests.
+  [Replay receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47866281702/artifacts/16081401854)
+- The Android worker checked the exact 1,219-byte facts receipt. Its
+  reply matched the request ID and independently calculated SHA-256.
+  [Verified facts run](https://github.com/74127418528426leo-del/Test/actions/runs/47866286965)
 
 ## GitHub Actions boot review
 

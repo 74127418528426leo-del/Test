@@ -2,7 +2,12 @@ name: Puppy50 agent pipeline
 
 on:
   push:
-    branches: [puppy50-agent-pipeline-20261207, puppy50-agent-pipeline-benchmark]
+    branches:
+      - puppy50-agent-pipeline-20261207
+      - puppy50-agent-pipeline-benchmark
+      - puppy50-closed-loop-20261207
+      - puppy50-closed-loop-lite-20261207
+      - puppy50-closed-loop-facts-20261207
     paths:
       - '.github/workflows/puppy50-agent-pipeline.yml'
       - '.github/workflows/puppy50-hermes-qwen.yml'
@@ -12,24 +17,36 @@ on:
       - 'research_lab/coding_example/grade.py'
       - 'research_lab/render_qwen_image_gpu.py'
       - 'research_lab/pipeline_image_prompt.txt'
+      - 'research_lab/pipeline_*.py'
+      - 'research_lab/reviewed_experiment.py'
+      - 'research_lab/phone_evidence.py'
+      - 'research_lab/pipeline_phone_receipt.json'
   workflow_dispatch:
     inputs:
       scope:
         description: Which tasks to run
         type: choice
-        options: [full, engineering, image, boot-benchmark]
+        options: [full, engineering, image, facts, boot-review, boot-benchmark]
         default: full
       model:
         description: Qwen model for engineering
         type: choice
-        options: [Qwen3.6-35B-A3B, Qwen3.5-4B]
-        default: Qwen3.6-35B-A3B
+        options: [auto, Qwen3.6-35B-A3B, Qwen3.5-4B]
+        default: auto
+      reuse:
+        description: Reuse verified checkpoints with identical inputs
+        type: boolean
+        default: true
       image_prompt:
         description: Public prompt for Qwen Image, or leave blank for the Puppy50 scene
         type: string
         required: false
       image_seed:
         description: Exact image seed for reproduction, or leave blank for a fresh seed
+        type: string
+        required: false
+      phone_receipt:
+        description: Optional verified receipt ID from the private Android worker
         type: string
         required: false
 
@@ -41,16 +58,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      scope: ${{ steps.route.outputs.scope }}
+      task: ${{ steps.route.outputs.task }}
+      model: ${{ steps.route.outputs.model }}
+      reason: ${{ steps.route.outputs.reason }}
+      gpu: ${{ steps.route.outputs.gpu }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Choose a verified task route
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+          P50_REQUESTED_SCOPE: ${{ inputs.scope }}
+          P50_REQUESTED_MODEL: ${{ inputs.model }}
+        run: python3 research_lab/pipeline_dispatch.py plan
+
   engineering:
-    if: inputs.scope != 'image'
+    needs: plan
+    if: needs.plan.outputs.task != 'none'
     uses: ./.github/workflows/puppy50-hermes-qwen.yml
     with:
-      task: ${{ (inputs.scope == 'boot-benchmark' || (github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark')) && 'boot-review' || 'engineering' }}
-      model: ${{ inputs.model || 'Qwen3.6-35B-A3B' }}
-      benchmark: ${{ inputs.scope == 'boot-benchmark' || (github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark') }}
+      task: ${{ needs.plan.outputs.task }}
+      model: ${{ needs.plan.outputs.model || 'Qwen3.6-35B-A3B' }}
+      benchmark: ${{ needs.plan.outputs.scope == 'boot-benchmark' }}
+      durable: ${{ github.event_name != 'workflow_dispatch' || inputs.reuse }}
 
   image:
-    if: inputs.scope != 'engineering' && inputs.scope != 'boot-benchmark' && !(github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark')
+    needs: plan
+    if: needs.plan.outputs.gpu == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     outputs:
@@ -69,19 +110,37 @@ jobs:
         with:
           version: '0.13.9'
           enable-cache: false
-      - name: Render and verify on free ZeroGPU
-        id: render
+      - name: Resolve the reproducible image inputs
+        id: image-input
         env:
           P50_IMAGE_PROMPT: ${{ inputs.image_prompt }}
           P50_IMAGE_SEED: ${{ inputs.image_seed }}
         shell: bash
         run: |
           set -euo pipefail
-          default_seed=$(( (GITHUB_RUN_ID + GITHUB_RUN_ATTEMPT) % 2147483648 ))
+          seed="${P50_IMAGE_SEED:-$(( GITHUB_RUN_ID % 2147483648 ))}"
+          key="$(uv run --no-project --python 3.12 --with 'Pillow==13.0.0' \
+            python research_lab/render_qwen_image_gpu.py --cache-key --output image-proof --seed="$seed")"
+          printf 'seed=%s\nkey=%s\n' "$seed" "$key" >> "$GITHUB_OUTPUT"
+      - name: Restore the exact verified image
+        id: restore-image
+        if: github.event_name != 'workflow_dispatch' || inputs.reuse
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: image-proof
+          key: ${{ steps.image-input.outputs.key }}
+      - name: Render and verify on free ZeroGPU
+        id: render
+        env:
+          P50_IMAGE_PROMPT: ${{ inputs.image_prompt }}
+          P50_IMAGE_SEED: ${{ steps.image-input.outputs.seed }}
+        shell: bash
+        run: |
+          set -euo pipefail
           render_exit=0
           timeout --kill-after=5s 3m uv run --no-project --python 3.12 --with 'Pillow==13.0.0' \
             python research_lab/render_qwen_image_gpu.py \
-            --seed="${P50_IMAGE_SEED:-$default_seed}" --output image-proof || render_exit=$?
+            --seed="$P50_IMAGE_SEED" --output image-proof --reuse || render_exit=$?
           if [[ -f image-proof/image-example.json ]]; then
             jq -r '"request_seconds=\(.gpu_request_seconds // "")",
               "render_seconds=\(.render_stage_seconds // "")", "sha256=\(.sha256 // "")",
@@ -91,6 +150,12 @@ jobs:
             printf 'outcome=failed\nreason=timeout\n' >> "$GITHUB_OUTPUT"
           fi
           exit "$render_exit"
+      - name: Save the verified image for exact replay
+        if: (github.event_name != 'workflow_dispatch' || inputs.reuse) && steps.render.outputs.outcome == 'rendered' && steps.restore-image.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: image-proof
+          key: ${{ steps.image-input.outputs.key }}
       - name: Upload the image stage evidence
         if: always() && !cancelled()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -102,14 +167,19 @@ jobs:
 
   report:
     if: ${{ always() && !cancelled() }}
-    needs: [engineering, image]
+    needs: [plan, engineering, image]
     runs-on: ubuntu-24.04
-    timeout-minutes: 2
+    timeout-minutes: 5
+    permissions:
+      contents: write
     env:
-      P50_SCOPE: ${{ inputs.scope || (github.event_name == 'push' && github.ref_name == 'puppy50-agent-pipeline-benchmark' && 'boot-benchmark') || 'full' }}
+      P50_SCOPE: ${{ needs.plan.outputs.scope || inputs.scope || '' }}
+      P50_PLAN_STATUS: ${{ needs.plan.result }}
+      P50_ROUTE: ${{ needs.plan.outputs.reason }}
       P50_ENGINEERING_STATUS: ${{ needs.engineering.result }}
       P50_IMAGE_STATUS: ${{ needs.image.result }}
-      P50_MODEL: ${{ inputs.model || 'Qwen3.6-35B-A3B' }}
+      P50_MODEL: ${{ needs.plan.outputs.model }}
+      P50_STATE_REVISION: ${{ needs.engineering.outputs.state_revision }}
       P50_MODEL_BYTES: ${{ needs.engineering.outputs.model_bytes }}
       P50_MODEL_SETUP_SECONDS: ${{ needs.engineering.outputs.model_setup_seconds }}
       P50_REVIEW_CALLS: ${{ needs.engineering.outputs.review_calls }}
@@ -117,6 +187,9 @@ jobs:
       P50_CODING_CALLS: ${{ needs.engineering.outputs.coding_calls }}
       P50_CODING_SCORE: ${{ needs.engineering.outputs.coding_score }}
       P50_READ_MODES: ${{ needs.engineering.outputs.read_modes }}
+      P50_REUSE: ${{ needs.engineering.outputs.reuse }}
+      P50_EXPERIMENT_DECISION: ${{ needs.engineering.outputs.experiment_decision }}
+      P50_METRICS: ${{ needs.engineering.outputs.metrics }}
       P50_BENCHMARK_RESULT: ${{ needs.engineering.outputs.benchmark_result }}
       P50_GPU_SECONDS: ${{ needs.image.outputs.request_seconds }}
       P50_RENDER_SECONDS: ${{ needs.image.outputs.render_seconds }}
@@ -125,61 +198,14 @@ jobs:
       P50_IMAGE_OUTCOME: ${{ needs.image.outputs.outcome }}
       P50_IMAGE_REASON: ${{ needs.image.outputs.reason }}
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Record workflow outcomes and resource use
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-
-          env = os.environ
-          scope = env['P50_SCOPE']
-          engineering_status = env['P50_ENGINEERING_STATUS']
-          image_status = env['P50_IMAGE_STATUS']
-          passed = engineering_status == ('skipped' if scope == 'image' else 'success') and \
-              image_status == ('success' if scope in ('full', 'image') else 'skipped')
-
-          def value(name):
-              return env.get(name) or None
-
-          def decoded(name):
-              raw = value(name)
-              return json.loads(raw) if raw else None
-
-          evidence = {
-              'commit': env['GITHUB_SHA'], 'run_id': env['GITHUB_RUN_ID'],
-              'attempt': int(env['GITHUB_RUN_ATTEMPT']), 'scope': scope, 'passed': passed,
-              'engineering': {
-                  'status': engineering_status, 'model': value('P50_MODEL') if scope != 'image' else None,
-                  'weight_bytes': decoded('P50_MODEL_BYTES'), 'setup_seconds': decoded('P50_MODEL_SETUP_SECONDS'),
-                  'review_calls': decoded('P50_REVIEW_CALLS'), 'review_strategy': value('P50_REVIEW_STRATEGY'),
-                  'coding_calls': decoded('P50_CODING_CALLS'), 'coding_score': value('P50_CODING_SCORE'),
-                  'read_modes': decoded('P50_READ_MODES'), 'benchmark': decoded('P50_BENCHMARK_RESULT'),
-              },
-              'image': {
-                  'status': image_status, 'gpu_request_seconds': decoded('P50_GPU_SECONDS'),
-                  'render_seconds': decoded('P50_RENDER_SECONDS'), 'seed': decoded('P50_IMAGE_SEED'),
-                  'sha256': value('P50_IMAGE_SHA256'), 'outcome': value('P50_IMAGE_OUTCOME'),
-                  'reason': value('P50_IMAGE_REASON'),
-              },
-          }
-          Path('pipeline.json').write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
-          code, image = evidence['engineering'], evidence['image']
-          lines = ['## Puppy50 pipeline', '', f'Result **{"passed" if passed else "incomplete"}**', '',
-                   '| Lane | Result | Evidence |', '|---|---|---|']
-          lines.append(f'| Engineering | {engineering_status} | Review requests {code["review_calls"]}, '
-                       f'coding requests {code["coding_calls"]}, coding score {code["coding_score"]} |')
-          image_summary = '—'
-          if image['outcome'] == 'rendered':
-              image_summary = f'GPU request {image["gpu_request_seconds"]} s, render and verify {image["render_seconds"]} s'
-          elif image['reason']:
-              image_summary = image['reason'].replace('_', ' ')
-          lines.append(f'| Image | {image_status} | {image_summary} |')
-          with open(env['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
-              output.write('\n'.join(lines) + '\n')
-          print(json.dumps(evidence, indent=2))
-          PY
+        env:
+          GH_TOKEN: ${{ github.token }}
+          P50_PHONE_RECEIPT: ${{ inputs.phone_receipt }}
+        run: python3 research_lab/pipeline_dispatch.py report --output pipeline.json
       - name: Upload the pipeline receipt
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -187,3 +213,30 @@ jobs:
           path: pipeline.json
           retention-days: 7
           if-no-files-found: error
+      - name: Persist the run receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research_lab/pipeline_dispatch.py publish --output pipeline.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: (github.event_name != 'workflow_dispatch' || inputs.reuse) && needs.plan.outputs.model != '' && needs.plan.outputs.scope != 'boot-benchmark'
+        with:
+          name: puppy50-hermes-qwen-${{ needs.plan.outputs.task }}-attempt-${{ github.run_attempt }}
+          path: completed-tasks
+        continue-on-error: true
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: env.P50_STATE_REVISION != '' && (hashFiles('completed-tasks/checkpoint-*.json') != '')
+        with:
+          ref: ${{ needs.engineering.outputs.state_revision }}
+          path: autolab-at-run
+          sparse-checkout: /experiments/puppy50-autolab/state.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Publish successful task checkpoints independently
+        if: hashFiles('completed-tasks/checkpoint-*.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TASK: ${{ needs.plan.outputs.task }}
+        run: |
+          python3 research_lab/pipeline_checkpoints.py publish --task "$TASK" --model "$P50_MODEL" \
+            --state autolab-at-run/experiments/puppy50-autolab/state.json --revision "$P50_STATE_REVISION" \
+            --proof completed-tasks
