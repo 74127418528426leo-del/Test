@@ -1,0 +1,82 @@
+{
+  "decision": "approved",
+  "proposal": {
+    "schema": 1,
+    "factor": "zstd_level",
+    "source_revision": "2c49a11e0a5edd8cf90e05ed25174c6ac385d643",
+    "review_sha256": "4e4ba211cfd147b766445560b806724d4844bdb2864e2cb9107b3d6671659128",
+    "review_run_id": "47818210571",
+    "base_iso_sha256": "a7fe532f501b9541c3a4fc22455e57ef79b8389eac6561720c25d7e188231b83",
+    "reference_run_id": "47793351489",
+    "candidate": {
+      "id": "nice-11_zstd2",
+      "nice": -11,
+      "zstd": 2
+    },
+    "control": {
+      "id": "nice-11_zstd4",
+      "nice": -11,
+      "zstd": 4
+    },
+    "supporting_runs": [
+      "47629925151",
+      "47702750872"
+    ],
+    "test": "same-host-4+4",
+    "prefetch_mib": 256,
+    "id": "78383546bcb1b0ad2c0fc05a0078d6aa86de06f1b7932c211658629b89eb1068"
+  },
+  "review": {
+    "source_repository": "74127418528426leo-del/Test",
+    "state_revision": "2c49a11e0a5edd8cf90e05ed25174c6ac385d643",
+    "model": "Qwen3.6-35B-A3B",
+    "context_tokens": 65536,
+    "passed": true,
+    "strategy": "paired",
+    "model_api_calls": 1,
+    "paired_attempt": {
+      "read_mode": "prepared",
+      "tool_reads": [
+        "both"
+      ],
+      "model_api_calls": 1,
+      "elapsed_seconds": 45.63,
+      "passed": true,
+      "model_reply": "{\n  \"latest\": {\n    \"candidate\": \"nice-11_zstd4\",\n    \"worst_seconds\": 11.42,\n    \"next_step\": \"optimize\"\n  },\n  \"best\": {\n    \"candidate\": \"nice-10_zstd3_prefetch96\",\n    \"worst_seconds\": 10.79,\n    \"next_step\": \"optimize\"\n  }\n}"
+    },
+    "reviews": {
+      "latest": {
+        "passed": true,
+        "observed_batch": {
+          "candidate": "nice-11_zstd4",
+          "frames_recorded": 4,
+          "worst_seconds": 11.42,
+          "vm_gate_passed": false,
+          "independently_verified": false
+        },
+        "expected_review": {
+          "candidate": "nice-11_zstd4",
+          "worst_seconds": 11.42,
+          "next_step": "optimize"
+        },
+        "model_reply": "{\"candidate\": \"nice-11_zstd4\", \"worst_seconds\": 11.42, \"next_step\": \"optimize\"}"
+      },
+      "best": {
+        "passed": true,
+        "observed_batch": {
+          "candidate": "nice-10_zstd3_prefetch96",
+          "frames_recorded": 4,
+          "worst_seconds": 10.79,
+          "vm_gate_passed": false,
+          "independently_verified": false
+        },
+        "expected_review": {
+          "candidate": "nice-10_zstd3_prefetch96",
+          "worst_seconds": 10.79,
+          "next_step": "optimize"
+        },
+        "model_reply": "{\"candidate\": \"nice-10_zstd3_prefetch96\", \"worst_seconds\": 10.79, \"next_step\": \"optimize\"}"
+      }
+    }
+  }
+}
