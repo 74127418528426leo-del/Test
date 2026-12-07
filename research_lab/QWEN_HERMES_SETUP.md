@@ -45,6 +45,11 @@ reviews to pass with matching facts. `benchmark.json` contains the resulting
 request counts and durations. Coding is verified in the regular full and
 engineering scopes.
 
+The [verified boot benchmark](https://github.com/74127418528426leo-del/Test/actions/runs/47817031018/artifacts/16058177153)
+reported the same latest and best boot facts in both modes. Review time
+fell from 100.40 to 46.93 seconds, a 53.3% reduction on that runner.
+Qwen requests fell from two to one.
+
 The [first full run](https://github.com/74127418528426leo-del/Test/actions/runs/47806545720)
 used Hermes Agent v0.23.6 and Qwen3.6-35B-A3B. It downloaded and verified
 11,522,702,304 bytes of model weights once. Running the older boot-review
