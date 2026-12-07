@@ -35,7 +35,7 @@ def load_scheduler(source):
         if isinstance(node, (ast.Import, ast.ImportFrom, ast.ClassDef, ast.Delete, ast.Global, ast.Nonlocal)):
             raise ValueError("use only functions and Python built-in data structures")
         if isinstance(node, ast.Attribute) and node.attr not in SAFE_METHODS:
-            raise ValueError("use only ordinary list, dict, and set methods")
+            raise ValueError(f"unsupported method {node.attr!r}; use the methods listed in the brief")
         if isinstance(node, ast.Name) and node.id.startswith("__"):
             raise ValueError("do not access Python internals")
         if isinstance(node, ast.FunctionDef) and (node.decorator_list or node.name.startswith("__")):

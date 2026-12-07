@@ -52,6 +52,9 @@ def generate_source(brief, feedback):
             agent.request_overrides.update(
                 tools=[], tool_choice="none", response_format=RESPONSE_FORMAT
             )
+            if feedback:
+                # Use a distinct, bounded decoding attempt after the grader rejects a submission.
+                agent.request_overrides.update(temperature=0.25, seed=42)
 
     registry.register(
         name=TOOL,
@@ -89,10 +92,13 @@ def generate_source(brief, feedback):
     if agent.valid_tool_names != {TOOL}:
         raise RuntimeError(f"Unexpected Hermes tool surface: {sorted(agent.valid_tool_names)}")
     started = time.monotonic()
-    result = agent.run_conversation(
-        'Read the project brief, then deliver the completed scheduler in the JSON "source" field.',
-        system_message=SYSTEM_PROMPT,
-    )
+    request = 'Read the project brief, then deliver the completed scheduler in the JSON "source" field.'
+    if feedback:
+        request = (
+            'Read the brief and grader feedback. Revise the failed implementation to fix the '
+            'underlying problem, then return the complete revised scheduler in the JSON "source" field.'
+        )
+    result = agent.run_conversation(request, system_message=SYSTEM_PROMPT)
     evidence = {
         "tool_reads": reads,
         "qwen_calls": result.get("api_calls"),

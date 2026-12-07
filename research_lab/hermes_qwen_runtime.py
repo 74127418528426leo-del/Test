@@ -9,7 +9,9 @@ from urllib.request import urlopen
 
 BASE_URL = "http://127.0.0.1:18080/v1"
 CONTEXT_TOKENS = 65_536
-MODEL = "Qwen3.5-4B"
+MODEL = os.environ.get("P50_QWEN_MODEL", "Qwen3.6-35B-A3B")
+if MODEL not in {"Qwen3.6-35B-A3B", "Qwen3.5-4B"}:
+    raise ValueError(f"Unknown Qwen model: {MODEL!r}")
 
 
 @contextmanager

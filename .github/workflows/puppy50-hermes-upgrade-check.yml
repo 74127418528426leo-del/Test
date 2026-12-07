@@ -1,0 +1,26 @@
+name: Puppy50 Hermes upgrade checks
+
+on:
+  push:
+    branches: [puppy50-hermes-qwen-upgrade-20261206]
+    paths:
+      - '.github/workflows/puppy50-hermes-qwen.yml'
+      - '.github/workflows/puppy50-hermes-upgrade-check.yml'
+      - 'research_lab/hermes_qwen_*.py'
+      - 'research_lab/test_hermes_qwen_review.py'
+      - 'research_lab/coding_example/PROJECT.md'
+      - 'research_lab/coding_example/grade.py'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [boot-review, coding-example]
+    uses: ./.github/workflows/puppy50-hermes-qwen.yml
+    with:
+      task: ${{ matrix.task }}

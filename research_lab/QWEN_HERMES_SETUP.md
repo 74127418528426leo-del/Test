@@ -3,7 +3,7 @@
 ## GitHub Actions boot review
 
 [Puppy50 Hermes and Qwen Boot Review](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-hermes-qwen.yml)
-runs Hermes Agent v0.23.3 and open-weight Qwen3.5-4B on the same CPU runner.
+runs Hermes Agent v0.23.6 and Qwen3.6-35B-A3B on the same CPU runner.
 GitHub starts llama.cpp on loopback with a 65,536-token context. The
 workflow verifies the downloaded model and runtime by SHA-256. It needs
 no GPU or inference credentials.
@@ -15,7 +15,7 @@ Each review requires Qwen to select the tool and accurately report the
 candidate, slowest Firefox frame time, and next step it receives. After
 the tool runs, llama.cpp constrains the reply to the review's JSON schema.
 The Actions summary shows the checks. Each
-`puppy50-hermes-qwen-review-attempt-*` artifact contains the input revision,
+`puppy50-hermes-qwen-boot-review-attempt-*` artifact contains the input revision,
 tool calls, and model replies.
 
 Use the boot review workflow or choose `run_hermes` in **Puppy50 Real
@@ -25,6 +25,32 @@ for experiments and independent verification.
 
 The same CPU setup can run the [VM scheduler coding example](coding_example/README.md)
 through the workflow's **Task** input.
+
+### Version update and limits (December 7, 2026)
+
+Hermes v0.23.6 uses the lockfile from the pinned upstream release commit.
+The default is Unsloth's 11.5 GB `UD-IQ2_M` quantization of the official
+Qwen3.6-35B-A3B model. It passed both boot reviews and all 59 tests in the
+sandboxed coding challenge on two fresh standard GitHub CPU runners per task.
+[First run](https://github.com/74127418528426leo-del/Test/actions/runs/47759125630)
+and [default configuration repeat](https://github.com/74127418528426leo-del/Test/actions/runs/47759888291).
+Select `Qwen3.5-4B` through the workflow's **Qwen model to run** input when
+a smaller download matters.
+
+The compressed Qwen3.8-27B model loaded and exceeded the boot review's
+six-minute limit. The same run reproduced a coding failure with Qwen3.5-4B
+under both Hermes releases. [Comparison run](https://github.com/74127418528426leo-del/Test/actions/runs/47758065701).
+
+Even the published Q2_K build of Qwen4-35B-A3B has about 28 GB of weights,
+above the standard runner's 16 GB of RAM. The CPU workflow uses the tested
+11.5 GB Qwen3.6 build.
+
+Sources: https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6,
+https://github.com/QwenLM/Qwen4,
+https://huggingface.co/Qwen/Qwen3.6-35B-A3B,
+https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF,
+https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main,
+https://docs.github.com/en/actions/reference/runners/github-hosted-runners.
 
 ## External GPU research (November 15, 2026 model notes)
 - **Qwen/Qwen3.8-27B** — current open-weight general-purpose agentic/reasoning
