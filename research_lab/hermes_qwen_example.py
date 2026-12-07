@@ -34,6 +34,12 @@ module scope. Keep the solution concise.
 SYSTEM_PROMPT = """Implement the Puppy50 VM test scheduler in Python.
 Call read_project with part "brief" to get the requirements and any grader feedback.
 """ + SUBMISSION_PROMPT.rstrip() + " If the grader provided feedback, fix it.\n"
+PREPARED_SYSTEM_PROMPT = SUBMISSION_PROMPT + """Inputs follow the types in the brief.
+Validate the error cases it lists. Collect every job ID before checking prerequisites.
+Use a single scheduling loop. After prerequisite and RAM validation, an empty wave
+while jobs remain is enough to detect a cycle. Keep the code readable with short
+error messages and no explanatory comments or separate graph traversal.
+"""
 
 
 def generate_source(brief, feedback, read_mode):
@@ -68,7 +74,7 @@ def generate_source(brief, feedback, read_mode):
         result = answer_from_evidence(
             "Implement the Puppy50 VM test scheduler as specified in the supplied brief.",
             registry.dispatch(TOOL, {"part": "brief"}),
-            SUBMISSION_PROMPT, RESPONSE_FORMAT, max_tokens=1300, timeout=210,
+            PREPARED_SYSTEM_PROMPT, RESPONSE_FORMAT, max_tokens=900, timeout=210,
         )
     else:
         result = ask_interactively(reads, feedback)

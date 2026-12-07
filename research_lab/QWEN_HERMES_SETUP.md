@@ -56,6 +56,14 @@ request took 10.71 seconds, and the render stage took 11.24 seconds through
 PNG verification. The [run receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47806545720/artifacts/16054625584)
 records the exact times and image checksum.
 
+The [prepared-evidence full run](https://github.com/74127418528426leo-del/Test/actions/runs/47811213352)
+passed both boot reviews in one Qwen call and the first coding submission
+passed all 59 checks in one call. The two tasks shared one 11,522,702,304-byte
+download. Qwen-Image-2.1-Turbo generated a fresh verified 1,216 × 896 PNG
+in parallel. Its GPU request took 11.02 seconds and the render stage took
+11.92 seconds through PNG verification. The [combined receipt](https://github.com/74127418528426leo-del/Test/actions/runs/47811213352/artifacts/16054798866)
+records the exact values.
+
 ## GitHub Actions boot review
 
 [Puppy50 Hermes and Qwen Boot Review](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-hermes-qwen.yml)

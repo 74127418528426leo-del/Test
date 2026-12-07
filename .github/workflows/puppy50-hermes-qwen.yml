@@ -275,8 +275,12 @@ jobs:
             if [[ -f hermes-qwen-proof/benchmark.json ]]; then
               jq -r '"", "### Same-runner comparison", "",
                 if .comparable then
-                  "Both modes passed. Measured savings from prepared evidence: " + (.calls_saved | tostring)
-                    + " Qwen calls, " + (.seconds_saved | tostring) + " seconds."
+                  "Both modes passed. Qwen calls " +
+                    ((.interactive.review_calls + .interactive.coding_calls) | tostring) + " → " +
+                    ((.prepared.review_calls + .prepared.coding_calls) | tostring) + ". " +
+                    "Measured stage time " +
+                    ((.interactive.review_seconds + .interactive.coding_seconds) | tostring) + " s → " +
+                    ((.prepared.review_seconds + .prepared.coding_seconds) | tostring) + " s."
                 else "The two reports did not pass the comparison requirements." end' \
                 hermes-qwen-proof/benchmark.json
             fi
