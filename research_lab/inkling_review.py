@@ -23,12 +23,13 @@ DECISION_GRAMMAR = (
     'root ::= "{\\"latest\\":" decision ",\\"best\\":" decision "}"\n'
     f"decision ::= {OPTIONS}\n"
 )
-GUIDANCE = """Review the recorded Puppy50 VM boot measurements.
-For each view, choose the next step using its first matching rule:
-1. Fewer than four recorded frames -> measure.
-2. Worst time at least 5.0 seconds -> optimize.
-3. The VM gate failed -> diagnose.
-4. The VM gate passed and the candidate was independently verified -> verified.
+GUIDANCE = """Decide the next step for each Puppy50 VM boot view independently.
+A complete measurement requires four recorded boots. The time is null until then.
+Use the first matching rule for each view:
+1. complete_batch_worst_seconds is null -> measure.
+2. complete_batch_worst_seconds is at least 5.0 -> optimize.
+3. vm_gate_passed is false -> diagnose.
+4. independently_verified is true -> verified.
 5. Otherwise -> replicate.
 Return one compact JSON object. Its latest and best values are the decision words.
 """
@@ -71,7 +72,16 @@ def result_matches(reply, expected):
 
 def review_case(batches):
     expected = {view: expected_review(batch) for view, batch in batches.items()}
-    evidence = json.dumps(batches, separators=(",", ":"), allow_nan=False)
+    observations = {}
+    for view, batch in batches.items():
+        complete = batch["frames_recorded"] >= 4
+        observations[view] = {
+            "frames_recorded": batch["frames_recorded"],
+            "complete_batch_worst_seconds": batch["worst_seconds"] if complete else None,
+            "vm_gate_passed": batch["vm_gate_passed"] if complete else None,
+            "independently_verified": batch["independently_verified"] if complete else None,
+        }
+    evidence = json.dumps(observations, separators=(",", ":"), allow_nan=False)
     # Use the pinned Inkling tokenizer's text channel for this bounded classification.
     prompt = (
         f"<|message_system|><|content_text|>{GUIDANCE}<|end_message|>"

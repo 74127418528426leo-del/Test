@@ -59,6 +59,8 @@ select that commit without loading Qwen, and a matching push to
 Inkling gets the recorded boot observations and decision rules. Each of its
 two decisions must match the independently calculated next step. The
 pipeline records the candidate and time directly from the measured data.
+Times from incomplete batches stay in the receipt. Inkling receives a
+threshold time and functional verdict only for complete four-boot batches.
 The receipt records the verdict for the current snapshot and three cases
 covering incomplete measurements, the five-second threshold and functional
 checks, and independent replication. The main pipeline receipt includes
