@@ -1,0 +1,11 @@
+{
+  "model": "Inkling-2-Mini-AD-IQ2_M",
+  "filename": "Inkling-2-Mini-AD-IQ2_M.gguf",
+  "weights_url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/c598e1f549dbd06b8a5bb3141ca82db88258cfc5/Inkling-2-Mini-AD-IQ2_M.gguf?download=true",
+  "weights_sha256": "7321d77bd62fb1b4ee620ec12e677a4b4b99668d083c1e6e350fd1c3376e29bf",
+  "weight_bytes": 8665091680,
+  "llama_build": "b13041",
+  "llama_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13041/llama-b13041-bin-ubuntu-x64.tar.gz",
+  "llama_sha256": "dd5996d2b31493e9de650e9751aaaed3d4fc019b7c92073f9c3024b7cf61ed9a",
+  "context_tokens": 4096
+}
