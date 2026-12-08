@@ -48,7 +48,7 @@ def run(stage,p,optimize=False):
     f=work/"input.json";f.write_text(json.dumps(p))
     mode="optimize" if optimize else "score"
     env=dict(os.environ,TMPDIR=str(stable_tmp),TMP=str(stable_tmp),TEMP=str(stable_tmp))
-    subprocess.run(["node","cup-3d/house-qa.mjs",str(work),mode,str(f)],check=True,timeout=200,env=env)
+    subprocess.run(["node","cup-3d/house-qa.mjs",str(work),mode,str(f)],check=True,timeout=260,env=env)
     return json.loads((work/(mode+".json")).read_text())
 def save(obj): (out/"refinement.json").write_text(json.dumps(obj,indent=2))
 def token_report():
