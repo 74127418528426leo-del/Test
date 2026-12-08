@@ -1,0 +1,15 @@
+{
+  "status": "initial",
+  "parameters": {
+    "width": 8.2,
+    "depth": 6,
+    "ground": 2.75,
+    "upper": 2.6,
+    "roof": 2.65,
+    "overhang": 0.34,
+    "stoneScale": 0.82,
+    "beam": 0.21,
+    "tile": 0.43,
+    "warmth": 1
+  }
+}
