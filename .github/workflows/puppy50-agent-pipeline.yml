@@ -135,7 +135,7 @@ jobs:
             jq -cr '"proof=" + ({
               model, state_revision, weight_bytes, weights_sha256, llama_build,
               llama_sha256, context_tokens, setup_seconds, passed,
-              cases: (.cases | with_entries(.value = (.value | {passed, review_source, elapsed_seconds, output_tokens}))),
+              cases: (.cases | with_entries(.value = (.value | {passed, review_source, elapsed_seconds, output_tokens, model_calls}))),
               error
             } | tojson)' inkling-proof/review.json >> "$GITHUB_OUTPUT"
           fi

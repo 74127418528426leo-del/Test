@@ -70,8 +70,10 @@ Inkling's verdict only when it is requested.
 This isolates the 8.67 GB AtomicChat AD-IQ2_M weights on a standard CPU runner.
 The model and llama.cpp archive are checked against the digests in
 `inkling-runtime.json` before the loopback server starts. Cases requiring
-inference use one bounded request with a 4,096-token context. Hermes and Qwen continue to handle
-engineering and tested code, and the image stage still uses Qwen Image.
+inference start with one bounded request with a 4,096-token context. A
+disagreeing complete view gets one isolated retry. The receipt records
+the initial reply and each retry. Hermes and Qwen handle engineering and
+tested code, and the image stage uses Qwen Image.
 
 The [verified boot benchmark](https://github.com/74127418528426leo-del/Test/actions/runs/47817031018/artifacts/16058177153)
 reported the same latest and best boot facts in both modes. Review time

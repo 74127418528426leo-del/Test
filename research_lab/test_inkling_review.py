@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from hermes_qwen_qualification import batch
 from hermes_qwen_review import expected_review
-from inkling_review import MEASURE, review_case, result_matches
+from inkling_review import MEASURE, decode_reply, matches_decisions, review_case
 from pipeline_routing import CODER, inkling_enabled, route
 
 
@@ -55,8 +55,23 @@ class InklingReviewTests(unittest.TestCase):
         self.assertEqual(checked["review_source"], "measurement_gate")
         self.assertEqual(checked["expected"]["latest"]["next_step"], "measure")
 
+    def test_a_disagreement_gets_one_isolated_retry_for_that_view(self):
+        inputs = {"latest": batch("at-limit", 4, 5.0, True), "best": batch("gate-failed", 4, 4.8)}
+        pair = {"content": '{"latest":"optimize","best":"optimize"}'}
+        with patch("inkling_review.request", side_effect=[pair, {"content": '"diagnose"'}]) as send:
+            checked = review_case(inputs)
+        self.assertTrue(checked["passed"])
+        self.assertEqual(checked["model_calls"], 2)
+        self.assertEqual(set(checked["repairs"]), {"best"})
+        retry = send.call_args.args[1]["prompt"].split("<|message_user|><|content_text|>")[1].split("<|end_message|>")[0]
+        self.assertEqual(json.loads(retry), {"time_below_five": True,
+                                            "functional_checks_passed": False, "independently_verified": False})
+        with patch("inkling_review.request", side_effect=[pair, {"content": '"optimize"'}]) as send:
+            self.assertFalse(review_case(inputs)["passed"])
+            self.assertEqual(send.call_count, 2)
+
     def test_rejects_wrong_decisions_and_unrequested_output(self):
         expected = {"latest": {"candidate": "trial", "worst_seconds": 1, "next_step": "replicate"}}
-        self.assertFalse(result_matches('{"latest":"replicate","extra":true}', expected))
-        self.assertFalse(result_matches('{"latest":"verified"}', expected))
-        self.assertFalse(result_matches("incomplete response", expected))
+        self.assertFalse(matches_decisions(decode_reply('{"latest":"replicate","extra":true}'), expected))
+        self.assertFalse(matches_decisions(decode_reply('{"latest":"verified"}'), expected))
+        self.assertFalse(matches_decisions(decode_reply("incomplete response"), expected))
