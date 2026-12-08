@@ -1743,6 +1743,34 @@
       "run_id": "47974912518",
       "vm_diagnostics": {},
       "vm_passed": false
+    },
+    {
+      "at": "2026-12-08T19:35:53.727631+00:00",
+      "candidate_id": "nice-11_zstd1",
+      "frames": {
+        "bios1": 9.44,
+        "bios2": 8.18,
+        "uefi1": 13.53,
+        "uefi2": 13.52
+      },
+      "iso_sha256": "16de91749521a4ffbbcf40dacd94dee76f089393b998fb992774b6efa0c0e8c0",
+      "matched_prefetch_control": null,
+      "post_eject_http200_by_boot": {
+        "bios1": true,
+        "bios2": true,
+        "uefi1": true,
+        "uefi2": true
+      },
+      "ram_ready_seconds": {
+        "bios1": 18.16,
+        "bios2": 15.39,
+        "uefi1": 21.24,
+        "uefi2": 20.74
+      },
+      "reason": "not all four Firefox frames strictly below five seconds; observed 4/4 frames, worst 13.53s; 0 functional diagnostics; NOT a passing VM experiment",
+      "run_id": "48142598631",
+      "vm_diagnostics": {},
+      "vm_passed": false
     }
   ],
   "schema": 1,
