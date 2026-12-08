@@ -1,0 +1,118 @@
+name: Interactive mug - Hermes Qwen refinement
+on:
+  push:
+    branches: [cup-3d-hermes-qwen]
+    paths: ['cup-3d/**', 'research_lab/cup_refine.py', '.github/workflows/cup-3d.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cup-3d-refinement
+  cancel-in-progress: false
+jobs:
+  refine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    env:
+      P50_QWEN_MODEL: Qwen3.5-4B
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: NousResearch/hermes-agent
+          ref: a6d60eda2aa6d0bf59189a79647ca8e35600a141
+          path: hermes-upstream
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: '0.13.9'
+          enable-cache: false
+      - name: Install Hermes pinned runtime
+        working-directory: hermes-upstream
+        run: uv sync --python 3.14.10 --frozen --no-dev
+      - name: Install pinned WebGL browser and renderer
+        working-directory: cup-3d
+        run: |
+          npm install --no-audit --no-fund --no-save playwright@1.51.1 three@0.160.1
+          npx playwright install chromium
+      - name: Download and verify Qwen and llama.cpp
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/cup-inference"
+          mkdir -p "$runtime/llama" "$runtime/home"
+          cd "$runtime"
+          curl -fsSL --retry 2 --connect-timeout 20 --max-time 90 https://github.com/ggml-org/llama.cpp/releases/download/b12359/llama-b12359-bin-ubuntu-x64.tar.gz -o llama.tar.gz
+          curl -fsSL --retry 2 --connect-timeout 20 --max-time 360 'https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf?download=true' -o qwen.gguf
+          sha256sum --check <<'CHECKSUMS'
+          0bc1f091e8916102b6d8f2cf944233a620e90a0f856c72d0ce41150c65c2e72e  llama.tar.gz
+          217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14  qwen.gguf
+          CHECKSUMS
+          tar -xzf llama.tar.gz --strip-components=1 -C llama
+      - name: Hermes Qwen proposals and independent render-evaluate-repair loop
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/cup-inference"
+          mkdir -p cup-proof
+          "$runtime/llama/llama-server" --model "$runtime/qwen.gguf" --alias Qwen3.5-4B --host 127.0.0.1 --port 18081 --ctx-size 65536 --parallel 1 --threads 4 --n-gpu-layers 0 --jinja --reasoning off --no-ui >cup-proof/llama-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:18081/health >/dev/null 2>&1; then break; fi
+            kill -0 "$server"
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:18081/health
+          timeout --kill-after=5s 17m hermes-upstream/.venv/bin/python research_lab/cup_refine.py
+      - name: Upload render evidence and token ledger
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: cup-3d-evidence
+          path: cup-proof/
+          retention-days: 14
+      - name: Upload only verified data for publication
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: cup-3d-verified-model
+          path: cup-proof/model.json
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: refine
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: cup-3d-verified-model
+          path: verified
+      - name: Validate and publish numeric model only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, math
+          from pathlib import Path
+          p=json.loads(Path('verified/model.json').read_text())
+          bounds={"radius":[1.12,1.43],"height":[1.4,2.05],"baseRatio":[.65,.91],"wall":[.07,.17],"lip":[.035,.10],"handleWidth":[.46,.9],"handleHeight":[.65,1.08],"handleRadius":[.09,.20],"handleY":[.43,.65],"roughness":[.14,.38],"elevation":[10,30],"azimuth":[-12,12]}
+          x=p["parameters"]
+          assert p["status"]=="pipeline-verified" and set(x)==set(bounds)|{"color"} and x["color"]=="#bd141c"
+          assert all(type(x[k]) in (int,float) and math.isfinite(x[k]) and lo<=x[k]<=hi for k,(lo,hi) in bounds.items())
+          assert p["metrics"]["iou"]>=.8 and p["metrics"]["score"]>=p["baseline_metrics"]["score"]-1e-6
+          Path("cup-3d/model.json").write_text(json.dumps(p,indent=2)+"\n")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cup-3d/model.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish verified Hermes Qwen mug geometry'
+          git push origin HEAD:main

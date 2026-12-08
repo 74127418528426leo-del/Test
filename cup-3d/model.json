@@ -1,0 +1,18 @@
+{
+  "status": "initial",
+  "parameters": {
+    "radius": 1.3,
+    "height": 1.76,
+    "baseRatio": 0.77,
+    "wall": 0.115,
+    "lip": 0.065,
+    "handleWidth": 0.67,
+    "handleHeight": 0.84,
+    "handleRadius": 0.135,
+    "handleY": 0.54,
+    "roughness": 0.22,
+    "color": "#bd141c",
+    "elevation": 19,
+    "azimuth": 4
+  }
+}
