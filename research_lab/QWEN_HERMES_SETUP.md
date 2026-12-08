@@ -3,7 +3,7 @@
 ## Agent pipeline
 
 The [Puppy50 agent pipeline](https://github.com/74127418528426leo-del/Test/actions/workflows/puppy50-agent-pipeline.yml)
-has six scopes. `full` starts engineering and image rendering at the same
+has seven scopes. `full` starts engineering and image rendering at the same
 time. `engineering` runs the boot review and coding challenge on one runner
 with one pinned Qwen download and one inference server. `image` goes straight
 to Qwen-Image-2.1-Turbo on the public ZeroGPU Space.
@@ -16,6 +16,7 @@ to Qwen-Image-2.1-Turbo on the public ZeroGPU Space.
 | `facts` | Compute latest and best boot facts from the recorded snapshot | Exact values with zero inference calls |
 | `boot-review` | Run a prepared review with the qualified small Qwen when available | Two validated views and the selected model |
 | `boot-benchmark` | Compare the two boot-review modes on one runner | Matching boot facts, Qwen calls, and review durations |
+| `inkling-review` | Compute the boot facts and run Inkling 2 Mini against the same recorded snapshot and three holdouts | Validated decisions, duration per case, and pinned model and runtime digests |
 
 ChatGPT or a human can prepare a public prompt and inspect the resulting
 reports. The runner can use that prompt directly or render the checked-in
@@ -46,6 +47,33 @@ snapshot, and disabled prompt cache. The benchmark requires both boot
 reviews to pass with matching facts. `benchmark.json` contains the resulting
 request counts and durations. Coding is verified in the regular full and
 engineering scopes.
+
+### Independent Inkling review
+
+The `inkling_review` workflow input adds Inkling to `full`, `engineering`,
+or `boot-review`. It starts after the primary engineering stage has selected
+its AutoLab commit. `inkling-review` uses the deterministic facts stage to
+select that commit without loading Qwen, and a matching push to
+`puppy50-inkling-ad-iq2-m` exercises this scope on GitHub.
+
+Inkling gets the recorded boot observations and decision rules. Each of its
+two decisions must match the independently calculated next step. The
+pipeline records the candidate and time directly from the measured data.
+Times from incomplete batches stay in the receipt. The measurement gate
+requires more evidence for those views. A case with two incomplete views
+uses that gate directly and skips inference.
+The receipt records the verdict for the current snapshot and three cases
+covering incomplete measurements, the five-second threshold and functional
+checks, and independent replication. The main pipeline receipt includes
+Inkling's verdict only when it is requested.
+
+This isolates the 8.67 GB AtomicChat AD-IQ2_M weights on a standard CPU runner.
+The model and llama.cpp archive are checked against the digests in
+`inkling-runtime.json` before the loopback server starts. Cases requiring
+inference start with one bounded request with a 4,096-token context. A
+disagreeing complete view gets one isolated retry. The receipt records
+the initial reply and each retry. Hermes and Qwen handle engineering and
+tested code, and the image stage uses Qwen Image.
 
 The [verified boot benchmark](https://github.com/74127418528426leo-del/Test/actions/runs/47817031018/artifacts/16058177153)
 reported the same latest and best boot facts in both modes. Review time

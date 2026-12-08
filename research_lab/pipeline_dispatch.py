@@ -8,13 +8,14 @@ from urllib.error import URLError
 
 from phone_evidence import validate_receipt
 from pipeline_ledger import Ledger, fingerprint, valid_id
-from pipeline_routing import qualification_key, route
+from pipeline_routing import inkling_enabled, qualification_key, route
 from reviewed_experiment import load, measurement_key, outputs, propose, save
 
 PUSH_SCOPES = {
     "puppy50-agent-pipeline-benchmark": "boot-benchmark",
     "puppy50-closed-loop-lite-20261207": "boot-review",
     "puppy50-closed-loop-facts-20261207": "facts",
+    "puppy50-inkling-ad-iq2-m": "inkling-review",
 }
 
 
@@ -35,11 +36,13 @@ def plan():
     if scope == "boot-review" and selected == "auto":
         proof = read_optional(Ledger(os.environ.get("GH_TOKEN")), "qualifications", qualification_key())
     choice = route(scope, selected, proof)
+    inkling = inkling_enabled(scope, os.environ.get("P50_REQUESTED_INKLING") == "true")
     outputs({
         "scope": scope, "task": choice["task"], "model": choice["model"] or "",
         "reason": choice["reason"], "gpu": str(scope in {"image", "full"}).lower(),
+        "inkling": str(inkling).lower(),
     })
-    print(json.dumps({"scope": scope, **choice}, indent=2))
+    print(json.dumps({"scope": scope, **choice, "inkling": inkling}, indent=2))
 
 
 def feedback(args):
@@ -79,13 +82,20 @@ def report(output):
     scope = env.get("P50_SCOPE") or PUSH_SCOPES.get(env.get("GITHUB_REF_NAME"), "full")
     engineering = env["P50_ENGINEERING_STATUS"]
     image = env["P50_IMAGE_STATUS"]
+    revision = value("P50_STATE_REVISION")
+    inkling_status = value("P50_INKLING_STATUS")
+    inkling_requested = value("P50_INKLING_REQUESTED") == "true"
+    inkling_proof = decoded("P50_INKLING_PROOF") or {}
+    inkling_passed = (inkling_status == "success" and inkling_proof.get("passed") is True
+                      and revision is not None and inkling_proof.get("state_revision") == revision)
     passed = (env["P50_PLAN_STATUS"] == "success"
               and engineering == ("skipped" if scope == "image" else "success")
-              and image == ("success" if scope in {"full", "image"} else "skipped"))
+              and image == ("success" if scope in {"full", "image"} else "skipped")
+              and (not inkling_requested or inkling_passed))
     result = {
         "schema": 1, "commit": env["GITHUB_SHA"], "run_id": env["GITHUB_RUN_ID"],
         "attempt": int(env["GITHUB_RUN_ATTEMPT"]), "scope": scope, "passed": passed,
-        "route": value("P50_ROUTE"), "state_revision": value("P50_STATE_REVISION"),
+        "route": value("P50_ROUTE"), "state_revision": revision,
         "engineering": {
             "status": engineering, "model": value("P50_MODEL"), "weight_bytes": decoded("P50_MODEL_BYTES"),
             "setup_seconds": decoded("P50_MODEL_SETUP_SECONDS"), "review_calls": decoded("P50_REVIEW_CALLS"),
@@ -101,6 +111,8 @@ def report(output):
             "outcome": value("P50_IMAGE_OUTCOME"), "reason": value("P50_IMAGE_REASON"),
         },
     }
+    if inkling_requested:
+        result["inkling"] = {"status": inkling_status, "passed": inkling_passed, "proof": inkling_proof}
     if engineering == "failure":
         result["escalation"] = {"owner": "Codex", "reason": "engineering_validation_or_runtime_failed"}
     pointer = Path(__file__).with_name("pipeline_phone_receipt.json")
@@ -121,8 +133,10 @@ def report(output):
     save(output, result)
     with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
         print(f"## Puppy50 {scope}", f"Result **{'passed' if passed else 'incomplete'}**", "",
-              f"Engineering {engineering}. Image {image}.", "", "See pipeline.json for evidence and retry status.",
-              sep="\n", file=stream)
+              f"Engineering {engineering}. Image {image}.", sep="\n", file=stream)
+        if inkling_requested:
+            print(f"Inkling review {'passed' if inkling_passed else 'incomplete'}.", file=stream)
+        print("\nSee pipeline.json for evidence and retry status.", file=stream)
     print(json.dumps(result, indent=2))
 
 

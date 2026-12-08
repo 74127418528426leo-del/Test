@@ -22,7 +22,12 @@ REVIEW_FILES = (
 ROUTES = {
     "full": "engineering", "engineering": "engineering",
     "image": "none", "facts": "facts", "boot-review": "boot-review", "boot-benchmark": "boot-review",
+    "inkling-review": "facts",
 }
+
+
+def inkling_enabled(scope, requested):
+    return scope == "inkling-review" or (requested and scope in {"full", "engineering", "boot-review"})
 
 
 def code_digests(paths):

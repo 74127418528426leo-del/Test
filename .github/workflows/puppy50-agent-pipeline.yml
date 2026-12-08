@@ -8,6 +8,7 @@ on:
       - puppy50-closed-loop-20261207
       - puppy50-closed-loop-lite-20261207
       - puppy50-closed-loop-facts-20261207
+      - puppy50-inkling-ad-iq2-m
     paths:
       - '.github/workflows/puppy50-agent-pipeline.yml'
       - '.github/workflows/puppy50-hermes-qwen.yml'
@@ -21,12 +22,15 @@ on:
       - 'research_lab/reviewed_experiment.py'
       - 'research_lab/phone_evidence.py'
       - 'research_lab/pipeline_phone_receipt.json'
+      - 'research_lab/inkling*'
+      - 'research_lab/run_inkling_review.sh'
+      - 'research_lab/test_inkling_review.py'
   workflow_dispatch:
     inputs:
       scope:
         description: Which tasks to run
         type: choice
-        options: [full, engineering, image, facts, boot-review, boot-benchmark]
+        options: [full, engineering, image, facts, boot-review, boot-benchmark, inkling-review]
         default: full
       model:
         description: Qwen model for engineering
@@ -37,6 +41,10 @@ on:
         description: Reuse verified checkpoints with identical inputs
         type: boolean
         default: true
+      inkling_review:
+        description: Review the same snapshot with Inkling in full, engineering, or boot-review
+        type: boolean
+        default: false
       image_prompt:
         description: Public prompt for Qwen Image, or leave blank for the Puppy50 scene
         type: string
@@ -67,6 +75,7 @@ jobs:
       model: ${{ steps.route.outputs.model }}
       reason: ${{ steps.route.outputs.reason }}
       gpu: ${{ steps.route.outputs.gpu }}
+      inkling: ${{ steps.route.outputs.inkling }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -77,6 +86,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           P50_REQUESTED_SCOPE: ${{ inputs.scope }}
           P50_REQUESTED_MODEL: ${{ inputs.model }}
+          P50_REQUESTED_INKLING: ${{ inputs.inkling_review }}
         run: python3 research_lab/pipeline_dispatch.py plan
 
   engineering:
@@ -88,6 +98,55 @@ jobs:
       model: ${{ needs.plan.outputs.model || 'Qwen3.6-35B-A3B' }}
       benchmark: ${{ needs.plan.outputs.scope == 'boot-benchmark' }}
       durable: ${{ github.event_name != 'workflow_dispatch' || inputs.reuse }}
+
+  inkling:
+    needs: [plan, engineering]
+    if: ${{ !cancelled() && needs.plan.outputs.inkling == 'true' && needs.engineering.outputs.state_revision != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 19
+    outputs:
+      proof: ${{ steps.evidence.outputs.proof }}
+    env:
+      STATE_REVISION: ${{ needs.engineering.outputs.state_revision }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.engineering.outputs.state_revision }}
+          path: autolab-at-run
+          sparse-checkout: /experiments/puppy50-autolab/state.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Test the Inkling review contract
+        run: python3 -m unittest discover -s research_lab -p 'test_inkling_review.py'
+      - name: Review the pinned AutoLab snapshot with Inkling
+        run: |
+          [[ "$(git -C autolab-at-run rev-parse HEAD)" == "$STATE_REVISION" ]]
+          bash research_lab/run_inkling_review.sh \
+            autolab-at-run/experiments/puppy50-autolab/state.json "$STATE_REVISION" \
+            inkling-proof "$RUNNER_TEMP/puppy50-inkling"
+      - name: Record Inkling verification
+        if: always() && !cancelled()
+        id: evidence
+        run: |
+          if [[ -f inkling-proof/review.json ]]; then
+            jq -cr '"proof=" + ({
+              model, state_revision, weight_bytes, weights_sha256, llama_build,
+              llama_sha256, context_tokens, setup_seconds, passed,
+              cases: (.cases | with_entries(.value = (.value | {passed, review_source, elapsed_seconds, output_tokens, model_calls}))),
+              error
+            } | tojson)' inkling-proof/review.json >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload Inkling review evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: puppy50-inkling-attempt-${{ github.run_attempt }}
+          path: inkling-proof/
+          retention-days: 7
+          if-no-files-found: ignore
 
   image:
     needs: plan
@@ -167,7 +226,7 @@ jobs:
 
   report:
     if: ${{ always() && !cancelled() }}
-    needs: [plan, engineering, image]
+    needs: [plan, engineering, inkling, image]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -178,6 +237,9 @@ jobs:
       P50_ROUTE: ${{ needs.plan.outputs.reason }}
       P50_ENGINEERING_STATUS: ${{ needs.engineering.result }}
       P50_IMAGE_STATUS: ${{ needs.image.result }}
+      P50_INKLING_REQUESTED: ${{ needs.plan.outputs.inkling }}
+      P50_INKLING_STATUS: ${{ needs.inkling.result }}
+      P50_INKLING_PROOF: ${{ needs.inkling.outputs.proof }}
       P50_MODEL: ${{ needs.plan.outputs.model }}
       P50_STATE_REVISION: ${{ needs.engineering.outputs.state_revision }}
       P50_MODEL_BYTES: ${{ needs.engineering.outputs.model_bytes }}
