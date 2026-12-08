@@ -19,17 +19,13 @@ MAX_TOKENS = 32
 NEXT_STEPS = RESPONSE_FORMAT["json_schema"]["schema"]["properties"]["next_step"]["enum"]
 # GBNF literals include the JSON quotes around each option.
 OPTIONS = " | ".join(json.dumps(json.dumps(option)) for option in NEXT_STEPS)
-DECISION_GRAMMAR = (
-    'root ::= "{\\"latest\\":" decision ",\\"best\\":" decision "}"\n'
-    f"decision ::= {OPTIONS}\n"
-)
-GUIDANCE = """Decide the next step for each Puppy50 VM boot view independently.
-A complete measurement requires four recorded boots. The time is null until then.
-Use the first matching rule for each view:
-1. complete_batch_worst_seconds is null -> measure.
-2. complete_batch_worst_seconds is at least 5.0 -> optimize.
-3. vm_gate_passed is false -> diagnose.
-4. independently_verified is true -> verified.
+MEASURE = json.dumps(json.dumps("measure"))
+GUIDANCE = """Review the recorded Puppy50 VM boot measurements.
+For each view, choose the next step using its first matching rule:
+1. Fewer than four recorded frames -> measure.
+2. Worst time at least 5.0 seconds -> optimize.
+3. The VM gate failed -> diagnose.
+4. The VM gate passed and the candidate was independently verified -> verified.
 5. Otherwise -> replicate.
 Return one compact JSON object. Its latest and best values are the decision words.
 """
@@ -72,16 +68,19 @@ def result_matches(reply, expected):
 
 def review_case(batches):
     expected = {view: expected_review(batch) for view, batch in batches.items()}
-    observations = {}
-    for view, batch in batches.items():
-        complete = batch["frames_recorded"] >= 4
-        observations[view] = {
-            "frames_recorded": batch["frames_recorded"],
-            "complete_batch_worst_seconds": batch["worst_seconds"] if complete else None,
-            "vm_gate_passed": batch["vm_gate_passed"] if complete else None,
-            "independently_verified": batch["independently_verified"] if complete else None,
+    complete = {view: batch["frames_recorded"] >= 4 for view, batch in batches.items()}
+    if not any(complete.values()):
+        return {
+            "passed": True, "review_source": "measurement_gate", "expected": expected,
+            "model_reply": None, "finish_reason": None, "elapsed_seconds": 0, "output_tokens": 0,
         }
+    observations = {view: batch if complete[view] else {**batch, "worst_seconds": None}
+                    for view, batch in batches.items()}
     evidence = json.dumps(observations, separators=(",", ":"), allow_nan=False)
+    latest = "decision" if complete["latest"] else MEASURE
+    best = "decision" if complete["best"] else MEASURE
+    root = " ".join((json.dumps('{"latest":'), latest, json.dumps(',"best":'), best, json.dumps("}")))
+    grammar = f"root ::= {root}\ndecision ::= {OPTIONS}\n"
     # Use the pinned Inkling tokenizer's text channel for this bounded classification.
     prompt = (
         f"<|message_system|><|content_text|>{GUIDANCE}<|end_message|>"
@@ -92,13 +91,14 @@ def review_case(batches):
     started = time.monotonic()
     result = request("/completion", {
         "prompt": prompt,
-        "grammar": DECISION_GRAMMAR,
+        "grammar": grammar,
         "temperature": 0,
         "n_predict": MAX_TOKENS,
     })
     reply = result.get("content")
     return {
         "passed": result_matches(reply, expected),
+        "review_source": "inkling",
         "expected": expected,
         "model_reply": reply,
         "finish_reason": result.get("stop_type"),

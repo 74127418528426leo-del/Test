@@ -59,8 +59,9 @@ select that commit without loading Qwen, and a matching push to
 Inkling gets the recorded boot observations and decision rules. Each of its
 two decisions must match the independently calculated next step. The
 pipeline records the candidate and time directly from the measured data.
-Times from incomplete batches stay in the receipt. Inkling receives a
-threshold time and functional verdict only for complete four-boot batches.
+Times from incomplete batches stay in the receipt. The measurement gate
+requires more evidence for those views. A case with two incomplete views
+uses that gate directly and skips inference.
 The receipt records the verdict for the current snapshot and three cases
 covering incomplete measurements, the five-second threshold and functional
 checks, and independent replication. The main pipeline receipt includes
@@ -68,8 +69,8 @@ Inkling's verdict only when it is requested.
 
 This isolates the 8.67 GB AtomicChat AD-IQ2_M weights on a standard CPU runner.
 The model and llama.cpp archive are checked against the digests in
-`inkling-runtime.json` before the loopback server starts. Each case is one
-bounded review with a 4,096-token context. Hermes and Qwen continue to handle
+`inkling-runtime.json` before the loopback server starts. Cases requiring
+inference use one bounded request with a 4,096-token context. Hermes and Qwen continue to handle
 engineering and tested code, and the image stage still uses Qwen Image.
 
 The [verified boot benchmark](https://github.com/74127418528426leo-del/Test/actions/runs/47817031018/artifacts/16058177153)
