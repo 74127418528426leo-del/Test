@@ -36,7 +36,19 @@ def call_gpu(prompt, seed):
         raise RuntimeError("The public ZeroGPU demo is unavailable")
 
     endpoint = f"{HOST}/gradio_api/call/generate"
-    payload = {"data": [prompt, [], seed, 1024, "4:3"], "session_hash": uuid4().hex}
+    # Discover the widest advertised ratio without guessing unsupported values.
+    with urlopen(f"{HOST}/config", timeout=20) as response:
+        config = json.load(response)
+    ratios = set()
+    for component in config.get("components", []):
+        for choice in component.get("props", {}).get("choices", []):
+            val = choice[-1] if isinstance(choice, list) and choice else choice
+            if isinstance(val, str) and re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", val):
+                ratios.add(val)
+    ratio = max(ratios, key=lambda v: int(v.split(":")[0])/int(v.split(":")[1])) if ratios else "4:3"
+    if int(ratio.split(":")[0]) <= int(ratio.split(":")[1]):
+        ratio = "4:3"
+    payload = {"data": [prompt, [], seed, 1024, ratio], "session_hash": uuid4().hex}
     request = Request(endpoint, json.dumps(payload).encode(), {"Content-Type": "application/json"})
     started = time.monotonic()
     with urlopen(request, timeout=25) as response:
@@ -57,7 +69,7 @@ def call_gpu(prompt, seed):
                 raise RuntimeError(f"Public ZeroGPU request ended with an error ({data[:400]})")
             if event == "complete":
                 file_data = json.loads(data)[0]
-                return file_data["url"], round(time.monotonic() - started, 3), hardware
+                return file_data["url"], round(time.monotonic() - started, 3), hardware, ratio
     raise RuntimeError("The public GPU demo closed the request before returning an image")
 
 
@@ -74,7 +86,7 @@ def render(out):
         raise ValueError("Expected a validated Hermes and Qwen Turbo image plan")
 
     started = time.monotonic()
-    url, request_seconds, hardware = call_gpu(prompt, seed)
+    url, request_seconds, hardware, ratio = call_gpu(prompt, seed)
     parsed = urlsplit(url)
     if (
         parsed.scheme != "https" or parsed.netloc != urlsplit(HOST).netloc
@@ -88,8 +100,10 @@ def render(out):
 
     output = out / "puppy50-qwen-image.png"
     with Image.open(io.BytesIO(raw)) as image:
-        if image.size != SIZE or max(ImageStat.Stat(image.convert("RGB")).stddev) < 8:
-            raise ValueError(f"Expected a nonblank {SIZE[0]}x{SIZE[1]} image")
+        width, height = image.size
+        target = int(ratio.split(":")[0]) / int(ratio.split(":")[1])
+        if min(width, height) < 256 or abs(width / height / target - 1) > 0.10 or max(ImageStat.Stat(image.convert("RGB")).stddev) < 8:
+            raise ValueError(f"Expected a nonblank landscape image matching {ratio}; got {width}x{height}")
         if image.format == "PNG":
             output.write_bytes(raw)
         else:
@@ -102,15 +116,16 @@ def render(out):
         space_revision=SPACE_REVISION,
         space_hardware=hardware,
         steps=8,
-        width=SIZE[0],
-        height=SIZE[1],
+        width=width,
+        height=height,
+        requested_aspect_ratio=ratio,
         gpu_request_seconds=request_seconds,
         render_stage_seconds=round(time.monotonic() - started, 3),
         sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
         passed=True,
     )
     receipt.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
-    print(f"Verified {SIZE[0]}x{SIZE[1]} Qwen Turbo image. GPU request took {request_seconds:.2f}s.")
+    print(f"Verified {width}x{height} Qwen Turbo image. GPU request took {request_seconds:.2f}s.")
 
 
 def main():

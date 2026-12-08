@@ -13,23 +13,14 @@ from hermes_qwen_runtime import BASE_URL, MODEL, local_hermes_profile
 
 TOOL = "read_image_brief"
 IMAGE_MODEL = "Qwen/Qwen-Image-2.1-Turbo"
-SEED = 5067
+SEED = 8122026
 WIDTH = 1024
 HEIGHT = 768
 BRIEF = {
-    "subject": (
-        "A tiny golden puppy beside an ivory retro computer with a sapphire screen, in an open stone workshop "
-        "overlooking a terraced cliffside city at blue hour."
-    ),
-    "composition": (
-        "Wide cinematic landscape. Foreground workbench with brass instruments, copper cables and the puppy. "
-        "Below, a lantern-lit arch bridge spans a winding turquoise river. A domed observatory crowns the far ridge."
-    ),
-    "art_direction": (
-        "Detailed 3D environment, warm amber windows against indigo twilight, textured stone and timber, "
-        "reflections on the river, atmospheric haze and faint stars."
-    ),
-    "constraints": "Keep the puppy and computer distinct in the foreground. Show depth across three planes. No lettering or logos.",
+    "subject": "One immense heavenly throne assembly: radiant enthroned figure in white, crystalline celestial palace, countless worshippers facing the throne, majestic winged guardians, vast formations of airborne angels in gold armor with luminous swords and shields.",
+    "composition": "Ultra-wide cinematic panorama, from a low human eye-level viewpoint. Central aisle leads to distant elevated throne, crowds across the foreground and middle ground, huge arching architecture, angels flying across both sides and high above. Keep throne visually supreme; angels are secondary. Strong depth, coherent perspective, complete wings, no repeated identical figures.",
+    "art_direction": "Photoreal cinematic biblical fantasy, intricate feathers, engraved gold armor, flowing ivory robes, luminous crystal, dark charcoal storm clouds contrasting with soft silver-white and warm gold rays, richly detailed textures and natural atmospheric perspective.",
+    "constraints": "Preserve readable details rather than clipping all highlights. One coherent environment, no suburban houses, no modern objects, no text, no logos. Wide horizontal composition with no important subject at the edges."
 }
 RESPONSE_FORMAT = {
     "type": "json_schema",
@@ -91,7 +82,7 @@ def plan_image():
         skip_background_review=True,
         quiet_mode=True,
         max_iterations=3,
-        max_tokens=230,
+        max_tokens=350,
         run_budget_seconds=150,
         request_overrides={"temperature": 0, "tool_choice": "auto", "timeout": 105},
         tool_complete_callback=constrain_reply,
@@ -102,7 +93,7 @@ def plan_image():
         'Read the image brief and return one Qwen-Image prompt as JSON with the key "prompt".',
         system_message=(
             'Call read_image_brief with part "brief" before answering. Follow its visual constraints. '
-            "Write a concise English image-generation prompt."
+            "Write a vivid English image-generation prompt between 500 and 1000 characters, prioritizing the panorama composition."
         ),
     )
     calls = result.get("api_calls")
