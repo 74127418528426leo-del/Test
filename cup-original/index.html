@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151719"><title>Red ceramic mug | 3D studio</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;font:15px system-ui,sans-serif;background:#16181b;color:#f6f3ef}body{display:flex;flex-direction:column}header{padding:17px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:19px;margin:0 0 4px;font-weight:650}small{color:#b6b8bd;font-size:12px}#view{flex:1;position:relative;min-height:240px;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}#hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);pointer-events:none;color:#555;font-size:12px;white-space:nowrap;background:#ffffffa8;padding:6px 10px;border-radius:20px}#error{position:absolute;inset:20px;display:none;padding:20px;background:#292b2f;color:#fff;z-index:4}footer{padding:12px 14px max(16px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}button{border:1px solid #42464c;border-radius:10px;background:#272a30;color:white;padding:10px 13px;cursor:pointer;font:inherit}button:hover,button:focus-visible{background:#41454c}button.active{background:#a8282d;border-color:#e66163}#status{font-size:12px;color:#b7babf;width:100%;text-align:center}#status a{color:#ddd} @media(max-width:500px){header{padding:12px 14px}h1{font-size:17px}footer{gap:6px}button{padding:9px 10px;font-size:13px}}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head>
+<body><header><div><h1>Red ceramic mug</h1><small>Interactive object reconstruction · 360° studio</small></div><small id="version">Initial model</small></header><div id="view"><div id="hint">Drag to orbit · pinch or scroll to zoom</div><div id="error" role="alert"></div></div><footer><button id="reset">Reset view</button><button id="top">Look inside</button><button id="side">Side view</button><button id="spin">Auto rotate</button><button id="zoomIn">＋</button><button id="zoomOut">−</button><div id="status">Loading 3D renderer…</div></footer>
+<script type="module">
+import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const base={radius:1.30,height:1.76,baseRatio:.77,wall:.115,lip:.065,handleWidth:.67,handleHeight:.84,handleRadius:.135,handleY:.54,roughness:.22,color:'#bd141c',elevation:19,azimuth:4};
+const limits={radius:[1.12,1.43],height:[1.4,2.05],baseRatio:[.65,.91],wall:[.07,.17],lip:[.035,.10],handleWidth:[.46,.9],handleHeight:[.65,1.08],handleRadius:[.09,.20],handleY:[.43,.65],roughness:[.14,.38],elevation:[10,30],azimuth:[-12,12]};
+function validated(v){const p={...base};for(const [k,[lo,hi]] of Object.entries(limits))if(Number.isFinite(v?.[k]))p[k]=Math.max(lo,Math.min(hi,v[k]));if(/^#[0-9a-f]{6}$/i.test(v?.color||''))p.color=v.color;return p;}
+const el=document.querySelector('#view'),err=document.querySelector('#error'),status=document.querySelector('#status');
+let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});}catch(e){err.style.display='block';err.textContent='WebGL is unavailable. Open in a browser with hardware acceleration enabled.';throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;el.prepend(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color('#e4e0da');const camera=new T.PerspectiveCamera(35,1,.1,100);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=2.5;controls.maxDistance=13;controls.maxPolarAngle=Math.PI-.10;controls.autoRotateSpeed=1.1;
+const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.035).texture;room.dispose();pmrem.dispose();
+scene.add(new T.HemisphereLight(0xfff6eb,0x7d8790,1.5));function light(color,power,x,y,z){const l=new T.DirectionalLight(color,power);l.position.set(x,y,z);scene.add(l);return l;}const key=light(0xfff3df,3.0,-3,6,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-.0003;key.shadow.normalBias=.025;light(0xeaf1ff,1.6,4,4,-3);light(0xffffff,.65,3,2,5);
+const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:0xd9d4cc,roughness:.84}));floor.rotation.x=-Math.PI/2;floor.position.y=-.016;floor.receiveShadow=true;scene.add(floor);
+const mug=new T.Group();scene.add(mug);let config=base,ceramic;
+function make(p){for(const child of [...mug.children]){child.geometry.dispose();mug.remove(child);}if(ceramic)ceramic.dispose();const r=p.radius,h=p.height,b=r*p.baseRatio,w=p.wall,l=p.lip;
+ceramic=new T.MeshPhysicalMaterial({color:p.color,metalness:0,roughness:p.roughness,clearcoat:.85,clearcoatRoughness:.12,ior:1.52,envMapIntensity:1.08});
+const points=[[0,0],[b*.72,0],[b*.89,.012],[b*.97,.040],[b,.085],[b*1.03,.15],[b*1.065,h*.15],[b+(r-b)*.45,h*.40],[b+(r-b)*.76,h*.68],[r*.972,h*.83],[r*.985,h*.89],[r*.998,h*.91],[r,h-l],[r-l*.1,h-l*.24],[r-l*.58,h],[r-w+l*.35,h],[r-w,h-l*.33],[r-w,h-l],[r-w,h*.89],[r*.965-w,h*.74],[b+(r-b)*.45-w,h*.4],[b-w,h*.15],[b-w-.035,.15],[b-w-.12,.12],[0,.12]].map(([a,y])=>new T.Vector2(Math.max(0,a),y));
+// Preserve the rounded lip and foot while interpolating the long ceramic walls.
+const dense=[];for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1];for(let j=0;j<3;j++)dense.push(a.clone().lerp(b,j/3));}dense.push(points.at(-1));const body=new T.Mesh(new T.LatheGeometry(dense,160),ceramic);body.castShadow=body.receiveShadow=true;mug.add(body);
+const cy=h*p.handleY,hh=p.handleHeight/2,t=p.handleRadius,root=r*.91;const control=[new T.Vector3(root-.09,cy+hh*.87,0),new T.Vector3(root+.16,cy+hh,0),new T.Vector3(root+p.handleWidth*.69,cy+hh*.85,0),new T.Vector3(root+p.handleWidth,cy+hh*.33,0),new T.Vector3(root+p.handleWidth,cy-hh*.25,0),new T.Vector3(root+p.handleWidth*.63,cy-hh*.83,0),new T.Vector3(root+.12,cy-hh,0),new T.Vector3(root-.24,cy-hh*.79,0)];const path=new T.CatmullRomCurve3(control,false,'centripetal');const tube=new T.Mesh(new T.TubeGeometry(path,96,t,24,false),ceramic);tube.scale.z=1.23;tube.castShadow=tube.receiveShadow=true;mug.add(tube);config={...p};}
+function setView(mode='front'){const center=new T.Vector3(.23,config.height*.49,0),d=6.9,elv=T.MathUtils.degToRad(config.elevation),az=T.MathUtils.degToRad(config.azimuth);if(mode==='top')camera.position.set(.25,5.9,.5);else if(mode==='side')camera.position.set(6.5,2.8,.1);else camera.position.set(center.x+Math.sin(az)*d*Math.cos(elv),center.y+Math.sin(elv)*d,Math.cos(az)*d*Math.cos(elv));controls.target.copy(center);controls.update();}
+function resize(){const w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(el);
+make(validated(base));setView();resize();
+const raw='https://raw.githubusercontent.com/74127418528426leo-del/Test/main/cup-original/model.json';
+async function load(){let data;for(const url of (location.hostname.endsWith('github.io')?[raw+'?v='+Math.floor(Date.now()/60000),'./model.json']:['./model.json'])){try{const r=await fetch(url,{cache:'no-store'});if(r.ok){data=await r.json();break;}}catch{}}if(data?.parameters){make(validated(data.parameters));setView();}document.querySelector('#version').textContent=data?.status==='pipeline-verified'?'Pipeline verified':'Initial model';status.textContent=data?.status==='pipeline-verified'?'Hermes + Qwen · measured silhouette and render checks passed':'Interactive initial reconstruction · refinement pending';window.cupReady=true;}
+const maskRows=`000000000011111111111111100000000000000000000000
+000000111111111111111111111111000000000000000000
+000111111101111111111111110010011000000000000000
+001111111111111111111111110111111110000000000000
+011111111111111111111111111111111111100000000000
+111111111111111111111111111111111111110000000000
+111111111111111111111111111111111111111000000000
+111111111111111111111111111111111111111000000000
+111111111111111111111111111111111111111000000000
+111111111111111111111111111111111111111000000000
+011111111111111111111111111111111111110000000000
+011111111111111111111111111111111111110000000000
+001111111111111111111111111111111111111000000000
+001111111111111111111111111111111111111111111000
+001111111111111111111111111111111111111111111100
+001111111111111111111111111111111111111111111110
+001111111111111111111111111111111111111111111110
+001111111111111111111111111111111111100000001111
+000111111111111111111111111111111111000000000111
+000111111111111111111111111111111111000000011111
+000111111111111111111111111111111111000000011111
+000111111111111111111111111111111111000000011111
+000111111111111111111111111111111110000000111110
+000111111111111111111111111111111111100111111110
+000011111111111111111111111111111111111111111100
+000011111111111111111111111111111111111111111000
+000011111111111111111111111111111111111111100000
+000011111111111111111111111111111111111000000000
+000001111111111111111111111111111100000000000000
+000000111111111111111111111111111000000000000000
+000000111111111111111111111111110000000000000000
+000000011111111111111111111111100000000000000000
+000000001111111111111111111111000000000000000000
+000000000011111111111111111100000000000000000000
+000000000000111111111111111000000000000000000000
+000000000000000111111110000000000000000000000000`.split('\n');
+const target=new T.WebGLRenderTarget(480,360),pixels=new Uint8Array(480*360*4),flat=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false});
+function score(p){make(validated(p));const c=new T.PerspectiveCamera(35,480/360,.1,100),center=new T.Vector3(.23,config.height*.49,0),a=T.MathUtils.degToRad(config.azimuth),e=T.MathUtils.degToRad(config.elevation);c.position.set(center.x+Math.sin(a)*6.9*Math.cos(e),center.y+Math.sin(e)*6.9,Math.cos(a)*6.9*Math.cos(e));c.lookAt(center);
+const old=scene.background;scene.background=new T.Color(0);floor.visible=false;for(const m of mug.children)m.material=flat;renderer.setRenderTarget(target);renderer.render(scene,c);renderer.readRenderTargetPixels(target,0,0,480,360,pixels);renderer.setRenderTarget(null);scene.background=old;floor.visible=true;for(const m of mug.children)m.material=ceramic;
+let x0=480,y0=360,x1=-1,y1=-1;const on=(x,y)=>pixels[((359-y)*480+x)*4]>128;for(let y=0;y<360;y++)for(let x=0;x<480;x++)if(on(x,y)){x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1);}let inter=0,union=0;const ww=x1-x0+1,hh=y1-y0+1;if(ww<=0||hh<=0)return {score:0,iou:0,ratio:0};for(let y=0;y<36;y++)for(let x=0;x<48;x++){let hits=0;for(let j=0;j<3;j++)for(let i=0;i<3;i++)hits+=on(Math.min(x1,Math.floor(x0+(x+(i+.5)/3)*ww/48)),Math.min(y1,Math.floor(y0+(y+(j+.5)/3)*hh/36)))?1:0;const a=hits>=5,b=maskRows[y][x]==='1';if(a&&b)inter++;if(a||b)union++;}const ratio=ww/hh,iou=inter/union;return {score:Math.max(0,iou-.35*Math.abs(Math.log(ratio/1.37823))),iou,ratio};}
+function optimize(seed,rounds=3){let p=validated(seed),best=score(p),history=[best];const steps={height:.11,baseRatio:.045,handleWidth:.09,handleHeight:.10,handleRadius:.025,handleY:.045,elevation:3,azimuth:4};for(let round=0;round<rounds;round++){for(const [key,step] of Object.entries(steps)){let original=p;for(const dir of [-1,1]){const cand=validated({...original,[key]:original[key]+dir*step/(round+1)}),s=score(cand);if(s.score>best.score){p=cand;best=s;}}}history.push(best);}make(p);setView();return {parameters:p,metrics:best,history};}
+window.cupLab={base,limits,score,optimize,apply:p=>{make(validated(p));setView();},view:setView,info:()=>({position:camera.position.toArray(),meshes:mug.children.map(m=>({vertices:m.geometry.attributes.position.count,type:m.geometry.type})),parameters:config,webgl:renderer.getContext().getParameter(renderer.getContext().VERSION)})};
+document.querySelector('#reset').onclick=()=>setView();document.querySelector('#top').onclick=()=>setView('top');document.querySelector('#side').onclick=()=>setView('side');document.querySelector('#spin').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.classList.toggle('active',controls.autoRotate);};function zoom(f){const offset=camera.position.clone().sub(controls.target);offset.multiplyScalar(f);if(offset.length()>=controls.minDistance&&offset.length()<=controls.maxDistance){camera.position.copy(controls.target).add(offset);controls.update();}}document.querySelector('#zoomIn').onclick=()=>zoom(.83);document.querySelector('#zoomOut').onclick=()=>zoom(1.2);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();load();
+</script></body></html>
