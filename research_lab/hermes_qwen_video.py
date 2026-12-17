@@ -10,8 +10,8 @@ from pathlib import Path
 from hermes_qwen_media import plan_media
 from hermes_qwen_runtime import MODEL, local_hermes_profile
 
-WAN = "FastVideo/FastWan2.1-T2V-1.3B-Diffusers"
-PROFILE = dict(width=256, height=448, frames=61, fps=12, steps=3, seed=72183)
+WAN = "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers"
+PROFILE = dict(width=288, height=512, frames=61, fps=12, steps=3, seed=72183)
 
 
 def make_plan(response):

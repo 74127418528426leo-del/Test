@@ -146,7 +146,7 @@ jobs:
           timeout --kill-after=5s "$limit" env -i PATH=/usr/bin:/bin \
             HOME="$runtime/home" LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
             hermes-upstream/.venv/bin/python "${task[@]}"
-      - name: Generate and decode a FastWan 2.1 sample on CPU
+      - name: Generate and decode a FastWan 2.2 sample on CPU
         if: env.P50_HERMES_TASK == 'cpu-video'
         shell: bash
         run: |

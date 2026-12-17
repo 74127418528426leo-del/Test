@@ -28,7 +28,7 @@ class VideoTest(unittest.TestCase):
 
     def test_reject_frozen_or_short(self):
         metadata = json.dumps(dict(streams=[dict(codec_type="video", codec_name="h264",
-                                                  width=256, height=448, avg_frame_rate="12/1")]))
+                                                  width=288, height=512, avg_frame_rate="12/1")]))
         for n in [60, 61]:
             with patch("subprocess.check_output", side_effect=[metadata, bytes(range(48))*84*n]):
                 with self.assertRaises(ValueError):
