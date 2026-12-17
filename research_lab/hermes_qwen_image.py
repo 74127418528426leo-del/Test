@@ -8,10 +8,10 @@ from pathlib import Path
 
 from PIL import Image, ImageStat
 
-from hermes_qwen_runtime import BASE_URL, MODEL, local_hermes_profile
+from hermes_qwen_media import plan_media
+from hermes_qwen_runtime import MODEL, local_hermes_profile
 
 
-TOOL = "read_image_brief"
 IMAGE_MODEL = "Qwen/Qwen-Image-2.1-Turbo"
 SEED = 8122026
 WIDTH = 1024
@@ -22,87 +22,13 @@ BRIEF = {
     "art_direction": "Photoreal cinematic biblical fantasy, intricate feathers, engraved gold armor, flowing ivory robes, luminous crystal, dark charcoal storm clouds contrasting with soft silver-white and warm gold rays, richly detailed textures and natural atmospheric perspective.",
     "constraints": "Preserve readable details rather than clipping all highlights. One coherent environment, no suburban houses, no modern objects, no text, no logos. Wide horizontal composition with no important subject at the edges."
 }
-RESPONSE_FORMAT = {
-    "type": "json_schema",
-    "json_schema": {
-        "name": "image_prompt",
-        "strict": True,
-        "schema": {
-            "type": "object",
-            "properties": {"prompt": {"type": "string"}},
-            "required": ["prompt"],
-            "additionalProperties": False,
-        },
-    },
-}
 
 
 def plan_image():
-    from run_agent import AIAgent
-    from tools.registry import registry
-
-    reads = []
-
-    def read_brief(args, **_):
-        if args != {"part": "brief"}:
-            return json.dumps({"error": 'Use part "brief"'})
-        reads.append("brief")
-        return json.dumps(BRIEF, ensure_ascii=False)
-
-    def constrain_reply(_call_id, name, _args, _result):
-        if name == TOOL and reads == ["brief"]:
-            agent.request_overrides.update(
-                tools=[], tool_choice="none", response_format=RESPONSE_FORMAT
-            )
-
-    registry.register(
-        name=TOOL,
-        toolset="puppy50_image_example",
-        schema={
-            "name": TOOL,
-            "description": "Read the subject, composition, and constraints for the Puppy50 image.",
-            "parameters": {
-                "type": "object",
-                "properties": {"part": {"type": "string", "enum": ["brief"]}},
-                "required": ["part"],
-                "additionalProperties": False,
-            },
-        },
-        handler=read_brief,
+    return plan_media(
+        BRIEF, medium="image", target="Qwen-Image",
+        direction="Prioritize the panorama composition.",
     )
-    agent = AIAgent(
-        provider="custom",
-        api_mode="chat_completions",
-        base_url=BASE_URL,
-        api_key="local-only",
-        model=MODEL,
-        enabled_toolsets=["puppy50_image_example"],
-        skip_context_files=True,
-        skip_memory=True,
-        skip_background_review=True,
-        quiet_mode=True,
-        max_iterations=3,
-        max_tokens=350,
-        run_budget_seconds=150,
-        request_overrides={"temperature": 0, "tool_choice": "auto", "timeout": 105},
-        tool_complete_callback=constrain_reply,
-    )
-    if agent.valid_tool_names != {TOOL}:
-        raise RuntimeError("Unexpected Hermes tool availability")
-    result = agent.run_conversation(
-        'Read the image brief and return one Qwen-Image prompt as JSON with the key "prompt".',
-        system_message=(
-            'Call read_image_brief with part "brief" before answering. Follow its visual constraints. '
-            "Write a vivid English image-generation prompt between 500 and 1000 characters, prioritizing the panorama composition."
-        ),
-    )
-    calls = result.get("api_calls")
-    if result.get("completed") is not True or reads != ["brief"] or type(calls) is not int or calls < 2:
-        raise RuntimeError("Hermes did not finish the required tool call and model reply")
-    prompt = json.loads(result["final_response"])["prompt"]
-    if not isinstance(prompt, str) or not 40 <= len(prompt.strip()) <= 1100:
-        raise ValueError("The image prompt must contain 40–1100 characters")
-    return {"prompt": prompt.strip(), "tool_reads": reads, "qwen_calls": calls}
 
 
 def verified_sha256(output):

@@ -2,7 +2,7 @@ name: Puppy50 Hermes and Qwen
 
 on:
   push:
-    branches: [heavenly-panorama-hermes-qwen, main, puppy50-hermes-qwen-20261122, puppy50-hermes-qwen-coding-example, puppy50-hermes-qwen-large-image, puppy50-hermes-qwen-free-gpu]
+    branches: [hermes-qwen-video-cpu, heavenly-panorama-hermes-qwen, main, puppy50-hermes-qwen-20261122, puppy50-hermes-qwen-coding-example, puppy50-hermes-qwen-large-image, puppy50-hermes-qwen-free-gpu]
     paths:
       - '.github/workflows/puppy50-hermes-qwen.yml'
       - 'research_lab/hermes_qwen_review.py'
@@ -10,6 +10,11 @@ on:
       - 'research_lab/test_hermes_qwen_review.py'
       - 'research_lab/hermes_qwen_example.py'
       - 'research_lab/hermes_qwen_image.py'
+      - 'research_lab/hermes_qwen_media.py'
+      - 'research_lab/hermes_qwen_video.py'
+      - 'research_lab/video_brief.json'
+      - 'research_lab/test_hermes_qwen_video.py'
+      - 'research_lab/render_fastwan_cpu.sh'
       - 'research_lab/render_qwen_image_cpu.sh'
       - 'research_lab/render_qwen_image_gpu.py'
       - 'research_lab/cliffside_image_plan.json'
@@ -20,7 +25,7 @@ on:
       task:
         description: Task to run with Hermes and Qwen
         type: choice
-        options: [boot-review, coding-example, image-example, gpu-image-example, gpu-image-repeat]
+        options: [boot-review, coding-example, image-example, gpu-image-example, gpu-image-repeat, cpu-video, h3-plan]
         default: boot-review
   workflow_call: {}
 
@@ -33,11 +38,12 @@ concurrency:
 
 jobs:
   review:
-    runs-on: ${{ ((github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-large-image') || inputs.task == 'image-example') && 'ubuntu-26.04' || 'ubuntu-24.04' }}
-    timeout-minutes: ${{ ((github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-large-image') || inputs.task == 'image-example') && 60 || 18 }}
+    if: github.event.repository.private == false
+    runs-on: ${{ ((github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-large-image') || inputs.task == 'image-example' || github.ref_name == 'hermes-qwen-video-cpu' || inputs.task == 'cpu-video') && 'ubuntu-26.04' || 'ubuntu-24.04' }}
+    timeout-minutes: ${{ ((github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-large-image') || inputs.task == 'image-example' || github.ref_name == 'hermes-qwen-video-cpu' || inputs.task == 'cpu-video') && 60 || 18 }}
     env:
       PYTHONDONTWRITEBYTECODE: '1'
-      P50_HERMES_TASK: ${{ (github.event_name == 'push' && github.ref_name == 'heavenly-panorama-hermes-qwen') && 'gpu-image-example' || (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-free-gpu') && 'gpu-image-repeat' || (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-large-image') && 'image-example' || (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-coding-example') && 'coding-example' || inputs.task || 'boot-review' }}
+      P50_HERMES_TASK: ${{ (github.event_name == 'push' && github.ref_name == 'hermes-qwen-video-cpu') && 'cpu-video' || (github.event_name == 'push' && github.ref_name == 'heavenly-panorama-hermes-qwen') && 'gpu-image-example' || (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-free-gpu') && 'gpu-image-repeat' || (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-large-image') && 'image-example' || (github.event_name == 'push' && github.ref_name == 'puppy50-hermes-qwen-coding-example') && 'coding-example' || inputs.task || 'boot-review' }}
     steps:
       - name: Check out Puppy50
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -45,6 +51,11 @@ jobs:
           persist-credentials: false
       - name: Verify review validation
         run: python3 -m unittest discover -s research_lab -p test_hermes_qwen_review.py
+      - name: Check video routing and media validation
+        if: env.P50_HERMES_TASK == 'cpu-video' || env.P50_HERMES_TASK == 'h3-plan'
+        run: |
+          python3 -m unittest discover -s research_lab -p test_hermes_qwen_video.py
+          bash -n research_lab/render_fastwan_cpu.sh
       - name: Read the current AutoLab state revision
         if: env.P50_HERMES_TASK == 'boot-review'
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -116,7 +127,10 @@ jobs:
             tail -n 30 hermes-qwen-proof/llama-server.log >&2
             exit 1
           fi
-          if [[ "$P50_HERMES_TASK" == coding-example ]]; then
+          if [[ "$P50_HERMES_TASK" == cpu-video || "$P50_HERMES_TASK" == h3-plan ]]; then
+            limit=4m
+            task=(research_lab/hermes_qwen_video.py plan --output hermes-qwen-proof)
+          elif [[ "$P50_HERMES_TASK" == coding-example ]]; then
             limit=11m
             task=(research_lab/hermes_qwen_example.py --output hermes-qwen-proof)
           elif [[ "$P50_HERMES_TASK" == image-example || "$P50_HERMES_TASK" == gpu-image-example ]]; then
@@ -132,6 +146,18 @@ jobs:
           timeout --kill-after=5s "$limit" env -i PATH=/usr/bin:/bin \
             HOME="$runtime/home" LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
             hermes-upstream/.venv/bin/python "${task[@]}"
+      - name: Generate and decode a FastWan 2.1 sample on CPU
+        if: env.P50_HERMES_TASK == 'cpu-video'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -- "$RUNNER_TEMP/puppy50-inference/qwen.gguf"
+          if ! command -v ffmpeg >/dev/null || ! command -v /usr/bin/time >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg time
+          fi
+          bash research_lab/render_fastwan_cpu.sh hermes-qwen-proof
+          python3 research_lab/hermes_qwen_video.py verify --output hermes-qwen-proof
       - name: Render and verify the Qwen image on the CPU runner
         if: env.P50_HERMES_TASK == 'image-example'
         shell: bash
@@ -158,7 +184,21 @@ jobs:
         run: |
           {
             echo '## Hermes Agent v0.23.3 with Qwen3.5-4B'
-            if [[ -f hermes-qwen-proof/image-example.json ]]; then
+            if [[ -f hermes-qwen-proof/video-plan.json ]]; then
+              if [[ -f hermes-qwen-proof/video-check.json ]]; then
+                jq -r '"FastWan CPU test passed · " + (.decoded_frames|tostring)
+                  + " frames · " + (.duration_s|tostring) + " seconds · " + (.width|tostring)
+                  + " × " + (.height|tostring) + " px", "", "SHA-256 `" + .sha256 + "`"' hermes-qwen-proof/video-check.json
+              else
+                echo 'Video plan ready. No verified CPU video in this run.'
+              fi
+              echo
+              echo 'MiniMax H3 request prepared offline. No API call.'
+              echo
+              echo '```json'
+              cat hermes-qwen-proof/minimax-h3-request.json
+              echo '```'
+            elif [[ -f hermes-qwen-proof/image-example.json ]]; then
               jq -r 'if .passed then
                 "Qwen-Image verified at " + (.width | tostring) + " × " + (.height | tostring) + " px"
                 + "\n\nTool reads " + (.tool_reads | length | tostring) + " · Qwen planning calls "
@@ -199,8 +239,19 @@ jobs:
               echo 'The task ended before it produced a results file. See the failed step.'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain the small verified benchmark for one day
+        if: success() && env.P50_HERMES_TASK == 'cpu-video'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: fastwan-cpu-${{ github.run_attempt }}
+          path: |
+            hermes-qwen-proof/Galilee_FastWan.mp4
+            hermes-qwen-proof/video-check.json
+            hermes-qwen-proof/minimax-h3-request.json
+          retention-days: 1
+          if-no-files-found: error
       - name: Upload task evidence
-        if: always()
+        if: always() && env.P50_HERMES_TASK != 'cpu-video' && env.P50_HERMES_TASK != 'h3-plan'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: puppy50-hermes-qwen-${{ env.P50_HERMES_TASK }}-attempt-${{ github.run_attempt }}
