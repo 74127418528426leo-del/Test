@@ -1,0 +1,26 @@
+name: Verify CPU Wan codec against a known sample
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/fastwan-v4-probe.yml', 'research_lab/video4/setup.sh', 'research_lab/video4/decoders.py', 'research_lab/video4/probe.py']
+permissions:
+  contents: read
+jobs:
+  codec:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare pinned code and CPU weights
+        run: bash research_lab/video4/setup.sh
+      - name: Round-trip 25 frames
+        run: python -u research_lab/video4/probe.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: codec-probe
+          path: probe/
+          retention-days: 1
