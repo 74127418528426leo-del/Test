@@ -11,7 +11,7 @@ from hermes_qwen_media import plan_media
 from hermes_qwen_runtime import MODEL, local_hermes_profile
 
 WAN = "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers"
-PROFILE = dict(width=288, height=512, frames=61, fps=12, steps=3, seed=72183)
+PROFILE = dict(width=288, height=512, frames=49, fps=10, steps=3, seed=72183)
 
 
 def make_plan(response):
@@ -21,7 +21,7 @@ def make_plan(response):
             or type(response.get("qwen_calls")) is not int or response["qwen_calls"] < 2):
         raise ValueError("Missing a valid Hermes + Qwen video plan")
     prompt = " ".join(prompt.split())
-    if any(c in prompt for c in "<>\x00") or "##[" in prompt or "::" in prompt:
+    if len(prompt) < 40 or any(c in prompt for c in "<>\x00") or "##[" in prompt or "::" in prompt:
         raise ValueError("Unsupported prompt markup")
     return dict(status="planned", planning_model=MODEL, video_model=WAN,
                 tool_reads=["brief"], qwen_calls=response["qwen_calls"],
@@ -45,17 +45,17 @@ def verify(path):
         raise ValueError("Unexpected MP4 format or dimensions")
     pixels = subprocess.check_output([
         "ffmpeg", "-v", "error", "-xerror", "-i", str(path), "-an",
-        "-vf", "scale=48:84,format=gray", "-vsync", "0", "-f", "rawvideo", "-"
+        "-vf", "scale=45:80,format=gray", "-vsync", "0", "-f", "rawvideo", "-"
     ], timeout=30)
-    size = 48 * 84
+    size = 45 * 80
     if len(pixels) != size * PROFILE["frames"]:
         raise ValueError("Missing frames")
     frames = [pixels[i:i+size] for i in range(0, len(pixels), size)]
     contrast = statistics.median(statistics.pstdev(f) for f in frames)
     motion = [sum(abs(a-b) for a, b in zip(s, t))/size for s, t in zip(frames, frames[1:])]
-    if contrast < 6 or statistics.median(motion) < 0.45 or len(set(frames)) < 50:
+    if contrast < 6 or statistics.median(motion) < 0.45 or len(set(frames)) < 0.8 * len(frames):
         raise ValueError("Blank, frozen or repetitive output")
-    return dict(status="decoded", decoded_frames=len(frames), distinct_samples=len(set(frames)),
+    return dict(status="decoded", decoder="TAEHV taew2_2", decoded_frames=len(frames), distinct_samples=len(set(frames)),
                 duration_s=round(len(frames)/float(fps), 3), median_luma_delta=round(statistics.median(motion),3),
                 median_contrast=round(contrast, 3), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 

@@ -146,7 +146,7 @@ jobs:
           timeout --kill-after=5s "$limit" env -i PATH=/usr/bin:/bin \
             HOME="$runtime/home" LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
             hermes-upstream/.venv/bin/python "${task[@]}"
-      - name: Generate and decode a FastWan 2.2 sample on CPU
+      - name: Render a FastWan 2.2 sample on CPU with TAEHV
         if: env.P50_HERMES_TASK == 'cpu-video'
         shell: bash
         run: |
@@ -157,7 +157,9 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg time
           fi
           bash research_lab/render_fastwan_cpu.sh hermes-qwen-proof
-          python3 research_lab/hermes_qwen_video.py verify --output hermes-qwen-proof
+      - name: Verify frame count, motion and contrast
+        if: env.P50_HERMES_TASK == 'cpu-video'
+        run: python3 research_lab/hermes_qwen_video.py verify --output hermes-qwen-proof
       - name: Render and verify the Qwen image on the CPU runner
         if: env.P50_HERMES_TASK == 'image-example'
         shell: bash

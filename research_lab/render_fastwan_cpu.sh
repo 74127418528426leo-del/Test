@@ -23,18 +23,19 @@ fetch_checked fastwan.gguf \
 fetch_checked text.gguf \
   'https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/0c43bb1a509c07e7af8df1f785333a4d105ae917/umt5-xxl-encoder-Q5_K_M.gguf?download=true' \
   eaea358bb438c5d211721a4feecc162000e3636e9cb96f51e216f1f44ebd12ce
-fetch_checked vae.safetensors \
-  'https://huggingface.co/Comfy-Org/Wan-2.2/resolve/e291a0da71012f6b8453da2150845153edf0cd92/vae/wan2.2_vae.safetensors?download=true' \
-  e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156
+# TAEHV's 48-channel decoder is specific to Wan 2.2 TI2V 5B.
+fetch_checked taew2_2.safetensors \
+  'https://huggingface.co/lightx2v/Autoencoders/resolve/b42886995deccb94b8c65b7c89e7eaf1fd95e0a9/taew2_2.safetensors?download=true' \
+  5243c5c9d77ecf2d74800d672bac3678c0d72462899f1b3b10aa1bbc11eae461
 plan="$out/video-plan.json"
 prompt="$(jq -er '.prompt' "$plan")"
 read -r w h frames fps steps seed < <(jq -r '[.width,.height,.frames,.fps,.steps,.seed] | @tsv' "$plan")
 echo "Starting FastWan CPU render"
 start=$SECONDS
 /usr/bin/time -v timeout --kill-after=10s 35m sd/sd-cli -M vid_gen --backend cpu \
-  --diffusion-model fastwan.gguf --vae vae.safetensors --t5xxl text.gguf \
+  --diffusion-model fastwan.gguf --taesd taew2_2.safetensors --t5xxl text.gguf \
   --sampling-method lcm --steps "$steps" --cfg-scale 1 --sigmas 1,0.757,0.522,0 \
-  --params-backend 'te=disk,diffusion=disk,vae=cpu' --vae-tiling --vae-tile-size 256x256 \
+  --params-backend 'te=disk,diffusion=disk,vae=cpu' \
   --flash-attn off,diffusion=on --offload-to-cpu \
   --video-frames "$frames" --fps "$fps" -W "$w" -H "$h" -s "$seed" -t 4 \
   -p "$prompt" -o result.avi

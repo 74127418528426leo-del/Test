@@ -5,13 +5,13 @@ This branch adds a short text-to-video integration test to the existing media wo
 ## How a run works
 
 1. Hermes exposes one read-only tool for [the scene description](video_brief.json). Qwen3.5-4B runs on the CPU through the existing loopback llama.cpp server. It reads the description and writes the shot prompt.
-2. The workflow stops the language model and removes its downloaded weights before loading the video model. The CPU script checks the download hashes and loads the [Q8_0 FastWan transformer](https://huggingface.co/Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF). It uses the multilingual UMT5 encoder and Wan 2.2 VAE.
-3. Stable-diffusion.cpp renders 61 frames in three sampling steps. The test uses a small 288 × 512 portrait canvas. FFmpeg encodes the frames as silent H.264 at 12 fps, about five seconds. There is no still-image animation or frame interpolation.
+2. The workflow stops the language model and removes its downloaded weights before loading the video model. The CPU script checks the download hashes and loads the [Q8_0 FastWan transformer](https://huggingface.co/Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF). It uses the multilingual UMT5 encoder and [TAEHV](https://github.com/madebyollin/taehv) for the Wan 2.2 5B decoder. This smaller decoder trades some fine detail for speed.
+3. Stable-diffusion.cpp renders 49 frames in three sampling steps. The test uses a small 288 × 512 portrait canvas. FFmpeg encodes the frames as silent H.264 at 10 fps, or 4.9 seconds. There is no still-image animation or frame interpolation.
 4. The checker decodes the resulting MP4, measures contrast and frame differences and records its SHA-256 hash. It rejects incomplete, blank and frozen videos. These tests measure file integrity and motion. Visual review still matters for subject fidelity, geometry and flicker.
 
 ## Running the test
 
-On this branch, changing the scene JSON or video implementation triggers the existing [workflow](../.github/workflows/puppy50-hermes-qwen.yml). Keep the scene public and non-sensitive. The first test uses a wooden fishing boat at sunrise. To repeat a run without edits, use **Re-run jobs** on the corresponding Actions run. The small test artifact expires after one day. The model files are temporary.
+On this branch, changing the scene JSON or video implementation triggers the existing [workflow](../.github/workflows/puppy50-hermes-qwen.yml). Keep the scene public and non-sensitive. This test uses a wooden fishing boat at sunrise. To repeat a run without edits, use **Re-run jobs** on the corresponding Actions run. The small test artifact expires after one day. The model files are temporary.
 
 For repositories where the workflow is installed on the default branch, the manual task list also includes two video modes.
 
