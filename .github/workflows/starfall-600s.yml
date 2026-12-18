@@ -1,0 +1,97 @@
+name: Starfall V4 20 scenes 10 minutes
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/starfall-600s.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage0:
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    uses: ./.github/workflows/starfall-30-stage.yml
+    with:
+      shot: ${{ matrix.shot }}
+      stage: 0
+  stage1:
+    needs: stage0
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    uses: ./.github/workflows/starfall-30-stage.yml
+    with:
+      shot: ${{ matrix.shot }}
+      stage: 1
+  stage2:
+    needs: stage1
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    uses: ./.github/workflows/starfall-30-stage.yml
+    with:
+      shot: ${{ matrix.shot }}
+      stage: 2
+  stage3:
+    needs: stage2
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    uses: ./.github/workflows/starfall-30-stage.yml
+    with:
+      shot: ${{ matrix.shot }}
+      stage: 3
+  stage4:
+    needs: stage3
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    uses: ./.github/workflows/starfall-30-stage.yml
+    with:
+      shot: ${{ matrix.shot }}
+      stage: 4
+  assemble:
+    needs: stage4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Assemble all 100 connected segments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --pattern 'starfall-long-*' -D parts
+          for shot in $(seq 0 19); do
+            for stage in $(seq 0 4); do
+              test -s "parts/starfall-long-$stage-$shot/part.mp4"
+              echo "file 'parts/starfall-long-$stage-$shot/part.mp4'" >> concat.txt
+            done
+          done
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy -movflags +faststart Starfall_V4_10min.mp4
+          ffmpeg -v error -xerror -i Starfall_V4_10min.mp4 -f null -
+          ffprobe -v error -show_streams -show_format -of json Starfall_V4_10min.mp4 > verification.json
+          jq -e '.streams[0] | .width == 1920 and .height == 1080 and .nb_frames == "18000"' verification.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: starfall-v4-10min
+          path: |
+            Starfall_V4_10min.mp4
+            verification.json
+          retention-days: 7
+          if-no-files-found: error
