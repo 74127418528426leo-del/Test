@@ -1,0 +1,73 @@
+name: Starfall V4 scene continuation
+on:
+  workflow_call:
+    inputs:
+      shot:
+        required: true
+        type: number
+      stage:
+        required: true
+        type: number
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU decoder
+        run: bash research_lab/video4/setup.sh
+      - name: Download pinned sampling assets
+        run: |
+          bash research_lab/video4/super.sh
+          mkdir -p work
+          cd work
+          curl -fsSL --retry 2 'https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1117-0d71f96/sd-master-0d71f96-bin-Linux-Ubuntu-26.04-x86_64.zip' -o sd.zip
+          echo 'c710c9413aac5b3cab4a2a0260b1e5488d0abd8659254466523d2433c3cba421  sd.zip' | sha256sum -c
+          unzip -q sd.zip -d sd
+          curl -fsSL --retry 2 'https://huggingface.co/Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF/resolve/39379840ffee52911e7783c1bba67d6750c5eb0e/FastWan2_2-TI2V-5B-q8_0.gguf?download=true' -o fastwan.gguf
+          echo 'b62f50ff87c4dfa2910c6883d45015e05b709366581698b302e259e7f25c9208  fastwan.gguf' | sha256sum -c
+          curl -fsSL --retry 2 'https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/0c43bb1a509c07e7af8df1f785333a4d105ae917/umt5-xxl-encoder-Q5_K_M.gguf?download=true' -o text.gguf
+          echo 'eaea358bb438c5d211721a4feecc162000e3636e9cb96f51e216f1f44ebd12ce  text.gguf' | sha256sum -c
+          ln -s "$DECODER_ASSETS/wan.safetensors" wan.safetensors
+      - name: Recover previous scene checkpoint
+        if: inputs.stage > 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHOT: ${{ inputs.shot }}
+          STAGE: ${{ inputs.stage }}
+        run: gh run download "$GITHUB_RUN_ID" -n "starfall-long-$((STAGE-1))-$SHOT" -D incoming
+      - name: Animate two connected segments
+        env:
+          SHOT: ${{ inputs.shot }}
+          STAGE: ${{ inputs.stage }}
+        run: |
+          set -euo pipefail
+          python research_lab/starfall30/plan.py init "$SHOT" "$STAGE"
+          for sub in 0 1; do
+            python research_lab/starfall30/plan.py plan "$SHOT" "$STAGE" "$sub"
+            rm -f work/scene.npy
+            (cd work && sd/sd-cli -M dgl --script sample.dgl --check)
+            (cd work && timeout 70m sd/sd-cli -M dgl --script sample.dgl -t 4 --backend cpu --tensor latent scene.npy)
+            bash research_lab/starfall30/render.sh "$sub"
+            python research_lab/starfall30/plan.py advance
+          done
+          printf "file 'segment-0.mp4'\nfile 'segment-1.mp4'\n" > work/concat.txt
+          ffmpeg -v error -y -f concat -safe 0 -i work/concat.txt -c copy -movflags +faststart work/part.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 work/part.mp4)" = 180
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: starfall-long-${{ inputs.stage }}-${{ inputs.shot }}
+          path: |
+            work/part.mp4
+            work/checkpoint.png
+          retention-days: 7
+          if-no-files-found: error
