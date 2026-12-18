@@ -2,7 +2,7 @@ name: FastWan CPU V3 benchmark
 on:
   push:
     branches: [hermes-qwen-video-cpu]
-    paths: ['.github/workflows/fastwan-v3.yml', 'research_lab/video3/*.py']
+    paths: ['.github/workflows/fastwan-v3.yml', 'research_lab/video3/train.py', 'research_lab/video3/evaluate.py', 'research_lab/video3/models.py']
 concurrency:
   group: fastwan-v3-benchmark
   cancel-in-progress: true

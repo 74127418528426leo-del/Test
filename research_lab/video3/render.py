@@ -30,7 +30,7 @@ def render(frames, detail, motion):
         yield hi[-1]
 
 
-def export(frames, path, detail, motion):
+def export(frames, path, detail, motion, renderer=render):
     size = (720, 1280) if frames[0].shape[0] == 512 else (1080, 1920)
     w, h = size
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24',
@@ -38,7 +38,7 @@ def export(frames, path, detail, motion):
            '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', '-movflags',
            '+faststart', str(path)]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
-        for index, image in enumerate(render(frames, detail, motion)):
+        for index, image in enumerate(renderer(frames, detail, motion)):
             y, x = (image.shape[0]-h)//2, (image.shape[1]-w)//2
             assert x >= 0 and y >= 0
             proc.stdin.write(image[y:y+h, x:x+w].tobytes())
