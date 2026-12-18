@@ -1,10 +1,16 @@
 name: Test decoder-independent FastWan sampling
 on:
+  workflow_call:
+    inputs:
+      plan_artifact:
+        type: string
+        default: ''
   push:
     branches: [hermes-qwen-video-cpu]
     paths: ['.github/workflows/fastwan-v4-latent.yml', 'research_lab/video4/graph.py', 'research_lab/video4/sample.sh']
 permissions:
   contents: read
+  actions: read
 jobs:
   capture:
     if: github.event.repository.private == false
@@ -14,6 +20,18 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - name: Resolve the Qwen plan for the 448 by 800 profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN: ${{ inputs.plan_artifact }}
+        run: |
+          if [[ -n "$PLAN" ]]; then
+            gh run download "$GITHUB_RUN_ID" -n "$PLAN" -D input
+            jq -e 'select(.status == "planned" and .planning_model == "Qwen3.5-4B") |
+                   {prompt,seed,width:448,height:800,frames:33,steps:3,fps:10}' input/video-plan.json > current.json
+          else
+            cp research_lab/video3/fixtures/video-plan.json current.json
+          fi
       - name: Run the saved Qwen plan and export the 48-channel latent
         run: |
           if ! test -x /usr/bin/time; then
@@ -21,10 +39,16 @@ jobs:
             sudo apt-get install -y time
           fi
           mkdir result
-          bash research_lab/video4/sample.sh result
+          bash research_lab/video4/sample.sh result current.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: latent-test
           path: result/
           retention-days: 1
           if-no-files-found: error
+
+  compare-decoders:
+    needs: capture
+    uses: ./.github/workflows/fastwan-v4-decode.yml
+    with:
+      from_capture: true

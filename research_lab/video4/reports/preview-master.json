@@ -1,0 +1,18 @@
+{
+  "stream": {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "avg_frame_rate": "30/1",
+    "duration": "3.233333",
+    "nb_frames": "97"
+  },
+  "sha256": "0df3a8c6d725768fef72c7e8dea744f5133d7f47e0d724866cd4c37e62ad8ff2",
+  "mean_anchor_gradient": 1.9486682415008545,
+  "mean_triple_step_cv": 0.0483004940056202,
+  "median_intermediate_gradient_deviation": 0.08712629139087225,
+  "anchor_roundtrip_rgb_mae": 2.191329500891946,
+  "minimum_luma_change": 2.8325324058532715
+}

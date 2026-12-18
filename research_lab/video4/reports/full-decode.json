@@ -1,0 +1,97 @@
+{
+  "mode": "full",
+  "source_sha256": "dbef3eb07d35a2a83ec2d196a20474b508ec17448dbb9c3e789f0d48309d99e2",
+  "comparisons": {
+    "tiny": {
+      "seconds": 9.24278008500005,
+      "rgb_mean": [
+        118.71181885822512,
+        99.86282974837663,
+        88.3012596387987
+      ],
+      "opening_contrast_ratio": 1.2104148864746094,
+      "mean_absolute_frame_change": 12.386435508728027,
+      "mean_gradient": 4.574381351470947,
+      "clipped_luma_fraction": 0.03723374932359307,
+      "vs_archived_source": {
+        "rgb_psnr_db": 38.150997161865234,
+        "y_psnr_db": 41.848297119140625,
+        "temporal_mae": 1.789203405380249,
+        "rgb_mae": 2.052764654159546
+      },
+      "vs_full": {
+        "rgb_psnr_db": 25.45903778076172,
+        "y_psnr_db": 25.82727813720703,
+        "temporal_mae": 8.725111961364746,
+        "rgb_mae": 8.588798522949219
+      }
+    },
+    "tiny_adapted": {
+      "seconds": 9.213160147999815,
+      "rgb_mean": [
+        119.41703699945887,
+        99.7763518837933,
+        89.30657475987555
+      ],
+      "opening_contrast_ratio": 1.203963041305542,
+      "mean_absolute_frame_change": 11.091913223266602,
+      "mean_gradient": 3.8864426612854004,
+      "clipped_luma_fraction": 0.033981669372294375,
+      "vs_full": {
+        "rgb_psnr_db": 26.08048439025879,
+        "y_psnr_db": 26.432880401611328,
+        "temporal_mae": 8.069620132446289,
+        "rgb_mae": 8.090868949890137
+      }
+    },
+    "super": {
+      "seconds": 15.137233455999876,
+      "rgb_mean": [
+        120.28532230790043,
+        100.70952626149892,
+        89.08155717329545
+      ],
+      "opening_contrast_ratio": 1.3072360754013062,
+      "mean_absolute_frame_change": 11.518656730651855,
+      "mean_gradient": 4.55546760559082,
+      "clipped_luma_fraction": 0.03512149959415584,
+      "vs_full": {
+        "rgb_psnr_db": 30.186288833618164,
+        "y_psnr_db": 30.839595794677734,
+        "temporal_mae": 5.202009201049805,
+        "rgb_mae": 4.337807655334473
+      }
+    },
+    "super_adapted": {
+      "seconds": 15.208070734000103,
+      "rgb_mean": [
+        120.63378923160172,
+        100.93603092870671,
+        89.405442285579
+      ],
+      "opening_contrast_ratio": 1.3068647384643555,
+      "mean_absolute_frame_change": 11.177319526672363,
+      "mean_gradient": 4.231898784637451,
+      "clipped_luma_fraction": 0.03392070819805195,
+      "vs_full": {
+        "rgb_psnr_db": 30.510408401489258,
+        "y_psnr_db": 31.148603439331055,
+        "temporal_mae": 5.085700035095215,
+        "rgb_mae": 4.227809429168701
+      }
+    }
+  },
+  "teacher_sha256": "ff1305aadda1c447c1cf76e789d9e4058beabd11307efcc72acd9102ffa55f32",
+  "decode_seconds": 1351.553153269,
+  "selected_diagnostics": {
+    "rgb_mean": [
+      120.34888257575757,
+      100.80856212797619,
+      89.00072730654762
+    ],
+    "opening_contrast_ratio": 1.2976161241531372,
+    "mean_absolute_frame_change": 11.833056449890137,
+    "mean_gradient": 4.654734134674072,
+    "clipped_luma_fraction": 0.031750794778138525
+  }
+}

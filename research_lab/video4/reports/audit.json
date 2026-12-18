@@ -1,0 +1,35 @@
+{
+  "transfer/FastWan_V3.mp4": {
+    "sha256": "7df981cee904762d7c40f2c738a9897e7bd67a9d5807dcb67b321a1eb6b41552",
+    "common_frames": 90,
+    "anchor_count": 30,
+    "mean_anchor_gradient": 3.8670976161956787,
+    "inserted_gradient_deviation": 0.18845559902653736,
+    "mean_step_cv": 0.038650756471658124,
+    "hill_rgb_change": 1.4842578172683716,
+    "water_chroma_change": 5.551995277404785,
+    "water_luma_change": 17.6035099029541
+  },
+  "tested-full/Galilee_V4.mp4": {
+    "sha256": "70480e66627d2198d63467e5dd725a1e3a6c628a5fd50948c90ea8369da16ff3",
+    "common_frames": 90,
+    "anchor_count": 30,
+    "mean_anchor_gradient": 3.9072306156158447,
+    "inserted_gradient_deviation": 0.09069744435578381,
+    "mean_step_cv": 0.044472912291878275,
+    "hill_rgb_change": 0.8261115550994873,
+    "water_chroma_change": 5.600427627563477,
+    "water_luma_change": 16.846050262451172
+  },
+  "tested-preview/Galilee_V4.mp4": {
+    "sha256": "0df3a8c6d725768fef72c7e8dea744f5133d7f47e0d724866cd4c37e62ad8ff2",
+    "common_frames": 90,
+    "anchor_count": 30,
+    "mean_anchor_gradient": 3.500849723815918,
+    "inserted_gradient_deviation": 0.08163265969609451,
+    "mean_step_cv": 0.04656517832590193,
+    "hill_rgb_change": 0.8319502472877502,
+    "water_chroma_change": 5.295970439910889,
+    "water_luma_change": 16.102418899536133
+  }
+}

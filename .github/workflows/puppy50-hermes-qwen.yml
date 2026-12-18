@@ -25,7 +25,7 @@ on:
       task:
         description: Task to run with Hermes and Qwen
         type: choice
-        options: [boot-review, coding-example, image-example, gpu-image-example, gpu-image-repeat, cpu-video, h3-plan]
+        options: [boot-review, coding-example, image-example, gpu-image-example, gpu-image-repeat, cpu-video, cpu-video-v4, h3-plan]
         default: boot-review
   workflow_call: {}
 
@@ -52,7 +52,7 @@ jobs:
       - name: Verify review validation
         run: python3 -m unittest discover -s research_lab -p test_hermes_qwen_review.py
       - name: Check video routing and media validation
-        if: env.P50_HERMES_TASK == 'cpu-video' || env.P50_HERMES_TASK == 'h3-plan'
+        if: env.P50_HERMES_TASK == 'cpu-video' || env.P50_HERMES_TASK == 'cpu-video-v4' || env.P50_HERMES_TASK == 'h3-plan'
         run: |
           python3 -m unittest discover -s research_lab -p test_hermes_qwen_video.py
           bash -n research_lab/render_fastwan_cpu.sh
@@ -127,7 +127,7 @@ jobs:
             tail -n 30 hermes-qwen-proof/llama-server.log >&2
             exit 1
           fi
-          if [[ "$P50_HERMES_TASK" == cpu-video || "$P50_HERMES_TASK" == h3-plan ]]; then
+          if [[ "$P50_HERMES_TASK" == cpu-video || "$P50_HERMES_TASK" == cpu-video-v4 || "$P50_HERMES_TASK" == h3-plan ]]; then
             limit=4m
             task=(research_lab/hermes_qwen_video.py plan --output hermes-qwen-proof)
           elif [[ "$P50_HERMES_TASK" == coding-example ]]; then
@@ -252,8 +252,16 @@ jobs:
             hermes-qwen-proof/minimax-h3-request.json
           retention-days: 1
           if-no-files-found: error
+      - name: Pass only the verified Qwen plan to the V4 sampler
+        if: success() && env.P50_HERMES_TASK == 'cpu-video-v4'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: fastwan-plan-${{ github.run_attempt }}
+          path: hermes-qwen-proof/video-plan.json
+          retention-days: 1
+          if-no-files-found: error
       - name: Upload task evidence
-        if: always() && env.P50_HERMES_TASK != 'cpu-video' && env.P50_HERMES_TASK != 'h3-plan'
+        if: always() && env.P50_HERMES_TASK != 'cpu-video' && env.P50_HERMES_TASK != 'cpu-video-v4' && env.P50_HERMES_TASK != 'h3-plan'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: puppy50-hermes-qwen-${{ env.P50_HERMES_TASK }}-attempt-${{ github.run_attempt }}
@@ -273,3 +281,13 @@ jobs:
     uses: ./.github/workflows/fastwan-v3-apply.yml
     with:
       artifact: fastwan-cpu-${{ github.run_attempt }}
+
+  quality-video:
+    if: github.event.repository.private == false && inputs.task == 'cpu-video-v4'
+    needs: review
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/fastwan-v4-latent.yml
+    with:
+      plan_artifact: fastwan-plan-${{ github.run_attempt }}

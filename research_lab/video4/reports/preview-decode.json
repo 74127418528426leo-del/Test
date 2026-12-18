@@ -1,0 +1,73 @@
+{
+  "mode": "preview",
+  "source_sha256": "dbef3eb07d35a2a83ec2d196a20474b508ec17448dbb9c3e789f0d48309d99e2",
+  "comparisons": {
+    "tiny": {
+      "seconds": 5.121787623999808,
+      "rgb_mean": [
+        118.71181826636905,
+        99.86283025568181,
+        88.30125845508658
+      ],
+      "opening_contrast_ratio": 1.2104146480560303,
+      "mean_absolute_frame_change": 12.386425971984863,
+      "mean_gradient": 4.574382305145264,
+      "clipped_luma_fraction": 0.03723366477272727,
+      "vs_archived_source": {
+        "rgb_psnr_db": 38.1510009765625,
+        "y_psnr_db": 41.84829330444336,
+        "temporal_mae": 1.7892051935195923,
+        "rgb_mae": 2.052764892578125
+      }
+    },
+    "tiny_adapted": {
+      "seconds": 5.141095781000104,
+      "rgb_mean": [
+        119.4170398741883,
+        99.77635129193723,
+        89.30657340706169
+      ],
+      "opening_contrast_ratio": 1.203962802886963,
+      "mean_absolute_frame_change": 11.0919189453125,
+      "mean_gradient": 3.886441230773926,
+      "clipped_luma_fraction": 0.033981669372294375
+    },
+    "super": {
+      "seconds": 9.02425427099979,
+      "rgb_mean": [
+        120.28532129329004,
+        100.70952609239718,
+        89.08155472132034
+      ],
+      "opening_contrast_ratio": 1.3072361946105957,
+      "mean_absolute_frame_change": 11.518659591674805,
+      "mean_gradient": 4.555466651916504,
+      "clipped_luma_fraction": 0.03512149959415584
+    },
+    "super_adapted": {
+      "seconds": 9.049924938999993,
+      "rgb_mean": [
+        120.63378847064394,
+        100.93602982954546,
+        89.40544042545996
+      ],
+      "opening_contrast_ratio": 1.306864857673645,
+      "mean_absolute_frame_change": 11.177325248718262,
+      "mean_gradient": 4.231902599334717,
+      "clipped_luma_fraction": 0.03392070819805195
+    }
+  },
+  "teacher_sha256": "f1933844b1bb766d841e4456899310fa6946eb7329cb05b0b946933599b97454",
+  "decode_seconds": 9.049924938999993,
+  "selected_diagnostics": {
+    "rgb_mean": [
+      120.63378847064394,
+      100.93602982954546,
+      89.40544042545996
+    ],
+    "opening_contrast_ratio": 1.306864857673645,
+    "mean_absolute_frame_change": 11.177325248718262,
+    "mean_gradient": 4.231902599334717,
+    "clipped_luma_fraction": 0.03392070819805195
+  }
+}

@@ -3,6 +3,7 @@
 set -euo pipefail
 out="$(realpath "$1")"
 lab=$(realpath "$(dirname "$0")")
+plan="$(realpath "${2:-$lab/../video3/fixtures/video-plan.json}")"
 runtime="$(mktemp -d "${RUNNER_TEMP:-/tmp}/fastwan.XXXXXXXX")"
 trap 'rm -rf -- "$runtime"' EXIT
 cd "$runtime"
@@ -25,7 +26,7 @@ fetch_checked text.gguf \
   'https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/0c43bb1a509c07e7af8df1f785333a4d105ae917/umt5-xxl-encoder-Q5_K_M.gguf?download=true' \
   eaea358bb438c5d211721a4feecc162000e3636e9cb96f51e216f1f44ebd12ce
 
-python3 "$lab/graph.py" "$lab/../video3/fixtures/video-plan.json" > sample.dgl
+python3 "$lab/graph.py" "$plan" > sample.dgl
 sd/sd-cli -M dgl --script sample.dgl --check
 /usr/bin/time -v timeout 42m sd/sd-cli -M dgl --script sample.dgl -t 4 --backend cpu --tensor latent "$out/scene.npy"
 cp sample.dgl "$out/"
