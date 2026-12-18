@@ -1,0 +1,15 @@
+{
+  "input_sha256": "aa1fa8e51c91c520c4907b28b28075617b2e1e45d7be43f456f09ae8714d411e",
+  "output_sha256": "099ffca5cb15adc7e8d31480c9fef329a1bc4a2e3db9c73dca6795c8aa8b89ff",
+  "parameters": 2264,
+  "updates": 401,
+  "applied_strength": 1,
+  "heldout_frames": 9,
+  "bicubic_psnr_db": 30.6509,
+  "candidate_psnr_db": 32.1029,
+  "blend_midpoint_db": 23.864870427548794,
+  "flow_midpoint_db": 24.61339796150663,
+  "frames": 118,
+  "original_delta": 8.684190538194445,
+  "output_delta": 3.770290798611111
+}
