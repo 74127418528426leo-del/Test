@@ -1,0 +1,24 @@
+{
+  "source_sha256": "aa1fa8e51c91c520c4907b28b28075617b2e1e45d7be43f456f09ae8714d411e",
+  "profile": [
+    0.47,
+    1.0
+  ],
+  "strength": 1.0,
+  "combined": {
+    "n": 12,
+    "psnr_db": 24.24335494883917,
+    "mae": 8.907442887624105,
+    "ssim": 0.7282654047012329,
+    "edge_mae": 19.331494251887005,
+    "gradient_relative_mae": 0.24595948346722105
+  },
+  "output": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": 147,
+    "sha256": "5d44ace6f4b593ed5b5695d3c361d5059ff97c420cf282725e4a902bbe616430",
+    "median_contrast": 44.957595828356915
+  }
+}

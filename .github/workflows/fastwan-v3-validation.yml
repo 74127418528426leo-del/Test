@@ -1,0 +1,35 @@
+name: Verify V3 transfer to a second FastWan sample
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/fastwan-v3-apply.yml', '.github/workflows/fastwan-v3-validation.yml', 'research_lab/video3/checks/**', 'research_lab/video3/weights/**', 'research_lab/video3/fixtures/*.mp4']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Stage the independent sample using the Hermes result layout
+        run: |
+          mkdir sample
+          cp research_lab/video3/fixtures/Boat_448.mp4 sample/Galilee_FastWan.mp4
+          cp research_lab/video3/fixtures/quality.json sample/video-check.json
+          jq -er '.sha256 + "  sample/Galilee_FastWan.mp4"' sample/video-check.json | sha256sum --check
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: fastwan-cpu-${{ github.run_attempt }}
+          path: sample/
+          retention-days: 1
+          if-no-files-found: error
+  enhance-video:
+    needs: fixture
+    uses: ./.github/workflows/fastwan-v3-apply.yml
+    with:
+      artifact: fastwan-cpu-${{ github.run_attempt }}
+      benchmark: true

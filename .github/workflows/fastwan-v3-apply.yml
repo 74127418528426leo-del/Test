@@ -1,0 +1,60 @@
+name: Verify frozen V3 on FastWan output
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        required: true
+        type: string
+      benchmark:
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check frozen model integrity
+        run: sha256sum --check research_lab/video3/weights/SHA256SUMS
+      - name: Get the current Hermes FastWan result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ inputs.artifact }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n "$ARTIFACT" -D source
+          jq -er '.sha256 + "  source/Galilee_FastWan.mp4"' source/video-check.json | sha256sum --check
+      - name: Install CPU libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 -m venv .env
+          .env/bin/pip install --no-cache-dir torch==2.7.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          .env/bin/pip install --no-cache-dir numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - name: Check fusion, phase handling and frame geometry
+        run: .env/bin/python research_lab/video3/checks/tests.py
+      - name: Render and verify the decoded movie
+        env:
+          BENCHMARK: ${{ inputs.benchmark }}
+        run: |
+          src=source/Galilee_FastWan.mp4
+          dest=result/FastWan_V3.mp4
+          options=()
+          if [[ "$BENCHMARK" == true ]]; then
+            options=(--benchmark)
+          fi
+          .env/bin/python -u research_lab/video3/precision.py "$src" "$dest" "${options[@]}"
+          .env/bin/python research_lab/video3/checks/audit.py "$src" "$dest" > result/decode.json
+          jq -r '.output | "V3 CPU enhancement · \(.width) × \(.height) · \(.frames) frames · \(.fps) fps"' result/FastWan_V3.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: verified-v3-${{ github.run_attempt }}
+          path: result/
+          retention-days: 1
+          if-no-files-found: error
