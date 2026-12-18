@@ -1,0 +1,64 @@
+name: Anime coastline 30 second shots
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/anime-sequence.yml']
+permissions:
+  contents: read
+jobs:
+  shot:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Generate shot latent
+        run: |
+          mkdir result
+          jq '.[${{ matrix.shot }}]' research_lab/video4/coastline-plans.json > plan.json
+          bash research_lab/video4/sample.sh result plan.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: scene-${{ matrix.shot }}
+          path: result/
+          retention-days: 1
+  decode:
+    needs: shot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Recover scene
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" -n scene-${{ matrix.shot }} -D result
+      - name: Setup preview
+        env:
+          ONLY_PREVIEW: 'yes'
+        run: bash research_lab/video4/setup.sh
+      - name: Super weights
+        run: bash research_lab/video4/super.sh
+      - name: Decode and enhance
+        run: |
+          (cd result && sha256sum -c SHA256SUMS)
+          python research_lab/video4/decode_scene.py result/scene.npy base preview
+          python research_lab/video4/adapt.py base/teacher.npy adapted
+          python research_lab/video4/master.py base/teacher.npy adapted shot-${{ matrix.shot }}.mp4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shot-${{ matrix.shot }}
+          path: shot-${{ matrix.shot }}.mp4
+          retention-days: 1

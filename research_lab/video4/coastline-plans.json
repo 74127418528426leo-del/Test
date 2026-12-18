@@ -1,0 +1,92 @@
+[
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. Wide establishing shot of a golden ocean and a lone blue-cloaked young adult traveler standing on a red rocky cliff, seen from behind. Sunrise, painted clouds, slow camera push. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72183,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. Close view from behind of the blue-cloaked traveler, dark hair and cloak fluttering in the sea breeze, sparkling golden ocean beyond. Slow lateral camera movement. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72184,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. A winding path along the red coastal cliffs, blue-cloaked traveler walking toward a distant stone arch, wildflowers swaying, tracking camera. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72185,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. The blue-cloaked traveler pauses beside a clear tidal pool reflecting the sunrise, gentle ripples and drifting petals, close low camera. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72186,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. The traveler in a blue cloak walks beneath a monumental natural stone arch, golden light streaming through, slow tracking shot. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72187,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. Wide view of a small coastal village with terracotta roofs above the sea, blue-cloaked traveler on the ridge, drifting clouds, slow pan. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72188,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. Blue-cloaked traveler stands on a wooden pier, a small sailboat rocks on golden water, gentle dolly forward. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72189,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. The blue-cloaked traveler boards a wooden sailboat, cloak billowing in the wind, rippling water, camera tracks from the pier. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72190,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. The sailboat with the blue-cloaked traveler glides across the luminous ocean toward distant islands, wide tracking shot. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72191,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  },
+  {
+    "prompt": "Beautiful Japanese hand-drawn 2D anime feature film, clean ink outlines, expressive cel shading, richly painted watercolor backgrounds, consistent blue cloak and dark hair. Final wide shot of the sailboat and blue-cloaked traveler silhouetted against the golden sunrise, camera pulls back to reveal layered islands and clouds. Cinematic composition, warm gold and deep sapphire palette, smooth restrained motion, no text.",
+    "seed": 72192,
+    "width": 448,
+    "height": 800,
+    "frames": 33,
+    "steps": 3,
+    "fps": 10
+  }
+]
