@@ -2,6 +2,12 @@
 
 This branch adds a short text-to-video integration test to the existing media workflow. It runs only on public repositories and uses a standard Linux runner. No API key, stored credential, GPU runner, scheduler or private data is required. The scene description, prompt, logs and sample are public.
 
+## V3 multi-frame enhancement
+
+The [V3 guide](video3/README.md) covers the enhancement networks, frozen weights, evaluation method and replay commands. The original FastWan model and the smaller CPU sample remain available. The CPU video route on this branch passes the verified artifact to an isolated Ubuntu 24.04 job for enhancement. The source and 30 fps results have separate one-day artifacts. Neither H3 planning nor non-video tasks invoke V3.
+
+The [larger grid test](https://github.com/74127418528426leo-del/Test/actions/runs/50230682291) reused the stored Qwen prompt and seed 72183. It generated 33 distinct 448 × 800 frames at 10 fps with three sampling steps. The CPU renderer took 962 seconds and peaked at 5.52 GiB RSS. This is a new 3.3-second shot with a different composition. The benchmark uses all frames, including the early change in color and contrast. The [frozen source](video3/fixtures/Boat_448.mp4) allows further testing without another generation run.
+
 ## Verified CPU benchmark
 
 [Run 50190627226](https://github.com/74127418528426leo-del/Test/actions/runs/50190627226) completed on December 17, 2026 in Miami. The runner used four vCPUs on Ubuntu 26.04 with the Haswell CPU backend. The model and frame decoder ran on that same runner. The workflow did not send an inference request to any external provider.

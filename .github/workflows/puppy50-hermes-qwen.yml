@@ -260,3 +260,16 @@ jobs:
           path: hermes-qwen-proof/
           retention-days: 7
           if-no-files-found: ignore
+
+  enhance-video:
+    if: >-
+      github.event.repository.private == false &&
+      ((github.event_name == 'push' && github.ref_name == 'hermes-qwen-video-cpu') ||
+       inputs.task == 'cpu-video')
+    needs: review
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/fastwan-v3-apply.yml
+    with:
+      artifact: fastwan-cpu-${{ github.run_attempt }}

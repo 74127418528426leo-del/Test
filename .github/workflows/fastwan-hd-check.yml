@@ -23,8 +23,18 @@ jobs:
           jq '{prompt,seed,steps,width:448,height:800,frames:33,fps:10}' research_lab/video_example/fastwan-check.json > result/video-plan.json
           bash research_lab/render_fastwan_cpu.sh result
           python3 research_lab/check_hd_render.py result
+          cp result/quality.json result/video-check.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: fastwan-higher-resolution
           path: result/
           retention-days: 1
+
+  enhance-video:
+    needs: render
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/fastwan-v3-apply.yml
+    with:
+      artifact: fastwan-higher-resolution

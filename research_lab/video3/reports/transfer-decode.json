@@ -1,0 +1,15 @@
+{
+  "FastWan_V3.mp4": {
+    "sha256": "7df981cee904762d7c40f2c738a9897e7bd67a9d5807dcb67b321a1eb6b41552",
+    "seconds": 3.3,
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "frames": 99,
+    "mean_anchor_gradient": 2.2130597071214155,
+    "mean_intermediate_gradient_ratio": 0.874605350693481,
+    "median_intermediate_gradient_deviation": 0.12853115083361932,
+    "mean_triple_step_cv": 0.039231670908411995,
+    "maximum_luma_step": 2.3919906616210938
+  }
+}
