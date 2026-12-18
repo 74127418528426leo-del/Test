@@ -55,7 +55,7 @@ def score(part):
     err=[]
     for x,y,b in part:
         a=old(ten(hp(b,1.6)[None]))[0]*255
-        v=net(x[None])[0]*32
+        v=torch.stack([net(x.flip(d)[None])[0].flip(d) for d in [[],[1],[2],[1,2]]]).mean(0)*32
         err.append([float(((y*32-z)**2).mean()) for z in
             [0,a,a.clamp(-14,14),v.clamp(-24,24),v.clamp(-48,48),v]])
     return (10*np.log10(255**2/np.mean(err,axis=0))).tolist()
@@ -119,7 +119,7 @@ def upscale(im):
     corr=torch.stack([predict(d) for d in [[],[1],[2],[1,2]]]).mean(0)[0]*32
     return np.clip(np.rint(base+corr.clamp(-limit,limit).numpy()[:,:,None]),0,255).astype('uint8')
 dest=out/'Galilee_V2.mp4'
-proc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr30','-s','720x1280','-r','30','-i','-','-c:v','libx264','-threads','3','-crf','14','-pix_fmt','yuv420p','-movflags','+faststart',str(dest)],stdin=subprocess.PIPE)
+proc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r','30','-i','-','-c:v','libx264','-threads','3','-crf','14','-pix_fmt','yuv420p','-movflags','+faststart',str(dest)],stdin=subprocess.PIPE)
 last=-1
 count=round(n*30/fps)
 for k in range(count):

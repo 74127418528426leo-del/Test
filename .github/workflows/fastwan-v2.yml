@@ -3,6 +3,9 @@ on:
   push:
     branches: [hermes-qwen-video-cpu]
     paths: ['.github/workflows/fastwan-v2.yml', 'research_lab/video_v2.py']
+concurrency:
+  group: fastwan-v2-benchmark
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
