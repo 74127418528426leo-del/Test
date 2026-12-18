@@ -2,6 +2,25 @@
 
 This branch adds a short text-to-video integration test to the existing media workflow. It runs only on public repositories and uses a standard Linux runner. No API key, stored credential, GPU runner, scheduler or private data is required. The scene description, prompt, logs and sample are public.
 
+## Verified CPU benchmark
+
+[Run 50190627226](https://github.com/74127418528426leo-del/Test/actions/runs/50190627226) completed on December 17, 2026 in Miami. The runner used four vCPUs on Ubuntu 26.04 with the Haswell CPU backend. The model and frame decoder ran on that same runner. The workflow did not send an inference request to any external provider.
+
+| Measurement | Result |
+| --- | --- |
+| Whole successful job, including setup | 14 min 9 s |
+| Model inference and frame decoding | 10 min 32 s |
+| Three sampling steps | 589.68 s |
+| TAEHV decoding | 17.02 s |
+| Peak resident memory for sd-cli | 5.40 GiB |
+| Output | 49 distinct frames, 288 × 512, 10 fps, 4.9 s, silent H.264 |
+| Decoded output | [Prompt, dimensions and SHA-256](video_example/fastwan-check.json) |
+| Optional H3 input | [Unsubmitted request](video_example/minimax-h3-request.json) |
+
+A second decode of the downloaded MP4 matched the recorded hash and frame count. Nine frames sampled across the clip show a sailboat rocking on moving water at sunrise. The sail is triangular and amber, although the prompt specified a square ivory sail. This small sample illustrates motion and does not establish historical accuracy.
+
+Two earlier tests informed the final settings. The [1.3B conversion](https://github.com/74127418528426leo-del/Test/actions/runs/50183781541) failed model detection. The [61-frame run](https://github.com/74127418528426leo-del/Test/actions/runs/50184609388) completed sampling and reached the 35-minute inference limit during full VAE decoding. The successful run changed the decoder, frame count and runner hardware, so these are not controlled speed comparisons.
+
 ## How a run works
 
 1. Hermes exposes one read-only tool for [the scene description](video_brief.json). Qwen3.5-4B runs on the CPU through the existing loopback llama.cpp server. It reads the description and writes the shot prompt.

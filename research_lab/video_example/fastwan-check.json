@@ -1,0 +1,23 @@
+{
+  "status": "decoded",
+  "planning_model": "Qwen3.5-4B",
+  "video_model": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+  "tool_reads": [
+    "brief"
+  ],
+  "qwen_calls": 2,
+  "prompt": "A vertical cinematic shot just above the water of the Sea of Galilee at sunrise, featuring one small first-century wooden fishing boat with a dark curved hull and a single square ivory sail gliding diagonally toward the camera across small sapphire waves. A gentle breeze fills the woven linen sail, glowing with warm backlight, while the bow throws glistening ripples to either side. Distant blue hills frame the horizon under a golden sky, with shimmering reflections dancing in the foreground. Natural live-action cinematography, continuous motion, no modern objects or crowds.",
+  "width": 288,
+  "height": 512,
+  "frames": 49,
+  "fps": 10,
+  "steps": 3,
+  "seed": 72183,
+  "decoder": "TAEHV taew2_2",
+  "decoded_frames": 49,
+  "distinct_samples": 49,
+  "duration_s": 4.9,
+  "median_luma_delta": 7.122,
+  "median_contrast": 43.756,
+  "sha256": "aa1fa8e51c91c520c4907b28b28075617b2e1e45d7be43f456f09ae8714d411e"
+}
