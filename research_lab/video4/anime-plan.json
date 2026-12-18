@@ -1,0 +1,9 @@
+{
+  "prompt": "Japanese hand-drawn 2D anime film, expressive clean ink outlines, flat cel shading, painted watercolor backgrounds. A young adult adventurer in a blue cloak stands on a cliff above a golden sea at sunrise. Wind ripples the cloak and hair as the camera slowly tracks sideways. Layered clouds drift, gentle sparkling waves below. Strong consistent character silhouette, warm cinematic lighting, traditional animation frames, no text, no photorealism.",
+  "seed": 72183,
+  "width": 448,
+  "height": 800,
+  "frames": 33,
+  "steps": 3,
+  "fps": 10
+}

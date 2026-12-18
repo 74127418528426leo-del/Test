@@ -1,0 +1,37 @@
+name: Anime V4 CPU sample
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/anime-v4.yml']
+permissions:
+  contents: read
+jobs:
+  anime:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Generate anime latent
+        run: |
+          mkdir result
+          bash research_lab/video4/sample.sh result research_lab/video4/anime-plan.json
+      - name: Prepare V4 Super decoder
+        env:
+          ONLY_PREVIEW: 'yes'
+        run: bash research_lab/video4/setup.sh && bash research_lab/video4/super.sh
+      - name: Decode and enhance anime
+        run: |
+          python -u research_lab/video4/decode_scene.py result/scene.npy base preview
+          python -u research_lab/video4/adapt.py base/teacher.npy adapted
+          python -u research_lab/video4/master.py base/teacher.npy adapted adapted/Anime_V4.mp4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: anime-v4
+          path: |
+            adapted/Anime_V4.mp4
+            adapted/Anime_V4.json
+            base/decode.json
+          retention-days: 1
