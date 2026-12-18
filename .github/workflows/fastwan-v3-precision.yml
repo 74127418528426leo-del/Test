@@ -1,0 +1,38 @@
+name: Train a multiscale intermediate frame corrector
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/fastwan-v3-precision.yml', 'research_lab/video3/precision.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check frozen model integrity
+        run: sha256sum --check research_lab/video3/weights/SHA256SUMS
+      - name: Install CPU libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 -m venv .env
+          .env/bin/pip install --no-cache-dir torch==2.7.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          .env/bin/pip install --no-cache-dir numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - name: Check fusion, phase handling and frame geometry
+        run: .env/bin/python research_lab/video3/checks/tests.py
+      - name: Train on two scales and evaluate the final nine frames
+        run: |
+          src=research_lab/video_example/Galilee_FastWan.mp4
+          .env/bin/python -u research_lab/video3/precision.py "$src" result/Galilee_V3.mp4 --fit
+          .env/bin/python research_lab/video3/checks/audit.py "$src" result/Galilee_V3.mp4 > result/decode.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: precision-v3-${{ github.run_attempt }}
+          path: result/
+          retention-days: 1
+          if-no-files-found: error
