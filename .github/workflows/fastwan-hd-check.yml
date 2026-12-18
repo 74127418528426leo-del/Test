@@ -1,0 +1,30 @@
+name: FastWan higher resolution integration test
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/fastwan-hd-check.yml', 'research_lab/check_hd_render.py']
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Test a larger FastWan token grid with the archived Qwen plan
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg time jq
+          mkdir result
+          jq '{prompt,seed,steps,width:448,height:800,frames:33,fps:10}' research_lab/video_example/fastwan-check.json > result/video-plan.json
+          bash research_lab/render_fastwan_cpu.sh result
+          python3 research_lab/check_hd_render.py result
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: fastwan-higher-resolution
+          path: result/
+          retention-days: 1
