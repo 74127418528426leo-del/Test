@@ -1,0 +1,41 @@
+name: Decode saved anime scene
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/anime-decode.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Recover saved latent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50295718664 -n anime-latent -D result
+          (cd result && sha256sum -c SHA256SUMS)
+      - name: Prepare V4 Super decoder
+        env:
+          ONLY_PREVIEW: 'yes'
+        run: bash research_lab/video4/setup.sh
+      - name: Download Super weights
+        run: bash research_lab/video4/super.sh
+      - name: Decode and enhance anime
+        run: |
+          python -u research_lab/video4/decode_scene.py result/scene.npy base preview
+          python -u research_lab/video4/adapt.py base/teacher.npy adapted
+          python -u research_lab/video4/master.py base/teacher.npy adapted adapted/Anime_V4.mp4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: anime-v4
+          path: |
+            adapted/Anime_V4.mp4
+            adapted/Anime_V4.json
+            base/decode.json
+          retention-days: 1
