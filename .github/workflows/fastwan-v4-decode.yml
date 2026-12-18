@@ -1,0 +1,70 @@
+name: Test both Wan decoder paths on the same FastWan scene
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/fastwan-v4-decode.yml','research_lab/video4/decode_scene.py','research_lab/video4/adapt.py','research_lab/video4/master.py','research_lab/video4/sample/scene.npy']
+  workflow_call:
+    inputs:
+      from_capture:
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: read
+jobs:
+  paired:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [preview, full]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify frozen inputs
+        run: |
+          sha256sum --check research_lab/video4/SHA256SUMS
+          sha256sum --check research_lab/video3/weights/SHA256SUMS
+          mkdir result
+      - name: Use fresh generation in end-to-end runs
+        if: inputs.from_capture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n latent-test -D fresh
+          (cd fresh && sha256sum --check SHA256SUMS)
+      - name: Prepare the CPU environment
+        env:
+          ONLY_PREVIEW: ${{ matrix.mode == 'preview' && 'yes' || 'no' }}
+        run: bash research_lab/video4/setup.sh
+      - name: Verify the expanded tiny decoder
+        run: bash research_lab/video4/super.sh
+      - name: Decode and compare
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          src=research_lab/video4/sample/scene.npy
+          if [[ -f fresh/scene.npy ]]; then src=fresh/scene.npy; fi
+          python -u research_lab/video4/decode_scene.py "$src" base "$MODE"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: decoded-${{ matrix.mode }}
+          path: |
+            base/*.mp4
+            base/decode.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Adapt two enhancement networks and test the last eight frames
+        run: python -u research_lab/video4/adapt.py base/teacher.npy result
+      - name: Reload selected weights and verify the full output
+        run: python -u research_lab/video4/master.py base/teacher.npy result result/Galilee_V4.mp4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: tested-${{ matrix.mode }}
+          path: result/
+          retention-days: 1
+          if-no-files-found: warn
