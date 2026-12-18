@@ -1,0 +1,39 @@
+name: Assemble anime coastline film
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/anime-assemble.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download the ten finished V4 shots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for i in {0..9}; do
+            gh run download 50303956002 -n "shot-$i" -D "parts/$i"
+          done
+      - name: Edit and verify 30 second master
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          mkdir final
+          for i in {0..9}; do
+            ffmpeg -v error -y -i "parts/$i/shot-$i.mp4" -vf "trim=start_frame=3:end_frame=93,setpts=PTS-STARTPTS,format=yuv420p" -an -r 30 -c:v libx264 -threads 4 -preset fast -crf 17 -movflags +faststart "part-$i.mp4"
+            echo "file 'part-$i.mp4'" >> concat.txt
+          done
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy -movflags +faststart final/Anime_Coastline_V4_30s.mp4
+          ffmpeg -v error -xerror -i final/Anime_Coastline_V4_30s.mp4 -f null -
+          ffprobe -v error -show_streams -show_format -of json final/Anime_Coastline_V4_30s.mp4 > final/verification.json
+          jq -e '.streams[0] | .width == 1080 and .height == 1920 and .nb_frames == "900"' final/verification.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: anime-coastline-30s
+          path: final/
+          retention-days: 1
+          if-no-files-found: error
