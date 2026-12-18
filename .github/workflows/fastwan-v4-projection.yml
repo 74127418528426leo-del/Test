@@ -1,0 +1,39 @@
+name: Check the learned Wan preview projection
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/fastwan-v4-projection.yml','research_lab/video4/projection.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare pinned code and CPU weights
+        run: bash research_lab/video4/setup.sh
+      - name: Recover cached teacher or reproduce the probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh run download 50246214732 -n codec-probe -D probe; then
+            python -u research_lab/video4/probe.py
+          fi
+      - name: Fit the last layer and verify replay
+        run: python -u research_lab/video4/projection.py probe result
+      - name: Fit and validate the larger preview decoder independently
+        run: |
+          bash research_lab/video4/super.sh
+          python -u research_lab/video4/projection.py probe result/super --super
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: preview-delta
+          path: result/
+          retention-days: 1
+          if-no-files-found: error
