@@ -1,12 +1,12 @@
 # Galilee · Starfall CPU lab
 
-**Search batch 1 of 3 queued or running**
+**Search batch 2 of 3 queued or running**
 
 [Open live jobs and videos](https://github.com/74127418528426leo-del/Test/actions/runs/50629441096) · [Test definitions](https://github.com/74127418528426leo-del/Test/tree/1252291837bb44386878e03243d4b6a92994a11d/research_lab/galilee_rsi) · [Raw results](state.json)
 
-![Score history by elapsed time](chart-0.svg)
+![Score history by elapsed time](chart-1.svg)
 
-Updated 20 Dec 2026 · 13:10 UTC. Elapsed time includes queues. Refresh after each batch. Live job status takes precedence if a run stops.
+Updated 20 Dec 2026 · 14:04 UTC. Elapsed time includes queues. Refresh after each batch. Live job status takes precedence if a run stops.
 
 ## Measured progress
 
@@ -15,12 +15,13 @@ Relative gain compares the best search mean with V4.3. A score of 100 means all 
 | Stage | Elapsed | Score | Points | Gain |
 | --- | --- | --- | --- | --- |
 | Baseline | 0m | 64.53 | +0.00 | +0.00% |
+| Search 1 | 53m | 66.12 | +1.59 | +2.46% |
 
 **Next tests**
 
 - Compass · Motion · seed 1239
-- Boat · Head tracks · seed 124
-- Embrace · Continuity · seed 7134
+- Boat · Continuity · seed 124
+- Embrace · Line stability + Continuity · seed 7134
 
 ## Search results
 
@@ -28,19 +29,19 @@ Relative gain compares the best search mean with V4.3. A score of 100 means all 
 | --- | --- | --- | --- | --- |
 | Compass | 71.96 | 71.96 | +0.0% | V4.3 |
 | Boat | 58.27 | 58.27 | +0.0% | V4.3 |
-| Embrace | 63.37 | 63.37 | +0.0% | V4.3 |
+| Embrace | 63.37 | 68.14 | +7.5% | take-1-Embrace |
 
 Scores below are instrument readings on the selected clips. Head tracking measures local point stability. Water motion measures regional flow. Both can miss visible mistakes.
 
 | Test | Compass | Boat | Embrace |
 | --- | --- | --- | --- |
-| Line stability | 87.4 | 79.8 | 54.3 |
-| Detail | 91.5 | 68.6 | 91.7 |
-| Head tracks | 100.0 | 12.2 | 97.0 |
+| Line stability | 87.4 | 79.8 | 61.8 |
+| Detail | 91.5 | 68.6 | 94.8 |
+| Head tracks | 100.0 | 12.2 | 92.3 |
 | Motion | 17.2 | 91.3 | 94.5 |
-| Continuity | 81.6 | 54.9 | 40.8 |
-| Timing | 100.0 | 57.7 | 55.0 |
-| Palette | 26.0 | 1.7 | 10.3 |
+| Continuity | 81.6 | 54.9 | 46.7 |
+| Timing | 100.0 | 57.7 | 73.0 |
+| Palette | 26.0 | 1.7 | 14.0 |
 | Water motion | — | 100.0 | — |
 
 **Compass warning** · weak local action. The original remains until a candidate clears the guardrails.
@@ -48,6 +49,16 @@ Scores below are instrument readings on the selected clips. Head tracking measur
 ## Independent seed check
 
 No confirmed improvement yet. Only settings that also beat V4.3 on a new seed earn a pass.
+
+## Every attempt
+
+| Video artifact | Seed | Score | Decision |
+| --- | --- | --- | --- |
+| take-1-Compass | 1239 | 70.816 | weak local action |
+| take-1-Boat | 124 | 58.445 | gain below 1 point |
+| take-1-Embrace | 7134 | 68.143 | pass |
+
+Missing results count as failures. The chart retains earlier best scores when an attempt fails or regresses.
 
 ## How to read this run
 

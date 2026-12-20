@@ -77,39 +77,44 @@
       "seed": 124
     },
     "Embrace": {
-      "score": 63.373,
+      "trial": "take-1-Embrace",
+      "stage": 1,
+      "id": "Embrace",
+      "scene": "Embrace",
+      "seed": 7134,
+      "config": {
+        "focus": [
+          "Continuity"
+        ],
+        "schedule": 0
+      },
+      "score": 68.143,
       "metrics": {
-        "Line stability": 54.295,
-        "Detail": 91.724,
-        "Head tracks": 97.043,
+        "Line stability": 61.838,
+        "Detail": 94.781,
+        "Head tracks": 92.251,
         "Motion": 94.464,
-        "Continuity": 40.769,
-        "Timing": 55.02,
-        "Palette": 10.298
+        "Continuity": 46.66,
+        "Timing": 73.003,
+        "Palette": 14.003
       },
       "flags": [],
       "unique": 33,
       "raw": {
-        "bend_px": 0.93354,
-        "detail_ratio": 0.966,
-        "track_fraction": 0.94593,
-        "local_px": 3.50381,
+        "bend_px": 0.79928,
+        "detail_ratio": 0.97487,
+        "track_fraction": 0.91502,
+        "local_px": 3.42403,
         "active": 0.78125,
-        "warp_mae": 12.47693,
-        "jerk": 0.58832,
-        "color_distance": 0.55954,
-        "first_mae": 5.82996,
-        "min_change": 1.10813,
-        "max_change": 30.24487
+        "warp_mae": 11.53432,
+        "jerk": 0.42107,
+        "color_distance": 0.54139,
+        "first_mae": 5.82749,
+        "min_change": 1.15538,
+        "max_change": 21.3335
       },
-      "scene": "Embrace",
-      "sha256": "1d2216d0058a094d96efca2e5a11efc953d4ec202673590e9917799b5f321b85",
-      "config": {
-        "focus": [],
-        "schedule": 0
-      },
-      "trial": "V4.3",
-      "seed": 7134
+      "sha256": "7bc47a8a515dc59d68736d33c84b0d9ae1c48f315ec81ef497a8242a6897ab07",
+      "verdict": "pass"
     }
   },
   "tasks": {
@@ -120,7 +125,7 @@
         "focus": [
           "Motion"
         ],
-        "schedule": 0
+        "schedule": 1
       }
     },
     "Boat": {
@@ -128,9 +133,9 @@
       "seed": 124,
       "config": {
         "focus": [
-          "Head tracks"
+          "Continuity"
         ],
-        "schedule": 0
+        "schedule": 1
       }
     },
     "Embrace": {
@@ -138,9 +143,10 @@
       "seed": 7134,
       "config": {
         "focus": [
+          "Line stability",
           "Continuity"
         ],
-        "schedule": 0
+        "schedule": 2
       }
     }
   },
@@ -158,13 +164,173 @@
       },
       "score": 64.53233333333333,
       "passed": 0
+    },
+    {
+      "index": 1,
+      "phase": "search",
+      "stamp": 1797775458,
+      "elapsed": 3215,
+      "measured": 3,
+      "scores": {
+        "Compass": 71.958,
+        "Boat": 58.266,
+        "Embrace": 68.143
+      },
+      "score": 66.12233333333333,
+      "passed": 1
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "trial": "take-1-Compass",
+      "stage": 1,
+      "id": "Compass",
+      "scene": "Compass",
+      "seed": 1239,
+      "config": {
+        "focus": [
+          "Motion"
+        ],
+        "schedule": 0
+      },
+      "score": 70.816,
+      "metrics": {
+        "Line stability": 87.592,
+        "Detail": 91.962,
+        "Head tracks": 100.0,
+        "Motion": 0.0,
+        "Continuity": 89.52,
+        "Timing": 99.365,
+        "Palette": 27.274
+      },
+      "flags": [
+        "weak local action"
+      ],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.34086,
+        "detail_ratio": 0.96669,
+        "track_fraction": 1.0,
+        "local_px": 0.17913,
+        "active": 0.0,
+        "warp_mae": 4.67686,
+        "jerk": 0.17591,
+        "color_distance": 0.47636,
+        "first_mae": 6.13425,
+        "min_change": 1.20417,
+        "max_change": 14.48394
+      },
+      "sha256": "a3fdd5f7fe97122e9231edcd4dc44ba04ae211a74c712d1c96b7861dad18be2d",
+      "verdict": "weak local action"
+    },
+    {
+      "trial": "take-1-Boat",
+      "stage": 1,
+      "id": "Boat",
+      "scene": "Boat",
+      "seed": 124,
+      "config": {
+        "focus": [
+          "Head tracks"
+        ],
+        "schedule": 0
+      },
+      "score": 58.445,
+      "metrics": {
+        "Line stability": 86.657,
+        "Detail": 85.808,
+        "Head tracks": 78.339,
+        "Motion": 26.491,
+        "Continuity": 57.699,
+        "Timing": 84.427,
+        "Palette": 1.458,
+        "Water motion": 46.684
+      },
+      "flags": [],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.3575,
+        "detail_ratio": 0.94884,
+        "track_fraction": 0.82528,
+        "local_px": 0.75777,
+        "active": 0.9375,
+        "warp_mae": 9.76822,
+        "jerk": 0.31483,
+        "color_distance": 0.60285,
+        "first_mae": 7.99168,
+        "min_change": 3.95595,
+        "max_change": 13.53557,
+        "water_px": 0.70689
+      },
+      "sha256": "2375d216556e60aa71df16003ff0e429a1da889600f9889dac2ed17b95074aec",
+      "verdict": "gain below 1 point"
+    },
+    {
+      "trial": "take-1-Embrace",
+      "stage": 1,
+      "id": "Embrace",
+      "scene": "Embrace",
+      "seed": 7134,
+      "config": {
+        "focus": [
+          "Continuity"
+        ],
+        "schedule": 0
+      },
+      "score": 68.143,
+      "metrics": {
+        "Line stability": 61.838,
+        "Detail": 94.781,
+        "Head tracks": 92.251,
+        "Motion": 94.464,
+        "Continuity": 46.66,
+        "Timing": 73.003,
+        "Palette": 14.003
+      },
+      "flags": [],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.79928,
+        "detail_ratio": 0.97487,
+        "track_fraction": 0.91502,
+        "local_px": 3.42403,
+        "active": 0.78125,
+        "warp_mae": 11.53432,
+        "jerk": 0.42107,
+        "color_distance": 0.54139,
+        "first_mae": 5.82749,
+        "min_change": 1.15538,
+        "max_change": 21.3335
+      },
+      "sha256": "7bc47a8a515dc59d68736d33c84b0d9ae1c48f315ec81ef497a8242a6897ab07",
+      "verdict": "pass"
+    }
+  ],
   "tried": {
-    "Compass": [],
-    "Boat": [],
-    "Embrace": []
+    "Compass": [
+      {
+        "focus": [
+          "Motion"
+        ],
+        "schedule": 0
+      }
+    ],
+    "Boat": [
+      {
+        "focus": [
+          "Head tracks"
+        ],
+        "schedule": 0
+      }
+    ],
+    "Embrace": [
+      {
+        "focus": [
+          "Continuity"
+        ],
+        "schedule": 0
+      }
+    ]
   },
   "verified": {},
   "failed_batches": 0,
