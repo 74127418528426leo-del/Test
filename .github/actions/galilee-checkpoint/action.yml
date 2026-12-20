@@ -1,0 +1,55 @@
+name: Galilee checkpoint
+description: Score a batch and publish a new data-only checkpoint
+inputs:
+  stage:
+    description: Zero for baseline, otherwise completed batch
+    required: true
+  previous:
+    description: Last plan number
+    required: true
+outputs:
+  again:
+    description: Whether another batch is needed
+    value: ${{ steps.check.outputs.again }}
+  matrix:
+    description: Task names only
+    value: ${{ steps.check.outputs.matrix }}
+runs:
+  using: composite
+  steps:
+    - name: Read last plan
+      if: inputs.stage != '0'
+      uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      with:
+        name: rsi-plan-${{ inputs.previous }}
+        path: input
+    - name: Read completed tests
+      if: inputs.stage != '0'
+      uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      with:
+        pattern: take-${{ inputs.stage }}-*
+        path: incoming
+        merge-multiple: false
+    - name: Verify controller
+      if: inputs.stage == '0'
+      shell: bash
+      run: python3 research_lab/galilee_rsi/test_lab.py
+    - name: Select and plan
+      id: check
+      shell: bash
+      env:
+        STAGE: ${{ inputs.stage }}
+      run: python3 research_lab/galilee_rsi/checkpoint.py
+    - name: Store plan and measurements
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      with:
+        name: rsi-plan-${{ inputs.stage }}
+        path: report/
+        retention-days: 14
+        if-no-files-found: error
+        overwrite: true
+    - name: Publish chart only
+      shell: bash
+      env:
+        STAGE: ${{ inputs.stage }}
+      run: bash research_lab/galilee_rsi/publish.sh

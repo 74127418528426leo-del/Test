@@ -1,0 +1,183 @@
+name: Galilee RSI • Starfall CPU regression lab
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/galilee-rsi.yml']
+  workflow_dispatch:
+concurrency:
+  group: galilee-rsi-cpu
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  board0:
+    name: Baseline and safety checks
+    if: github.event.repository.private == false && github.ref == 'refs/heads/hermes-qwen-video-cpu' && github.repository == '74127418528426leo-del/Test'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      again: ${{ steps.review.outputs.again }}
+      matrix: ${{ steps.review.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - id: review
+        uses: ./.github/actions/galilee-checkpoint
+        with:
+          stage: '0'
+          previous: '0'
+  batch1:
+    needs: board0
+    if: ${{ !cancelled() && needs.board0.result == 'success' && needs.board0.outputs.again == 'true' && github.event.repository.private == false }}
+    name: Batch 1 / ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.board0.outputs.matrix) }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 165
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/galilee-test
+        with:
+          stage: '1'
+          previous: '0'
+          task: ${{ matrix.id }}
+  board1:
+    name: Review batch 1
+    needs: batch1
+    if: ${{ !cancelled() && needs.batch1.result != 'skipped' && github.event.repository.private == false }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      again: ${{ steps.review.outputs.again }}
+      matrix: ${{ steps.review.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - id: review
+        uses: ./.github/actions/galilee-checkpoint
+        with:
+          stage: '1'
+          previous: '0'
+  batch2:
+    needs: board1
+    if: ${{ !cancelled() && needs.board1.result == 'success' && needs.board1.outputs.again == 'true' && github.event.repository.private == false }}
+    name: Batch 2 / ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.board1.outputs.matrix) }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 165
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/galilee-test
+        with:
+          stage: '2'
+          previous: '1'
+          task: ${{ matrix.id }}
+  board2:
+    name: Review batch 2
+    needs: batch2
+    if: ${{ !cancelled() && needs.batch2.result != 'skipped' && github.event.repository.private == false }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      again: ${{ steps.review.outputs.again }}
+      matrix: ${{ steps.review.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - id: review
+        uses: ./.github/actions/galilee-checkpoint
+        with:
+          stage: '2'
+          previous: '1'
+  batch3:
+    needs: board2
+    if: ${{ !cancelled() && needs.board2.result == 'success' && needs.board2.outputs.again == 'true' && github.event.repository.private == false }}
+    name: Batch 3 / ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.board2.outputs.matrix) }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 165
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/galilee-test
+        with:
+          stage: '3'
+          previous: '2'
+          task: ${{ matrix.id }}
+  board3:
+    name: Review batch 3
+    needs: batch3
+    if: ${{ !cancelled() && needs.batch3.result != 'skipped' && github.event.repository.private == false }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      again: ${{ steps.review.outputs.again }}
+      matrix: ${{ steps.review.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - id: review
+        uses: ./.github/actions/galilee-checkpoint
+        with:
+          stage: '3'
+          previous: '2'
+  batch4:
+    needs: board3
+    if: ${{ !cancelled() && needs.board3.result == 'success' && needs.board3.outputs.again == 'true' && github.event.repository.private == false }}
+    name: Batch 4 / ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.board3.outputs.matrix) }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 165
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/galilee-test
+        with:
+          stage: '4'
+          previous: '3'
+          task: ${{ matrix.id }}
+  board4:
+    name: Review batch 4
+    needs: batch4
+    if: ${{ !cancelled() && needs.batch4.result != 'skipped' && github.event.repository.private == false }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      again: ${{ steps.review.outputs.again }}
+      matrix: ${{ steps.review.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - id: review
+        uses: ./.github/actions/galilee-checkpoint
+        with:
+          stage: '4'
+          previous: '3'
