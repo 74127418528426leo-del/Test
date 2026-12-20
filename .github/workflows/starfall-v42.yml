@@ -1,0 +1,79 @@
+name: Starfall V4.2 full decoder
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['research_lab/starfall42/render-request.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        half: [0,1]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU decoder
+        run: bash research_lab/video4/setup.sh
+      - name: Download pinned sampling assets
+        run: |
+          mkdir -p work
+          cd work
+          curl -fsSL --retry 2 'https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1117-0d71f96/sd-master-0d71f96-bin-Linux-Ubuntu-26.04-x86_64.zip' -o sd.zip
+          echo 'c710c9413aac5b3cab4a2a0260b1e5488d0abd8659254466523d2433c3cba421  sd.zip' | sha256sum -c
+          unzip -q sd.zip -d sd
+          curl -fsSL --retry 2 'https://huggingface.co/Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF/resolve/39379840ffee52911e7783c1bba67d6750c5eb0e/FastWan2_2-TI2V-5B-q8_0.gguf?download=true' -o fastwan.gguf
+          echo 'b62f50ff87c4dfa2910c6883d45015e05b709366581698b302e259e7f25c9208  fastwan.gguf' | sha256sum -c
+          curl -fsSL --retry 2 'https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/0c43bb1a509c07e7af8df1f785333a4d105ae917/umt5-xxl-encoder-Q5_K_M.gguf?download=true' -o text.gguf
+          echo 'eaea358bb438c5d211721a4feecc162000e3636e9cb96f51e216f1f44ebd12ce  text.gguf' | sha256sum -c
+          ln -s "$DECODER_ASSETS/wan.safetensors" wan.safetensors
+      - name: Render five beats
+        env:
+          SHOT: ${{ matrix.shot }}
+          HALF: ${{ matrix.half }}
+        run: bash research_lab/starfall42/run.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: scene-${{ matrix.shot }}-${{ matrix.half }}
+          path: part-*.mp4
+          retention-days: 3
+          if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Assemble and verify 600 seconds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          gh run download "$GITHUB_RUN_ID" --pattern 'scene-*' -D parts
+          for shot in {0..19}; do
+            for half in 0 1; do
+              echo "file 'parts/scene-$shot-$half/part-$shot-$half.mp4'" >> concat.txt
+            done
+          done
+          ffmpeg -v error -f concat -safe 0 -i concat.txt -c copy -movflags +faststart Starfall_V42.mp4
+          ffmpeg -v error -xerror -i Starfall_V42.mp4 -f null -
+          ffprobe -v error -show_streams -of json Starfall_V42.mp4 | jq -e '.streams[0] | .width==1920 and .height==1080 and .nb_frames=="18000" and .avg_frame_rate=="30/1" and (.duration|tonumber)==600'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Starfall-V42
+          path: Starfall_V42.mp4
+          retention-days: 3
+
