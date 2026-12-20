@@ -1,12 +1,12 @@
 # Galilee · Starfall CPU lab
 
-**Search batch 2 of 3 queued or running**
+**Search batch 3 of 3 queued or running**
 
 [Open live jobs and videos](https://github.com/74127418528426leo-del/Test/actions/runs/50629441096) · [Test definitions](https://github.com/74127418528426leo-del/Test/tree/1252291837bb44386878e03243d4b6a92994a11d/research_lab/galilee_rsi) · [Raw results](state.json)
 
-![Score history by elapsed time](chart-1.svg)
+![Score history by elapsed time](chart-2.svg)
 
-Updated 20 Dec 2026 · 14:04 UTC. Elapsed time includes queues. Refresh after each batch. Live job status takes precedence if a run stops.
+Updated 20 Dec 2026 · 14:57 UTC. Elapsed time includes queues. Refresh after each batch. Live job status takes precedence if a run stops.
 
 ## Measured progress
 
@@ -16,12 +16,13 @@ Relative gain compares the best search mean with V4.3. A score of 100 means all 
 | --- | --- | --- | --- | --- |
 | Baseline | 0m | 64.53 | +0.00 | +0.00% |
 | Search 1 | 53m | 66.12 | +1.59 | +2.46% |
+| Search 2 | 1h 47m | 66.12 | +1.59 | +2.46% |
 
 **Next tests**
 
-- Compass · Motion · seed 1239
-- Boat · Continuity · seed 124
-- Embrace · Line stability + Continuity · seed 7134
+- Compass · Palette · seed 1239
+- Boat · Head tracks · seed 124
+- Embrace · Palette + Continuity · seed 7134
 
 ## Search results
 
@@ -57,6 +58,9 @@ No confirmed improvement yet. Only settings that also beat V4.3 on a new seed ea
 | take-1-Compass | 1239 | 70.816 | weak local action |
 | take-1-Boat | 124 | 58.445 | gain below 1 point |
 | take-1-Embrace | 7134 | 68.143 | pass |
+| take-2-Compass | 1239 | 69.462 | weak local action |
+| take-2-Boat | 124 | 62.864 | less local action |
+| take-2-Embrace | 7134 | 65.804 | gain below 1 point |
 
 Missing results count as failures. The chart retains earlier best scores when an attempt fails or regresses.
 

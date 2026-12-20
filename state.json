@@ -123,9 +123,9 @@
       "seed": 1239,
       "config": {
         "focus": [
-          "Motion"
+          "Palette"
         ],
-        "schedule": 1
+        "schedule": 2
       }
     },
     "Boat": {
@@ -133,7 +133,7 @@
       "seed": 124,
       "config": {
         "focus": [
-          "Continuity"
+          "Head tracks"
         ],
         "schedule": 1
       }
@@ -143,7 +143,7 @@
       "seed": 7134,
       "config": {
         "focus": [
-          "Line stability",
+          "Palette",
           "Continuity"
         ],
         "schedule": 2
@@ -178,6 +178,20 @@
       },
       "score": 66.12233333333333,
       "passed": 1
+    },
+    {
+      "index": 2,
+      "phase": "search",
+      "stamp": 1797778663,
+      "elapsed": 6420,
+      "measured": 3,
+      "scores": {
+        "Compass": 71.958,
+        "Boat": 58.266,
+        "Embrace": 68.143
+      },
+      "score": 66.12233333333333,
+      "passed": 0
     }
   ],
   "results": [
@@ -304,6 +318,131 @@
       },
       "sha256": "7bc47a8a515dc59d68736d33c84b0d9ae1c48f315ec81ef497a8242a6897ab07",
       "verdict": "pass"
+    },
+    {
+      "trial": "take-2-Compass",
+      "stage": 2,
+      "id": "Compass",
+      "scene": "Compass",
+      "seed": 1239,
+      "config": {
+        "focus": [
+          "Motion"
+        ],
+        "schedule": 1
+      },
+      "score": 69.462,
+      "metrics": {
+        "Line stability": 87.136,
+        "Detail": 89.748,
+        "Head tracks": 100.0,
+        "Motion": 0.0,
+        "Continuity": 87.679,
+        "Timing": 100.0,
+        "Palette": 21.668
+      },
+      "flags": [
+        "weak local action"
+      ],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.34898,
+        "detail_ratio": 0.96027,
+        "track_fraction": 1.0,
+        "local_px": 0.20784,
+        "active": 0.0,
+        "warp_mae": 4.97139,
+        "jerk": 0.103,
+        "color_distance": 0.50383,
+        "first_mae": 6.15434,
+        "min_change": 0.59302,
+        "max_change": 13.53595
+      },
+      "sha256": "d7c42abf7009b4ef427f6454af5f7faeef6a909a9d102565f5a726a86c43df80",
+      "verdict": "weak local action"
+    },
+    {
+      "trial": "take-2-Boat",
+      "stage": 2,
+      "id": "Boat",
+      "scene": "Boat",
+      "seed": 124,
+      "config": {
+        "focus": [
+          "Continuity"
+        ],
+        "schedule": 1
+      },
+      "score": 62.864,
+      "metrics": {
+        "Line stability": 84.224,
+        "Detail": 87.947,
+        "Head tracks": 36.628,
+        "Motion": 25.351,
+        "Continuity": 69.667,
+        "Timing": 90.815,
+        "Palette": 8.277,
+        "Water motion": 100.0
+      },
+      "flags": [],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.40082,
+        "detail_ratio": 0.95505,
+        "track_fraction": 0.55625,
+        "local_px": 0.73463,
+        "active": 0.78125,
+        "warp_mae": 7.85331,
+        "jerk": 0.25542,
+        "color_distance": 0.56944,
+        "first_mae": 7.99279,
+        "min_change": 4.81753,
+        "max_change": 14.2959,
+        "water_px": 1.94172
+      },
+      "sha256": "3ff2d9b400ac2b7e82b6bf6413f78bb59894380b83776078dba6050d120f3f46",
+      "verdict": "less local action"
+    },
+    {
+      "trial": "take-2-Embrace",
+      "stage": 2,
+      "id": "Embrace",
+      "scene": "Embrace",
+      "seed": 7134,
+      "config": {
+        "focus": [
+          "Line stability",
+          "Continuity"
+        ],
+        "schedule": 2
+      },
+      "score": 65.804,
+      "metrics": {
+        "Line stability": 67.487,
+        "Detail": 83.657,
+        "Head tracks": 94.924,
+        "Motion": 98.929,
+        "Continuity": 29.837,
+        "Timing": 64.724,
+        "Palette": 21.067
+      },
+      "flags": [],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.69872,
+        "detail_ratio": 0.94261,
+        "track_fraction": 0.93226,
+        "local_px": 3.37725,
+        "active": 0.8125,
+        "warp_mae": 14.22604,
+        "jerk": 0.49807,
+        "color_distance": 0.50677,
+        "first_mae": 5.83095,
+        "min_change": 0.95365,
+        "max_change": 24.26102
+      },
+      "sha256": "13e7ace281e798a376d38f061677ab68fdc828aa6b1c54f8f7f012b97ff64785",
+      "verdict": "gain below 1 point"
     }
   ],
   "tried": {
@@ -313,6 +452,12 @@
           "Motion"
         ],
         "schedule": 0
+      },
+      {
+        "focus": [
+          "Motion"
+        ],
+        "schedule": 1
       }
     ],
     "Boat": [
@@ -321,6 +466,12 @@
           "Head tracks"
         ],
         "schedule": 0
+      },
+      {
+        "focus": [
+          "Continuity"
+        ],
+        "schedule": 1
       }
     ],
     "Embrace": [
@@ -329,6 +480,13 @@
           "Continuity"
         ],
         "schedule": 0
+      },
+      {
+        "focus": [
+          "Line stability",
+          "Continuity"
+        ],
+        "schedule": 2
       }
     ]
   },
