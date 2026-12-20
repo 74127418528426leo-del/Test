@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="620" viewBox="0 0 820 620">
+<title>Galilee benchmark results by completed stage</title>
+<rect width="820" height="620" rx="28" fill="#0b182c"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="36" y="47" fill="#65edd0" text-anchor="start" font-weight="700" font-size="22">GALILEE  5    /    CPU LAB</text>
+<text x="782" y="47" fill="#a9bfd9" text-anchor="end" font-weight="400" font-size="20">STAGE  0</text>
+<text x="36" y="96" fill="#a9bfd9" text-anchor="start" font-weight="400" font-size="21">Confirmed</text>
+<text x="36" y="139" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="35">66.12 / 100</text>
+<text x="335" y="96" fill="#a9bfd9" text-anchor="start" font-weight="400" font-size="21">Relative gain</text>
+<text x="335" y="139" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="35">+0.00%</text>
+<text x="605" y="96" fill="#a9bfd9" text-anchor="start" font-weight="400" font-size="21">Elapsed</text>
+<text x="605" y="139" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="35">0m</text>
+<path d="M36 168L784 168" stroke="#304864" stroke-width="1" fill="none"/>
+<text x="36" y="210" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="24">Scores by completed stage</text>
+<text x="780" y="210" fill="#8abfff" text-anchor="end" font-weight="400" font-size="20">Best in search   66.12</text>
+<text x="72" y="495.0" fill="#a9bfd9" text-anchor="end" font-weight="400" font-size="18">0</text>
+<path d="M88 489.0L774 489.0" stroke="#304864" stroke-width="1" fill="none"/>
+<text x="72" y="434.25" fill="#a9bfd9" text-anchor="end" font-weight="400" font-size="18">25</text>
+<path d="M88 428.25L774 428.25" stroke="#304864" stroke-width="1" fill="none"/>
+<text x="72" y="373.5" fill="#a9bfd9" text-anchor="end" font-weight="400" font-size="18">50</text>
+<path d="M88 367.5L774 367.5" stroke="#304864" stroke-width="1" fill="none"/>
+<text x="72" y="312.75" fill="#a9bfd9" text-anchor="end" font-weight="400" font-size="18">75</text>
+<path d="M88 306.75L774 306.75" stroke="#304864" stroke-width="1" fill="none"/>
+<text x="72" y="251.99999999999997" fill="#a9bfd9" text-anchor="end" font-weight="400" font-size="18">100</text>
+<path d="M88 245.99999999999997L774 245.99999999999997" stroke="#304864" stroke-width="1" fill="none"/>
+<circle cx="119" cy="328.32273" r="9" fill="#8abfff"/>
+<circle cx="119" cy="328.32273" r="5" fill="#65edd0"/>
+<text x="119" y="521" fill="#a9bfd9" text-anchor="middle" font-weight="400" font-size="17">Start</text>
+<path d="M40 574L71 574" stroke="#ffc080" stroke-width="5" fill="none"/>
+<text x="83" y="581" fill="#eff6ff" text-anchor="start" font-weight="400" font-size="21">Every render</text>
+<path d="M310 574L341 574" stroke="#8abfff" stroke-width="5" fill="none"/>
+<text x="353" y="581" fill="#eff6ff" text-anchor="start" font-weight="400" font-size="21">Search best</text>
+<path d="M565 574L596 574" stroke="#65edd0" stroke-width="5" fill="none"/>
+<text x="608" y="581" fill="#eff6ff" text-anchor="start" font-weight="400" font-size="21">Confirmed</text>
+</g></svg>

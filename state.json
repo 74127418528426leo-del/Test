@@ -1,0 +1,184 @@
+{
+  "start": 1797797460,
+  "phase": "search",
+  "leaders": {
+    "Compass": {
+      "score": 71.958,
+      "metrics": {
+        "Line stability": 87.385,
+        "Detail": 91.519,
+        "Head tracks": 100,
+        "Motion": 17.189,
+        "Continuity": 81.563,
+        "Timing": 100,
+        "Palette": 26.048
+      },
+      "flags": [
+        "weak local action"
+      ],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.34455,
+        "detail_ratio": 0.9654,
+        "track_fraction": 1,
+        "local_px": 0.56894,
+        "active": 0.375,
+        "warp_mae": 5.94989,
+        "jerk": 0.11273,
+        "color_distance": 0.48237,
+        "first_mae": 6.13781,
+        "min_change": 1.28398,
+        "max_change": 13.62151
+      },
+      "scene": "Compass",
+      "sha256": "392abb30b280d4aa1cf33b615b47287da1084555b58fc99a1a4f56eb7ec863db",
+      "vision": {
+        "scene_similarity": 0.94597,
+        "head_similarity": 0.91675,
+        "head_coverage": 1,
+        "action_margin": -0.22885,
+        "action_delta": 0.96819,
+        "window_distance": 7.05835,
+        "late_change": 4.81532
+      }
+    },
+    "Boat": {
+      "score": 58.266,
+      "metrics": {
+        "Line stability": 79.796,
+        "Detail": 68.599,
+        "Head tracks": 12.161,
+        "Motion": 91.255,
+        "Continuity": 54.912,
+        "Timing": 57.722,
+        "Palette": 1.679,
+        "Water motion": 100
+      },
+      "flags": [],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.47963,
+        "detail_ratio": 0.89894,
+        "track_fraction": 0.39844,
+        "local_px": 2.07249,
+        "active": 1,
+        "warp_mae": 10.21401,
+        "jerk": 0.56319,
+        "color_distance": 0.60177,
+        "first_mae": 8.01206,
+        "min_change": 7.25817,
+        "max_change": 19.47504,
+        "water_px": 4.1094
+      },
+      "scene": "Boat",
+      "sha256": "ea4db318ee68306e1560c09c2b4fef509804b5fe4bd440cee3d2f80d37a67714",
+      "vision": {
+        "scene_similarity": 0.84057,
+        "head_similarity": 0.86514,
+        "head_coverage": 0.3125,
+        "action_margin": 0.65916,
+        "action_delta": 1.88749,
+        "window_distance": 20.20531,
+        "late_change": 9.60232
+      }
+    },
+    "Embrace": {
+      "trial": "take-1-Embrace",
+      "scene": "Embrace",
+      "verdict": "pass",
+      "sha256": "7bc47a8a515dc59d68736d33c84b0d9ae1c48f315ec81ef497a8242a6897ab07",
+      "metrics": {
+        "Line stability": 61.838,
+        "Detail": 94.781,
+        "Head tracks": 92.251,
+        "Motion": 94.464,
+        "Continuity": 46.66,
+        "Timing": 73.003,
+        "Palette": 14.003
+      },
+      "raw": {
+        "bend_px": 0.79928,
+        "detail_ratio": 0.97487,
+        "track_fraction": 0.91502,
+        "local_px": 3.42403,
+        "active": 0.78125,
+        "warp_mae": 11.53432,
+        "jerk": 0.42107,
+        "color_distance": 0.54139,
+        "first_mae": 5.82749,
+        "min_change": 1.15538,
+        "max_change": 21.3335
+      },
+      "config": {
+        "focus": [
+          "Continuity"
+        ],
+        "schedule": 0
+      },
+      "seed": 7134,
+      "score": 68.143,
+      "vision": {
+        "scene_similarity": 0.8869,
+        "head_similarity": 0.89612,
+        "head_coverage": 1,
+        "action_margin": 2.64091,
+        "action_delta": 3.347,
+        "window_distance": 13.40709,
+        "late_change": 14.54617
+      },
+      "unique": 33,
+      "flags": []
+    }
+  },
+  "winners": {},
+  "verified": {},
+  "tasks": {
+    "Compass": {
+      "scene": "Compass",
+      "seed": 1239,
+      "cfg": {
+        "cue": 0,
+        "alpha": 1.0,
+        "schedule": 0,
+        "guidance": 0.31
+      }
+    },
+    "Boat": {
+      "scene": "Boat",
+      "seed": 124,
+      "cfg": {
+        "cue": 0,
+        "alpha": 1.0,
+        "schedule": 0,
+        "guidance": 0.45
+      }
+    },
+    "Embrace": {
+      "scene": "Embrace",
+      "seed": 7134,
+      "cfg": {
+        "cue": 0,
+        "alpha": 1.0,
+        "schedule": 0,
+        "guidance": 0.16
+      }
+    }
+  },
+  "attempts": [],
+  "timeline": [
+    {
+      "stage": 0,
+      "phase": "baseline",
+      "time": 1797797460,
+      "elapsed": 0,
+      "readings": 0,
+      "accepted": 0,
+      "search": 66.12233333333333,
+      "confirmed": 66.12233333333333
+    }
+  ],
+  "stale": 0,
+  "failures": 0,
+  "reason": "",
+  "observations": 11
+}

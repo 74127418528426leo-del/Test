@@ -1,0 +1,43 @@
+# Galilee 5 · Starfall
+
+**Search batch 1 of 4 scheduled** · [Live jobs and video artifacts](https://github.com/74127418528426leo-del/Test/actions/runs/50674093490)
+
+![CPU benchmark with all measured attempts](chart-0.svg)
+
+Checkpoint 20 Dec 2026 · 20:11 UTC. Refresh after each batch. Elapsed time includes queues through this checkpoint. Check Actions for current job status, cancellations and failures.
+
+## What changed
+
+[Decoder training](https://github.com/74127418528426leo-del/Test/actions/runs/50673003747) changed **18,432 weights** in the final Wan decoder convolution. Reconstruction improved **+0.376 dB** across seven held-out examples. This measures pixel fidelity only.
+
+[Visual checks](https://github.com/74127418528426leo-del/Test/actions/runs/50673270216) combine motion tests with independent CLIP readings on the scene, action and tracked head regions. These checks can miss contact, body and identity mistakes. Inspect the videos before drawing conclusions about animation.
+
+## Video quality
+
+The reference is the previous verified selection. Search gains stay provisional until a new seed beats a matching control. The percentage is relative to the original three-scene mean.
+
+| Stage | Time | Search | Confirmed | Gain |
+| --- | --- | --- | --- | --- |
+| Start | 0m | 66.12 | 66.12 | +0.00% |
+
+| Scene | Start | Best | New seed |
+| --- | --- | --- | --- |
+| Compass | 71.96 | 71.96 | — |
+| Boat | 58.27 | 58.27 | — |
+| Embrace | 68.14 | 68.14 | — |
+
+## Next tests
+
+| Scene | Seed | Weight scale | Guidance boost |
+| --- | --- | --- | --- |
+| Compass | 1239 | 1.0 | 0.31 |
+| Boat | 124 | 1.0 | 0.45 |
+| Embrace | 7134 | 1.0 | 0.16 |
+
+## Evidence and limits
+
+[Method and saved weights](https://github.com/74127418528426leo-del/Test/tree/ce36c9d2b2281c9e187164694692b49b3c18efc6/research_lab/galilee5) · [Full data](state.json) · [Previous benchmark](https://github.com/74127418528426leo-del/Test/tree/galilee-rsi-50629441096)
+
+The policy learns from rejected trials. It stops after four search batches, three consecutive batches without gains or two batches without valid data. Any surviving changes face a final paired test unless the run failed. The charts update automatically while jobs run.
+
+Download the native MP4 and stock comparison from Actions within 14 days. Full clips are 33 frames at 11 fps with no replacements or interpolation. A score of 100 would only mean the automated targets were met.
