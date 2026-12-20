@@ -137,19 +137,19 @@
       "scene": "Compass",
       "seed": 1239,
       "cfg": {
-        "cue": 1,
+        "cue": 2,
         "alpha": 1.0,
         "schedule": 0,
-        "guidance": 0.45
+        "guidance": 0.0
       }
     },
     "Boat": {
       "scene": "Boat",
       "seed": 124,
       "cfg": {
-        "cue": 1,
+        "cue": 0,
         "alpha": 1.0,
-        "schedule": 0,
+        "schedule": 2,
         "guidance": 0.45
       }
     },
@@ -157,10 +157,10 @@
       "scene": "Embrace",
       "seed": 7134,
       "cfg": {
-        "cue": 1,
-        "alpha": 1.0,
+        "cue": 0,
+        "alpha": 0.4,
         "schedule": 0,
-        "guidance": 0.45
+        "guidance": 0.0
       }
     }
   },
@@ -456,6 +456,298 @@
         "bf16": true,
         "latent_sha256": "cffa66bf66d64ed8d6051430dee362ff3325debd121630f5bd509dd690b11647"
       }
+    },
+    {
+      "tag": "v5-2-Compass",
+      "task": {
+        "scene": "Compass",
+        "seed": 1239,
+        "cfg": {
+          "cue": 1,
+          "alpha": 1.0,
+          "schedule": 0,
+          "guidance": 0.45
+        }
+      },
+      "stage": 2,
+      "mode": "search",
+      "verdict": "timing regression",
+      "native": {
+        "score": 71.295,
+        "metrics": {
+          "Line stability": 85.824,
+          "Detail": 97.226,
+          "Head tracks": 100.0,
+          "Motion": 27.669,
+          "Continuity": 72.113,
+          "Timing": 83.752,
+          "Palette": 32.48
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.37233,
+          "detail_ratio": 0.98195,
+          "track_fraction": 1.0,
+          "local_px": 0.78168,
+          "active": 0.53125,
+          "warp_mae": 7.46196,
+          "jerk": 0.3211,
+          "color_distance": 0.45085,
+          "first_mae": 6.06437,
+          "min_change": 0.64114,
+          "max_change": 12.40348
+        },
+        "sha256": "7be76f9af7b0af897f096d871ceec7ee2e26b354ceeaf31f470d94f16744420e",
+        "vision": {
+          "scene_similarity": 0.94294,
+          "head_similarity": 0.93561,
+          "head_coverage": 1.0,
+          "action_margin": -0.29181,
+          "action_delta": 0.70445,
+          "window_distance": 3.9957,
+          "late_change": 5.15259
+        }
+      },
+      "stock": {
+        "score": 71.378,
+        "metrics": {
+          "Line stability": 84.983,
+          "Detail": 100.0,
+          "Head tracks": 100.0,
+          "Motion": 27.607,
+          "Continuity": 71.296,
+          "Timing": 83.797,
+          "Palette": 31.96
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.3873,
+          "detail_ratio": 1.00474,
+          "track_fraction": 1.0,
+          "local_px": 0.78042,
+          "active": 0.53125,
+          "warp_mae": 7.59269,
+          "jerk": 0.32069,
+          "color_distance": 0.4534,
+          "first_mae": 6.16304,
+          "min_change": 0.65672,
+          "max_change": 12.49062
+        },
+        "sha256": "9667bc63465158529b08d0711f914ecbc0518b59c0decaccd887d5236a4d185c",
+        "vision": {
+          "scene_similarity": 0.94129,
+          "head_similarity": 0.93124,
+          "head_coverage": 1.0,
+          "action_margin": -0.28986,
+          "action_delta": 0.954,
+          "window_distance": 4.00072,
+          "late_change": 5.21356
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "3113ea46f1d6615a52059032a4af313b6cc9beaa82390acea7d1b9912f421b2c",
+        "bf16": true,
+        "latent_sha256": "c1c973725f726339c061ef163a73be91d199881d08b5bdcc51e5d57eb7998220"
+      }
+    },
+    {
+      "tag": "v5-2-Boat",
+      "task": {
+        "scene": "Boat",
+        "seed": 124,
+        "cfg": {
+          "cue": 1,
+          "alpha": 1.0,
+          "schedule": 0,
+          "guidance": 0.45
+        }
+      },
+      "stage": 2,
+      "mode": "search",
+      "verdict": "weaker local movement",
+      "native": {
+        "score": 64.876,
+        "metrics": {
+          "Line stability": 79.836,
+          "Detail": 60.43,
+          "Head tracks": 71.901,
+          "Motion": 53.771,
+          "Continuity": 63.75,
+          "Timing": 72.141,
+          "Palette": 17.177,
+          "Water motion": 100.0
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.47892,
+          "detail_ratio": 0.87525,
+          "track_fraction": 0.78376,
+          "local_px": 1.31155,
+          "active": 1.0,
+          "warp_mae": 8.79992,
+          "jerk": 0.42909,
+          "color_distance": 0.52583,
+          "first_mae": 7.80414,
+          "min_change": 6.71869,
+          "max_change": 19.69833,
+          "water_px": 1.67242
+        },
+        "sha256": "a4d281a8b9dcb16b6ae166c00dca4cfc1f280f17a3c7a630bb041be89a19657e",
+        "vision": {
+          "scene_similarity": 0.87481,
+          "head_similarity": 0.82693,
+          "head_coverage": 0.75,
+          "action_margin": -0.82878,
+          "action_delta": -0.40299,
+          "window_distance": 21.21726,
+          "late_change": 11.36934
+        }
+      },
+      "stock": {
+        "score": 65.954,
+        "metrics": {
+          "Line stability": 82.185,
+          "Detail": 68.541,
+          "Head tracks": 71.911,
+          "Motion": 53.64,
+          "Continuity": 62.75,
+          "Timing": 71.894,
+          "Palette": 16.713,
+          "Water motion": 100.0
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.4371,
+          "detail_ratio": 0.89877,
+          "track_fraction": 0.78383,
+          "local_px": 1.30889,
+          "active": 1.0,
+          "warp_mae": 8.96004,
+          "jerk": 0.43138,
+          "color_distance": 0.52811,
+          "first_mae": 8.01961,
+          "min_change": 6.89369,
+          "max_change": 19.81153,
+          "water_px": 1.66073
+        },
+        "sha256": "f01cadab8cd3e3c8363694864e43570ec98b7b41639be0db952823252593895a",
+        "vision": {
+          "scene_similarity": 0.87566,
+          "head_similarity": 0.82285,
+          "head_coverage": 0.75,
+          "action_margin": -0.97219,
+          "action_delta": -0.39259,
+          "window_distance": 21.25698,
+          "late_change": 11.54423
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "3113ea46f1d6615a52059032a4af313b6cc9beaa82390acea7d1b9912f421b2c",
+        "bf16": true,
+        "latent_sha256": "ead9ab444eb1377c4d34c082b6003ed19ccbf426a98949b3a418286d9660616d"
+      }
+    },
+    {
+      "tag": "v5-2-Embrace",
+      "task": {
+        "scene": "Embrace",
+        "seed": 7134,
+        "cfg": {
+          "cue": 1,
+          "alpha": 1.0,
+          "schedule": 0,
+          "guidance": 0.45
+        }
+      },
+      "stage": 2,
+      "mode": "search",
+      "verdict": "detail regression",
+      "native": {
+        "score": 63.599,
+        "metrics": {
+          "Line stability": 72.77,
+          "Detail": 79.936,
+          "Head tracks": 58.566,
+          "Motion": 94.464,
+          "Continuity": 37.454,
+          "Timing": 76.088,
+          "Palette": 25.912
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.60469,
+          "detail_ratio": 0.93181,
+          "track_fraction": 0.69775,
+          "local_px": 3.44613,
+          "active": 0.78125,
+          "warp_mae": 13.00738,
+          "jerk": 0.39238,
+          "color_distance": 0.48303,
+          "first_mae": 5.75957,
+          "min_change": 1.71345,
+          "max_change": 27.23431
+        },
+        "sha256": "e9153cfb49a20c177f5eddb076c5a9ead00e13061321a8bb6320748a63304d06",
+        "vision": {
+          "scene_similarity": 0.85901,
+          "head_similarity": 0.91519,
+          "head_coverage": 0.6875,
+          "action_margin": 1.48991,
+          "action_delta": 2.64993,
+          "window_distance": 12.16206,
+          "late_change": 16.23305
+        }
+      },
+      "stock": {
+        "score": 65.575,
+        "metrics": {
+          "Line stability": 80.943,
+          "Detail": 86.674,
+          "Head tracks": 58.608,
+          "Motion": 94.464,
+          "Continuity": 36.64,
+          "Timing": 75.995,
+          "Palette": 25.703
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.45922,
+          "detail_ratio": 0.95135,
+          "track_fraction": 0.69802,
+          "local_px": 3.44582,
+          "active": 0.78125,
+          "warp_mae": 13.13757,
+          "jerk": 0.39325,
+          "color_distance": 0.48405,
+          "first_mae": 5.84315,
+          "min_change": 1.74255,
+          "max_change": 27.30634
+        },
+        "sha256": "3180e1b829bd1cd7814f3325748b7243aafae04ddc3a89b4ebfaae27a7791ad3",
+        "vision": {
+          "scene_similarity": 0.85912,
+          "head_similarity": 0.91774,
+          "head_coverage": 0.6875,
+          "action_margin": 1.42141,
+          "action_delta": 2.61188,
+          "window_distance": 12.16853,
+          "late_change": 16.30208
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "3113ea46f1d6615a52059032a4af313b6cc9beaa82390acea7d1b9912f421b2c",
+        "bf16": true,
+        "latent_sha256": "8a1570b2a266a0a0272ddea0a5a7d88251aa72e1e2ca907ca01cf87228c3a0ac"
+      }
     }
   ],
   "timeline": [
@@ -478,10 +770,20 @@
       "accepted": 0,
       "search": 66.12233333333333,
       "confirmed": 66.12233333333333
+    },
+    {
+      "stage": 2,
+      "phase": "search",
+      "time": 1797803581,
+      "elapsed": 6121,
+      "readings": 3,
+      "accepted": 0,
+      "search": 66.12233333333333,
+      "confirmed": 66.12233333333333
     }
   ],
-  "stale": 1,
+  "stale": 2,
   "failures": 0,
   "reason": "",
-  "observations": 17
+  "observations": 23
 }
