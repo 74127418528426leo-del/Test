@@ -1,0 +1,156 @@
+{
+  "layer": "decoder.head.2.weight",
+  "shape": [
+    12,
+    256,
+    3,
+    3,
+    3
+  ],
+  "training": [
+    "art-0",
+    "art-1",
+    "art-2",
+    "art-3",
+    "art-4",
+    "art-6",
+    "art-7",
+    "art-9",
+    "art-10",
+    "art-12",
+    "art-14",
+    "art-19",
+    "take-1-Compass@18",
+    "take-1-Boat@13",
+    "take-2-Compass@11",
+    "take-2-Boat@8",
+    "take-2-Embrace@17",
+    "take-3-Embrace@12"
+  ],
+  "tuning": [
+    "art-5",
+    "art-8",
+    "art-15",
+    "take-3-Compass@14",
+    "take-3-Boat@8"
+  ],
+  "train_samples": 235752,
+  "trials": [
+    {
+      "ridge": 0.01,
+      "fraction": 0.25,
+      "mean_gain_db": 0.0465655371972106
+    },
+    {
+      "ridge": 0.01,
+      "fraction": 0.5,
+      "mean_gain_db": 0.09110734830276337
+    },
+    {
+      "ridge": 0.01,
+      "fraction": 1.0,
+      "mean_gain_db": 0.17372500138363606
+    },
+    {
+      "ridge": 0.1,
+      "fraction": 0.25,
+      "mean_gain_db": 0.06870173962098833
+    },
+    {
+      "ridge": 0.1,
+      "fraction": 0.5,
+      "mean_gain_db": 0.13264007465053068
+    },
+    {
+      "ridge": 0.1,
+      "fraction": 1.0,
+      "mean_gain_db": 0.24515067404786875
+    },
+    {
+      "ridge": 1.0,
+      "fraction": 0.25,
+      "mean_gain_db": 0.10654436860163514
+    },
+    {
+      "ridge": 1.0,
+      "fraction": 0.5,
+      "mean_gain_db": 0.19792134015706261
+    },
+    {
+      "ridge": 1.0,
+      "fraction": 1.0,
+      "mean_gain_db": 0.3299256381496151
+    },
+    {
+      "ridge": 5.0,
+      "fraction": 0.25,
+      "mean_gain_db": 0.12711499979330496
+    },
+    {
+      "ridge": 5.0,
+      "fraction": 0.5,
+      "mean_gain_db": 0.22363199818604226
+    },
+    {
+      "ridge": 5.0,
+      "fraction": 1.0,
+      "mean_gain_db": 0.3131699445489441
+    }
+  ],
+  "selected": {
+    "ridge": 1.0,
+    "fraction": 1.0,
+    "mean_gain_db": 0.3299256381496151
+  },
+  "initial_sha256": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+  "delta_sha256": "454111895717631808c8cc8d5eeeaa692f466d9b7d111a8ad4260dfa986181ec",
+  "relative_norm": 0.15000002086162567,
+  "changed_weights": 18432,
+  "adapted_sha256": "3113ea46f1d6615a52059032a4af313b6cc9beaa82390acea7d1b9912f421b2c",
+  "holdout": {
+    "art-11": {
+      "psnr_db_before": 24.86365612602779,
+      "psnr_db_after": 25.289153616920274,
+      "gain_db": 0.4254974908924822,
+      "max_replay_error": 2.9206275939941406e-06
+    },
+    "art-13": {
+      "psnr_db_before": 24.120305301375282,
+      "psnr_db_after": 24.503149967467905,
+      "gain_db": 0.38284466609262296,
+      "max_replay_error": 3.7550926208496094e-06
+    },
+    "art-16": {
+      "psnr_db_before": 24.3558156339472,
+      "psnr_db_after": 24.804034075046747,
+      "gain_db": 0.448218441099547,
+      "max_replay_error": 2.86102294921875e-06
+    },
+    "art-17": {
+      "psnr_db_before": 24.135279149729143,
+      "psnr_db_after": 24.558699185795966,
+      "gain_db": 0.42342003606681994,
+      "max_replay_error": 3.2782554626464844e-06
+    },
+    "art-18": {
+      "psnr_db_before": 24.110348127932284,
+      "psnr_db_after": 24.537533737740887,
+      "gain_db": 0.4271856098086074,
+      "max_replay_error": 3.0994415283203125e-06
+    },
+    "take-4-Embrace-control@7": {
+      "psnr_db_before": 23.975510638001893,
+      "psnr_db_after": 24.254202250813513,
+      "gain_db": 0.27869161281162297,
+      "max_replay_error": 3.337860107421875e-06
+    },
+    "take-4-Embrace-challenger@16": {
+      "psnr_db_before": 27.05364708895773,
+      "psnr_db_after": 27.300802322953682,
+      "gain_db": 0.2471552339959533,
+      "max_replay_error": 3.933906555175781e-06
+    }
+  },
+  "gain_db": 0.37614472725252224,
+  "eligible": true
+}

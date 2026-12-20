@@ -111,6 +111,8 @@ def calibration():
         path = Path('archive')/folder/'native.mp4'
         assert hashlib.sha256(path.read_bytes()).hexdigest()==record['sha256']
         frames = measure.load(s,path)
+        checked = measure.evaluate(s,frames)
+        record.update(flags=checked['flags'],unique=checked['unique'])
         record['vision'] = judge.audit(s,frames)
         print(name,record['vision'],flush=True)
         records[name] = record
