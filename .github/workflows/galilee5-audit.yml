@@ -1,0 +1,45 @@
+name: Galilee 5 • Independent visual baseline
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/galilee5-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    if: github.repository == '74127418528426leo-del/Test' && github.event.repository.private == false && github.ref == 'refs/heads/hermes-qwen-video-cpu'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download baseline fixtures
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: action-*
+          run-id: '50598818388'
+          github-token: ${{ github.token }}
+          path: archive
+      - name: Download previous attempts
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: take-*
+          run-id: '50629441096'
+          github-token: ${{ github.token }}
+          path: archive
+      - name: Set up independent evaluator
+        run: bash research_lab/galilee5/vision.sh
+      - name: Measure 11 clips and test shortcuts
+        run: PYTHONPATH=research_lab/galilee_rsi python -u research_lab/galilee5/audit.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: galilee5-vision
+          path: calibration/
+          retention-days: 30
+          if-no-files-found: error
