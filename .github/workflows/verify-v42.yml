@@ -1,0 +1,33 @@
+name: V4.2 full decoder verification
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/verify-v42.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash research_lab/video4/setup.sh
+      - name: Verify full decoding against archived diffusion latent
+        run: |
+          mkdir work
+          cp research_lab/video4/sample/scene.npy work/scene.npy
+          echo '{"W":448,"H":800,"x":0,"y":0,"w":448,"h":800}' > work/meta.json
+          PYTHONPATH=research_lab/video4 python research_lab/starfall42/decode.py
+          python - <<'PY'
+          import numpy as np,cv2
+          a=np.load("work/rgb.npy")
+          assert a.shape==(31,800,448,3) and a.std()>5
+          for name in ("reference","original"):
+              assert cv2.imwrite("work/"+name+".png",a[0])
+          PY
+          echo 0 > work/anchor
+          python research_lab/starfall42/finish.py 4 | ffmpeg -v error -f rawvideo -s 448x800 -pix_fmt bgr24 -r 30 -i - -pix_fmt yuv420p -c:v libx264 test.mp4
+          test "$(ffprobe -v error -show_entries stream=nb_frames -of csv=p=0 test.mp4)" = 90
