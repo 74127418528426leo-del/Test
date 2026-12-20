@@ -1,6 +1,6 @@
 {
   "start": 1797772243,
-  "phase": "verify",
+  "phase": "done",
   "best": {
     "Compass": {
       "score": 71.958,
@@ -117,26 +117,7 @@
       "verdict": "pass"
     }
   },
-  "tasks": {
-    "Embrace-control": {
-      "scene": "Embrace",
-      "seed": 9160,
-      "config": {
-        "focus": [],
-        "schedule": 0
-      }
-    },
-    "Embrace-challenger": {
-      "scene": "Embrace",
-      "seed": 9160,
-      "config": {
-        "focus": [
-          "Continuity"
-        ],
-        "schedule": 0
-      }
-    }
-  },
+  "tasks": {},
   "rounds": [
     {
       "index": 0,
@@ -186,6 +167,20 @@
       "stamp": 1797781228,
       "elapsed": 8985,
       "measured": 3,
+      "scores": {
+        "Compass": 71.958,
+        "Boat": 58.266,
+        "Embrace": 68.143
+      },
+      "score": 66.12233333333333,
+      "passed": 0
+    },
+    {
+      "index": 4,
+      "phase": "verify",
+      "stamp": 1797784415,
+      "elapsed": 12172,
+      "measured": 2,
       "scores": {
         "Compass": 71.958,
         "Boat": 58.266,
@@ -569,6 +564,84 @@
       },
       "sha256": "671d1127a24ab514ba6633f54f4fbb3f9d21e0199348a4574b02bfeecfb64105",
       "verdict": "gain below 1 point"
+    },
+    {
+      "trial": "take-4-Embrace-control",
+      "stage": 4,
+      "id": "Embrace-control",
+      "scene": "Embrace",
+      "seed": 9160,
+      "config": {
+        "focus": [],
+        "schedule": 0
+      },
+      "score": 63.946,
+      "metrics": {
+        "Line stability": 73.677,
+        "Detail": 85.251,
+        "Head tracks": 94.077,
+        "Motion": 94.464,
+        "Continuity": 36.033,
+        "Timing": 38.043,
+        "Palette": 26.077
+      },
+      "flags": [],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.58854,
+        "detail_ratio": 0.94723,
+        "track_fraction": 0.9268,
+        "local_px": 3.43614,
+        "active": 0.78125,
+        "warp_mae": 13.23472,
+        "jerk": 0.7462,
+        "color_distance": 0.48222,
+        "first_mae": 5.83109,
+        "min_change": 0.67693,
+        "max_change": 30.58379
+      },
+      "sha256": "4bea19d7e4ba80ccfbef9d7c937550c26477cb769478fd23be5283ed3cf2ea6d",
+      "verdict": "paired test"
+    },
+    {
+      "trial": "take-4-Embrace-challenger",
+      "stage": 4,
+      "id": "Embrace-challenger",
+      "scene": "Embrace",
+      "seed": 9160,
+      "config": {
+        "focus": [
+          "Continuity"
+        ],
+        "schedule": 0
+      },
+      "score": 74.184,
+      "metrics": {
+        "Line stability": 79.436,
+        "Detail": 93.333,
+        "Head tracks": 98.154,
+        "Motion": 94.464,
+        "Continuity": 41.279,
+        "Timing": 85.692,
+        "Palette": 26.931
+      },
+      "flags": [],
+      "unique": 33,
+      "raw": {
+        "bend_px": 0.48604,
+        "detail_ratio": 0.97066,
+        "track_fraction": 0.95309,
+        "local_px": 2.88936,
+        "active": 0.78125,
+        "warp_mae": 12.39536,
+        "jerk": 0.30307,
+        "color_distance": 0.47804,
+        "first_mae": 5.84286,
+        "min_change": 1.34778,
+        "max_change": 19.82533
+      },
+      "sha256": "1bf103293c4d13c719cd6db1835cc994ab7a8eb6b39b86b0acdee1bf52eacf3c",
+      "verdict": "paired test"
     }
   ],
   "tried": {
@@ -635,7 +708,9 @@
       }
     ]
   },
-  "verified": {},
+  "verified": {
+    "Embrace": "pass"
+  },
   "failed_batches": 0,
-  "reason": ""
+  "reason": "Paired test complete"
 }

@@ -1,12 +1,12 @@
 # Galilee · Starfall CPU lab
 
-**Checking winners on a second seed**
+**Paired test complete**
 
 [Open live jobs and videos](https://github.com/74127418528426leo-del/Test/actions/runs/50629441096) · [Test definitions](https://github.com/74127418528426leo-del/Test/tree/1252291837bb44386878e03243d4b6a92994a11d/research_lab/galilee_rsi) · [Raw results](state.json)
 
-![Score history by elapsed time](chart-3.svg)
+![Score history by elapsed time](chart-4.svg)
 
-Updated 20 Dec 2026 · 15:40 UTC. Elapsed time includes queues. Refresh after each batch. Live job status takes precedence if a run stops.
+Updated 20 Dec 2026 · 16:33 UTC. Elapsed time includes queues. Refresh after each batch. Live job status takes precedence if a run stops.
 
 ## Measured progress
 
@@ -18,11 +18,7 @@ Relative gain compares the best search mean with V4.3. A score of 100 means all 
 | Search 1 | 53m | 66.12 | +1.59 | +2.46% |
 | Search 2 | 1h 47m | 66.12 | +1.59 | +2.46% |
 | Search 3 | 2h 29m | 66.12 | +1.59 | +2.46% |
-
-**Next tests**
-
-- Embrace-control · V4.3 control · seed 9160
-- Embrace-challenger · Continuity · seed 9160
+| Verify | 3h 22m | 66.12 | +1.59 | +2.46% |
 
 ## Search results
 
@@ -49,7 +45,11 @@ Scores below are instrument readings on the selected clips. Head tracking measur
 
 ## Independent seed check
 
-No confirmed improvement yet. Only settings that also beat V4.3 on a new seed earn a pass.
+| Scene | Control | Candidate | Verdict |
+| --- | --- | --- | --- |
+| Embrace | 63.946 | 74.184 | pass |
+
+After discarding unconfirmed changes, the selected settings score **66.12/100** on the original seeds (+2.46%). A single paired check cannot establish general quality.
 
 ## Every attempt
 
@@ -64,6 +64,8 @@ No confirmed improvement yet. Only settings that also beat V4.3 on a new seed ea
 | take-3-Compass | 1239 | 69.888 | weak local action |
 | take-3-Boat | 124 | 64.251 | less local action |
 | take-3-Embrace | 7134 | 69.113 | gain below 1 point |
+| take-4-Embrace-control | 9160 | 63.946 | paired test |
+| take-4-Embrace-challenger | 9160 | 74.184 | paired test |
 
 Missing results count as failures. The chart retains earlier best scores when an attempt fails or regresses.
 
