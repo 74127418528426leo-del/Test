@@ -1,0 +1,404 @@
+[
+ {
+  "trial": "take-1-Compass",
+  "scene": "Compass",
+  "verdict": "weak local action",
+  "sha256": "a3fdd5f7fe97122e9231edcd4dc44ba04ae211a74c712d1c96b7861dad18be2d",
+  "metrics": {
+   "Line stability": 87.592,
+   "Detail": 91.962,
+   "Head tracks": 100,
+   "Motion": 0,
+   "Continuity": 89.52,
+   "Timing": 99.365,
+   "Palette": 27.274
+  },
+  "raw": {
+   "bend_px": 0.34086,
+   "detail_ratio": 0.96669,
+   "track_fraction": 1,
+   "local_px": 0.17913,
+   "active": 0,
+   "warp_mae": 4.67686,
+   "jerk": 0.17591,
+   "color_distance": 0.47636,
+   "first_mae": 6.13425,
+   "min_change": 1.20417,
+   "max_change": 14.48394
+  },
+  "config": {
+   "focus": [
+    "Motion"
+   ],
+   "schedule": 0
+  },
+  "seed": 1239,
+  "score": 70.816
+ },
+ {
+  "trial": "take-1-Boat",
+  "scene": "Boat",
+  "verdict": "gain below 1 point",
+  "sha256": "2375d216556e60aa71df16003ff0e429a1da889600f9889dac2ed17b95074aec",
+  "metrics": {
+   "Line stability": 86.657,
+   "Detail": 85.808,
+   "Head tracks": 78.339,
+   "Motion": 26.491,
+   "Continuity": 57.699,
+   "Timing": 84.427,
+   "Palette": 1.458,
+   "Water motion": 46.684
+  },
+  "raw": {
+   "bend_px": 0.3575,
+   "detail_ratio": 0.94884,
+   "track_fraction": 0.82528,
+   "local_px": 0.75777,
+   "active": 0.9375,
+   "warp_mae": 9.76822,
+   "jerk": 0.31483,
+   "color_distance": 0.60285,
+   "first_mae": 7.99168,
+   "min_change": 3.95595,
+   "max_change": 13.53557,
+   "water_px": 0.70689
+  },
+  "config": {
+   "focus": [
+    "Head tracks"
+   ],
+   "schedule": 0
+  },
+  "seed": 124,
+  "score": 58.445
+ },
+ {
+  "trial": "take-1-Embrace",
+  "scene": "Embrace",
+  "verdict": "pass",
+  "sha256": "7bc47a8a515dc59d68736d33c84b0d9ae1c48f315ec81ef497a8242a6897ab07",
+  "metrics": {
+   "Line stability": 61.838,
+   "Detail": 94.781,
+   "Head tracks": 92.251,
+   "Motion": 94.464,
+   "Continuity": 46.66,
+   "Timing": 73.003,
+   "Palette": 14.003
+  },
+  "raw": {
+   "bend_px": 0.79928,
+   "detail_ratio": 0.97487,
+   "track_fraction": 0.91502,
+   "local_px": 3.42403,
+   "active": 0.78125,
+   "warp_mae": 11.53432,
+   "jerk": 0.42107,
+   "color_distance": 0.54139,
+   "first_mae": 5.82749,
+   "min_change": 1.15538,
+   "max_change": 21.3335
+  },
+  "config": {
+   "focus": [
+    "Continuity"
+   ],
+   "schedule": 0
+  },
+  "seed": 7134,
+  "score": 68.143
+ },
+ {
+  "trial": "take-2-Compass",
+  "scene": "Compass",
+  "verdict": "weak local action",
+  "sha256": "d7c42abf7009b4ef427f6454af5f7faeef6a909a9d102565f5a726a86c43df80",
+  "metrics": {
+   "Line stability": 87.136,
+   "Detail": 89.748,
+   "Head tracks": 100,
+   "Motion": 0,
+   "Continuity": 87.679,
+   "Timing": 100,
+   "Palette": 21.668
+  },
+  "raw": {
+   "bend_px": 0.34898,
+   "detail_ratio": 0.96027,
+   "track_fraction": 1,
+   "local_px": 0.20784,
+   "active": 0,
+   "warp_mae": 4.97139,
+   "jerk": 0.103,
+   "color_distance": 0.50383,
+   "first_mae": 6.15434,
+   "min_change": 0.59302,
+   "max_change": 13.53595
+  },
+  "config": {
+   "focus": [
+    "Motion"
+   ],
+   "schedule": 1
+  },
+  "seed": 1239,
+  "score": 69.462
+ },
+ {
+  "trial": "take-2-Boat",
+  "scene": "Boat",
+  "verdict": "less local action",
+  "sha256": "3ff2d9b400ac2b7e82b6bf6413f78bb59894380b83776078dba6050d120f3f46",
+  "metrics": {
+   "Line stability": 84.224,
+   "Detail": 87.947,
+   "Head tracks": 36.628,
+   "Motion": 25.351,
+   "Continuity": 69.667,
+   "Timing": 90.815,
+   "Palette": 8.277,
+   "Water motion": 100
+  },
+  "raw": {
+   "bend_px": 0.40082,
+   "detail_ratio": 0.95505,
+   "track_fraction": 0.55625,
+   "local_px": 0.73463,
+   "active": 0.78125,
+   "warp_mae": 7.85331,
+   "jerk": 0.25542,
+   "color_distance": 0.56944,
+   "first_mae": 7.99279,
+   "min_change": 4.81753,
+   "max_change": 14.2959,
+   "water_px": 1.94172
+  },
+  "config": {
+   "focus": [
+    "Continuity"
+   ],
+   "schedule": 1
+  },
+  "seed": 124,
+  "score": 62.864
+ },
+ {
+  "trial": "take-2-Embrace",
+  "scene": "Embrace",
+  "verdict": "gain below 1 point",
+  "sha256": "13e7ace281e798a376d38f061677ab68fdc828aa6b1c54f8f7f012b97ff64785",
+  "metrics": {
+   "Line stability": 67.487,
+   "Detail": 83.657,
+   "Head tracks": 94.924,
+   "Motion": 98.929,
+   "Continuity": 29.837,
+   "Timing": 64.724,
+   "Palette": 21.067
+  },
+  "raw": {
+   "bend_px": 0.69872,
+   "detail_ratio": 0.94261,
+   "track_fraction": 0.93226,
+   "local_px": 3.37725,
+   "active": 0.8125,
+   "warp_mae": 14.22604,
+   "jerk": 0.49807,
+   "color_distance": 0.50677,
+   "first_mae": 5.83095,
+   "min_change": 0.95365,
+   "max_change": 24.26102
+  },
+  "config": {
+   "focus": [
+    "Line stability",
+    "Continuity"
+   ],
+   "schedule": 2
+  },
+  "seed": 7134,
+  "score": 65.804
+ },
+ {
+  "trial": "take-3-Compass",
+  "scene": "Compass",
+  "verdict": "weak local action",
+  "sha256": "ed9db7daf176d6b64f42b01c8242f491cf49a773484064036a74847ac9944dc0",
+  "metrics": {
+   "Line stability": 87.592,
+   "Detail": 100,
+   "Head tracks": 100,
+   "Motion": 7.671,
+   "Continuity": 75.199,
+   "Timing": 94.349,
+   "Palette": 24.404
+  },
+  "raw": {
+   "bend_px": 0.34086,
+   "detail_ratio": 1.00006,
+   "track_fraction": 0.99932,
+   "local_px": 0.37572,
+   "active": 0.21875,
+   "warp_mae": 6.96819,
+   "jerk": 0.22256,
+   "color_distance": 0.49042,
+   "first_mae": 6.15484,
+   "min_change": 0.56183,
+   "max_change": 13.54658
+  },
+  "config": {
+   "focus": [
+    "Palette"
+   ],
+   "schedule": 2
+  },
+  "seed": 1239,
+  "score": 69.888
+ },
+ {
+  "trial": "take-3-Boat",
+  "scene": "Boat",
+  "verdict": "less local action",
+  "sha256": "4aec9a57989a5a9ba77fe175636607b468628303cfef3ca267864cda9d9a9e99",
+  "metrics": {
+   "Line stability": 86.893,
+   "Detail": 84.473,
+   "Head tracks": 100,
+   "Motion": 29.529,
+   "Continuity": 62.992,
+   "Timing": 93.527,
+   "Palette": 0,
+   "Water motion": 56.594
+  },
+  "raw": {
+   "bend_px": 0.35331,
+   "detail_ratio": 0.94497,
+   "track_fraction": 0.99193,
+   "local_px": 0.81944,
+   "active": 0.96875,
+   "warp_mae": 8.9213,
+   "jerk": 0.2302,
+   "color_distance": 0.62723,
+   "first_mae": 7.99219,
+   "min_change": 4.31424,
+   "max_change": 13.90805,
+   "water_px": 0.83572
+  },
+  "config": {
+   "focus": [
+    "Head tracks"
+   ],
+   "schedule": 1
+  },
+  "seed": 124,
+  "score": 64.251
+ },
+ {
+  "trial": "take-3-Embrace",
+  "scene": "Embrace",
+  "verdict": "gain below 1 point",
+  "sha256": "671d1127a24ab514ba6633f54f4fbb3f9d21e0199348a4574b02bfeecfb64105",
+  "metrics": {
+   "Line stability": 76.014,
+   "Detail": 96.197,
+   "Head tracks": 94.019,
+   "Motion": 81.071,
+   "Continuity": 44.4,
+   "Timing": 78.575,
+   "Palette": 13.515
+  },
+  "raw": {
+   "bend_px": 0.54694,
+   "detail_ratio": 0.97897,
+   "track_fraction": 0.92642,
+   "local_px": 2.88832,
+   "active": 0.6875,
+   "warp_mae": 11.89605,
+   "jerk": 0.36925,
+   "color_distance": 0.54378,
+   "first_mae": 5.84254,
+   "min_change": 0.62724,
+   "max_change": 22.36154
+  },
+  "config": {
+   "focus": [
+    "Palette",
+    "Continuity"
+   ],
+   "schedule": 2
+  },
+  "seed": 7134,
+  "score": 69.113
+ },
+ {
+  "trial": "take-4-Embrace-control",
+  "scene": "Embrace",
+  "verdict": "paired test",
+  "sha256": "4bea19d7e4ba80ccfbef9d7c937550c26477cb769478fd23be5283ed3cf2ea6d",
+  "metrics": {
+   "Line stability": 73.677,
+   "Detail": 85.251,
+   "Head tracks": 94.077,
+   "Motion": 94.464,
+   "Continuity": 36.033,
+   "Timing": 38.043,
+   "Palette": 26.077
+  },
+  "raw": {
+   "bend_px": 0.58854,
+   "detail_ratio": 0.94723,
+   "track_fraction": 0.9268,
+   "local_px": 3.43614,
+   "active": 0.78125,
+   "warp_mae": 13.23472,
+   "jerk": 0.7462,
+   "color_distance": 0.48222,
+   "first_mae": 5.83109,
+   "min_change": 0.67693,
+   "max_change": 30.58379
+  },
+  "config": {
+   "focus": [],
+   "schedule": 0
+  },
+  "seed": 9160,
+  "score": 63.946
+ },
+ {
+  "trial": "take-4-Embrace-challenger",
+  "scene": "Embrace",
+  "verdict": "paired test",
+  "sha256": "1bf103293c4d13c719cd6db1835cc994ab7a8eb6b39b86b0acdee1bf52eacf3c",
+  "metrics": {
+   "Line stability": 79.436,
+   "Detail": 93.333,
+   "Head tracks": 98.154,
+   "Motion": 94.464,
+   "Continuity": 41.279,
+   "Timing": 85.692,
+   "Palette": 26.931
+  },
+  "raw": {
+   "bend_px": 0.48604,
+   "detail_ratio": 0.97066,
+   "track_fraction": 0.95309,
+   "local_px": 2.88936,
+   "active": 0.78125,
+   "warp_mae": 12.39536,
+   "jerk": 0.30307,
+   "color_distance": 0.47804,
+   "first_mae": 5.84286,
+   "min_change": 1.34778,
+   "max_change": 19.82533
+  },
+  "config": {
+   "focus": [
+    "Continuity"
+   ],
+   "schedule": 0
+  },
+  "seed": 9160,
+  "score": 74.184
+ }
+]
