@@ -3,13 +3,13 @@
 <rect width="820" height="620" rx="28" fill="#0b182c"/>
 <g font-family="DejaVu Sans,Arial,sans-serif">
 <text x="36" y="47" fill="#65edd0" text-anchor="start" font-weight="700" font-size="22">GALILEE  5    /    CPU LAB</text>
-<text x="782" y="47" fill="#a9bfd9" text-anchor="end" font-weight="400" font-size="20">STAGE  2</text>
+<text x="782" y="47" fill="#a9bfd9" text-anchor="end" font-weight="400" font-size="20">STAGE  3</text>
 <text x="36" y="96" fill="#a9bfd9" text-anchor="start" font-weight="400" font-size="21">Confirmed</text>
 <text x="36" y="139" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="35">66.12 / 100</text>
 <text x="335" y="96" fill="#a9bfd9" text-anchor="start" font-weight="400" font-size="21">Relative gain</text>
 <text x="335" y="139" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="35">+0.00%</text>
 <text x="605" y="96" fill="#a9bfd9" text-anchor="start" font-weight="400" font-size="21">Elapsed</text>
-<text x="605" y="139" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="35">1h 42m</text>
+<text x="605" y="139" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="35">2h 21m</text>
 <path d="M36 168L784 168" stroke="#304864" stroke-width="1" fill="none"/>
 <text x="36" y="210" fill="#eff6ff" text-anchor="start" font-weight="700" font-size="24">Scores by completed stage</text>
 <text x="780" y="210" fill="#8abfff" text-anchor="end" font-weight="400" font-size="20">Best in search   66.12</text>
@@ -28,11 +28,15 @@
 <circle cx="243" cy="328.32273" r="9" fill="#8abfff"/>
 <path d="M243 328.32273L367 328.32273" stroke="#8abfff" stroke-width="3" fill="none"/>
 <circle cx="367" cy="328.32273" r="9" fill="#8abfff"/>
+<path d="M367 328.32273L491 328.32273" stroke="#8abfff" stroke-width="3" fill="none"/>
+<circle cx="491" cy="328.32273" r="9" fill="#8abfff"/>
 <circle cx="119" cy="328.32273" r="5" fill="#65edd0"/>
 <path d="M119 328.32273L243 328.32273" stroke="#65edd0" stroke-width="3" fill="none"/>
 <circle cx="243" cy="328.32273" r="5" fill="#65edd0"/>
 <path d="M243 328.32273L367 328.32273" stroke="#65edd0" stroke-width="3" fill="none"/>
 <circle cx="367" cy="328.32273" r="5" fill="#65edd0"/>
+<path d="M367 328.32273L491 328.32273" stroke="#65edd0" stroke-width="3" fill="none"/>
+<circle cx="491" cy="328.32273" r="5" fill="#65edd0"/>
 <text x="119" y="521" fill="#a9bfd9" text-anchor="middle" font-weight="400" font-size="17">Start</text>
 <text x="243" y="521" fill="#a9bfd9" text-anchor="middle" font-weight="400" font-size="17">Test 1</text>
 <circle cx="231.0" cy="323.91309" r="4.5" fill="#ffc080" stroke="#0b182c"/>
@@ -42,6 +46,10 @@
 <circle cx="355.0" cy="315.75315" r="4.5" fill="#ffc080" stroke="#0b182c"/>
 <circle cx="367.0" cy="331.35132" r="4.5" fill="#ffc080" stroke="#0b182c"/>
 <circle cx="379.0" cy="334.45443" r="4.5" fill="#ffc080" stroke="#0b182c"/>
+<text x="491" y="521" fill="#a9bfd9" text-anchor="middle" font-weight="400" font-size="17">Test 3</text>
+<circle cx="479.0" cy="314.84675999999996" r="4.5" fill="#ffc080" stroke="#0b182c"/>
+<circle cx="491.0" cy="330.1995" r="4.5" fill="#ffc080" stroke="#0b182c"/>
+<circle cx="503.0" cy="331.96853999999996" r="4.5" fill="#ffc080" stroke="#0b182c"/>
 <path d="M40 574L71 574" stroke="#ffc080" stroke-width="5" fill="none"/>
 <text x="83" y="581" fill="#eff6ff" text-anchor="start" font-weight="400" font-size="21">Every render</text>
 <path d="M310 574L341 574" stroke="#8abfff" stroke-width="5" fill="none"/>

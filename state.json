@@ -1,6 +1,6 @@
 {
   "start": 1797797460,
-  "phase": "search",
+  "phase": "done",
   "leaders": {
     "Compass": {
       "score": 71.958,
@@ -132,38 +132,7 @@
   },
   "winners": {},
   "verified": {},
-  "tasks": {
-    "Compass": {
-      "scene": "Compass",
-      "seed": 1239,
-      "cfg": {
-        "cue": 2,
-        "alpha": 1.0,
-        "schedule": 0,
-        "guidance": 0.0
-      }
-    },
-    "Boat": {
-      "scene": "Boat",
-      "seed": 124,
-      "cfg": {
-        "cue": 0,
-        "alpha": 1.0,
-        "schedule": 2,
-        "guidance": 0.45
-      }
-    },
-    "Embrace": {
-      "scene": "Embrace",
-      "seed": 7134,
-      "cfg": {
-        "cue": 0,
-        "alpha": 0.4,
-        "schedule": 0,
-        "guidance": 0.0
-      }
-    }
-  },
+  "tasks": {},
   "attempts": [
     {
       "tag": "v5-1-Compass",
@@ -748,6 +717,302 @@
         "bf16": true,
         "latent_sha256": "8a1570b2a266a0a0272ddea0a5a7d88251aa72e1e2ca907ca01cf87228c3a0ac"
       }
+    },
+    {
+      "tag": "v5-3-Compass",
+      "task": {
+        "scene": "Compass",
+        "seed": 1239,
+        "cfg": {
+          "cue": 2,
+          "alpha": 1.0,
+          "schedule": 0,
+          "guidance": 0.0
+        }
+      },
+      "stage": 3,
+      "mode": "search",
+      "verdict": "weak local action",
+      "native": {
+        "score": 71.668,
+        "metrics": {
+          "Line stability": 86.449,
+          "Detail": 85.279,
+          "Head tracks": 100.0,
+          "Motion": 9.053,
+          "Continuity": 89.842,
+          "Timing": 99.075,
+          "Palette": 31.98
+        },
+        "flags": [
+          "weak local action"
+        ],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.36121,
+          "detail_ratio": 0.94731,
+          "track_fraction": 1.0,
+          "local_px": 0.40378,
+          "active": 0.46875,
+          "warp_mae": 4.62535,
+          "jerk": 0.1786,
+          "color_distance": 0.4533,
+          "first_mae": 6.05999,
+          "min_change": 1.38264,
+          "max_change": 13.49383
+        },
+        "sha256": "6f9c127656998f8533c0aa87564e871429022ad6f8dffac886f04d28ced375cf",
+        "vision": {
+          "scene_similarity": 0.9493,
+          "head_similarity": 0.9334,
+          "head_coverage": 1.0,
+          "action_margin": -0.10914,
+          "action_delta": 0.91447,
+          "window_distance": 9.1923,
+          "late_change": 5.47394
+        }
+      },
+      "stock": {
+        "score": 72.601,
+        "metrics": {
+          "Line stability": 86.352,
+          "Detail": 92.437,
+          "Head tracks": 100.0,
+          "Motion": 9.059,
+          "Continuity": 89.386,
+          "Timing": 99.176,
+          "Palette": 31.796
+        },
+        "flags": [
+          "weak local action"
+        ],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.36293,
+          "detail_ratio": 0.96807,
+          "track_fraction": 1.0,
+          "local_px": 0.4039,
+          "active": 0.46875,
+          "warp_mae": 4.6983,
+          "jerk": 0.17767,
+          "color_distance": 0.4542,
+          "first_mae": 6.15956,
+          "min_change": 1.39718,
+          "max_change": 13.50149
+        },
+        "sha256": "c1c9effb0ee18539c6d370d0caba888ffac8d06c2605adbb453b379499819c39",
+        "vision": {
+          "scene_similarity": 0.94834,
+          "head_similarity": 0.93632,
+          "head_coverage": 1.0,
+          "action_margin": -0.14575,
+          "action_delta": 0.97747,
+          "window_distance": 9.20452,
+          "late_change": 5.52222
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "3113ea46f1d6615a52059032a4af313b6cc9beaa82390acea7d1b9912f421b2c",
+        "bf16": true,
+        "latent_sha256": "cd98ae08ed7c171b358d7b2bb66a55f31da9f4c324b0c118b0302b428bfbaf85"
+      }
+    },
+    {
+      "tag": "v5-3-Boat",
+      "task": {
+        "scene": "Boat",
+        "seed": 124,
+        "cfg": {
+          "cue": 0,
+          "alpha": 1.0,
+          "schedule": 2,
+          "guidance": 0.45
+        }
+      },
+      "stage": 3,
+      "mode": "search",
+      "verdict": "detail regression",
+      "native": {
+        "score": 65.35,
+        "metrics": {
+          "Line stability": 78.77,
+          "Detail": 54.529,
+          "Head tracks": 100.0,
+          "Motion": 53.407,
+          "Continuity": 45.772,
+          "Timing": 81.467,
+          "Palette": 8.854,
+          "Water motion": 100.0
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.4979,
+          "detail_ratio": 0.85813,
+          "track_fraction": 0.99056,
+          "local_px": 5.09208,
+          "active": 1.0,
+          "warp_mae": 11.67654,
+          "jerk": 0.34236,
+          "color_distance": 0.56661,
+          "first_mae": 7.81065,
+          "min_change": 12.79749,
+          "max_change": 26.88573,
+          "water_px": 5.0
+        },
+        "sha256": "c5cf5adf3fc8458c0d6933788f7df43d6ab45e4f3cd6ecd27ccd804820de3b46",
+        "vision": {
+          "scene_similarity": 0.76077,
+          "head_similarity": 0.66294,
+          "head_coverage": 1.0,
+          "action_margin": 0.90602,
+          "action_delta": 1.69627,
+          "window_distance": 27.21494,
+          "late_change": 16.00695
+        }
+      },
+      "stock": {
+        "score": 65.212,
+        "metrics": {
+          "Line stability": 71.195,
+          "Detail": 63.299,
+          "Head tracks": 100.0,
+          "Motion": 53.497,
+          "Continuity": 44.402,
+          "Timing": 81.057,
+          "Palette": 8.244,
+          "Water motion": 100.0
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.63272,
+          "detail_ratio": 0.88357,
+          "track_fraction": 0.99027,
+          "local_px": 5.09055,
+          "active": 1.0,
+          "warp_mae": 11.89575,
+          "jerk": 0.34617,
+          "color_distance": 0.5696,
+          "first_mae": 8.0237,
+          "min_change": 12.99483,
+          "max_change": 27.03062,
+          "water_px": 5.0
+        },
+        "sha256": "727382ab51b453905cbe3920f321cbf01ccf5364ff57592cf2c5111eb597673e",
+        "vision": {
+          "scene_similarity": 0.75919,
+          "head_similarity": 0.66186,
+          "head_coverage": 1.0,
+          "action_margin": 0.92331,
+          "action_delta": 1.74461,
+          "window_distance": 27.27566,
+          "late_change": 16.24408
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "3113ea46f1d6615a52059032a4af313b6cc9beaa82390acea7d1b9912f421b2c",
+        "bf16": true,
+        "latent_sha256": "ece818ac888481c7db9496b975461e7a69248ecff8777efb506dd5a55d4227de"
+      }
+    },
+    {
+      "tag": "v5-3-Embrace",
+      "task": {
+        "scene": "Embrace",
+        "seed": 7134,
+        "cfg": {
+          "cue": 0,
+          "alpha": 0.4,
+          "schedule": 0,
+          "guidance": 0.0
+        }
+      },
+      "stage": 3,
+      "mode": "search",
+      "verdict": "detail regression",
+      "native": {
+        "score": 64.622,
+        "metrics": {
+          "Line stability": 63.762,
+          "Detail": 82.844,
+          "Head tracks": 85.928,
+          "Motion": 85.536,
+          "Continuity": 48.907,
+          "Timing": 73.877,
+          "Palette": 11.502
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.76504,
+          "detail_ratio": 0.94025,
+          "track_fraction": 0.87423,
+          "local_px": 3.31103,
+          "active": 0.71875,
+          "warp_mae": 11.17496,
+          "jerk": 0.41294,
+          "color_distance": 0.55364,
+          "first_mae": 5.76403,
+          "min_change": 0.51813,
+          "max_change": 22.36346
+        },
+        "sha256": "7adcb198cd0bf22547f469cfdd69bc2f25d0a608d130574cdc0368ce457aaf59",
+        "vision": {
+          "scene_similarity": 0.91306,
+          "head_similarity": 0.82834,
+          "head_coverage": 1.0,
+          "action_margin": 3.36678,
+          "action_delta": 5.00449,
+          "window_distance": 11.4468,
+          "late_change": 13.76607
+        }
+      },
+      "stock": {
+        "score": 66.228,
+        "metrics": {
+          "Line stability": 72.134,
+          "Detail": 85.652,
+          "Head tracks": 86.288,
+          "Motion": 85.536,
+          "Continuity": 48.645,
+          "Timing": 73.851,
+          "Palette": 11.489
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.61602,
+          "detail_ratio": 0.94839,
+          "track_fraction": 0.87656,
+          "local_px": 3.31124,
+          "active": 0.71875,
+          "warp_mae": 11.21676,
+          "jerk": 0.41319,
+          "color_distance": 0.55371,
+          "first_mae": 5.82688,
+          "min_change": 0.53,
+          "max_change": 22.40732
+        },
+        "sha256": "5fcdf2bf7988771947eaf9a0518a13cbbc3a4f70fb357d09ba9a52f42d5b4d58",
+        "vision": {
+          "scene_similarity": 0.9111,
+          "head_similarity": 0.83751,
+          "head_coverage": 1.0,
+          "action_margin": 3.2803,
+          "action_delta": 4.88061,
+          "window_distance": 11.44721,
+          "late_change": 13.79465
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "347d3b93193d72c2cc04919eadfb381e73d089a01516a4499ae23e3683dcf7ef",
+        "bf16": false,
+        "latent_sha256": "30cf862fecd6699264f161f493c6dac36d276a02700cbd7820004631b4fd4283"
+      }
     }
   ],
   "timeline": [
@@ -780,10 +1045,20 @@
       "accepted": 0,
       "search": 66.12233333333333,
       "confirmed": 66.12233333333333
+    },
+    {
+      "stage": 3,
+      "phase": "search",
+      "time": 1797805947,
+      "elapsed": 8487,
+      "readings": 3,
+      "accepted": 0,
+      "search": 66.12233333333333,
+      "confirmed": 66.12233333333333
     }
   ],
-  "stale": 2,
+  "stale": 3,
   "failures": 0,
-  "reason": "",
+  "reason": "No eligible gain before the search stopped",
   "observations": 23
 }

@@ -1,10 +1,10 @@
 # Galilee 5 · Starfall
 
-**Search batch 3 of 4 scheduled** · [Live jobs and video artifacts](https://github.com/74127418528426leo-del/Test/actions/runs/50674093490)
+**No eligible gain before the search stopped** · [Live jobs and video artifacts](https://github.com/74127418528426leo-del/Test/actions/runs/50674093490)
 
-![CPU benchmark with all measured attempts](chart-2.svg)
+![CPU benchmark with all measured attempts](chart-3.svg)
 
-Checkpoint 20 Dec 2026 · 21:53 UTC. Refresh after each batch. Elapsed time includes queues through this checkpoint. Check Actions for current job status, cancellations and failures.
+Checkpoint 20 Dec 2026 · 22:32 UTC. Refresh after each batch. Elapsed time includes queues through this checkpoint. Check Actions for current job status, cancellations and failures.
 
 ## What changed
 
@@ -21,20 +21,13 @@ The reference is the previous verified selection. Search gains stay provisional 
 | Start | 0m | 66.12 | 66.12 | +0.00% |
 | 1 | 1h 00m | 66.12 | 66.12 | +0.00% |
 | 2 | 1h 42m | 66.12 | 66.12 | +0.00% |
+| 3 | 2h 21m | 66.12 | 66.12 | +0.00% |
 
 | Scene | Start | Best | New seed |
 | --- | --- | --- | --- |
 | Compass | 71.96 | 71.96 | — |
 | Boat | 58.27 | 58.27 | — |
 | Embrace | 68.14 | 68.14 | — |
-
-## Next tests
-
-| Scene | Seed | Weight scale | Guidance boost |
-| --- | --- | --- | --- |
-| Compass | 1239 | 1.0 | 0.0 |
-| Boat | 124 | 1.0 | 0.45 |
-| Embrace | 7134 | 0.4 | 0.0 |
 
 ## Every attempt
 
@@ -46,6 +39,9 @@ The reference is the previous verified selection. Search gains stay provisional 
 | v5-2-Compass | 71.295 | 71.378 | timing regression |
 | v5-2-Boat | 64.876 | 65.954 | weaker local movement |
 | v5-2-Embrace | 63.599 | 65.575 | detail regression |
+| v5-3-Compass | 71.668 | 72.601 | weak local action |
+| v5-3-Boat | 65.35 | 65.212 | detail regression |
+| v5-3-Embrace | 64.622 | 66.228 | detail regression |
 
 Stock uses the same diffusion latent with the unmodified decoder. A missing score never counts as an improvement. The paired seed and the original search seed serve different purposes.
 
@@ -59,6 +55,9 @@ Stock uses the same diffusion latent with the unmodified decoder. A missing scor
 | v5-2-Compass | -0.29 | 0.936 | 0.78 |
 | v5-2-Boat | -0.83 | 0.827 | 1.31 |
 | v5-2-Embrace | 1.49 | 0.915 | 3.45 |
+| v5-3-Compass | -0.11 | 0.933 | 0.4 |
+| v5-3-Boat | 0.91 | 0.663 | 5.09 |
+| v5-3-Embrace | 3.37 | 0.828 | 3.31 |
 
 ## Evidence and limits
 
