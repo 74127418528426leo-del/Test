@@ -30,7 +30,11 @@
    "schedule": 0,
    "guidance": 0.31
   },
-  "px": 0.78798
+  "px": 0.78798,
+  "stock_reason": "continuity regression",
+  "head": 0.90645,
+  "margin": 0.61824,
+  "utility": -6.44926
  },
  "v5-1-Boat": {
   "scene": "Boat",
@@ -45,7 +49,11 @@
    "schedule": 0,
    "guidance": 0.45
   },
-  "px": 4.4382
+  "px": 4.4382,
+  "stock_reason": "changed head appearance",
+  "head": 0.69331,
+  "margin": 1.25491,
+  "utility": -2.49584
  },
  "v5-1-Embrace": {
   "scene": "Embrace",
@@ -60,7 +68,11 @@
    "schedule": 0,
    "guidance": 0.16
   },
-  "px": 3.38565
+  "px": 3.38565,
+  "stock_reason": "gain under 1 point",
+  "head": 0.85884,
+  "margin": 3.42781,
+  "utility": 0.66836
  },
  "v5-2-Compass": {
   "scene": "Compass",
@@ -75,7 +87,11 @@
    "schedule": 0,
    "guidance": 0.45
   },
-  "px": 0.78042
+  "px": 0.78042,
+  "stock_reason": "timing regression",
+  "head": 0.93124,
+  "margin": -0.28986,
+  "utility": -5.05254
  },
  "v5-2-Boat": {
   "scene": "Boat",
@@ -90,7 +106,11 @@
    "schedule": 0,
    "guidance": 0.45
   },
-  "px": 1.30889
+  "px": 1.30889,
+  "stock_reason": "weaker local movement",
+  "head": 0.82285,
+  "margin": -0.97219,
+  "utility": -3.03018
  },
  "v5-2-Embrace": {
   "scene": "Embrace",
@@ -105,7 +125,11 @@
    "schedule": 0,
    "guidance": 0.45
   },
-  "px": 3.44582
+  "px": 3.44582,
+  "stock_reason": "head tracks regression",
+  "head": 0.91774,
+  "margin": 1.42141,
+  "utility": -9.5192
  },
  "v5-3-Compass": {
   "scene": "Compass",
@@ -120,7 +144,11 @@
    "schedule": 0,
    "guidance": 0
   },
-  "px": 0.4039
+  "px": 0.4039,
+  "stock_reason": "weak local action",
+  "head": 0.93632,
+  "margin": -0.14575,
+  "utility": -4.71184
  },
  "v5-3-Boat": {
   "scene": "Boat",
@@ -135,7 +163,11 @@
    "schedule": 2,
    "guidance": 0.45
   },
-  "px": 5.09055
+  "px": 5.09055,
+  "stock_reason": "motion regression",
+  "head": 0.66186,
+  "margin": 0.92331,
+  "utility": 0.10316
  },
  "v5-3-Embrace": {
   "scene": "Embrace",
@@ -150,6 +182,10 @@
    "schedule": 0,
    "guidance": 0
   },
-  "px": 3.31124
+  "px": 3.31124,
+  "stock_reason": "changed head appearance",
+  "head": 0.83751,
+  "margin": 3.2803,
+  "utility": -6.42766
  }
 }

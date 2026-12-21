@@ -1,0 +1,109 @@
+"""Deterministic selection and promotion tests using synthetic results in memory only."""
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+import loop
+from policy import BASE, LOCKED, average
+from rank import select, learn, CAL, bounds, features
+
+
+def preview(s,i):
+    return deepcopy(dict(loop.REFERENCE[s],cue=i))
+
+
+def fake(task,approve=False):
+    s=task['scene']
+    r=preview(s,0)
+    if approve:
+        r['flags']=[]
+        r['raw']['local_px']=max(.85,r['raw']['local_px'])
+        r['metrics']['Palette']+=12
+        r['score']=round(sum(r['metrics'].values())/len(r['metrics']),3)
+    rec=dict(native=r,weights=dict(bf16=False,latent_sha256='a' if approve else 'b'))
+    if task['pool']:
+        rec['selection']=select(task,[preview(s,i) for i in task['pool']])
+    return rec
+
+
+class TestLab(unittest.TestCase):
+    def setUp(self):
+        self.st=loop.start(100)
+        self.tmp=TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder=Path(self.tmp.name)
+        self.step()
+
+    def step(self,accept=None):
+        if accept is None:
+            loop.advance(self.st,100,self.folder)
+        else:
+            with patch('loop.receive',side_effect=lambda f,k,t:fake(t,accept(k))):
+                loop.advance(self.st,100+len(self.st['timeline'])*600,self.folder)
+
+    def test_controls(self):
+        for s in BASE:
+            self.assertIn('repeat or freeze', CAL[s]['reject_freeze'])
+            loop.validate_forecast(CAL[s])
+            self.assertEqual(bounds(s)['enabled'],CAL[s]['action_cos']>CAL[s]['shuffle']['action_cos']+.002)
+            t=self.st['tasks'][s]
+            a,b,c=[preview(s,i) for i in range(3)]
+            a['unique']=1
+            a['jepa']['action_cos']=1.
+            b['raw']['local_px']=0.
+            self.assertEqual(select(t,[a,b,c])['choice'],2)
+            c['vision']['window_distance']=0
+            self.assertIsNone(select(t,[a,b,c])['choice'])
+            with self.assertRaises(ValueError):
+                select(t,[a,b])
+
+    def test_rejection_memory(self):
+        self.step(lambda k:False)
+        for s,t in self.st['tasks'].items():
+            self.assertEqual(t['pool'],[3,4])
+            self.assertEqual(len(t['memory']['observations']),4)
+            self.assertTrue(t['memory']['feedback'])
+        self.step(lambda k:False)
+        self.assertFalse(self.st['tasks'])
+        self.assertEqual(self.st['timeline'][-1]['confirmed'],average(BASE))
+
+    def test_fresh_seed(self):
+        self.step(lambda k:k.endswith('Boat'))
+        self.assertNotIn('Boat',self.st['tasks'])
+        self.assertEqual(self.st['timeline'][-1]['confirmed'],average(BASE))
+        self.step(lambda k:False)
+        self.assertEqual(set(self.st['tasks']),{'Boat-test','Boat-control'})
+        for t in self.st['tasks'].values():
+            self.assertFalse(t['pool'])
+            self.assertEqual(t['seed'],LOCKED['Boat'])
+        self.step(lambda k:k.endswith('test'))
+        self.assertEqual(self.st['verified']['Boat'],'pass')
+        self.assertGreater(self.st['timeline'][-1]['confirmed'],average(BASE))
+        self.assertFalse(self.st['tasks'])
+
+    def test_unconfirmed(self):
+        self.step(lambda k:True)
+        self.assertEqual(self.st['phase'],'verify')
+        self.step(lambda k:False)
+        self.assertEqual(self.st['timeline'][-1]['confirmed'],average(BASE))
+        self.assertEqual(len(learn('Boat',self.st['attempts'])['observations']),4)
+        self.assertFalse(self.st['tasks'])
+
+    def test_no_evidence(self):
+        self.step()
+        self.assertFalse(self.st['tasks'])
+        self.assertEqual(self.st['timeline'][-1]['confirmed'],average(BASE))
+
+    def test_incomplete_forecast(self):
+        with self.assertRaises(ValueError):
+            loop.validate_forecast(CAL['Boat']['freeze'])
+
+    def test_still_bias(self):
+        self.assertTrue(bounds('Embrace')['still_bias'])
+        self.assertEqual(features('Embrace',3.,1.,.9,1.)[1],0.)
+        self.assertGreater(features('Boat',2.,1.,.9,1.)[1],0.)
+
+
+if __name__=='__main__':
+    unittest.main()

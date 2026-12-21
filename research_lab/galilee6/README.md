@@ -1,0 +1,30 @@
+# Galilee 6 · Starfall CPU validation
+
+This experiment asks whether choosing motion early and refining appearance late helps three short, full-motion anime scenes. The frozen reference is **66.12 / 100** across Compass, Boat and Embrace. It includes a weak-motion warning on Compass. A high number alone cannot establish that a character actually grasped a prop or that an oar obeys physics.
+
+## What changes
+
+1. Render three one-step FastWan estimates per scene from the same seed and source. Decode all 33 frames with TAEHV. Reject frozen, repeated or discontinuous estimates. Compare local motion, CLIP action evidence, tracked head crops, line stability and detail. These previews are ineligible for the chart.
+2. [V-JEPA 2](https://huggingface.co/facebook/vjepa2-vitl-fpc64-256) sees the first eight frames of each 16-frame window. Its predictor estimates the embeddings of the next eight. Compare those with a separate observation of the full window. Evaluate offsets 0, 8 and 17. The model sees a 256-pixel square resize. The action region is fixed before the run. Forecast similarity can reward stillness.
+3. Enable prediction guidance only where the reference beats the shuffled control by more than 0.002 cosine. Bound its direct influence to two draft ranking points. Allow two calibration scales of downward variation at the final gate. This is a heuristic calibrated on very few clips.
+4. Refit a small kernel regression selector on the three archived stock-decoder trials per scene and new search results. A failure changes the next ranking weights and the next pool uses two previously unseen prompts. Fresh-seed checks never enter this memory.
+5. Recompute the selected path using the original three-step schedule. Keep the action prompt for two evaluations and introduce additional identity and geometry wording on the last evaluation. Decode with the original full Wan VAE. Neither FastWan nor V-JEPA weights change. The [prior decoder experiment](https://github.com/74127418528426leo-del/Test/actions/runs/50674093490) lost detail on all nine matched clips.
+6. Preserve the [existing benchmark](../galilee_rsi/measure.py) and [visual vetoes](../galilee5/policy.py). Require at least one point over the reference and no disqualifying regression. Test each finalist against its reference at the same fresh seed and precision, without screening or retries. Each must again win by at least one point. Only then can the original-seed chart change. An invalid comparison earns no improvement.
+
+The design draws on [WMReward](https://facebookresearch.github.io/WMReward/) and [Physics First, Aesthetics Later](https://arxiv.org/abs/2612.11706). This CPU adaptation uses prompt screening and a late conditioning switch. Its checks cannot certify hands, water physics or identity. Review the native MP4s. One new seed per scene is a small replication test.
+
+## Evidence and limits
+
+All three references scored above their shuffled controls. Freezing the opening of Embrace produced higher similarity than the matching moving window. For that scene, higher predictability earns no bonus. Substantial drops can still trigger a rejection.
+
+| Scene | Ordered | Shuffled | Moving opening | Frozen opening |
+|---|---:|---:|---:|---:|
+| Compass | 0.5941 | 0.5730 | 0.5973 | 0.5588 |
+| Boat | 0.5807 | 0.5463 | 0.5884 | 0.5261 |
+| Embrace | 0.5423 | 0.5195 | 0.5295 | 0.5629 |
+
+- [Archive calibration](https://github.com/74127418528426leo-del/Test/actions/runs/50733668992) covers three references and nine stock renders, each matched by SHA-256. The frozen control uses the first window only. See [inputs](fixtures.json) and [readings](calibration.json).
+- The [workflow](../../.github/workflows/galilee6-run.yml) uses standard public GitHub CPU runners. The budget is two search batches at most, then one verification batch if any scene qualifies. It stops without a paid fallback or repeating timer.
+- Track progress on the per-run branch named `galilee6-progress-RUN_ID`. Every batch publishes a checkpoint with actual elapsed time, accepted and rejected outcomes and raw measurements. The Actions page shows the live job clock. Download the matching `v6-*` artifacts there within 14 days.
+- Native format is 33 generated frames at 11 fps, 640 × 700 or 448 × 672 after removing reference padding. There is no frame interpolation, source overlay, added camera motion or sharpening pass.
+- Run the controller checks from the repository root with `PYTHONPATH=research_lab/galilee5 python3 research_lab/galilee6/test_lab.py`. Synthetic tests stay separate from measured results.

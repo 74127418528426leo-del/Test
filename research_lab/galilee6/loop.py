@@ -1,0 +1,151 @@
+"""Bounded search with one fresh-seed confirmation. No mutation of reference scores."""
+from pathlib import Path
+from statistics import mean
+import hashlib
+import json
+import math
+import os
+import time
+from controller import check_result
+from policy import SEEDS, LOCKED, ORIGINAL, BASE, average
+from rank import bounds, learn, select, verdict, CAL, FIX, HERE
+
+REFERENCE={s:dict(b,jepa=CAL[s]) for s,b in BASE.items()}
+
+
+def start(now):
+    if set(CAL)!=set(FIX) or any(FIX[s]['sha']!=BASE[s]['sha256'] for s in BASE):
+        raise ValueError('calibration mismatch')
+    if hashlib.sha256((HERE.parent/'galilee_rsi/measure.py').read_bytes()).hexdigest()!='48b6e366430928840bae20f903529c6e9b7981b9f172e5a82e2cf1088105b20e':
+        raise ValueError('benchmark changed')
+    return dict(start=now,phase='search',leaders=dict(BASE),winners={},verified={},tasks={},
+                attempts=[],timeline=[],reason='',calibration={s:bounds(s) for s in BASE})
+
+
+def plan(st,stage):
+    tasks={}
+    if st['phase']=='search':
+        for s,seed in SEEDS.items():
+            if s in st['winners']:
+                continue
+            pool=[0,1,2] if stage==0 else [3,4]
+            tasks[s]=dict(scene=s,seed=seed,cfg=ORIGINAL,pool=pool,memory=learn(s,st['attempts']))
+    if st['phase']=='verify':
+        for s,winner in st['winners'].items():
+            for arm,cue in [('control',-1),('test',winner['cue'])]:
+                tasks[s+'-'+arm]=dict(scene=s,seed=LOCKED[s],cfg=ORIGINAL,pool=[],choice=cue)
+    return tasks
+
+
+def validate_forecast(data):
+    rows=data['windows']
+    if [r[0] for r in rows]!=[0,8,17] or not all(len(r)==3 and all(-1<=x<=1 for x in r[1:]) for r in rows):
+        raise ValueError('bad forecast')
+    for i,key in enumerate(('global_cos','action_cos'),1):
+        if not math.isclose(data[key],mean(r[i] for r in rows),abs_tol=1e-6):
+            raise ValueError('bad forecast mean')
+
+
+def receive(folder,tag,task):
+    path=folder/tag
+    if not path.is_dir():
+        path=folder
+    info={}
+    if task['pool']:
+        choice=json.loads((path/'selection.json').read_text())
+        for r in choice['drafts']:
+            validate_forecast(r['jepa'])
+        if choice!=select(task,choice['drafts']):
+            raise ValueError('selection mismatch')
+        info['selection']=choice
+        if choice['choice'] is None:
+            return info
+    r=json.loads((path/'result.json').read_text())
+    check_result(r,task)
+    if r.get('selection')!=info.get('selection') or hashlib.sha256((path/'native.mp4').read_bytes()).hexdigest()!=r['native']['sha256']:
+        raise ValueError('evidence mismatch')
+    validate_forecast(r['native']['jepa'])
+    info.update(native=r['native'],weights=r['weights'])
+    return info
+
+
+def advance(st,now,folder):
+    stage=len(st['timeline'])
+    mode=st['phase'] if stage else 'baseline'
+    measured={}
+    valid=0
+    for key,t in st['tasks'].items():
+        tag=f'v6-{stage}-{key}'
+        row=dict(tag=tag,task=t,stage=stage,mode=mode,verdict='missing or invalid evidence')
+        st['attempts'].append(row)
+        try:
+            row.update(receive(folder,tag,t))
+        except (KeyError,IndexError,TypeError,OSError,ValueError,ArithmeticError) as e:
+            print(tag,'incomplete',type(e).__name__,str(e)[:90])
+            continue
+        valid+=1
+        if 'native' not in row:
+            row['verdict']='all previews rejected'
+            continue
+        measured[key]=row
+        if mode=='search':
+            s=t['scene']
+            row['verdict']=verdict(s,REFERENCE[s],row['native'])
+            if row['verdict']=='pass':
+                st['leaders'][s]=row['native']
+                st['winners'][s]=dict(cue=row['selection']['choice'],tag=tag)
+        else:
+            row['verdict']='paired comparison'
+    if mode=='search' and (stage>=2 or len(st['winners'])==len(BASE) or valid==0):
+        if st['winners']:
+            st['phase']='verify'
+        else:
+            st.update(phase='done',reason='No qualifying candidate' if valid else 'Stopped after missing evidence')
+    if mode=='verify':
+        for s in st['winners']:
+            a,b=measured.get(s+'-control'),measured.get(s+'-test')
+            result='incomplete pair'
+            if a and b:
+                result=verdict(s,a['native'],b['native'])
+                if any(x!='weak local action' for x in a['native']['flags']):
+                    result='unreliable control'
+                if a['task']['seed']!=b['task']['seed'] or a['weights']['bf16'] or b['weights']['bf16']:
+                    result='unmatched verification'
+                if a['weights']['latent_sha256']==b['weights']['latent_sha256']:
+                    result='identical latent'
+                b['verdict']=result
+                a['verdict']='fresh control'
+            st['verified'][s]=result
+        st.update(phase='done',reason='Fresh-seed checks complete' if valid==len(st['tasks']) else 'Incomplete verification')
+    confirmed={s:st['leaders'][s] if st['verified'].get(s)=='pass' else b for s,b in BASE.items()}
+    st['tasks']=plan(st,stage)
+    if stage>=3 and st['tasks']:
+        raise ValueError('budget exceeded')
+    st['timeline'].append(dict(stage=stage,phase=mode,time=now,elapsed=now-st['start'],
+             readings=len(measured),search=average(st['leaders']),confirmed=average(confirmed),
+             scores={s:r['score'] for s,r in confirmed.items()}))
+
+
+def main():
+    from dashboard import publish
+    stage=int(os.environ['STAGE'])
+    now=int(time.time())
+    st=json.loads(Path('input/state.json').read_text()) if stage else start(now)
+    if len(st['timeline'])!=stage or (stage and not st['tasks']):
+        raise ValueError('stale checkpoint')
+    advance(st,now,Path('incoming'))
+    out=Path('report')
+    out.mkdir(exist_ok=True)
+    (out/'state.json').write_text(json.dumps(st,indent=2,allow_nan=False)+'\n')
+    url=publish(st,out,os.environ['GITHUB_REPOSITORY'],os.environ['GITHUB_RUN_ID'],os.environ['GITHUB_SHA'])
+    with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+        print(f'## [Open Galilee 6 chart]({url})\n\nConfirmed benchmark {st["timeline"][-1]["confirmed"]:.2f} / 100. '
+              f'Status {st["phase"]}.',file=f)
+    matrix={'include':[{'id':k,'screen':bool(t['pool'])} for k,t in st['tasks'].items()] or [{'id':'skip','screen':False}]}
+    with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+        print('matrix='+json.dumps(matrix,separators=(',',':')),file=f)
+        print('again='+('true' if st['tasks'] else 'false'),file=f)
+
+
+if __name__=='__main__':
+    main()
