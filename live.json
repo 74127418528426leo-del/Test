@@ -287,23 +287,28 @@
    "motionError": 0.27368
   },
   "v6-2-Compass": {
-   "phase": "setup",
+   "phase": "render",
    "mode": "search",
    "stage": 2,
    "scene": "Compass",
    "drafts": 0,
    "index": 0,
-   "total": 0,
+   "total": 3,
    "completed": 0,
    "events": [
     [
      1797870364,
      "setup",
      0
+    ],
+    [
+     1797870490,
+     "render",
+     0
     ]
    ],
-   "updated": 1797870364,
-   "at": 1797870364,
+   "updated": 1797870490,
+   "at": 1797870490,
    "started": 1797870364,
    "arm": "search",
    "recipe": 2,
@@ -414,5 +419,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797870371
+ "updated": 1797870491
 }
