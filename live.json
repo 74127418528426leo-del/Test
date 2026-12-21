@@ -110,7 +110,7 @@
      0
     ]
    ],
-   "updated": 1797866732,
+   "updated": 1797866824,
    "at": 1797866732,
    "started": 1797866606,
    "arm": "search",
@@ -127,7 +127,9 @@
      "meanMAE": 0.5553,
      "method": "mean"
     }
-   }
+   },
+   "cpu": 346.7,
+   "ram": 5751
   }
  },
  "diagnostic": false,
@@ -152,5 +154,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797866797
+ "updated": 1797866824
 }
