@@ -1,6 +1,6 @@
 {
   "start": 1797863018,
-  "phase": "search",
+  "phase": "done",
   "leaders": {
     "Compass": {
       "score": 71.958,
@@ -132,21 +132,91 @@
   },
   "winners": {},
   "verified": {},
-  "tasks": {
-    "Compass": {
-      "scene": "Compass",
-      "seed": 1239,
-      "cfg": {
-        "cue": -1,
-        "alpha": 0.0,
-        "schedule": 0,
-        "guidance": 0.0
+  "tasks": {},
+  "attempts": [
+    {
+      "tag": "v6-1-Compass",
+      "task": {
+        "scene": "Compass",
+        "seed": 1239,
+        "cfg": {
+          "cue": -1,
+          "alpha": 0.0,
+          "schedule": 0,
+          "guidance": 0.0
+        },
+        "pool": [],
+        "choice": 0
       },
-      "pool": [],
-      "choice": 0
+      "stage": 1,
+      "mode": "search",
+      "verdict": "gain under 1 point",
+      "native": {
+        "score": 72.357,
+        "metrics": {
+          "Line stability": 87.641,
+          "Detail": 100.0,
+          "Head tracks": 100.0,
+          "Motion": 25.788,
+          "Continuity": 73.251,
+          "Timing": 100.0,
+          "Palette": 19.82
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.33998,
+          "detail_ratio": 0.99972,
+          "track_fraction": 1.0,
+          "local_px": 0.7435,
+          "active": 0.46875,
+          "warp_mae": 7.27991,
+          "jerk": 0.16983,
+          "color_distance": 0.51288,
+          "first_mae": 6.15882,
+          "min_change": 1.13835,
+          "max_change": 12.67058
+        },
+        "sha256": "61e2f932ac322e406f58076c1a2b8a5fd6da9bf899f04c2213f26f9e898fc209",
+        "vision": {
+          "scene_similarity": 0.9459,
+          "head_similarity": 0.91556,
+          "head_coverage": 1.0,
+          "action_margin": -0.57903,
+          "action_delta": 0.53503,
+          "window_distance": 6.53221,
+          "late_change": 3.49157
+        },
+        "jepa": {
+          "windows": [
+            [
+              0,
+              0.5677675,
+              0.5972699
+            ],
+            [
+              8,
+              0.5544138,
+              0.5849823
+            ],
+            [
+              17,
+              0.5677775,
+              0.6044594
+            ]
+          ],
+          "global_cos": 0.5633196,
+          "action_cos": 0.5955705
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "bf16": true,
+        "latent_sha256": "2c72b1d132c5e2d21d0a3ac1f53db519b91b415d9feaa7cab740573a17ce90ef"
+      }
     }
-  },
-  "attempts": [],
+  ],
   "timeline": [
     {
       "stage": 0,
@@ -161,9 +231,23 @@
         "Boat": 58.266,
         "Embrace": 68.143
       }
+    },
+    {
+      "stage": 1,
+      "phase": "search",
+      "time": 1797865179,
+      "elapsed": 2161,
+      "readings": 1,
+      "search": 66.12233333333333,
+      "confirmed": 66.12233333333333,
+      "scores": {
+        "Compass": 71.958,
+        "Boat": 58.266,
+        "Embrace": 68.143
+      }
     }
   ],
-  "reason": "",
+  "reason": "No qualifying candidate",
   "calibration": {
     "Compass": {
       "enabled": true,
@@ -350,6 +434,12 @@
     ],
     "matched": 4,
     "cached": 15,
-    "budget": 1
+    "budget": 1,
+    "observed": {
+      "actual": 0.7435,
+      "absoluteError": 0.16381,
+      "withinObservedRange": true,
+      "clearedMotionFloor": true
+    }
   }
 }

@@ -1,12 +1,12 @@
 # Galilee 6 · Starfall
 
-**Testing motion options**
+**No qualifying candidate**
 
 [Live jobs and clips](https://github.com/74127418528426leo-del/Test/actions/runs/50821418865) · [Method](https://github.com/74127418528426leo-del/Test/tree/3742e38d4bd8bdc971428d17237f78786c5aa743/research_lab/galilee6) · [Raw results](state.json)
 
 [Latest live measurements](https://github.com/74127418528426leo-del/Test/blob/galilee6-live/live.json)
 
-![Score and elapsed time](./chart-0.svg)
+![Score and elapsed time](./chart-1.svg)
 
 ## Motion forecast
 
@@ -18,9 +18,13 @@ The prediction covers local movement only. It cannot establish hand contact, obj
 
 Reused 15 saved previews. One previously unrendered option gets a full test. A pass triggers a matched comparison on a fresh seed.
 
-Updated 21 Dec 2026 at 14:23 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
+**Measured 0.744 px** · absolute prediction error 0.164 px.
 
-Next jobs in this plan — Compass
+[Original forecast](https://github.com/74127418528426leo-del/Test/actions/runs/50821418865) · See galilee6-plan-0 for the record made before rendering.
+
+Updated 21 Dec 2026 at 14:59 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
+
+This run has ended.
 
 ## Scene results
 
@@ -36,7 +40,9 @@ Compass started with a weak local motion warning. Every new candidate must pass 
 
 ## Render log
 
-No new renders have been scored yet.
+| Artifact | Drafts | Score | Decision |
+|---|---:|---:|---|
+| v6-1-Compass | 0 | 72.36 | gain under 1 point |
 
 ## How to read this test
 
