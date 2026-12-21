@@ -334,7 +334,7 @@
    "ram": 5065
   },
   "v6-2-Boat": {
-   "phase": "measure",
+   "phase": "forecast",
    "mode": "search",
    "stage": 2,
    "scene": "Boat",
@@ -362,10 +362,15 @@
      1797872442,
      "measure",
      0
+    ],
+    [
+     1797872452,
+     "forecast",
+     0
     ]
    ],
-   "updated": 1797872442,
-   "at": 1797872442,
+   "updated": 1797872452,
+   "at": 1797872452,
    "started": 1797870365,
    "arm": "search",
    "recipe": 2,
@@ -381,6 +386,17 @@
      "meanMAE": 1.86745,
      "method": "local"
     }
+   },
+   "result": {
+    "score": 68.84,
+    "motion": 0.58737,
+    "heads": 1.0,
+    "detail": 91.461,
+    "active": 0.21875,
+    "unique": 33,
+    "flags": [
+     "weak local action"
+    ]
    }
   },
   "v6-2-Embrace": {
@@ -453,5 +469,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797872451
+ "updated": 1797872455
 }
