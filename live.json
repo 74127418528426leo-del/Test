@@ -31,9 +31,11 @@
      0
     ]
    ],
-   "updated": 1797864323,
+   "updated": 1797864417,
    "at": 1797864323,
-   "started": 1797863038
+   "started": 1797863038,
+   "cpu": 300.1,
+   "ram": 6443
   }
  },
  "diagnostic": false,
@@ -60,5 +62,5 @@
   "reused": 15,
   "observed": null
  },
- "updated": 1797864324
+ "updated": 1797864417
 }
