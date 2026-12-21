@@ -1,0 +1,35 @@
+# The paper pop-up workshop
+
+Two flat-opening paper scenes to cut with ordinary scissors. Start small with a moving heart. Then build a garden with a bridge or a convertible in a moonlit harbor. Each scene has an illustrated 21-page guide, a print file and a short video showing how the paper moves.
+
+**First time here?** Print just [Rosewater cut sheet 8](rosewater/Rosewater_Cut_Sheets.pdf#page=8) and open [guide page 3](rosewater/Rosewater_Guide.pdf#page=3) on your phone. Choose US Letter, landscape, one side, 100%. Check the one-inch bar. This revision has a taller practice flower panel to catch the free tab.
+
+## Moonrise Motor Club
+
+[Six cut sheets](riviera/Moonrise_Cut_Sheets.pdf) · [Folding guide](riviera/Moonrise_Guide.pdf) · [Watch the model](riviera/Moonrise_Fold.mp4) · [Parts and order](riviera/README.md)
+
+![Moonrise. A red convertible with raised whitewalls in front of a harbor at dusk.](riviera/Moonrise_Preview.jpg)
+
+Five moving rows. The seat cushions, hood and luggage rack link two separate car sides. Two whitewall faces stand out from the doors. A separate village rises in front of a curved panel of mountains, water, boats and moonlight. Every cut starts at an outside edge.
+
+## Rosewater Lane
+
+[Eight cut sheets](rosewater/Rosewater_Cut_Sheets.pdf) · [Folding guide](rosewater/Rosewater_Guide.pdf) · [Watch the model](rosewater/Rosewater_Web.mp4) · [First build](rosewater/README.md)
+
+![Rosewater Lane. A raised heart tree with a pendant, two bridge rails, a cottage and a pair of dancers.](rosewater/Rosewater_Preview.jpg)
+
+The full garden uses sheets 1–6. Add sheet 7 for four extra crosspieces and folded heart leaves. Sheet 8 makes a separate practice card. Cut the heart windows with a fold and a snip. The little railing diamonds can stay printed.
+
+## What has been checked
+
+The pictures and videos are renders of the paper designs. The digital tests check the linkage through 181 positions per card, contact regions, dimensions and page reproduction. **Neither card has a recorded physical build.** Test ordinary paper first. Opening force, real material thickness and long-term durability still need a hands-on check.
+
+## For the next AI or designer
+
+Start with [AGENTS.md](AGENTS.md). Read [how the two cards were engineered](docs/ENGINEERING.md), [the build and rendering recipe](docs/REBUILD.md) and [the error log and release checks](docs/CHECKS.md). The reproducible entry point is `python tools/rehearse.py` with the pinned requirements. It runs in temporary storage and leaves the reference files untouched.
+
+A useful starting request for an assistant with access to this branch follows.
+
+> Open the public Test repository on branch pop-up-cards. Read paper-popups/AGENTS.md and its three linked documents. Inspect both kits and run the clean rehearsal. Preserve the two releases. For my new scene, give each standing part a working paper connection and explain how to cut, fold, glue and test it. Use the actual print geometry for the moving model. Report any untested physical behavior.
+
+The fonts and their individual SIL Open Font License files are bundled under [fonts](fonts/). No network service, paid rendering account or background workflow is needed to assemble a card.

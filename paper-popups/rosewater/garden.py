@@ -410,6 +410,8 @@ def kick():
  for y in [0,45]:fold(0,y,20,y)
 def leafpiece(x,y,j):
  heart(x,y,15,16,['#ce1948','#fa8588','#f65767','#fba3ab'][j%4])
+# Keep the central 18 mm of the flower panel solid through heights 24..31.
+practice_flowers=[(-16,0),(-16,27),(-16,34,-11,38,-6,34),(-2,41,6,41,9,34),(14,37,16,32,16,26),(16,0)]
 def practice():
  start()
  txt(11,201,'08   /   TRY THIS FIRST     •     Fold the blue line. Keep both halves joined.',3.39,pine,'bold')
@@ -431,9 +433,9 @@ def practice():
  mark(144,98,'A','Heart panel')
  begin(228,113);kick();end();mark(222,98,'K','Back leg')
  begin(148,48)
- shape([(-16,0),(-16,15),(-16,22,-11,26,-6,22),(-2,29,6,29,9,22),(14,25,16,20,16,14),(16,0)],'#507453',ink,.25)
- patch(-14,1,28,16,18,49)
- for x,y in [(-9,17),(1,21),(10,15)]:bloom(x,y,4.9,'#fff5cb')
+ shape(practice_flowers,'#507453',ink,.25)
+ patch(-14,1,28,28,18,88)
+ for x,y in [(-9,29),(1,33),(10,27)]:bloom(x,y,4.9,'#fff5cb')
  gardenfoot(-16,16);fold(-16,0,16,0);end()
  mark(132,30,'B','Flower panel')
 
@@ -513,6 +515,7 @@ for j in range(4):bounds['leaf'+str(j)]=(-7.5,0,15,16)
 for k in feet:
  for j,(a,b) in enumerate(feet[k]):bounds[k+str(j)]=(a,-8,b-a,8)
 def textures():
+ os.makedirs('tex',exist_ok=True)
  global printing
  printing=False;doc('tex/plates.pdf')
  for k,(x,y,w,h) in bounds.items():

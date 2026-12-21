@@ -22,3 +22,11 @@ The finished object should look like an elaborate paper sculpture and open flat 
 ## Failure policy
 
 A missing file, unverified guide diagram, changed measurement, failing assertion, overlap or obscured number is an open item. Do not weaken the test just to make it green. If paper testing produces new evidence, document the paper, print scale, failing step, observation, correction and rerun. Keep secrets, account details, private conversations and unrelated media out of the repository.
+
+## Required reading and executable baseline
+
+1. [ENGINEERING.md](docs/ENGINEERING.md) gives the exact axis convention, cut order, fold directions, press locations and motion equations. Compare the proposed design against the tables.
+2. [REBUILD.md](docs/REBUILD.md) maps each output to its source and shows the complete build, rendering and video commands. Rebuild in a scratch copy.
+3. [CHECKS.md](docs/CHECKS.md) records the practice-card correction, negative tests, repair steps and evidence needed before a physical claim.
+4. Run `python tools/rehearse.py` in this directory. The released baseline is 56 matching pages, two equal model files and four broken models rejected per design. A missing tool is a blocker to that specific check. Identify it and proceed with the other independent checks.
+5. Before posting an update, provide the commit, changed measurements, page and frame checks, defects still open and physical evidence, if any. The two model videos demonstrate motion with idealized paper. Never describe them as footage of a handmade prototype.
