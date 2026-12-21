@@ -13,6 +13,8 @@ permissions:
 jobs:
   board0:
     name: Lock baseline and verify controller
+    env:
+      MONITOR_PROBE: ${{ contains(github.event.head_commit.message, '[live diagnostic]') }}
     if: github.event.repository.private == false && github.ref == 'refs/heads/hermes-qwen-video-cpu' && github.repository == '74127418528426leo-del/Test'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -39,7 +41,11 @@ jobs:
       matrix: ${{ fromJSON(needs.board0.outputs.matrix) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 270
+    permissions:
+      contents: write
+      actions: read
     env:
+      LIVE_STAGE: '1'
       TASK: ${{ matrix.id }}
       PYTHONPATH: research_lab/galilee6:research_lab/galilee5:research_lab/galilee_rsi:research_lab/video4
       PYTHONDONTWRITEBYTECODE: "1"
@@ -54,50 +60,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Set up CPU decoders
-        run: bash research_lab/video4/setup.sh
-      - name: Verify V-JEPA 2 and CLIP
-        run: |
-          bash research_lab/galilee6/jepa.sh
-          bash research_lab/galilee5/vision.sh
-      - name: Verify FastWan and prepare diffusion
-        run: |
-          bash research_lab/galilee_rsi/assets.sh
-          rm -f work/sd.zip
-          df -h .
-      - name: Generate one-step previews on CPU
-        if: matrix.screen
-        run: |
-          python research_lab/galilee6/script.py scout "$TASK"
-          cd work
-          for f in draft*.dgl; do
-            sd/sd-cli -M dgl --script "$f" --check
-            timeout 55m sd/sd-cli -M dgl --script "$f" -t 4 --backend cpu --tensor latent "${f%.dgl}.npy"
-          done
-      - name: Screen previews for motion, identity and temporal structure
-        if: matrix.screen
-        id: preview
-        run: |
-          python -u research_lab/galilee6/judge.py scout "$TASK"
-          python -c 'import json; print("skip="+str(json.load(open("work/selection.json"))["choice"] is None).lower())' >> "$GITHUB_OUTPUT"
-      - name: Render selected full diffusion path
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python research_lab/galilee6/script.py full "$TASK"
-          cd work
-          sd/sd-cli -M dgl --script sample.dgl --check
-          timeout 120m sd/sd-cli -M dgl --script sample.dgl -t 4 --backend cpu --tensor latent scene.npy
-          rm -f fastwan.gguf text.gguf
-      - name: Decode raw frames with the original Wan VAE
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python -u research_lab/galilee5/worker.py decode "$TASK"
-          ffmpeg -v error -xerror -i work/native.mp4 -f null -
-      - name: Test native motion, visual fidelity and future prediction
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python research_lab/galilee5/worker.py measure "$TASK"
-          python research_lab/galilee6/judge.py final "$TASK"
+      - name: Run instrumented video pipeline
+        uses: ./.github/actions/galilee6-render
+        with:
+          screen: ${{ matrix.screen }}
       - name: Store raw evidence
         if: ${{ !cancelled() && hashFiles('work/native.mp4','work/selection.json') != '' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -143,7 +109,11 @@ jobs:
       matrix: ${{ fromJSON(needs.board1.outputs.matrix) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 270
+    permissions:
+      contents: write
+      actions: read
     env:
+      LIVE_STAGE: '2'
       TASK: ${{ matrix.id }}
       PYTHONPATH: research_lab/galilee6:research_lab/galilee5:research_lab/galilee_rsi:research_lab/video4
       PYTHONDONTWRITEBYTECODE: "1"
@@ -158,50 +128,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Set up CPU decoders
-        run: bash research_lab/video4/setup.sh
-      - name: Verify V-JEPA 2 and CLIP
-        run: |
-          bash research_lab/galilee6/jepa.sh
-          bash research_lab/galilee5/vision.sh
-      - name: Verify FastWan and prepare diffusion
-        run: |
-          bash research_lab/galilee_rsi/assets.sh
-          rm -f work/sd.zip
-          df -h .
-      - name: Generate one-step previews on CPU
-        if: matrix.screen
-        run: |
-          python research_lab/galilee6/script.py scout "$TASK"
-          cd work
-          for f in draft*.dgl; do
-            sd/sd-cli -M dgl --script "$f" --check
-            timeout 55m sd/sd-cli -M dgl --script "$f" -t 4 --backend cpu --tensor latent "${f%.dgl}.npy"
-          done
-      - name: Screen previews for motion, identity and temporal structure
-        if: matrix.screen
-        id: preview
-        run: |
-          python -u research_lab/galilee6/judge.py scout "$TASK"
-          python -c 'import json; print("skip="+str(json.load(open("work/selection.json"))["choice"] is None).lower())' >> "$GITHUB_OUTPUT"
-      - name: Render selected full diffusion path
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python research_lab/galilee6/script.py full "$TASK"
-          cd work
-          sd/sd-cli -M dgl --script sample.dgl --check
-          timeout 120m sd/sd-cli -M dgl --script sample.dgl -t 4 --backend cpu --tensor latent scene.npy
-          rm -f fastwan.gguf text.gguf
-      - name: Decode raw frames with the original Wan VAE
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python -u research_lab/galilee5/worker.py decode "$TASK"
-          ffmpeg -v error -xerror -i work/native.mp4 -f null -
-      - name: Test native motion, visual fidelity and future prediction
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python research_lab/galilee5/worker.py measure "$TASK"
-          python research_lab/galilee6/judge.py final "$TASK"
+      - name: Run instrumented video pipeline
+        uses: ./.github/actions/galilee6-render
+        with:
+          screen: ${{ matrix.screen }}
       - name: Store raw evidence
         if: ${{ !cancelled() && hashFiles('work/native.mp4','work/selection.json') != '' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -247,7 +177,11 @@ jobs:
       matrix: ${{ fromJSON(needs.board2.outputs.matrix) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 270
+    permissions:
+      contents: write
+      actions: read
     env:
+      LIVE_STAGE: '3'
       TASK: ${{ matrix.id }}
       PYTHONPATH: research_lab/galilee6:research_lab/galilee5:research_lab/galilee_rsi:research_lab/video4
       PYTHONDONTWRITEBYTECODE: "1"
@@ -262,50 +196,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Set up CPU decoders
-        run: bash research_lab/video4/setup.sh
-      - name: Verify V-JEPA 2 and CLIP
-        run: |
-          bash research_lab/galilee6/jepa.sh
-          bash research_lab/galilee5/vision.sh
-      - name: Verify FastWan and prepare diffusion
-        run: |
-          bash research_lab/galilee_rsi/assets.sh
-          rm -f work/sd.zip
-          df -h .
-      - name: Generate one-step previews on CPU
-        if: matrix.screen
-        run: |
-          python research_lab/galilee6/script.py scout "$TASK"
-          cd work
-          for f in draft*.dgl; do
-            sd/sd-cli -M dgl --script "$f" --check
-            timeout 55m sd/sd-cli -M dgl --script "$f" -t 4 --backend cpu --tensor latent "${f%.dgl}.npy"
-          done
-      - name: Screen previews for motion, identity and temporal structure
-        if: matrix.screen
-        id: preview
-        run: |
-          python -u research_lab/galilee6/judge.py scout "$TASK"
-          python -c 'import json; print("skip="+str(json.load(open("work/selection.json"))["choice"] is None).lower())' >> "$GITHUB_OUTPUT"
-      - name: Render selected full diffusion path
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python research_lab/galilee6/script.py full "$TASK"
-          cd work
-          sd/sd-cli -M dgl --script sample.dgl --check
-          timeout 120m sd/sd-cli -M dgl --script sample.dgl -t 4 --backend cpu --tensor latent scene.npy
-          rm -f fastwan.gguf text.gguf
-      - name: Decode raw frames with the original Wan VAE
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python -u research_lab/galilee5/worker.py decode "$TASK"
-          ffmpeg -v error -xerror -i work/native.mp4 -f null -
-      - name: Test native motion, visual fidelity and future prediction
-        if: steps.preview.outputs.skip != 'true'
-        run: |
-          python research_lab/galilee5/worker.py measure "$TASK"
-          python research_lab/galilee6/judge.py final "$TASK"
+      - name: Run instrumented video pipeline
+        uses: ./.github/actions/galilee6-render
+        with:
+          screen: ${{ matrix.screen }}
       - name: Store raw evidence
         if: ${{ !cancelled() && hashFiles('work/native.mp4','work/selection.json') != '' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

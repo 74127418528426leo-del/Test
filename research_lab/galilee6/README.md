@@ -28,3 +28,11 @@ All three references scored above their shuffled controls. Freezing the opening 
 - Track progress on the per-run branch named `galilee6-progress-RUN_ID`. Every batch publishes a checkpoint with actual elapsed time, accepted and rejected outcomes and raw measurements. The Actions page shows the live job clock. Download the matching `v6-*` artifacts there within 14 days.
 - Native format is 33 generated frames at 11 fps, 640 × 700 or 448 × 672 after removing reference padding. There is no frame interpolation, source overlay, added camera motion or sharpening pass.
 - Run the controller checks from the repository root with `PYTHONPATH=research_lab/galilee5 python3 research_lab/galilee6/test_lab.py`. Synthetic tests stay separate from measured results.
+
+## Live monitor
+
+Read the latest [live.json](https://github.com/74127418528426leo-del/Test/blob/galilee6-live/live.json) with the GitHub connector using the branch `galilee6-live`. Look at `run`, `phase`, `updated` and `jobs`. Check the job status in Actions when an update is late or a job is cancelled. Use this small file for an in-progress status check. The checkpoint branch remains the source of confirmed results.
+
+A supervisor observes native sampler output, stage transitions and partial measurements. During long computations it also samples CPU seconds and resident memory approximately every 90 seconds. CPU seconds include all active cores. No iteration is inferred from the wall clock. The setup phase may take several minutes without samples. The feed includes numeric data and fixed status labels only. It excludes application logs, authorization headers, prompts and video bytes. Render evidence stays in the normal run artifacts.
+
+For a bounded diagnostic, a workflow-file push with the literal marker `[live diagnostic]` in the head commit message tests Compass cue 1 at the original search seed, skipping selection. This replay cannot promote a configuration. An ordinary run follows the original selection and verification path.

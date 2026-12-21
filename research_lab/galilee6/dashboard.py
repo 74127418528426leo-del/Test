@@ -55,7 +55,8 @@ def publish(st,out,repo,rid,sha):
     chart=f'chart-{last["stage"]}.svg'
     (out/chart).write_text(svg(st['timeline']))
     dt=datetime.fromtimestamp(last['time'],timezone.utc).strftime('%d %b %Y at %H:%M UTC')
-    status={'search':'Testing motion options','verify':'Checking finalists against fresh controls','done':st['reason']}[st['phase']]
+    status={'diagnostic':'Checking the rejected Compass preview','search':'Testing motion options',
+            'verify':'Checking finalists against fresh controls','done':st['reason']}[st['phase']]
     tasks=', '.join(st['tasks'])
     md=['# Galilee 6 · Starfall',f'**{status}**',f'[Live jobs and clips]({run}) · [Method]({src}) · [Raw results](state.json)',
         f'![Score and elapsed time](./{chart})',
@@ -86,5 +87,8 @@ def publish(st,out,repo,rid,sha):
         'Scores summarize automated checks. They cannot certify visual perfection. The three-second clips use 33 generated frames at 11 fps. '
         'Review the native clips in the matching run artifacts before judging the faces, contact or water.',
         'The test stops after at most two searches and one verification batch. Rejected configurations and incomplete jobs earn no gain.']
+    if st.get('diagnostic'):
+        md.insert(2,'One full render checks whether the early preview underestimated movement. This diagnostic cannot change the confirmed score.')
+    md.insert(3,'[Latest live measurements](https://github.com/'+repo+'/blob/galilee6-live/live.json)')
     (out/'README.md').write_text('\n\n'.join(md)+'\n')
     return url

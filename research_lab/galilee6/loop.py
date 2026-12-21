@@ -24,6 +24,9 @@ def start(now):
 
 def plan(st,stage):
     tasks={}
+    if st['phase']=='diagnostic':
+        # Test the most active rejected Compass preview. Never use the holdout seed.
+        return {'Compass':dict(scene='Compass',seed=SEEDS['Compass'],cfg=ORIGINAL,pool=[],choice=1)}
     if st['phase']=='search':
         for s,seed in SEEDS.items():
             if s in st['winners']:
@@ -94,8 +97,12 @@ def advance(st,now,folder):
             if row['verdict']=='pass':
                 st['leaders'][s]=row['native']
                 st['winners'][s]=dict(cue=row['selection']['choice'],tag=tag)
+        elif mode=='diagnostic':
+            row['verdict']='diagnostic only · '+verdict(t['scene'],REFERENCE[t['scene']],row['native'])
         else:
             row['verdict']='paired comparison'
+    if mode=='diagnostic':
+        st.update(phase='done',reason='Compass diagnostic complete' if valid else 'Incomplete diagnostic')
     if mode=='search' and (stage>=2 or len(st['winners'])==len(BASE) or valid==0):
         if st['winners']:
             st['phase']='verify'
@@ -131,6 +138,8 @@ def main():
     stage=int(os.environ['STAGE'])
     now=int(time.time())
     st=json.loads(Path('input/state.json').read_text()) if stage else start(now)
+    if not stage and os.getenv('MONITOR_PROBE')=='true':
+        st.update(phase='diagnostic',diagnostic=True)
     if len(st['timeline'])!=stage or (stage and not st['tasks']):
         raise ValueError('stale checkpoint')
     advance(st,now,Path('incoming'))

@@ -1,0 +1,100 @@
+name: Galilee CPU render with live measurements
+description: Preserve V6 sampling and evidence while reporting stage and process activity.
+inputs:
+  screen:
+    description: Generate, score and select previews
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Start the job clock
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+      shell: bash
+      run: python -I research_lab/galilee6/live.py setup
+    - name: Set up CPU decoders
+      shell: bash
+      run: bash research_lab/video4/setup.sh
+    - name: Verify V-JEPA 2 and CLIP
+      shell: bash
+      run: |
+        bash research_lab/galilee6/jepa.sh
+        bash research_lab/galilee5/vision.sh
+    - name: Verify FastWan and prepare diffusion
+      shell: bash
+      run: |
+        bash research_lab/galilee_rsi/assets.sh
+        rm -f work/sd.zip
+    - name: Prepare the preview pool
+      if: inputs.screen == 'true'
+      shell: bash
+      run: python research_lab/galilee6/script.py scout "$TASK"
+    - name: Generate one-step previews
+      if: inputs.screen == 'true'
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+      shell: bash
+      run: |
+        i=0
+        for f in work/draft*.dgl; do
+          i=$((i+1))
+          python -I research_lab/galilee6/live.py run preview "$i" 1 bash -ec '
+            cd work
+            sd/sd-cli -M dgl --script "$1" --check
+            exec timeout --foreground 55m stdbuf -o0 -e0 sd/sd-cli -M dgl --script "$1" -t 4 --backend cpu --tensor latent "${1%.dgl}.npy"' _ "${f#work/}"
+        done
+    - name: Evaluate preview motion and identity
+      if: inputs.screen == 'true'
+      id: preview
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+      shell: bash
+      run: |
+        python -I research_lab/galilee6/live.py run screen 0 0 python -u research_lab/galilee6/judge.py scout "$TASK"
+        unset PULSE_TOKEN
+        python -c 'import json; print("skip="+str(json.load(open("work/selection.json"))["choice"] is None).lower())' >> "$GITHUB_OUTPUT"
+    - name: Render full diffusion path with step counters
+      if: steps.preview.outputs.skip != 'true'
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+      shell: bash
+      run: |
+        python -I research_lab/galilee6/live.py run render 0 3 bash -ec '
+          python research_lab/galilee6/script.py full "$TASK"
+          cd work
+          sd/sd-cli -M dgl --script sample.dgl --check
+          timeout --foreground 120m stdbuf -o0 -e0 sd/sd-cli -M dgl --script sample.dgl -t 4 --backend cpu --tensor latent scene.npy
+          rm -f fastwan.gguf text.gguf'
+    - name: Decode native frames
+      if: steps.preview.outputs.skip != 'true'
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+      shell: bash
+      run: |
+        python -I research_lab/galilee6/live.py run decode 0 0 python -u research_lab/galilee5/worker.py decode "$TASK"
+        unset PULSE_TOKEN
+        ffmpeg -v error -xerror -i work/native.mp4 -f null -
+    - name: Test visuals, local motion and head tracking
+      if: steps.preview.outputs.skip != 'true'
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+      shell: bash
+      run: python -I research_lab/galilee6/live.py run measure 0 0 python research_lab/galilee5/worker.py measure "$TASK"
+    - name: Evaluate V-JEPA prediction
+      if: steps.preview.outputs.skip != 'true'
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+      shell: bash
+      run: python -I research_lab/galilee6/live.py run forecast 0 0 python research_lab/galilee6/judge.py final "$TASK"
+    - name: Record measurements for review
+      if: always()
+      shell: bash
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+        RESULT: ${{ job.status }}
+      run: |
+        if [[ "$RESULT" == "success" ]]; then
+          python -I research_lab/galilee6/live.py review
+        else
+          python -I research_lab/galilee6/live.py failed
+        fi

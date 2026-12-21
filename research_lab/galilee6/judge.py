@@ -41,6 +41,7 @@ def scout(task):
         result.update(cue=cue,vision=clip.audit(scene,frames),jepa=predictor.evaluate(scene,frames),
                       latent_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
         rows.append(result)
+        save(W/'draft-readings.json',rows)
         print('Draft',cue,result['flags'],result['raw']['local_px'],result['jepa']['action_cos'],flush=True)
         del rgb,frames
     decision=select(task,rows)

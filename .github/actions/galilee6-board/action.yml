@@ -53,3 +53,8 @@ runs:
       env:
         STAGE: ${{ inputs.stage }}
       run: bash research_lab/galilee6/publish.sh
+    - name: Refresh live measurements
+      shell: bash
+      env:
+        PULSE_TOKEN: ${{ github.token }}
+      run: python3 -I research_lab/galilee6/live.py plan

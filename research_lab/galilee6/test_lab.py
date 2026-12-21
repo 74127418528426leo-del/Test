@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 import loop
+import live
 from policy import BASE, LOCKED, average
 from rank import select, learn, CAL, bounds, features
 
@@ -103,6 +104,26 @@ class TestLab(unittest.TestCase):
         self.assertTrue(bounds('Embrace')['still_bias'])
         self.assertEqual(features('Embrace',3.,1.,.9,1.)[1],0.)
         self.assertGreater(features('Boat',2.,1.,.9,1.)[1],0.)
+
+    def test_live_probe_is_separate(self):
+        self.st=loop.start(100)
+        self.st.update(phase='diagnostic',diagnostic=True)
+        self.step()
+        data={}
+        self.assertTrue(live.mutate(data,live.plan(self.st),True))
+        self.assertEqual(list(data['jobs']),['v6-1-Compass'])
+        self.step(lambda k:True)
+        self.assertTrue(live.mutate(data,live.plan(self.st)))
+        self.assertEqual(data['phase'],'done')
+        self.assertEqual(data['confirmed'],average(BASE))
+        self.assertIn('diagnostic only',data['jobs']['v6-1-Compass']['verdict'])
+        data['run']+=1
+        self.assertFalse(live.mutate(data,live.plan(self.st),True))
+
+    def test_real_step_markers(self):
+        self.assertEqual(live.progress('|=  | 2/3 - 141.25s/it',3),2)
+        self.assertEqual(live.progress('ETA 1/3 or 14 minutes',3),0)
+        self.assertEqual(live.progress('|===| 1/1 - 11.25s/it',3),0)
 
 
 if __name__=='__main__':
