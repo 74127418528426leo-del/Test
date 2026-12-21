@@ -287,7 +287,7 @@
    "motionError": 0.27368
   },
   "v6-2-Compass": {
-   "phase": "review",
+   "phase": "finished",
    "mode": "search",
    "stage": 2,
    "scene": "Compass",
@@ -325,10 +325,15 @@
      1797874143,
      "review",
      0
+    ],
+    [
+     1797874163,
+     "finished",
+     0
     ]
    ],
-   "updated": 1797874143,
-   "at": 1797874143,
+   "updated": 1797874163,
+   "at": 1797874163,
    "started": 1797870364,
    "arm": "search",
    "recipe": 2,
@@ -356,10 +361,28 @@
     "flags": [
      "weak local action"
     ]
-   }
+   },
+   "verdict": "compass gesture unconfirmed",
+   "warnings": [
+    "compass gesture unconfirmed"
+   ],
+   "geometry": {
+    "heads": 33,
+    "first": 223.933,
+    "last": 207.423,
+    "move1": 13.6409,
+    "move2": 4.7188,
+    "both": 33,
+    "cover": 0,
+    "gold": 0,
+    "most": 0.0125,
+    "dense": 0.3023
+   },
+   "benchmark": "weak local action",
+   "motionError": 0.40128
   },
   "v6-2-Boat": {
-   "phase": "review",
+   "phase": "finished",
    "mode": "search",
    "stage": 2,
    "scene": "Boat",
@@ -397,10 +420,15 @@
      1797872494,
      "review",
      0
+    ],
+    [
+     1797874163,
+     "finished",
+     0
     ]
    ],
-   "updated": 1797872494,
-   "at": 1797872494,
+   "updated": 1797874163,
+   "at": 1797874163,
    "started": 1797870365,
    "arm": "search",
    "recipe": 2,
@@ -428,10 +456,29 @@
     "flags": [
      "weak local action"
     ]
-   }
+   },
+   "verdict": "possible paddle near bow",
+   "warnings": [
+    "possible paddle near bow"
+   ],
+   "geometry": {
+    "heads": 33,
+    "first": 195.4891,
+    "last": 202.70909999999998,
+    "move1": 6.4003,
+    "move2": 27.2647,
+    "both": 33,
+    "front": 6,
+    "dry": 0,
+    "shaft": 33,
+    "water": 0.8316,
+    "lost": 0
+   },
+   "benchmark": "weak local action",
+   "motionError": 2.08855
   },
   "v6-2-Embrace": {
-   "phase": "review",
+   "phase": "finished",
    "mode": "search",
    "stage": 2,
    "scene": "Embrace",
@@ -469,10 +516,15 @@
      1797873254,
      "review",
      0
+    ],
+    [
+     1797874163,
+     "finished",
+     0
     ]
    ],
-   "updated": 1797873254,
-   "at": 1797873254,
+   "updated": 1797874163,
+   "at": 1797874163,
    "started": 1797870364,
    "arm": "search",
    "recipe": 1,
@@ -498,13 +550,28 @@
     "unique": 33,
     "cosine": 0.5607384,
     "flags": []
-   }
+   },
+   "verdict": "detail regression",
+   "warnings": [],
+   "geometry": {
+    "heads": 33,
+    "first": 145.7155,
+    "last": 70.64455000000001,
+    "move1": -1.0,
+    "move2": 6.8336,
+    "both": 2,
+    "home1": 0.22905,
+    "home2": 0.0858,
+    "merged": 0
+   },
+   "benchmark": "detail regression",
+   "motionError": 0.397
   }
  },
  "diagnostic": false,
- "phase": "search",
+ "phase": "done",
  "stage": 2,
- "reason": "",
+ "reason": "No qualifying candidate",
  "confirmed": 66.12233333333333,
  "scores": {
   "Compass": 71.958,
@@ -523,5 +590,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797874143
+ "updated": 1797874168
 }
