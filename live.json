@@ -6,7 +6,7 @@
  "start": 1797847380,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "review",
+   "phase": "finished",
    "mode": "diagnostic",
    "stage": 1,
    "scene": "Compass",
@@ -44,10 +44,15 @@
      1797848914,
      "review",
      0
+    ],
+    [
+     1797848955,
+     "finished",
+     0
     ]
    ],
-   "updated": 1797848914,
-   "at": 1797848914,
+   "updated": 1797848955,
+   "at": 1797848955,
    "started": 1797847420,
    "result": {
     "score": 74.883,
@@ -58,13 +63,14 @@
     "unique": 33,
     "cosine": 0.5944373,
     "flags": []
-   }
+   },
+   "verdict": "diagnostic only \u00b7 pass"
   }
  },
  "diagnostic": true,
- "phase": "diagnostic",
+ "phase": "done",
  "stage": 1,
- "reason": "",
+ "reason": "Compass diagnostic complete",
  "confirmed": 66.12233333333333,
  "scores": {
   "Compass": 71.958,
@@ -72,5 +78,5 @@
   "Embrace": 68.143
  },
  "search": 66.12233333333333,
- "updated": 1797848914
+ "updated": 1797848959
 }
