@@ -6,25 +6,32 @@
 
 [Latest live measurements](https://github.com/74127418528426leo-del/Test/blob/galilee6-live/live.json)
 
-![Score and elapsed time](./chart-0.svg)
+![Score and elapsed time](./chart-1.svg)
 
 ## Motion forecasts
 
 | Render | Predicted px | Actual px | Error px |
 |---|---:|---:|---:|
-| Compass · stage 1 | 0.719 | Pending | — |
-| Boat · stage 1 | 2.417 | Pending | — |
-| Embrace · stage 1 | 3.045 | Pending | — |
+| v6-1-Compass | 0.719 | 0.114 | 0.605 |
+| v6-1-Boat | 2.417 | 0.344 | 2.073 |
+| v6-1-Embrace | 3.045 | 2.771 | 0.274 |
+| Compass · stage 2 | 0.632 | Pending | — |
+| Boat · stage 2 | 2.676 | Pending | — |
+| Embrace · stage 2 | 3.006 | Pending | — |
 
 Predictions use 5–6 archived clips per scene plus completed search attempts. They estimate local movement on a 288-pixel-wide grid. No points are awarded for predictions.
 
 ## Physical interaction checks
 
-Waiting for native frames.
+| Render | Original test | Added visual checks |
+|---|---|---|
+| v6-1-Compass | weak local action | compass gesture unconfirmed |
+| v6-1-Boat | weak local action | rear paddle unconfirmed |
+| v6-1-Embrace | gain under 1 point | No warnings |
 
 The controller looks for gold across a face, a growing prop, a paddle near the bow, obstructed water and overlapping head tracks. Warnings veto a candidate. Human review is still needed.
 
-Updated 21 Dec 2026 at 15:22 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
+Updated 21 Dec 2026 at 16:25 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
 
 Next jobs in this plan — Compass, Boat, Embrace
 
@@ -42,7 +49,11 @@ Compass started with a weak local motion warning. Every new candidate must pass 
 
 ## Render log
 
-No new renders have been scored yet.
+| Artifact | Drafts | Score | Decision |
+|---|---:|---:|---|
+| v6-1-Compass | 0 | 71.83 | compass gesture unconfirmed |
+| v6-1-Boat | 0 | 52.36 | rear paddle unconfirmed |
+| v6-1-Embrace | 0 | 66.95 | gain under 1 point |
 
 ## How to read this test
 
