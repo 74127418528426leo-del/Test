@@ -287,7 +287,7 @@
    "motionError": 0.27368
   },
   "v6-2-Compass": {
-   "phase": "measure",
+   "phase": "forecast",
    "mode": "search",
    "stage": 2,
    "scene": "Compass",
@@ -315,10 +315,15 @@
      1797874067,
      "measure",
      0
+    ],
+    [
+     1797874078,
+     "forecast",
+     0
     ]
    ],
-   "updated": 1797874067,
-   "at": 1797874067,
+   "updated": 1797874078,
+   "at": 1797874078,
    "started": 1797870364,
    "arm": "search",
    "recipe": 2,
@@ -334,6 +339,17 @@
      "meanMAE": 0.27024,
      "method": "mean"
     }
+   },
+   "result": {
+    "score": 72.113,
+    "motion": 0.23115,
+    "heads": 1.0,
+    "detail": 96.658,
+    "active": 0.03125,
+    "unique": 33,
+    "flags": [
+     "weak local action"
+    ]
    }
   },
   "v6-2-Boat": {
@@ -501,5 +517,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797874068
+ "updated": 1797874078
 }
