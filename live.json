@@ -406,7 +406,7 @@
    }
   },
   "v6-2-Embrace": {
-   "phase": "decode",
+   "phase": "measure",
    "mode": "search",
    "stage": 2,
    "scene": "Embrace",
@@ -429,10 +429,15 @@
      1797872273,
      "decode",
      0
+    ],
+    [
+     1797873173,
+     "measure",
+     0
     ]
    ],
-   "updated": 1797873101,
-   "at": 1797872273,
+   "updated": 1797873173,
+   "at": 1797873173,
    "started": 1797870364,
    "arm": "search",
    "recipe": 1,
@@ -448,9 +453,7 @@
      "meanMAE": 0.51488,
      "method": "mean"
     }
-   },
-   "cpu": 3031.6,
-   "ram": 7645
+   }
   }
  },
  "diagnostic": false,
@@ -475,5 +478,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797873101
+ "updated": 1797873173
 }
