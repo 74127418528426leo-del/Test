@@ -327,23 +327,28 @@
    }
   },
   "v6-2-Boat": {
-   "phase": "setup",
+   "phase": "render",
    "mode": "search",
    "stage": 2,
    "scene": "Boat",
    "drafts": 0,
    "index": 0,
-   "total": 0,
+   "total": 3,
    "completed": 0,
    "events": [
     [
      1797870365,
      "setup",
      0
+    ],
+    [
+     1797870500,
+     "render",
+     0
     ]
    ],
-   "updated": 1797870365,
-   "at": 1797870365,
+   "updated": 1797870500,
+   "at": 1797870500,
    "started": 1797870365,
    "arm": "search",
    "recipe": 2,
@@ -419,5 +424,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797870491
+ "updated": 1797870500
 }
