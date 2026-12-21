@@ -95,7 +95,7 @@
    "ram": 7450
   },
   "v6-1-Embrace": {
-   "phase": "forecast",
+   "phase": "review",
    "mode": "search",
    "stage": 1,
    "scene": "Embrace",
@@ -128,10 +128,15 @@
      1797868416,
      "forecast",
      0
+    ],
+    [
+     1797868447,
+     "review",
+     0
     ]
    ],
-   "updated": 1797868416,
-   "at": 1797868416,
+   "updated": 1797868447,
+   "at": 1797868447,
    "started": 1797866606,
    "arm": "search",
    "recipe": 0,
@@ -155,6 +160,7 @@
     "detail": 92.714,
     "active": 0.71875,
     "unique": 33,
+    "cosine": 0.5605644,
     "flags": []
    }
   }
@@ -181,5 +187,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797868447
+ "updated": 1797868450
 }
