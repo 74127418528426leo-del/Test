@@ -1,12 +1,12 @@
 # Galilee 7 · Starfall
 
-**Testing motion options**
+**No qualifying candidate**
 
 [Live jobs and clips](https://github.com/74127418528426leo-del/Test/actions/runs/50833089599) · [Method](https://github.com/74127418528426leo-del/Test/tree/5ea933f46fd7ceeb9a1fc0918cd541503a4cb966/research_lab/galilee6) · [Raw results](state.json)
 
 [Latest live measurements](https://github.com/74127418528426leo-del/Test/blob/galilee6-live/live.json)
 
-![Score and elapsed time](./chart-1.svg)
+![Score and elapsed time](./chart-2.svg)
 
 ## Motion forecasts
 
@@ -15,9 +15,9 @@
 | v6-1-Compass | 0.719 | 0.114 | 0.605 |
 | v6-1-Boat | 2.417 | 0.344 | 2.073 |
 | v6-1-Embrace | 3.045 | 2.771 | 0.274 |
-| Compass · stage 2 | 0.632 | Pending | — |
-| Boat · stage 2 | 2.676 | Pending | — |
-| Embrace · stage 2 | 3.006 | Pending | — |
+| v6-2-Compass | 0.632 | 0.231 | 0.401 |
+| v6-2-Boat | 2.676 | 0.587 | 2.089 |
+| v6-2-Embrace | 3.006 | 3.403 | 0.397 |
 
 Predictions use 5–6 archived clips per scene plus completed search attempts. They estimate local movement on a 288-pixel-wide grid. No points are awarded for predictions.
 
@@ -28,12 +28,15 @@ Predictions use 5–6 archived clips per scene plus completed search attempts. T
 | v6-1-Compass | weak local action | compass gesture unconfirmed |
 | v6-1-Boat | weak local action | rear paddle unconfirmed |
 | v6-1-Embrace | gain under 1 point | No warnings |
+| v6-2-Compass | weak local action | compass gesture unconfirmed |
+| v6-2-Boat | weak local action | possible paddle near bow |
+| v6-2-Embrace | detail regression | No warnings |
 
 The controller looks for gold across a face, a growing prop, a paddle near the bow, obstructed water and overlapping head tracks. Warnings veto a candidate. Human review is still needed.
 
-Updated 21 Dec 2026 at 16:25 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
+Updated 21 Dec 2026 at 17:29 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
 
-Next jobs in this plan — Compass, Boat, Embrace
+This run has ended.
 
 ## Scene results
 
@@ -54,6 +57,9 @@ Compass started with a weak local motion warning. Every new candidate must pass 
 | v6-1-Compass | 0 | 71.83 | compass gesture unconfirmed |
 | v6-1-Boat | 0 | 52.36 | rear paddle unconfirmed |
 | v6-1-Embrace | 0 | 66.95 | gain under 1 point |
+| v6-2-Compass | 0 | 72.11 | compass gesture unconfirmed |
+| v6-2-Boat | 0 | 68.84 | possible paddle near bow |
+| v6-2-Embrace | 0 | 55.29 | detail regression |
 
 ## How to read this test
 
