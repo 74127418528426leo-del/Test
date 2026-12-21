@@ -406,7 +406,7 @@
    }
   },
   "v6-2-Embrace": {
-   "phase": "measure",
+   "phase": "forecast",
    "mode": "search",
    "stage": 2,
    "scene": "Embrace",
@@ -434,10 +434,15 @@
      1797873173,
      "measure",
      0
+    ],
+    [
+     1797873184,
+     "forecast",
+     0
     ]
    ],
-   "updated": 1797873173,
-   "at": 1797873173,
+   "updated": 1797873184,
+   "at": 1797873184,
    "started": 1797870364,
    "arm": "search",
    "recipe": 1,
@@ -453,6 +458,15 @@
      "meanMAE": 0.51488,
      "method": "mean"
     }
+   },
+   "result": {
+    "score": 55.29,
+    "motion": 3.40252,
+    "heads": 1.0,
+    "detail": 79.879,
+    "active": 0.71875,
+    "unique": 33,
+    "flags": []
    }
   }
  },
@@ -478,5 +492,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797873173
+ "updated": 1797873184
 }
