@@ -1,76 +1,29 @@
 {
  "schema": 1,
- "run": 50776052832,
+ "run": 50821418865,
  "attempt": 1,
- "commit": "c84a563a669de6379a3ad5e84a194a756557710b",
- "start": 1797847380,
+ "commit": "3742e38d4bd8bdc971428d17237f78786c5aa743",
+ "start": 1797863018,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "finished",
-   "mode": "diagnostic",
+   "phase": "queued",
+   "mode": "search",
    "stage": 1,
    "scene": "Compass",
    "drafts": 0,
    "index": 0,
    "total": 0,
    "completed": 0,
-   "events": [
-    [
-     1797847420,
-     "setup",
-     0
-    ],
-    [
-     1797847546,
-     "render",
-     0
-    ],
-    [
-     1797848537,
-     "decode",
-     0
-    ],
-    [
-     1797848878,
-     "measure",
-     0
-    ],
-    [
-     1797848885,
-     "forecast",
-     0
-    ],
-    [
-     1797848914,
-     "review",
-     0
-    ],
-    [
-     1797848955,
-     "finished",
-     0
-    ]
-   ],
-   "updated": 1797848955,
-   "at": 1797848955,
-   "started": 1797847420,
-   "result": {
-    "score": 74.883,
-    "motion": 1.02856,
-    "heads": 1.0,
-    "detail": 96.095,
-    "active": 0.59375,
-    "unique": 33,
-    "cosine": 0.5944373,
-    "flags": []
-   },
-   "verdict": "diagnostic only \u00b7 pass"
+   "events": [],
+   "updated": 1797863018,
+   "at": 1797863018,
+   "started": null
   }
  },
- "diagnostic": true,
- "phase": "done",
+ "diagnostic": false,
+ "phase": "search",
  "stage": 1,
- "reason": "Compass diagnostic complete",
+ "reason": "",
  "confirmed": 66.12233333333333,
  "scores": {
   "Compass": 71.958,
@@ -78,5 +31,18 @@
   "Embrace": 68.143
  },
  "search": 66.12233333333333,
- "updated": 1797848959
+ "prediction": {
+  "scene": "Compass",
+  "cue": 0,
+  "preview": 0.23857,
+  "low": 0.73487,
+  "middle": 0.90731,
+  "high": 0.98694,
+  "floor": 0.65,
+  "decision": "consider",
+  "pairs": 4,
+  "reused": 15,
+  "observed": null
+ },
+ "updated": 1797863022
 }
