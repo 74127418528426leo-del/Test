@@ -97,7 +97,7 @@
    "drafts": 0,
    "index": 0,
    "total": 3,
-   "completed": 2,
+   "completed": 3,
    "events": [
     [
      1797866606,
@@ -110,7 +110,7 @@
      0
     ]
    ],
-   "updated": 1797868023,
+   "updated": 1797868066,
    "at": 1797866732,
    "started": 1797866606,
    "arm": "search",
@@ -128,8 +128,8 @@
      "method": "mean"
     }
    },
-   "cpu": 5067.7,
-   "ram": 5751
+   "cpu": 5237.1,
+   "ram": 5410
   }
  },
  "diagnostic": false,
@@ -154,5 +154,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797868054
+ "updated": 1797868066
 }
