@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "run": 50821418865,
+ "run": 50833089599,
  "attempt": 1,
- "commit": "3742e38d4bd8bdc971428d17237f78786c5aa743",
- "start": 1797863018,
+ "commit": "5ea933f46fd7ceeb9a1fc0918cd541503a4cb966",
+ "start": 1797866571,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "finished",
+   "phase": "queued",
    "mode": "search",
    "stage": 1,
    "scene": "Compass",
@@ -14,63 +14,89 @@
    "index": 0,
    "total": 0,
    "completed": 0,
-   "events": [
-    [
-     1797863038,
-     "setup",
-     0
-    ],
-    [
-     1797863209,
-     "render",
-     0
-    ],
-    [
-     1797864323,
-     "decode",
-     0
-    ],
-    [
-     1797865092,
-     "measure",
-     0
-    ],
-    [
-     1797865101,
-     "forecast",
-     0
-    ],
-    [
-     1797865159,
-     "review",
-     0
-    ],
-    [
-     1797865179,
-     "finished",
-     0
-    ]
-   ],
-   "updated": 1797865179,
-   "at": 1797865179,
-   "started": 1797863038,
-   "result": {
-    "score": 72.357,
-    "motion": 0.7435,
-    "heads": 1.0,
-    "detail": 100.0,
-    "active": 0.46875,
-    "unique": 33,
-    "cosine": 0.5955705,
-    "flags": []
-   },
-   "verdict": "gain under 1 point"
+   "events": [],
+   "updated": 1797866571,
+   "at": 1797866571,
+   "started": null,
+   "arm": "search",
+   "recipe": 0,
+   "estimate": {
+    "variant": 0,
+    "g": 0.1,
+    "schedule": 0,
+    "predicted": 0.71888,
+    "rank": -3.8018,
+    "observations": 6,
+    "check": {
+     "localMAE": 0.18955,
+     "meanMAE": 0.18597,
+     "method": "mean"
+    }
+   }
+  },
+  "v6-1-Boat": {
+   "phase": "queued",
+   "mode": "search",
+   "stage": 1,
+   "scene": "Boat",
+   "drafts": 0,
+   "index": 0,
+   "total": 0,
+   "completed": 0,
+   "events": [],
+   "updated": 1797866571,
+   "at": 1797866571,
+   "started": null,
+   "arm": "search",
+   "recipe": 0,
+   "estimate": {
+    "variant": 0,
+    "g": 0.1,
+    "schedule": 0,
+    "predicted": 2.41676,
+    "rank": -5.84166,
+    "observations": 5,
+    "check": {
+     "localMAE": 1.81035,
+     "meanMAE": 1.91707,
+     "method": "local"
+    }
+   }
+  },
+  "v6-1-Embrace": {
+   "phase": "queued",
+   "mode": "search",
+   "stage": 1,
+   "scene": "Embrace",
+   "drafts": 0,
+   "index": 0,
+   "total": 0,
+   "completed": 0,
+   "events": [],
+   "updated": 1797866571,
+   "at": 1797866571,
+   "started": null,
+   "arm": "search",
+   "recipe": 0,
+   "estimate": {
+    "variant": 0,
+    "g": 0.26,
+    "schedule": 0,
+    "predicted": 3.04462,
+    "rank": -7.56595,
+    "observations": 6,
+    "check": {
+     "localMAE": 0.56891,
+     "meanMAE": 0.5553,
+     "method": "mean"
+    }
+   }
   }
  },
  "diagnostic": false,
- "phase": "done",
+ "phase": "search",
  "stage": 1,
- "reason": "No qualifying candidate",
+ "reason": "",
  "confirmed": 66.12233333333333,
  "scores": {
   "Compass": 71.958,
@@ -78,23 +104,16 @@
   "Embrace": 68.143
  },
  "search": 66.12233333333333,
- "prediction": {
-  "scene": "Compass",
-  "cue": 0,
-  "preview": 0.23857,
-  "low": 0.73487,
-  "middle": 0.90731,
-  "high": 0.98694,
-  "floor": 0.65,
-  "decision": "consider",
-  "pairs": 4,
-  "reused": 15,
-  "observed": {
-   "actual": 0.7435,
-   "absoluteError": 0.16381,
-   "withinObservedRange": true,
-   "clearedMotionFloor": true
+ "studio": {
+  "version": 7,
+  "archive": "4a29360dee3c71190ab189b67ece6e8711389dcaa5a606715114c46bba4039bb",
+  "records": 17,
+  "warnings": 10,
+  "seeds": {
+   "Compass": 832951,
+   "Boat": 845173,
+   "Embrace": 981377
   }
  },
- "updated": 1797865183
+ "updated": 1797866574
 }
