@@ -6,7 +6,7 @@
  "start": 1797866571,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "measure",
+   "phase": "forecast",
    "mode": "search",
    "stage": 1,
    "scene": "Compass",
@@ -34,10 +34,15 @@
      1797870250,
      "measure",
      0
+    ],
+    [
+     1797870261,
+     "forecast",
+     0
     ]
    ],
-   "updated": 1797870250,
-   "at": 1797870250,
+   "updated": 1797870261,
+   "at": 1797870261,
    "started": 1797866589,
    "arm": "search",
    "recipe": 0,
@@ -53,6 +58,17 @@
      "meanMAE": 0.18597,
      "method": "mean"
     }
+   },
+   "result": {
+    "score": 71.83,
+    "motion": 0.11374,
+    "heads": 1.0,
+    "detail": 100.0,
+    "active": 0.0,
+    "unique": 33,
+    "flags": [
+     "weak local action"
+    ]
    }
   },
   "v6-1-Boat": {
@@ -220,5 +236,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797870250
+ "updated": 1797870261
 }
