@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "run": 50776052832,
+ "attempt": 1,
+ "commit": "c84a563a669de6379a3ad5e84a194a756557710b",
+ "start": 1797847380,
+ "jobs": {
+  "v6-1-Compass": {
+   "phase": "queued",
+   "mode": "diagnostic",
+   "stage": 1,
+   "scene": "Compass",
+   "drafts": 0,
+   "index": 0,
+   "total": 0,
+   "completed": 0,
+   "events": [],
+   "updated": 1797847380,
+   "at": 1797847380,
+   "started": null
+  }
+ },
+ "diagnostic": true,
+ "phase": "diagnostic",
+ "stage": 1,
+ "reason": "",
+ "confirmed": 66.12233333333333,
+ "scores": {
+  "Compass": 71.958,
+  "Boat": 58.266,
+  "Embrace": 68.143
+ },
+ "search": 66.12233333333333,
+ "updated": 1797847384
+}
