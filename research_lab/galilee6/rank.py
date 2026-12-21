@@ -94,6 +94,12 @@ def select(task,rows):
     grades=[evaluate(s,r,task['memory']) for r in rows]
     good=[i for i,g in enumerate(grades) if g is not None]
     idx=max(good,key=grades.__getitem__) if good else None
+    if idx is None:
+        from lookahead import reserve
+        pick=reserve(s,rows)
+        if pick:
+            return dict(choice=pick['cue'],ranks=grades,drafts=rows,
+                        reason='check uncertain early motion',forecast=pick)
     return dict(choice=rows[idx]['cue'] if good else None,ranks=grades,drafts=rows,
         reason='moving preview' if good else 'no usable motion')
 

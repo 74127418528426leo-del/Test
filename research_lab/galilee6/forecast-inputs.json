@@ -1,0 +1,15 @@
+{
+ "research_lab/galilee6/script.py": "384e361045290cafc79257326ae422278980da0b102603b22bb5366edd9974f5",
+ "research_lab/galilee5/worker.py": "941bba4de31dca47da7aae8a6e8f9dd2ef53ad35ad3ce9db858c21a477064b69",
+ "research_lab/galilee_rsi/measure.py": "48b6e366430928840bae20f903529c6e9b7981b9f172e5a82e2cf1088105b20e",
+ "research_lab/galilee_rsi/assets.sh": "233bd1156eea391498ffcf9122949362e6aa18a61a2a170c99c262b600f3ebb1",
+ "research_lab/galilee_rsi/search.py": "99d5bd5033aed97e518f0146debc73b31d2d42e13b466d4346f43bb96339fa7d",
+ "research_lab/video4/setup.sh": "434182c039c719e014f4c3c616f64fb05d9dd3b55dd61ac727867467c5264324",
+ "research_lab/video4/decoders.py": "a4bec71ec45672874c6e652c0abaf00762845fb8b85bef9aad81d43d90a7086b",
+ "research_lab/starfall60/build.py": "7dde7a3edb71b604adf7a3c5285914e203500b7ff482003079d736f78e6bfaa5",
+ "research_lab/starfall43/action.py": "7f3bf85994ccfdc32860d9cd6f92af8b14578073a24e3542667b16a84e386817",
+ "research_lab/starfall60/ref06.jpg.b64": "ac0866e39e645474f74f11d52709ae1e1f56d4cba216acc0f97cd0bea1f6dccc",
+ "research_lab/starfall60/ref10.jpg.b64": "cd190f65145c0f1bc6015735871123e778df73420f33cc3667d9ccb2bb6b2812",
+ "research_lab/starfall60/ref19.jpg.b64": "f72f85a291fa142e43c65a9b0bcb4c893c2253a35f81bff6c840d1c0a238f12e",
+ "research_lab/galilee6/previews.json": "19f6f21d3e90aa54e486d6a66a331d693eb20aaa0a2c9f8f98ee57f29a4db3e7"
+}

@@ -53,6 +53,10 @@ def plan(st):
                         diagnostic=bool(st.get('diagnostic')))
         data.update(phase=st['phase'],stage=stage if st['tasks'] else stage-1,reason=st['reason'],
                     confirmed=latest['confirmed'],scores=latest['scores'],search=latest['search'])
+        if 'lookahead' in st:
+            q=st['lookahead']
+            data['prediction']=dict(**q['forecast'],pairs=q['matched'],reused=q['cached'],
+                                    observed=q.get('observed'))
         for a in st['attempts']:
             job=data['jobs'][a['tag']]
             job['verdict']=a['verdict']

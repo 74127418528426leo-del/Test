@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 import loop
 import live
+import lookahead
 from policy import BASE, LOCKED, average
 from rank import select, learn, CAL, bounds, features
 
@@ -124,6 +125,41 @@ class TestLab(unittest.TestCase):
         self.assertEqual(live.progress('|=  | 2/3 - 141.25s/it',3),2)
         self.assertEqual(live.progress('ETA 1/3 or 14 minutes',3),0)
         self.assertEqual(live.progress('|===| 1/1 - 11.25s/it',3),0)
+
+    def test_prospective_choice(self):
+        p=lookahead.prepare()
+        self.assertEqual((p['cached'],p['matched'],len(p['alternatives'])),(15,4,11))
+        fo=p['forecast']
+        self.assertEqual((fo['scene'],fo['cue']),('Compass',0))
+        self.assertNotIn('observed',p)
+        self.assertNotIn((fo['scene'],fo['cue']),[(r['scene'],r['cue']) for r in lookahead.ROWS if 'actual' in r])
+        self.assertAlmostEqual(fo['middle'],.90731,5)
+        self.assertEqual(p['replay']['pairs'],4)
+
+    def test_forecast_does_not_score(self):
+        for win in (False,True):
+            self.st=loop.start(100)
+            self.st['lookahead']=lookahead.prepare()
+            self.step()
+            self.assertEqual(list(self.st['tasks']),['Compass'])
+            self.assertEqual(self.st['tasks']['Compass']['pool'],[])
+            self.step(lambda k:win)
+            self.assertIn('observed',self.st['lookahead'])
+            self.assertAlmostEqual(self.st['timeline'][-1]['confirmed'],average(BASE))
+            if win:
+                self.assertEqual(set(self.st['tasks']),{'Compass-test','Compass-control'})
+                self.assertEqual(self.st['tasks']['Compass-test']['choice'],0)
+                self.assertEqual(self.st['tasks']['Compass-test']['seed'],LOCKED['Compass'])
+                self.step(lambda k:False)
+            self.assertEqual(self.st['phase'],'done')
+            self.assertAlmostEqual(self.st['timeline'][-1]['confirmed'],average(BASE))
+
+    def test_no_frozen_rescue(self):
+        r=preview('Compass',0)
+        r['raw'].update(local_px=.24,active=.05)
+        self.assertEqual(lookahead.reserve('Compass',[r])['cue'],0)
+        r['unique']=1
+        self.assertIsNone(lookahead.reserve('Compass',[r]))
 
 
 if __name__=='__main__':

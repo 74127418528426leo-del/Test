@@ -1,0 +1,287 @@
+{
+ "previewRun": 50736042421,
+ "diagnosticRun": 50776052832,
+ "rows": [
+  {
+   "scene": "Compass",
+   "cue": 0,
+   "seed": 1239,
+   "tag": "v6-1-Compass",
+   "latent": "92f0267240dbabff167cbe80349e99f5a546c7b5541802c5f4c41fffcf0a623d",
+   "px": 0.23857,
+   "active": 0.0625,
+   "unique": 33,
+   "flags": [
+    "weak local action"
+   ],
+   "window": 4.33731,
+   "minChange": 1.1421,
+   "maxChange": 5.37093,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.8685
+  },
+  {
+   "scene": "Compass",
+   "cue": 1,
+   "seed": 1239,
+   "tag": "v6-1-Compass",
+   "latent": "6a25e680152e64f526a66bdeb96afa8f06f56a6d7122049f4c8f8e09d8524137",
+   "px": 0.24863,
+   "active": 0,
+   "unique": 33,
+   "flags": [
+    "weak local action",
+    "blur"
+   ],
+   "window": 6.62976,
+   "minChange": 1.49358,
+   "maxChange": 4.7637,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.7615,
+   "actual": 1.02856,
+   "video": "3fd01b654a159d46ceefca759083db3e7a1b4bc6b259e51f5cc7d8506736cb6f"
+  },
+  {
+   "scene": "Compass",
+   "cue": 2,
+   "seed": 1239,
+   "tag": "v6-1-Compass",
+   "latent": "426c17ad8d16cc62e11348b95cf28a78e4919347bbae94fbc55ccd41f738835f",
+   "px": 0.11609,
+   "active": 0,
+   "unique": 33,
+   "flags": [
+    "weak local action"
+   ],
+   "window": 3.60097,
+   "minChange": 1.00998,
+   "maxChange": 5.1587,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.85319
+  },
+  {
+   "scene": "Boat",
+   "cue": 0,
+   "seed": 124,
+   "tag": "v6-1-Boat",
+   "latent": "c42c5ee0fdd2191ebebf4849a539d2e85a15dfe7408bec4bea28a592853dcd9c",
+   "px": 0.2179,
+   "active": 0,
+   "unique": 33,
+   "flags": [
+    "weak local action"
+   ],
+   "window": 5.4409,
+   "minChange": 2.18557,
+   "maxChange": 6.23056,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.8956
+  },
+  {
+   "scene": "Boat",
+   "cue": 1,
+   "seed": 124,
+   "tag": "v6-1-Boat",
+   "latent": "976a4a7e1a254d24c8f4a7e3ea323a21206de8d8ab30a4546bea35c8acfb164f",
+   "px": 0.14667,
+   "active": 0,
+   "unique": 33,
+   "flags": [
+    "weak local action",
+    "weak water motion"
+   ],
+   "window": 4.86237,
+   "minChange": 1.90007,
+   "maxChange": 5.81384,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.87661
+  },
+  {
+   "scene": "Boat",
+   "cue": 2,
+   "seed": 124,
+   "tag": "v6-1-Boat",
+   "latent": "b51d845e35342afd9806da06597f535c556258f84991af5c21a4a256e514a3b0",
+   "px": 0.34877,
+   "active": 0.15625,
+   "unique": 33,
+   "flags": [
+    "weak local action"
+   ],
+   "window": 6.15073,
+   "minChange": 2.44283,
+   "maxChange": 6.06981,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.81216,
+   "actual": 1.32641,
+   "video": "fa64e56ef65c80f8a24634235ba4b379046572d0bfdf40048d287c180d389e9c"
+  },
+  {
+   "scene": "Embrace",
+   "cue": 0,
+   "seed": 7134,
+   "tag": "v6-1-Embrace",
+   "latent": "4f83ec15ed0f83a2babb7f6c4df09419c056b36af8f00c41d5f19d2a2ce4dcbf",
+   "px": 1.10119,
+   "active": 0.59375,
+   "unique": 33,
+   "flags": [
+    "blur"
+   ],
+   "window": 6.51279,
+   "minChange": 1.19721,
+   "maxChange": 7.79367,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.6301
+  },
+  {
+   "scene": "Embrace",
+   "cue": 1,
+   "seed": 7134,
+   "tag": "v6-1-Embrace",
+   "latent": "61249ef9659502010b0136de2940aebc51e581da22eff808cf63b18a9580e49f",
+   "px": 0.90101,
+   "active": 0.4375,
+   "unique": 33,
+   "flags": [
+    "blur"
+   ],
+   "window": 6.40413,
+   "minChange": 1.39017,
+   "maxChange": 8.22034,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.61025
+  },
+  {
+   "scene": "Embrace",
+   "cue": 2,
+   "seed": 7134,
+   "tag": "v6-1-Embrace",
+   "latent": "5405bd5f8269296fbde3be0b83b082fd4b593b44ca6fcefe1e6db2d08966bb95",
+   "px": 0.56923,
+   "active": 0.375,
+   "unique": 33,
+   "flags": [
+    "weak local action"
+   ],
+   "window": 6.61515,
+   "minChange": 1.36109,
+   "maxChange": 5.87896,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.64596,
+   "actual": 2.04058,
+   "video": "5b4de6e9632bce4ca51bfd264ba55ed55736b2391c13c736b57b5e2a1ddaaa5e"
+  },
+  {
+   "scene": "Compass",
+   "cue": 3,
+   "seed": 1239,
+   "tag": "v6-2-Compass",
+   "latent": "c998163e8049f421058136d0434159507ed6932e65f09abf0432d9688e752c59",
+   "px": 0.11644,
+   "active": 0,
+   "unique": 33,
+   "flags": [
+    "weak local action"
+   ],
+   "window": 4.07744,
+   "minChange": 1.14267,
+   "maxChange": 5.26737,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.88813
+  },
+  {
+   "scene": "Compass",
+   "cue": 4,
+   "seed": 1239,
+   "tag": "v6-2-Compass",
+   "latent": "f687ce59728aa3f286caed3e4665a4be6bbbe4c2e377083ac348808b95e53565",
+   "px": 0.09088,
+   "active": 0,
+   "unique": 33,
+   "flags": [
+    "weak local action"
+   ],
+   "window": 3.59474,
+   "minChange": 1.0608,
+   "maxChange": 5.32289,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.88443
+  },
+  {
+   "scene": "Boat",
+   "cue": 3,
+   "seed": 124,
+   "tag": "v6-2-Boat",
+   "latent": "930b258bfa531c023cb6b3cf0a7d63a14e3a500ae6cb587a7c8b37c624a6f0c2",
+   "px": 0.16804,
+   "active": 0,
+   "unique": 33,
+   "flags": [
+    "weak local action",
+    "weak water motion"
+   ],
+   "window": 4.6632,
+   "minChange": 1.82939,
+   "maxChange": 6.40502,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.88392
+  },
+  {
+   "scene": "Boat",
+   "cue": 4,
+   "seed": 124,
+   "tag": "v6-2-Boat",
+   "latent": "d7bce073939bd5aa03e25eb564fdbd3ca69b0aacbc77ea90de95c734c09cacd8",
+   "px": 0.26553,
+   "active": 0,
+   "unique": 33,
+   "flags": [
+    "weak local action"
+   ],
+   "window": 6.60949,
+   "minChange": 2.49977,
+   "maxChange": 5.29371,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.7814
+  },
+  {
+   "scene": "Embrace",
+   "cue": 3,
+   "seed": 7134,
+   "tag": "v6-2-Embrace",
+   "latent": "27edb56af8c5dd5992c7cf6ae786730c64ba6fd78936aad4f841aaddef7df7c8",
+   "px": 0.86368,
+   "active": 0.40625,
+   "unique": 33,
+   "flags": [
+    "blur"
+   ],
+   "window": 5.50383,
+   "minChange": 1.19277,
+   "maxChange": 7.67965,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.62421,
+   "actual": 2.66041,
+   "video": "b723c451ef4a69275477a90f4e0249601f4c37fd72ca43924cf123a1a47accb2"
+  },
+  {
+   "scene": "Embrace",
+   "cue": 4,
+   "seed": 7134,
+   "tag": "v6-2-Embrace",
+   "latent": "b72d8ad0e518f86184388b3b58877f42d1485e4751b2054fcfdd2e9a0b301611",
+   "px": 0.84578,
+   "active": 0.4375,
+   "unique": 33,
+   "flags": [
+    "blur"
+   ],
+   "window": 6.40953,
+   "minChange": 1.47384,
+   "maxChange": 8.44783,
+   "headCoverage": 1,
+   "sceneSimilarity": 0.61237
+  }
+ ]
+}

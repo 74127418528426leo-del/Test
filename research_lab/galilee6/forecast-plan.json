@@ -1,0 +1,168 @@
+{
+ "source": 50736042421,
+ "calibration": 50776052832,
+ "replay": {
+  "pairs": 4,
+  "mae": 0.28825,
+  "rawMae": 1.25641,
+  "checks": [
+   {
+    "scene": "Compass",
+    "cue": 1,
+    "predicted": 0.88707,
+    "actual": 1.02856,
+    "error": 0.14148901129645874,
+    "rawError": 0.7799299999999999
+   },
+   {
+    "scene": "Boat",
+    "cue": 2,
+    "predicted": 1.30256,
+    "actual": 1.32641,
+    "error": 0.02384584772499676,
+    "rawError": 0.9776400000000001
+   },
+   {
+    "scene": "Embrace",
+    "cue": 2,
+    "predicted": 2.25985,
+    "actual": 2.04058,
+    "error": 0.21926831806236402,
+    "rawError": 1.4713499999999997
+   },
+   {
+    "scene": "Embrace",
+    "cue": 3,
+    "predicted": 3.42882,
+    "actual": 2.66041,
+    "error": 0.7684075172497971,
+    "rawError": 1.7967300000000002
+   }
+  ]
+ },
+ "forecast": {
+  "scene": "Compass",
+  "cue": 0,
+  "preview": 0.23857,
+  "low": 0.73487,
+  "middle": 0.90731,
+  "high": 0.98694,
+  "floor": 0.65,
+  "decision": "consider"
+ },
+ "alternatives": [
+  {
+   "scene": "Compass",
+   "cue": 0,
+   "preview": 0.23857,
+   "low": 0.73487,
+   "middle": 0.90731,
+   "high": 0.98694,
+   "floor": 0.65,
+   "decision": "consider"
+  },
+  {
+   "scene": "Compass",
+   "cue": 2,
+   "preview": 0.11609,
+   "low": 0.35759,
+   "middle": 0.4415,
+   "high": 0.48025,
+   "floor": 0.65,
+   "decision": "defer"
+  },
+  {
+   "scene": "Boat",
+   "cue": 0,
+   "preview": 0.2179,
+   "low": 0.6712,
+   "middle": 0.8287,
+   "high": 0.90143,
+   "floor": 1.45074,
+   "decision": "defer"
+  },
+  {
+   "scene": "Boat",
+   "cue": 1,
+   "preview": 0.14667,
+   "low": 0.45179,
+   "middle": 0.5578,
+   "high": 0.60676,
+   "floor": 1.45074,
+   "decision": "defer"
+  },
+  {
+   "scene": "Embrace",
+   "cue": 0,
+   "preview": 1.10119,
+   "low": 3.39202,
+   "middle": 4.18794,
+   "high": 4.55552,
+   "floor": 2.39682,
+   "decision": "consider"
+  },
+  {
+   "scene": "Embrace",
+   "cue": 1,
+   "preview": 0.90101,
+   "low": 2.7754,
+   "middle": 3.42664,
+   "high": 3.7274,
+   "floor": 2.39682,
+   "decision": "consider"
+  },
+  {
+   "scene": "Compass",
+   "cue": 3,
+   "preview": 0.11644,
+   "low": 0.35867,
+   "middle": 0.44283,
+   "high": 0.4817,
+   "floor": 0.65,
+   "decision": "defer"
+  },
+  {
+   "scene": "Compass",
+   "cue": 4,
+   "preview": 0.09088,
+   "low": 0.27994,
+   "middle": 0.34563,
+   "high": 0.37596,
+   "floor": 0.65,
+   "decision": "defer"
+  },
+  {
+   "scene": "Boat",
+   "cue": 3,
+   "preview": 0.16804,
+   "low": 0.51762,
+   "middle": 0.63907,
+   "high": 0.69517,
+   "floor": 1.45074,
+   "decision": "defer"
+  },
+  {
+   "scene": "Boat",
+   "cue": 4,
+   "preview": 0.26553,
+   "low": 0.81792,
+   "middle": 1.00984,
+   "high": 1.09847,
+   "floor": 1.45074,
+   "decision": "defer"
+  },
+  {
+   "scene": "Embrace",
+   "cue": 4,
+   "preview": 0.84578,
+   "low": 2.60527,
+   "middle": 3.21659,
+   "high": 3.49892,
+   "floor": 2.39682,
+   "decision": "consider"
+  }
+ ],
+ "matched": 4,
+ "cached": 15,
+ "budget": 1
+}

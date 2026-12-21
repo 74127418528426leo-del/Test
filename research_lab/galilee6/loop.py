@@ -9,6 +9,7 @@ import time
 from controller import check_result
 from policy import SEEDS, LOCKED, ORIGINAL, BASE, average
 from rank import bounds, learn, select, verdict, CAL, FIX, HERE
+import lookahead
 
 REFERENCE={s:dict(b,jepa=CAL[s]) for s,b in BASE.items()}
 
@@ -24,6 +25,10 @@ def start(now):
 
 def plan(st,stage):
     tasks={}
+    if st['phase']=='search' and 'lookahead' in st:
+        f=st['lookahead']['forecast']
+        s=f['scene']
+        return {s:dict(scene=s,seed=SEEDS[s],cfg=ORIGINAL,pool=[],choice=f['cue'])}
     if st['phase']=='diagnostic':
         # Test the most active rejected Compass preview. Never use the holdout seed.
         return {'Compass':dict(scene='Compass',seed=SEEDS['Compass'],cfg=ORIGINAL,pool=[],choice=1)}
@@ -93,17 +98,20 @@ def advance(st,now,folder):
         measured[key]=row
         if mode=='search':
             s=t['scene']
+            if 'lookahead' in st:
+                st['lookahead']['observed']=lookahead.check(st['lookahead']['forecast'],row['native'])
             row['verdict']=verdict(s,REFERENCE[s],row['native'])
             if row['verdict']=='pass':
                 st['leaders'][s]=row['native']
-                st['winners'][s]=dict(cue=row['selection']['choice'],tag=tag)
+                cue=row['selection']['choice'] if t['pool'] else t['choice']
+                st['winners'][s]=dict(cue=cue,tag=tag)
         elif mode=='diagnostic':
             row['verdict']='diagnostic only · '+verdict(t['scene'],REFERENCE[t['scene']],row['native'])
         else:
             row['verdict']='paired comparison'
     if mode=='diagnostic':
         st.update(phase='done',reason='Compass diagnostic complete' if valid else 'Incomplete diagnostic')
-    if mode=='search' and (stage>=2 or len(st['winners'])==len(BASE) or valid==0):
+    if mode=='search' and ('lookahead' in st or stage>=2 or len(st['winners'])==len(BASE) or valid==0):
         if st['winners']:
             st['phase']='verify'
         else:
@@ -140,6 +148,8 @@ def main():
     st=json.loads(Path('input/state.json').read_text()) if stage else start(now)
     if not stage and os.getenv('MONITOR_PROBE')=='true':
         st.update(phase='diagnostic',diagnostic=True)
+    elif not stage and os.getenv('FORECAST_TRIAL')=='true':
+        st['lookahead']=lookahead.prepare()
     if len(st['timeline'])!=stage or (stage and not st['tasks']):
         raise ValueError('stale checkpoint')
     advance(st,now,Path('incoming'))

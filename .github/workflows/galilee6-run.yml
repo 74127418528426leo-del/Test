@@ -15,6 +15,7 @@ jobs:
     name: Lock baseline and verify controller
     env:
       MONITOR_PROBE: ${{ contains(github.event.head_commit.message, '[live diagnostic]') }}
+      FORECAST_TRIAL: ${{ contains(github.event.head_commit.message, '[forecast trial]') }}
     if: github.event.repository.private == false && github.ref == 'refs/heads/hermes-qwen-video-cpu' && github.repository == '74127418528426leo-del/Test'
     runs-on: ubuntu-26.04
     timeout-minutes: 10

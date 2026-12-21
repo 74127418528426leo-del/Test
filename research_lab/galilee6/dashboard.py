@@ -89,6 +89,20 @@ def publish(st,out,repo,rid,sha):
         'The test stops after at most two searches and one verification batch. Rejected configurations and incomplete jobs earn no gain.']
     if st.get('diagnostic'):
         md.insert(2,'One full render checks whether the early preview underestimated movement. This diagnostic cannot change the confirmed score.')
+    if 'lookahead' in st:
+        plan=st['lookahead']
+        fo=plan['forecast']
+        obs=plan.get('observed')
+        parts=['## Motion forecast',
+            f'**{fo["scene"]} · draft {fo["cue"]+1}**  ·  {fo["preview"]:.3f} px in the preview · **{fo["middle"]:.3f} px predicted** · {fo["floor"]:.2f} px required.',
+            f'The observed scaling factors give {fo["low"]:.3f}–{fo["high"]:.3f} px. This range comes from four examples and has no guaranteed coverage.',
+            'The prediction covers local movement only. It cannot establish hand contact, object shape or overall quality.',
+            f'Reused {plan["cached"]} saved previews. One previously unrendered option gets a full test. A pass triggers a matched comparison on a fresh seed.']
+        if obs:
+            parts.append(f'**Measured {obs["actual"]:.3f} px** · absolute prediction error {obs["absoluteError"]:.3f} px.')
+        if last['stage']>0:
+            parts.append('[Original forecast](https://github.com/'+repo+'/actions/runs/'+rid+') · See galilee6-plan-0 for the record made before rendering.')
+        md[4:4]=parts
     md.insert(3,'[Latest live measurements](https://github.com/'+repo+'/blob/galilee6-live/live.json)')
     (out/'README.md').write_text('\n\n'.join(md)+'\n')
     return url
