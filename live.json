@@ -6,7 +6,7 @@
  "start": 1797847380,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "queued",
+   "phase": "setup",
    "mode": "diagnostic",
    "stage": 1,
    "scene": "Compass",
@@ -14,10 +14,16 @@
    "index": 0,
    "total": 0,
    "completed": 0,
-   "events": [],
-   "updated": 1797847380,
-   "at": 1797847380,
-   "started": null
+   "events": [
+    [
+     1797847420,
+     "setup",
+     0
+    ]
+   ],
+   "updated": 1797847420,
+   "at": 1797847420,
+   "started": 1797847420
   }
  },
  "diagnostic": true,
@@ -31,5 +37,5 @@
   "Embrace": 68.143
  },
  "search": 66.12233333333333,
- "updated": 1797847384
+ "updated": 1797847420
 }
