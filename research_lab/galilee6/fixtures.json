@@ -1,0 +1,155 @@
+{
+ "Compass": {
+  "scene": "Compass",
+  "src": "action-3",
+  "file": "native.mp4",
+  "sha": "392abb30b280d4aa1cf33b615b47287da1084555b58fc99a1a4f56eb7ec863db"
+ },
+ "Boat": {
+  "scene": "Boat",
+  "src": "action-7",
+  "file": "native.mp4",
+  "sha": "ea4db318ee68306e1560c09c2b4fef509804b5fe4bd440cee3d2f80d37a67714"
+ },
+ "Embrace": {
+  "scene": "Embrace",
+  "src": "take-1-Embrace",
+  "file": "native.mp4",
+  "sha": "7bc47a8a515dc59d68736d33c84b0d9ae1c48f315ec81ef497a8242a6897ab07"
+ },
+ "v5-1-Compass": {
+  "scene": "Compass",
+  "src": "v5-1-Compass",
+  "file": "stock.mp4",
+  "sha": "95a71547b8e07946a008eaedd02d1e5e9fd6640febcbc06da9510a1912981d31",
+  "verdict": "continuity regression",
+  "score": 68.506,
+  "cfg": {
+   "cue": 0,
+   "alpha": 1,
+   "schedule": 0,
+   "guidance": 0.31
+  },
+  "px": 0.78798
+ },
+ "v5-1-Boat": {
+  "scene": "Boat",
+  "src": "v5-1-Boat",
+  "file": "stock.mp4",
+  "sha": "006f64d03e3a91174665692304b2ff650a846d9df495adef9381b84b297ed1de",
+  "verdict": "detail regression",
+  "score": 59.78,
+  "cfg": {
+   "cue": 0,
+   "alpha": 1,
+   "schedule": 0,
+   "guidance": 0.45
+  },
+  "px": 4.4382
+ },
+ "v5-1-Embrace": {
+  "scene": "Embrace",
+  "src": "v5-1-Embrace",
+  "file": "stock.mp4",
+  "sha": "0da616311f0e65a3bacc7ce6125af72fbd5b716d5627aa249d29b3b4e016eca8",
+  "verdict": "detail regression",
+  "score": 68.088,
+  "cfg": {
+   "cue": 0,
+   "alpha": 1,
+   "schedule": 0,
+   "guidance": 0.16
+  },
+  "px": 3.38565
+ },
+ "v5-2-Compass": {
+  "scene": "Compass",
+  "src": "v5-2-Compass",
+  "file": "stock.mp4",
+  "sha": "9667bc63465158529b08d0711f914ecbc0518b59c0decaccd887d5236a4d185c",
+  "verdict": "timing regression",
+  "score": 71.378,
+  "cfg": {
+   "cue": 1,
+   "alpha": 1,
+   "schedule": 0,
+   "guidance": 0.45
+  },
+  "px": 0.78042
+ },
+ "v5-2-Boat": {
+  "scene": "Boat",
+  "src": "v5-2-Boat",
+  "file": "stock.mp4",
+  "sha": "f01cadab8cd3e3c8363694864e43570ec98b7b41639be0db952823252593895a",
+  "verdict": "weaker local movement",
+  "score": 65.954,
+  "cfg": {
+   "cue": 1,
+   "alpha": 1,
+   "schedule": 0,
+   "guidance": 0.45
+  },
+  "px": 1.30889
+ },
+ "v5-2-Embrace": {
+  "scene": "Embrace",
+  "src": "v5-2-Embrace",
+  "file": "stock.mp4",
+  "sha": "3180e1b829bd1cd7814f3325748b7243aafae04ddc3a89b4ebfaae27a7791ad3",
+  "verdict": "detail regression",
+  "score": 65.575,
+  "cfg": {
+   "cue": 1,
+   "alpha": 1,
+   "schedule": 0,
+   "guidance": 0.45
+  },
+  "px": 3.44582
+ },
+ "v5-3-Compass": {
+  "scene": "Compass",
+  "src": "v5-3-Compass",
+  "file": "stock.mp4",
+  "sha": "c1c9effb0ee18539c6d370d0caba888ffac8d06c2605adbb453b379499819c39",
+  "verdict": "weak local action",
+  "score": 72.601,
+  "cfg": {
+   "cue": 2,
+   "alpha": 1,
+   "schedule": 0,
+   "guidance": 0
+  },
+  "px": 0.4039
+ },
+ "v5-3-Boat": {
+  "scene": "Boat",
+  "src": "v5-3-Boat",
+  "file": "stock.mp4",
+  "sha": "727382ab51b453905cbe3920f321cbf01ccf5364ff57592cf2c5111eb597673e",
+  "verdict": "detail regression",
+  "score": 65.212,
+  "cfg": {
+   "cue": 0,
+   "alpha": 1,
+   "schedule": 2,
+   "guidance": 0.45
+  },
+  "px": 5.09055
+ },
+ "v5-3-Embrace": {
+  "scene": "Embrace",
+  "src": "v5-3-Embrace",
+  "file": "stock.mp4",
+  "sha": "5fcdf2bf7988771947eaf9a0518a13cbbc3a4f70fb357d09ba9a52f42d5b4d58",
+  "verdict": "detail regression",
+  "score": 66.228,
+  "cfg": {
+   "cue": 0,
+   "alpha": 0.4,
+   "schedule": 0,
+   "guidance": 0
+  },
+  "px": 3.31124
+ }
+}
