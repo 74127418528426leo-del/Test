@@ -31,7 +31,7 @@
      0
     ]
    ],
-   "updated": 1797868558,
+   "updated": 1797868650,
    "at": 1797868558,
    "started": 1797866589,
    "arm": "search",
@@ -48,7 +48,9 @@
      "meanMAE": 0.18597,
      "method": "mean"
     }
-   }
+   },
+   "cpu": 322.3,
+   "ram": 5080
   },
   "v6-1-Boat": {
    "phase": "decode",
@@ -190,5 +192,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797868631
+ "updated": 1797868650
 }
