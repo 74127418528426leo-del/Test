@@ -76,7 +76,7 @@
    }
   },
   "v6-1-Embrace": {
-   "phase": "queued",
+   "phase": "setup",
    "mode": "search",
    "stage": 1,
    "scene": "Embrace",
@@ -84,10 +84,16 @@
    "index": 0,
    "total": 0,
    "completed": 0,
-   "events": [],
-   "updated": 1797866571,
-   "at": 1797866571,
-   "started": null,
+   "events": [
+    [
+     1797866606,
+     "setup",
+     0
+    ]
+   ],
+   "updated": 1797866606,
+   "at": 1797866606,
+   "started": 1797866606,
    "arm": "search",
    "recipe": 0,
    "estimate": {
@@ -127,5 +133,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797866592
+ "updated": 1797866606
 }
