@@ -6,23 +6,28 @@
  "start": 1797863018,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "setup",
+   "phase": "render",
    "mode": "search",
    "stage": 1,
    "scene": "Compass",
    "drafts": 0,
    "index": 0,
-   "total": 0,
+   "total": 3,
    "completed": 0,
    "events": [
     [
      1797863038,
      "setup",
      0
+    ],
+    [
+     1797863209,
+     "render",
+     0
     ]
    ],
-   "updated": 1797863038,
-   "at": 1797863038,
+   "updated": 1797863209,
+   "at": 1797863209,
    "started": 1797863038
   }
  },
@@ -50,5 +55,5 @@
   "reused": 15,
   "observed": null
  },
- "updated": 1797863038
+ "updated": 1797863210
 }
