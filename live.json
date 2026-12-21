@@ -336,7 +336,7 @@
    "drafts": 0,
    "index": 0,
    "total": 3,
-   "completed": 2,
+   "completed": 3,
    "events": [
     [
      1797870365,
@@ -349,7 +349,7 @@
      0
     ]
    ],
-   "updated": 1797871582,
+   "updated": 1797871673,
    "at": 1797870500,
    "started": 1797870365,
    "arm": "search",
@@ -367,8 +367,8 @@
      "method": "local"
     }
    },
-   "cpu": 4242.6,
-   "ram": 5657
+   "cpu": 4602.1,
+   "ram": 5379
   },
   "v6-2-Embrace": {
    "phase": "render",
@@ -435,5 +435,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797871668
+ "updated": 1797871674
 }
