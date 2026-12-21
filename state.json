@@ -143,9 +143,8 @@
         "guidance": 0.0
       },
       "pool": [
-        0,
-        1,
-        2
+        3,
+        4
       ],
       "memory": {
         "observations": [
@@ -190,9 +189,8 @@
         "guidance": 0.0
       },
       "pool": [
-        0,
-        1,
-        2
+        3,
+        4
       ],
       "memory": {
         "observations": [
@@ -222,9 +220,18 @@
               0.2935
             ],
             0.10316
+          ],
+          [
+            [
+              -0.44627,
+              0.33151,
+              -2.0,
+              -0.76278
+            ],
+            -3.54952
           ]
         ],
-        "feedback": ""
+        "feedback": "lost head regions"
       }
     },
     "Embrace": {
@@ -237,9 +244,8 @@
         "guidance": 0.0
       },
       "pool": [
-        0,
-        1,
-        2
+        3,
+        4
       ],
       "memory": {
         "observations": [
@@ -269,13 +275,904 @@
               0.71043
             ],
             -6.42766
+          ],
+          [
+            [
+              -0.51758,
+              0.0,
+              -0.35982,
+              -0.39479
+            ],
+            -9.0
           ]
         ],
-        "feedback": ""
+        "feedback": "weaker local movement"
       }
     }
   },
-  "attempts": [],
+  "attempts": [
+    {
+      "tag": "v6-1-Compass",
+      "task": {
+        "scene": "Compass",
+        "seed": 1239,
+        "cfg": {
+          "cue": -1,
+          "alpha": 0.0,
+          "schedule": 0,
+          "guidance": 0.0
+        },
+        "pool": [
+          0,
+          1,
+          2
+        ],
+        "memory": {
+          "observations": [
+            [
+              [
+                0.1925,
+                0.40468,
+                -0.18727,
+                0.94121
+              ],
+              -6.44926
+            ],
+            [
+              [
+                0.18286,
+                0.79698,
+                0.26345,
+                -0.06779
+              ],
+              -5.05254
+            ],
+            [
+              [
+                -0.47581,
+                0.09397,
+                0.35582,
+                0.09233
+              ],
+              -4.71184
+            ]
+          ],
+          "feedback": ""
+        }
+      },
+      "stage": 1,
+      "mode": "search",
+      "verdict": "all previews rejected",
+      "selection": {
+        "choice": null,
+        "ranks": [
+          null,
+          null,
+          null
+        ],
+        "drafts": [
+          {
+            "score": 71.575,
+            "metrics": {
+              "Line stability": 88.799,
+              "Detail": 50.197,
+              "Head tracks": 100.0,
+              "Motion": 0.0,
+              "Continuity": 89.783,
+              "Timing": 100.0,
+              "Palette": 72.248
+            },
+            "flags": [
+              "weak local action"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.31937,
+              "detail_ratio": 0.84557,
+              "track_fraction": 1.0,
+              "local_px": 0.23857,
+              "active": 0.0625,
+              "warp_mae": 4.6347,
+              "jerk": 0.16306,
+              "color_distance": 0.25598,
+              "first_mae": 9.57512,
+              "min_change": 1.1421,
+              "max_change": 5.37093
+            },
+            "cue": 0,
+            "vision": {
+              "scene_similarity": 0.8685,
+              "head_similarity": 0.69882,
+              "head_coverage": 1.0,
+              "action_margin": -2.77785,
+              "action_delta": -2.21772,
+              "window_distance": 4.33731,
+              "late_change": 1.95818
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5669796,
+                  0.6013075
+                ],
+                [
+                  8,
+                  0.5761716,
+                  0.6137127
+                ],
+                [
+                  17,
+                  0.5868071,
+                  0.6213507
+                ]
+              ],
+              "global_cos": 0.5766528,
+              "action_cos": 0.6121236
+            },
+            "latent_sha256": "92f0267240dbabff167cbe80349e99f5a546c7b5541802c5f4c41fffcf0a623d"
+          },
+          {
+            "score": 62.179,
+            "metrics": {
+              "Line stability": 88.919,
+              "Detail": 12.48,
+              "Head tracks": 100.0,
+              "Motion": 0.0,
+              "Continuity": 91.093,
+              "Timing": 93.12,
+              "Palette": 49.642
+            },
+            "flags": [
+              "weak local action",
+              "blur"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.31724,
+              "detail_ratio": 0.73619,
+              "track_fraction": 0.99944,
+              "local_px": 0.24863,
+              "active": 0.0,
+              "warp_mae": 4.42505,
+              "jerk": 0.23399,
+              "color_distance": 0.36675,
+              "first_mae": 9.57512,
+              "min_change": 1.49358,
+              "max_change": 4.7637
+            },
+            "cue": 1,
+            "vision": {
+              "scene_similarity": 0.7615,
+              "head_similarity": 0.61124,
+              "head_coverage": 1.0,
+              "action_margin": -3.25675,
+              "action_delta": -3.12375,
+              "window_distance": 6.62976,
+              "late_change": 2.5816
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5587355,
+                  0.5850241
+                ],
+                [
+                  8,
+                  0.5821908,
+                  0.6040362
+                ],
+                [
+                  17,
+                  0.6013244,
+                  0.636776
+                ]
+              ],
+              "global_cos": 0.5807502,
+              "action_cos": 0.6086121
+            },
+            "latent_sha256": "6a25e680152e64f526a66bdeb96afa8f06f56a6d7122049f4c8f8e09d8524137"
+          },
+          {
+            "score": 73.617,
+            "metrics": {
+              "Line stability": 88.855,
+              "Detail": 47.154,
+              "Head tracks": 100.0,
+              "Motion": 0.0,
+              "Continuity": 99.249,
+              "Timing": 100.0,
+              "Palette": 80.062
+            },
+            "flags": [
+              "weak local action"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.31837,
+              "detail_ratio": 0.83675,
+              "track_fraction": 1.0,
+              "local_px": 0.11609,
+              "active": 0.0,
+              "warp_mae": 3.1202,
+              "jerk": 0.09374,
+              "color_distance": 0.2177,
+              "first_mae": 9.57512,
+              "min_change": 1.00998,
+              "max_change": 5.1587
+            },
+            "cue": 2,
+            "vision": {
+              "scene_similarity": 0.85319,
+              "head_similarity": 0.72731,
+              "head_coverage": 1.0,
+              "action_margin": -1.90385,
+              "action_delta": -1.72169,
+              "window_distance": 3.60097,
+              "late_change": 1.69405
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5743359,
+                  0.6068993
+                ],
+                [
+                  8,
+                  0.5694934,
+                  0.6014281
+                ],
+                [
+                  17,
+                  0.5798988,
+                  0.6096284
+                ]
+              ],
+              "global_cos": 0.574576,
+              "action_cos": 0.6059853
+            },
+            "latent_sha256": "426c17ad8d16cc62e11348b95cf28a78e4919347bbae94fbc55ccd41f738835f"
+          }
+        ],
+        "reason": "no usable motion"
+      }
+    },
+    {
+      "tag": "v6-1-Boat",
+      "task": {
+        "scene": "Boat",
+        "seed": 124,
+        "cfg": {
+          "cue": -1,
+          "alpha": 0.0,
+          "schedule": 0,
+          "guidance": 0.0
+        },
+        "pool": [
+          0,
+          1,
+          2
+        ],
+        "memory": {
+          "observations": [
+            [
+              [
+                0.7615,
+                -0.33849,
+                -2.0,
+                0.66194
+              ],
+              -2.49584
+            ],
+            [
+              [
+                -0.45957,
+                -0.51068,
+                -0.76891,
+                -1.81261
+              ],
+              -3.03018
+            ],
+            [
+              [
+                0.89864,
+                0.01528,
+                -2.0,
+                0.2935
+              ],
+              0.10316
+            ]
+          ],
+          "feedback": ""
+        }
+      },
+      "stage": 1,
+      "mode": "search",
+      "verdict": "lost head regions",
+      "selection": {
+        "choice": 2,
+        "ranks": [
+          null,
+          null,
+          15.54275
+        ],
+        "drafts": [
+          {
+            "score": 61.371,
+            "metrics": {
+              "Line stability": 88.788,
+              "Detail": 37.377,
+              "Head tracks": 100.0,
+              "Motion": 0.0,
+              "Continuity": 94.284,
+              "Timing": 89.021,
+              "Palette": 66.618,
+              "Water motion": 14.88
+            },
+            "flags": [
+              "weak local action"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.31958,
+              "detail_ratio": 0.80839,
+              "track_fraction": 1.0,
+              "local_px": 0.2179,
+              "active": 0.0,
+              "warp_mae": 3.91461,
+              "jerk": 0.2721,
+              "color_distance": 0.28357,
+              "first_mae": 11.22228,
+              "min_change": 2.18557,
+              "max_change": 6.23056,
+              "water_px": 0.29344
+            },
+            "cue": 0,
+            "vision": {
+              "scene_similarity": 0.8956,
+              "head_similarity": 0.88571,
+              "head_coverage": 1.0,
+              "action_margin": -0.71322,
+              "action_delta": 0.4954,
+              "window_distance": 5.4409,
+              "late_change": 3.01165
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5952812,
+                  0.6099015
+                ],
+                [
+                  8,
+                  0.6031767,
+                  0.6126851
+                ],
+                [
+                  17,
+                  0.6052573,
+                  0.6160116
+                ]
+              ],
+              "global_cos": 0.6012384,
+              "action_cos": 0.6128661
+            },
+            "latent_sha256": "c42c5ee0fdd2191ebebf4849a539d2e85a15dfe7408bec4bea28a592853dcd9c"
+          },
+          {
+            "score": 62.966,
+            "metrics": {
+              "Line stability": 88.569,
+              "Detail": 44.052,
+              "Head tracks": 100.0,
+              "Motion": 0.0,
+              "Continuity": 97.183,
+              "Timing": 98.607,
+              "Palette": 75.063,
+              "Water motion": 0.258
+            },
+            "flags": [
+              "weak local action",
+              "weak water motion"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.32348,
+              "detail_ratio": 0.82775,
+              "track_fraction": 1.0,
+              "local_px": 0.14667,
+              "active": 0.0,
+              "warp_mae": 3.45067,
+              "jerk": 0.18296,
+              "color_distance": 0.24219,
+              "first_mae": 11.22228,
+              "min_change": 1.90007,
+              "max_change": 5.81384,
+              "water_px": 0.10336
+            },
+            "cue": 1,
+            "vision": {
+              "scene_similarity": 0.87661,
+              "head_similarity": 0.82368,
+              "head_coverage": 1.0,
+              "action_margin": -0.36588,
+              "action_delta": 0.81376,
+              "window_distance": 4.86237,
+              "late_change": 2.50923
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5838495,
+                  0.5948139
+                ],
+                [
+                  8,
+                  0.592797,
+                  0.6014796
+                ],
+                [
+                  17,
+                  0.5966194,
+                  0.6091074
+                ]
+              ],
+              "global_cos": 0.5910886,
+              "action_cos": 0.6018003
+            },
+            "latent_sha256": "976a4a7e1a254d24c8f4a7e3ea323a21206de8d8ab30a4546bea35c8acfb164f"
+          },
+          {
+            "score": 61.889,
+            "metrics": {
+              "Line stability": 88.272,
+              "Detail": 33.69,
+              "Head tracks": 100.0,
+              "Motion": 5.179,
+              "Continuity": 91.025,
+              "Timing": 77.924,
+              "Palette": 67.621,
+              "Water motion": 31.402
+            },
+            "flags": [
+              "weak local action"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.32876,
+              "detail_ratio": 0.7977,
+              "track_fraction": 1.0,
+              "local_px": 0.34877,
+              "active": 0.15625,
+              "warp_mae": 4.43603,
+              "jerk": 0.37531,
+              "color_distance": 0.27866,
+              "first_mae": 11.22228,
+              "min_change": 2.44283,
+              "max_change": 6.06981,
+              "water_px": 0.50822
+            },
+            "cue": 2,
+            "vision": {
+              "scene_similarity": 0.81216,
+              "head_similarity": 0.87342,
+              "head_coverage": 1.0,
+              "action_margin": -0.43594,
+              "action_delta": 0.61726,
+              "window_distance": 6.15073,
+              "late_change": 3.53905
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5779629,
+                  0.5905921
+                ],
+                [
+                  8,
+                  0.5851397,
+                  0.5966448
+                ],
+                [
+                  17,
+                  0.5979401,
+                  0.6100535
+                ]
+              ],
+              "global_cos": 0.5870142,
+              "action_cos": 0.5990968
+            },
+            "latent_sha256": "b51d845e35342afd9806da06597f535c556258f84991af5c21a4a256e514a3b0"
+          }
+        ],
+        "reason": "moving preview"
+      },
+      "native": {
+        "score": 63.766,
+        "metrics": {
+          "Line stability": 87.011,
+          "Detail": 75.897,
+          "Head tracks": 0.0,
+          "Motion": 54.503,
+          "Continuity": 85.635,
+          "Timing": 93.394,
+          "Palette": 13.686,
+          "Water motion": 100.0
+        },
+        "flags": [
+          "lost head regions"
+        ],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.3512,
+          "detail_ratio": 0.9201,
+          "track_fraction": 0.02604,
+          "local_px": 1.32641,
+          "active": 1.0,
+          "warp_mae": 5.29841,
+          "jerk": 0.23144,
+          "color_distance": 0.54294,
+          "first_mae": 8.01382,
+          "min_change": 3.96722,
+          "max_change": 22.10352,
+          "water_px": 3.68044
+        },
+        "sha256": "fa64e56ef65c80f8a24634235ba4b379046572d0bfdf40048d287c180d389e9c",
+        "vision": {
+          "scene_similarity": 0.88818,
+          "head_similarity": 0.0,
+          "head_coverage": 0.0,
+          "action_margin": -0.02734,
+          "action_delta": 0.37162,
+          "window_distance": 9.01718,
+          "late_change": 4.40283
+        },
+        "jepa": {
+          "windows": [
+            [
+              0,
+              0.5780786,
+              0.5924618
+            ],
+            [
+              8,
+              0.5760568,
+              0.5874561
+            ],
+            [
+              17,
+              0.5663857,
+              0.5791312
+            ]
+          ],
+          "global_cos": 0.573507,
+          "action_cos": 0.5863497
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "bf16": true,
+        "latent_sha256": "dc61146436cb0ac61e3102872e6aa9e68005a8ee25c436e277ef33faea2aeee8"
+      }
+    },
+    {
+      "tag": "v6-1-Embrace",
+      "task": {
+        "scene": "Embrace",
+        "seed": 7134,
+        "cfg": {
+          "cue": -1,
+          "alpha": 0.0,
+          "schedule": 0,
+          "guidance": 0.0
+        },
+        "pool": [
+          0,
+          1,
+          2
+        ],
+        "memory": {
+          "observations": [
+            [
+              [
+                -0.01127,
+                0.0,
+                -0.67782,
+                0.87433
+              ],
+              0.66836
+            ],
+            [
+              [
+                0.00634,
+                0.0,
+                0.39309,
+                -1.355
+              ],
+              -9.0
+            ],
+            [
+              [
+                -0.0335,
+                0.0,
+                -1.06564,
+                0.71043
+              ],
+              -6.42766
+            ]
+          ],
+          "feedback": ""
+        }
+      },
+      "stage": 1,
+      "mode": "search",
+      "verdict": "weaker local movement",
+      "selection": {
+        "choice": 2,
+        "ranks": [
+          6.91316,
+          2.56661,
+          9.41831
+        ],
+        "drafts": [
+          {
+            "score": 64.091,
+            "metrics": {
+              "Line stability": 86.846,
+              "Detail": 25.162,
+              "Head tracks": 99.751,
+              "Motion": 43.408,
+              "Continuity": 71.692,
+              "Timing": 70.87,
+              "Palette": 50.907
+            },
+            "flags": [
+              "blur"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.35415,
+              "detail_ratio": 0.77297,
+              "track_fraction": 0.9634,
+              "local_px": 1.10119,
+              "active": 0.59375,
+              "warp_mae": 7.52921,
+              "jerk": 0.44091,
+              "color_distance": 0.36056,
+              "first_mae": 9.1234,
+              "min_change": 1.19721,
+              "max_change": 7.79367
+            },
+            "cue": 0,
+            "vision": {
+              "scene_similarity": 0.6301,
+              "head_similarity": 0.59045,
+              "head_coverage": 1.0,
+              "action_margin": 0.20067,
+              "action_delta": 1.74322,
+              "window_distance": 6.51279,
+              "late_change": 4.38115
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5566325,
+                  0.5689241
+                ],
+                [
+                  8,
+                  0.5821241,
+                  0.601123
+                ],
+                [
+                  17,
+                  0.5994729,
+                  0.6207269
+                ]
+              ],
+              "global_cos": 0.5794098,
+              "action_cos": 0.5969247
+            },
+            "latent_sha256": "4f83ec15ed0f83a2babb7f6c4df09419c056b36af8f00c41d5f19d2a2ce4dcbf"
+          },
+          {
+            "score": 59.233,
+            "metrics": {
+              "Line stability": 87.273,
+              "Detail": 25.836,
+              "Head tracks": 85.617,
+              "Motion": 33.547,
+              "Continuity": 71.88,
+              "Timing": 64.773,
+              "Palette": 45.702
+            },
+            "flags": [
+              "blur"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.34655,
+              "detail_ratio": 0.77493,
+              "track_fraction": 0.87223,
+              "local_px": 0.90101,
+              "active": 0.4375,
+              "warp_mae": 7.49916,
+              "jerk": 0.49761,
+              "color_distance": 0.38606,
+              "first_mae": 9.1234,
+              "min_change": 1.39017,
+              "max_change": 8.22034
+            },
+            "cue": 1,
+            "vision": {
+              "scene_similarity": 0.61025,
+              "head_similarity": 0.58375,
+              "head_coverage": 1.0,
+              "action_margin": -1.77172,
+              "action_delta": -1.20845,
+              "window_distance": 6.40413,
+              "late_change": 3.31952
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5659692,
+                  0.5849202
+                ],
+                [
+                  8,
+                  0.5795509,
+                  0.5992028
+                ],
+                [
+                  17,
+                  0.603654,
+                  0.628306
+                ]
+              ],
+              "global_cos": 0.583058,
+              "action_cos": 0.604143
+            },
+            "latent_sha256": "61249ef9659502010b0136de2940aebc51e581da22eff808cf63b18a9580e49f"
+          },
+          {
+            "score": 64.733,
+            "metrics": {
+              "Line stability": 87.652,
+              "Detail": 29.255,
+              "Head tracks": 100.0,
+              "Motion": 17.204,
+              "Continuity": 84.128,
+              "Timing": 79.337,
+              "Palette": 55.552
+            },
+            "flags": [
+              "weak local action"
+            ],
+            "unique": 33,
+            "raw": {
+              "bend_px": 0.33979,
+              "detail_ratio": 0.78484,
+              "track_fraction": 0.97102,
+              "local_px": 0.56923,
+              "active": 0.375,
+              "warp_mae": 5.53958,
+              "jerk": 0.36217,
+              "color_distance": 0.3378,
+              "first_mae": 9.1234,
+              "min_change": 1.36109,
+              "max_change": 5.87896
+            },
+            "cue": 2,
+            "vision": {
+              "scene_similarity": 0.64596,
+              "head_similarity": 0.60435,
+              "head_coverage": 1.0,
+              "action_margin": 2.29313,
+              "action_delta": 2.90347,
+              "window_distance": 6.61515,
+              "late_change": 3.74954
+            },
+            "jepa": {
+              "windows": [
+                [
+                  0,
+                  0.5632216,
+                  0.5805861
+                ],
+                [
+                  8,
+                  0.5673327,
+                  0.5858737
+                ],
+                [
+                  17,
+                  0.5894297,
+                  0.6086667
+                ]
+              ],
+              "global_cos": 0.573328,
+              "action_cos": 0.5917088
+            },
+            "latent_sha256": "5405bd5f8269296fbde3be0b83b082fd4b593b44ca6fcefe1e6db2d08966bb95"
+          }
+        ],
+        "reason": "moving preview"
+      },
+      "native": {
+        "score": 63.324,
+        "metrics": {
+          "Line stability": 67.953,
+          "Detail": 94.203,
+          "Head tracks": 89.12,
+          "Motion": 72.143,
+          "Continuity": 45.785,
+          "Timing": 65.257,
+          "Palette": 8.805
+        },
+        "flags": [],
+        "unique": 33,
+        "raw": {
+          "bend_px": 0.69044,
+          "detail_ratio": 0.97319,
+          "track_fraction": 0.89482,
+          "local_px": 2.04058,
+          "active": 0.625,
+          "warp_mae": 11.67438,
+          "jerk": 0.49311,
+          "color_distance": 0.56686,
+          "first_mae": 5.81523,
+          "min_change": 1.00476,
+          "max_change": 16.66269
+        },
+        "sha256": "5b4de6e9632bce4ca51bfd264ba55ed55736b2391c13c736b57b5e2a1ddaaa5e",
+        "vision": {
+          "scene_similarity": 0.86292,
+          "head_similarity": 0.87633,
+          "head_coverage": 1.0,
+          "action_margin": 2.2856,
+          "action_delta": 3.15021,
+          "window_distance": 11.88581,
+          "late_change": 14.67236
+        },
+        "jepa": {
+          "windows": [
+            [
+              0,
+              0.5278575,
+              0.5343877
+            ],
+            [
+              8,
+              0.54233,
+              0.5501498
+            ],
+            [
+              17,
+              0.5693991,
+              0.5863165
+            ]
+          ],
+          "global_cos": 0.5465289,
+          "action_cos": 0.5569513
+        }
+      },
+      "weights": {
+        "base": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "active": "78271b1e365e2ab732c9ae715fd25d7d5f58bee85392ab8930e06f0009a60ffe",
+        "bf16": false,
+        "latent_sha256": "c8a5585d75f2cff986a7debcff1b4955aa81192aec7b08c46c45463cf8851b3f"
+      }
+    }
+  ],
   "timeline": [
     {
       "stage": 0,
@@ -283,6 +1180,20 @@
       "time": 1797831178,
       "elapsed": 0,
       "readings": 0,
+      "search": 66.12233333333333,
+      "confirmed": 66.12233333333333,
+      "scores": {
+        "Compass": 71.958,
+        "Boat": 58.266,
+        "Embrace": 68.143
+      }
+    },
+    {
+      "stage": 1,
+      "phase": "search",
+      "time": 1797836252,
+      "elapsed": 5074,
+      "readings": 2,
       "search": 66.12233333333333,
       "confirmed": 66.12233333333333,
       "scores": {
