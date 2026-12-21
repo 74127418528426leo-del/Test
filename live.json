@@ -6,7 +6,7 @@
  "start": 1797866571,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "decode",
+   "phase": "measure",
    "mode": "search",
    "stage": 1,
    "scene": "Compass",
@@ -29,10 +29,15 @@
      1797868558,
      "decode",
      0
+    ],
+    [
+     1797870250,
+     "measure",
+     0
     ]
    ],
-   "updated": 1797870215,
-   "at": 1797868558,
+   "updated": 1797870250,
+   "at": 1797870250,
    "started": 1797866589,
    "arm": "search",
    "recipe": 0,
@@ -48,9 +53,7 @@
      "meanMAE": 0.18597,
      "method": "mean"
     }
-   },
-   "cpu": 6121.0,
-   "ram": 9241
+   }
   },
   "v6-1-Boat": {
    "phase": "review",
@@ -217,5 +220,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797870215
+ "updated": 1797870250
 }
