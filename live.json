@@ -406,7 +406,7 @@
    }
   },
   "v6-2-Embrace": {
-   "phase": "forecast",
+   "phase": "review",
    "mode": "search",
    "stage": 2,
    "scene": "Embrace",
@@ -439,10 +439,15 @@
      1797873184,
      "forecast",
      0
+    ],
+    [
+     1797873254,
+     "review",
+     0
     ]
    ],
-   "updated": 1797873184,
-   "at": 1797873184,
+   "updated": 1797873254,
+   "at": 1797873254,
    "started": 1797870364,
    "arm": "search",
    "recipe": 1,
@@ -466,6 +471,7 @@
     "detail": 79.879,
     "active": 0.71875,
     "unique": 33,
+    "cosine": 0.5607384,
     "flags": []
    }
   }
@@ -492,5 +498,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797873187
+ "updated": 1797873254
 }
