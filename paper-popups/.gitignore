@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+**/out/
+**/tex/
+**/seq/
+**/proof/
+*.log
+rosewater/Rosewater_Fold.mp4
