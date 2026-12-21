@@ -1,14 +1,14 @@
 # Galilee 6 · Starfall
 
-**Testing motion options**
+**No qualifying candidate**
 
 [Live jobs and clips](https://github.com/74127418528426leo-del/Test/actions/runs/50736042421) · [Method](https://github.com/74127418528426leo-del/Test/tree/80dbf69c926e9e6882836ed5dc71b0c8095bd4a5/research_lab/galilee6) · [Raw results](state.json)
 
-![Score and elapsed time](./chart-1.svg)
+![Score and elapsed time](./chart-2.svg)
 
-Updated 21 Dec 2026 at 06:57 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
+Updated 21 Dec 2026 at 07:36 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
 
-Next jobs in this plan — Compass, Boat, Embrace
+This run has ended.
 
 ## Scene results
 
@@ -29,6 +29,9 @@ Compass started with a weak local motion warning. Every new candidate must pass 
 | v6-1-Compass | 3 | — | all previews rejected |
 | v6-1-Boat | 3 | 63.77 | lost head regions |
 | v6-1-Embrace | 3 | 63.32 | weaker local movement |
+| v6-2-Compass | 2 | — | all previews rejected |
+| v6-2-Boat | 2 | — | all previews rejected |
+| v6-2-Embrace | 2 | 64.30 | motion regression |
 
 ## How to read this test
 
