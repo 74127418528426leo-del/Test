@@ -1,6 +1,6 @@
 # Galilee 6 · Starfall
 
-**Checking the rejected Compass preview**
+**Compass diagnostic complete**
 
 One full render checks whether the early preview underestimated movement. This diagnostic cannot change the confirmed score.
 
@@ -8,11 +8,11 @@ One full render checks whether the early preview underestimated movement. This d
 
 [Live jobs and clips](https://github.com/74127418528426leo-del/Test/actions/runs/50776052832) · [Method](https://github.com/74127418528426leo-del/Test/tree/c84a563a669de6379a3ad5e84a194a756557710b/research_lab/galilee6) · [Raw results](state.json)
 
-![Score and elapsed time](./chart-0.svg)
+![Score and elapsed time](./chart-1.svg)
 
-Updated 21 Dec 2026 at 10:03 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
+Updated 21 Dec 2026 at 10:29 UTC. The chart changes after each batch. Open live jobs for the running clock and any errors.
 
-Next jobs in this plan — Compass
+This run has ended.
 
 ## Scene results
 
@@ -28,7 +28,9 @@ Compass started with a weak local motion warning. Every new candidate must pass 
 
 ## Render log
 
-No new renders have been scored yet.
+| Artifact | Drafts | Score | Decision |
+|---|---:|---:|---|
+| v6-1-Compass | 0 | 74.88 | diagnostic only · pass |
 
 ## How to read this test
 
