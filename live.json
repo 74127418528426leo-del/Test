@@ -6,7 +6,7 @@
  "start": 1797847380,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "decode",
+   "phase": "measure",
    "mode": "diagnostic",
    "stage": 1,
    "scene": "Compass",
@@ -29,13 +29,16 @@
      1797848537,
      "decode",
      0
+    ],
+    [
+     1797848878,
+     "measure",
+     0
     ]
    ],
-   "updated": 1797848814,
-   "at": 1797848537,
-   "started": 1797847420,
-   "cpu": 1030.8,
-   "ram": 7502
+   "updated": 1797848878,
+   "at": 1797848878,
+   "started": 1797847420
   }
  },
  "diagnostic": true,
@@ -49,5 +52,5 @@
   "Embrace": 68.143
  },
  "search": 66.12233333333333,
- "updated": 1797848814
+ "updated": 1797848878
 }
