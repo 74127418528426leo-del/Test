@@ -95,7 +95,7 @@
    "ram": 9912
   },
   "v6-1-Embrace": {
-   "phase": "measure",
+   "phase": "forecast",
    "mode": "search",
    "stage": 1,
    "scene": "Embrace",
@@ -123,10 +123,15 @@
      1797868409,
      "measure",
      0
+    ],
+    [
+     1797868416,
+     "forecast",
+     0
     ]
    ],
-   "updated": 1797868409,
-   "at": 1797868409,
+   "updated": 1797868416,
+   "at": 1797868416,
    "started": 1797866606,
    "arm": "search",
    "recipe": 0,
@@ -142,6 +147,15 @@
      "meanMAE": 0.5553,
      "method": "mean"
     }
+   },
+   "result": {
+    "score": 66.947,
+    "motion": 2.77094,
+    "heads": 1.0,
+    "detail": 92.714,
+    "active": 0.71875,
+    "unique": 33,
+    "flags": []
    }
   }
  },
@@ -167,5 +181,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797868410
+ "updated": 1797868417
 }
