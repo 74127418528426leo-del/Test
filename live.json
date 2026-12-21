@@ -6,7 +6,7 @@
  "start": 1797863018,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "measure",
+   "phase": "forecast",
    "mode": "search",
    "stage": 1,
    "scene": "Compass",
@@ -34,11 +34,25 @@
      1797865092,
      "measure",
      0
+    ],
+    [
+     1797865101,
+     "forecast",
+     0
     ]
    ],
-   "updated": 1797865092,
-   "at": 1797865092,
-   "started": 1797863038
+   "updated": 1797865101,
+   "at": 1797865101,
+   "started": 1797863038,
+   "result": {
+    "score": 72.357,
+    "motion": 0.7435,
+    "heads": 1.0,
+    "detail": 100.0,
+    "active": 0.46875,
+    "unique": 33,
+    "flags": []
+   }
   }
  },
  "diagnostic": false,
@@ -65,5 +79,5 @@
   "reused": 15,
   "observed": null
  },
- "updated": 1797865092
+ "updated": 1797865102
 }
