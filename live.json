@@ -6,7 +6,7 @@
  "start": 1797863018,
  "jobs": {
   "v6-1-Compass": {
-   "phase": "review",
+   "phase": "finished",
    "mode": "search",
    "stage": 1,
    "scene": "Compass",
@@ -44,10 +44,15 @@
      1797865159,
      "review",
      0
+    ],
+    [
+     1797865179,
+     "finished",
+     0
     ]
    ],
-   "updated": 1797865159,
-   "at": 1797865159,
+   "updated": 1797865179,
+   "at": 1797865179,
    "started": 1797863038,
    "result": {
     "score": 72.357,
@@ -58,13 +63,14 @@
     "unique": 33,
     "cosine": 0.5955705,
     "flags": []
-   }
+   },
+   "verdict": "gain under 1 point"
   }
  },
  "diagnostic": false,
- "phase": "search",
+ "phase": "done",
  "stage": 1,
- "reason": "",
+ "reason": "No qualifying candidate",
  "confirmed": 66.12233333333333,
  "scores": {
   "Compass": 71.958,
@@ -83,7 +89,12 @@
   "decision": "consider",
   "pairs": 4,
   "reused": 15,
-  "observed": null
+  "observed": {
+   "actual": 0.7435,
+   "absoluteError": 0.16381,
+   "withinObservedRange": true,
+   "clearedMotionFloor": true
+  }
  },
- "updated": 1797865159
+ "updated": 1797865183
 }
