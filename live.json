@@ -53,7 +53,7 @@
    "ram": 7313
   },
   "v6-1-Boat": {
-   "phase": "decode",
+   "phase": "measure",
    "mode": "search",
    "stage": 1,
    "scene": "Boat",
@@ -76,10 +76,15 @@
      1797868171,
      "decode",
      0
+    ],
+    [
+     1797869538,
+     "measure",
+     0
     ]
    ],
-   "updated": 1797869458,
-   "at": 1797868171,
+   "updated": 1797869538,
+   "at": 1797869538,
    "started": 1797866589,
    "arm": "search",
    "recipe": 0,
@@ -95,9 +100,7 @@
      "meanMAE": 1.91707,
      "method": "local"
     }
-   },
-   "cpu": 4779.4,
-   "ram": 6639
+   }
   },
   "v6-1-Embrace": {
    "phase": "review",
@@ -192,5 +195,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797869478
+ "updated": 1797869538
 }
