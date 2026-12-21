@@ -1,0 +1,29 @@
+name: Galilee 6 - Runtime compatibility
+on:
+  push:
+    branches: [hermes-qwen-video-cpu]
+    paths: ['.github/workflows/galilee6-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == '74127418528426leo-del/Test' && github.event.repository.private == false && github.ref == 'refs/heads/hermes-qwen-video-cpu'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify the runtime and preview decoder
+        run: |
+          ONLY_PREVIEW=yes bash research_lab/video4/setup.sh
+          mkdir -p work
+          cd work
+          curl -fsSL --retry 3 --connect-timeout 25 --max-time 900 'https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1117-0d71f96/sd-master-0d71f96-bin-Linux-Ubuntu-26.04-x86_64.zip' -o sd.zip
+          echo 'c710c9413aac5b3cab4a2a0260b1e5488d0abd8659254466523d2433c3cba421  sd.zip' | sha256sum -c
+          unzip -q sd.zip -d sd
+      - name: Check 33 DGL programs and both native latent sizes
+        run: PYTHONPATH=research_lab/galilee5:research_lab/galilee_rsi:research_lab/video4 python -u research_lab/galilee6/preflight.py
