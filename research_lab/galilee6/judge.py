@@ -57,6 +57,12 @@ def final(task):
     s=task['scene']
     frames=measure.load(s,W/'native.mp4')
     r['native']['jepa']=Motion().evaluate(s,frames)
+    if 'studio' in task:
+        from geometry import sample,summarize,warnings
+        evidence=sample(s,frames)
+        r['native']['geometry']=evidence
+        summary=summarize(s,evidence)
+        print('Native geometry',summary,warnings(s,summary),flush=True)
     if task['pool']:
         r['selection']=json.loads((W/'selection.json').read_text())
     save(path,r)

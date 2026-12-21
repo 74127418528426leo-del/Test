@@ -162,5 +162,97 @@ class TestLab(unittest.TestCase):
         self.assertIsNone(lookahead.reserve('Compass',[r]))
 
 
+class TestStudio(unittest.TestCase):
+    def setUp(self):
+        import studio
+        self.model=studio
+        self.state=loop.start(1)
+        self.state['studio']=studio.check_history()
+        self.live={}
+        self.advance()
+
+    def advance(self,blocked=(),missing=(),duplicate=False,fail=()):
+        def rec(folder,key,t):
+            s=t['scene']
+            if s in missing:
+                raise ValueError('synthetic missing')
+            approved=t['studio']!='control' and s not in fail
+            r=fake(t,approved)
+            m=r['native']
+            m['sha256']=('c' if duplicate or t['studio']=='control' else 'e')*64
+            # Synthetic evidence only, never persisted to a workflow artifact.
+            extra={'Compass':[.25 if s in blocked else 0.,.31],
+                   'Boat':[.9,.93,float(s in blocked)],'Embrace':[.2,.3]}[s]
+            frames=[[180.,0.,0.]+extra]+[[22. if s=='Embrace' and s in blocked else 110.,50.,60.]+extra for _ in range(32)]
+            m['geometry']=dict(scene=s,version=1,trace=frames)
+            return r
+        with patch('loop.receive',side_effect=rec):
+            loop.advance(self.state,10*len(self.state['timeline'])+1,Path('.'))
+        live.plan(self.state)(self.live)
+        self.assertEqual(self.state['tasks'],self.model.plan(self.state))
+
+    def test_closed_loop(self):
+        self.assertEqual(set(self.state['tasks']),set(BASE))
+        self.assertEqual(self.live['studio']['records'],17)
+        self.assertEqual(self.live['studio']['warnings'],10)
+        for s,t in self.state['tasks'].items():
+            self.assertEqual(len(self.model.options(s,[])),9)
+            self.assertEqual(t['choice'],0)
+            self.assertFalse(t['pool'])
+        self.advance(blocked=BASE)
+        for a in self.state['attempts']:
+            self.assertTrue(a['warnings'])
+            self.assertEqual(a['benchmark'],'pass')
+            self.assertNotEqual(a['verdict'],'pass')
+            b=self.state['tasks'][a['task']['scene']]
+            self.assertEqual(b['choice'],2)
+            self.assertNotEqual(b['cfg'],a['task']['cfg'])
+        self.assertAlmostEqual(self.live['confirmed'],average(BASE))
+        self.advance()
+        self.assertEqual(len(self.state['tasks']),6)
+        self.assertEqual(self.live['phase'],'verify')
+        for s in BASE:
+            a,b=(self.state['tasks'][s+'-'+arm] for arm in ('control','test'))
+            self.assertEqual(a['seed'],self.model.FRESH[s])
+            self.assertEqual(a['seed'],b['seed'])
+            self.assertEqual(b['cfg'],self.state['winners'][s]['cfg'])
+        self.advance(blocked=['Boat'])
+        self.assertEqual(self.live['phase'],'done')
+        self.assertEqual(self.live['scores']['Boat'],BASE['Boat']['score'])
+        self.assertGreater(self.live['confirmed'],average(BASE))
+
+    def test_no_repeat_on_missing(self):
+        self.advance(blocked=['Boat'],missing=['Compass'],fail=['Embrace'])
+        self.assertNotIn('Compass',self.state['tasks'])
+        self.assertEqual(self.state['tasks']['Embrace']['choice'],1)
+        self.advance(missing=['Boat','Embrace'])
+        self.assertEqual(self.live['phase'],'done')
+        self.assertAlmostEqual(self.live['confirmed'],average(BASE))
+
+    def test_duplicate(self):
+        self.advance()
+        self.advance(duplicate=True)
+        self.assertEqual(self.live['phase'],'done')
+        self.assertAlmostEqual(self.live['confirmed'],average(BASE))
+
+    def test_no_holdout_leakage(self):
+        self.advance()
+        a=self.model.options('Boat',self.state['attempts'])
+        self.advance()
+        self.assertEqual(self.model.options('Boat',self.state['attempts']),a)
+
+    def test_invalid_trace(self):
+        self.advance()
+        r=self.state['attempts'][0]
+        s=r['task']['scene']
+        t=r['native']
+        t['geometry']['trace'][0][1]=float('nan')
+        with self.assertRaises(ValueError):
+            self.model.gate(s,t,'pass')
+        t['geometry']['trace'].pop(0)
+        with self.assertRaises(ValueError):
+            self.model.gate(s,t,'pass')
+
+
 if __name__=='__main__':
     unittest.main()

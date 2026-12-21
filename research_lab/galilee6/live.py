@@ -53,6 +53,8 @@ def plan(st):
                         diagnostic=bool(st.get('diagnostic')))
         data.update(phase=st['phase'],stage=stage if st['tasks'] else stage-1,reason=st['reason'],
                     confirmed=latest['confirmed'],scores=latest['scores'],search=latest['search'])
+        if 'studio' in st:
+            data['studio']=st['studio']
         if 'lookahead' in st:
             q=st['lookahead']
             data['prediction']=dict(**q['forecast'],pairs=q['matched'],reused=q['cached'],
@@ -60,6 +62,10 @@ def plan(st):
         for a in st['attempts']:
             job=data['jobs'][a['tag']]
             job['verdict']=a['verdict']
+            if 'warnings' in a:
+                job.update(warnings=a['warnings'],geometry=a['geometry'],benchmark=a.get('benchmark',''))
+                if 'motionError' in a:
+                    job['motionError']=a['motionError']
             if 'native' in a:
                 job['result']=compact(a['native'])
             if 'selection' in a:
@@ -72,6 +78,8 @@ def plan(st):
             data['jobs'][key]=dict(phase='queued',mode=st['phase'],stage=stage,scene=t['scene'],
                 drafts=len(t['pool']),index=0,total=0,completed=0,events=[],updated=latest['time'],
                 at=latest['time'],started=None)
+            if 'studio' in t:
+                data['jobs'][key].update(arm=t['studio'],recipe=t['choice'],estimate=t.get('forecast'))
     return apply
 
 
