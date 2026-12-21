@@ -354,7 +354,7 @@
      0
     ]
    ],
-   "updated": 1797872043,
+   "updated": 1797872135,
    "at": 1797871675,
    "started": 1797870365,
    "arm": "search",
@@ -372,8 +372,8 @@
      "method": "local"
     }
    },
-   "cpu": 1382.4,
-   "ram": 6773
+   "cpu": 1734.8,
+   "ram": 7049
   },
   "v6-2-Embrace": {
    "phase": "render",
@@ -440,5 +440,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797872105
+ "updated": 1797872136
 }
