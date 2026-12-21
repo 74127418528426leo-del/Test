@@ -48,14 +48,14 @@
    "ram": 5750
   },
   "v6-1-Boat": {
-   "phase": "render",
+   "phase": "decode",
    "mode": "search",
    "stage": 1,
    "scene": "Boat",
    "drafts": 0,
    "index": 0,
-   "total": 3,
-   "completed": 3,
+   "total": 0,
+   "completed": 0,
    "events": [
     [
      1797866589,
@@ -66,10 +66,15 @@
      1797866703,
      "render",
      0
+    ],
+    [
+     1797868171,
+     "decode",
+     0
     ]
    ],
-   "updated": 1797868169,
-   "at": 1797866703,
+   "updated": 1797868171,
+   "at": 1797868171,
    "started": 1797866589,
    "arm": "search",
    "recipe": 0,
@@ -85,9 +90,7 @@
      "meanMAE": 1.91707,
      "method": "local"
     }
-   },
-   "cpu": 5634.2,
-   "ram": 5506
+   }
   },
   "v6-1-Embrace": {
    "phase": "decode",
@@ -159,5 +162,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797868170
+ "updated": 1797868171
 }
