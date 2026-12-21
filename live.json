@@ -294,7 +294,7 @@
    "drafts": 0,
    "index": 0,
    "total": 3,
-   "completed": 2,
+   "completed": 3,
    "events": [
     [
      1797870364,
@@ -307,7 +307,7 @@
      0
     ]
    ],
-   "updated": 1797872288,
+   "updated": 1797872357,
    "at": 1797870490,
    "started": 1797870364,
    "arm": "search",
@@ -325,7 +325,7 @@
      "method": "mean"
     }
    },
-   "cpu": 6907.3,
+   "cpu": 7172.4,
    "ram": 5751
   },
   "v6-2-Boat": {
@@ -443,5 +443,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797872320
+ "updated": 1797872357
 }
