@@ -90,14 +90,14 @@
    "ram": 5657
   },
   "v6-1-Embrace": {
-   "phase": "render",
+   "phase": "decode",
    "mode": "search",
    "stage": 1,
    "scene": "Embrace",
    "drafts": 0,
    "index": 0,
-   "total": 3,
-   "completed": 3,
+   "total": 0,
+   "completed": 0,
    "events": [
     [
      1797866606,
@@ -108,10 +108,15 @@
      1797866732,
      "render",
      0
+    ],
+    [
+     1797868067,
+     "decode",
+     0
     ]
    ],
-   "updated": 1797868066,
-   "at": 1797866732,
+   "updated": 1797868067,
+   "at": 1797868067,
    "started": 1797866606,
    "arm": "search",
    "recipe": 0,
@@ -127,9 +132,7 @@
      "meanMAE": 0.5553,
      "method": "mean"
     }
-   },
-   "cpu": 5237.1,
-   "ram": 5410
+   }
   }
  },
  "diagnostic": false,
@@ -154,5 +157,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797868066
+ "updated": 1797868068
 }
