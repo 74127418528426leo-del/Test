@@ -33,3 +33,9 @@ A useful starting request for an assistant with access to this branch follows.
 > Open the public Test repository on branch pop-up-cards. Read paper-popups/AGENTS.md and its three linked documents. Inspect both kits and run the clean rehearsal. Preserve the two releases. For my new scene, give each standing part a working paper connection and explain how to cut, fold, glue and test it. Use the actual print geometry for the moving model. Report any untested physical behavior.
 
 The fonts and their individual SIL Open Font License files are bundled under [fonts](fonts/). No network service, paid rendering account or background workflow is needed to assemble a card.
+
+## Aurora Alpine GT
+
+[New six-sheet sports coupe](alpenglow/README.md) · [Illustrated guide](alpenglow/Aurora_Guide.pdf) · [Engineering notes](alpenglow/DESIGN.md)
+
+The new alpine scene uses the Moonrise fold spacing with a fresh car body, station and aurora artwork. Its own verification and clean rebuild scripts live in `alpenglow/`.

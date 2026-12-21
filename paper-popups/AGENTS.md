@@ -30,3 +30,7 @@ A missing file, unverified guide diagram, changed measurement, failing assertion
 3. [CHECKS.md](docs/CHECKS.md) records the practice-card correction, negative tests, repair steps and evidence needed before a physical claim.
 4. Run `python tools/rehearse.py` in this directory. The released baseline is 56 matching pages, two equal model files and four broken models rejected per design. A missing tool is a blocker to that specific check. Identify it and proceed with the other independent checks.
 5. Before posting an update, provide the commit, changed measurements, page and frame checks, defects still open and physical evidence, if any. The two model videos demonstrate motion with idealized paper. Never describe them as footage of a handmade prototype.
+
+## Aurora Alpine GT
+
+Read [the Aurora construction notes](alpenglow/DESIGN.md) and [the maker's guide](alpenglow/README.md). The new design retains Moonrise's fold spacing and uses separate car profiles, three crosspieces and two raised wheel faces. Run `python alpenglow/verify.py` and `python alpenglow/rehearse.py` from the project root. Preserve the earlier releases. Check the printed PDF and animation against the same model data after every change. No physical assembly has been recorded.
