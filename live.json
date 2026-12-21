@@ -53,7 +53,7 @@
    "ram": 8594
   },
   "v6-1-Boat": {
-   "phase": "forecast",
+   "phase": "review",
    "mode": "search",
    "stage": 1,
    "scene": "Boat",
@@ -86,10 +86,15 @@
      1797869548,
      "forecast",
      0
+    ],
+    [
+     1797869611,
+     "review",
+     0
     ]
    ],
-   "updated": 1797869548,
-   "at": 1797869548,
+   "updated": 1797869611,
+   "at": 1797869611,
    "started": 1797866589,
    "arm": "search",
    "recipe": 0,
@@ -113,6 +118,7 @@
     "detail": 73.512,
     "active": 0.125,
     "unique": 33,
+    "cosine": 0.5853986,
     "flags": [
      "weak local action"
     ]
@@ -211,5 +217,5 @@
    "Embrace": 981377
   }
  },
- "updated": 1797869570
+ "updated": 1797869611
 }
