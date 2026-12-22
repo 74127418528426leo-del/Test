@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "checks": {
+    "feet": 2160,
+    "roof_tab_contacts": 8428,
+    "end_panels": 4942,
+    "bay_wall_contacts": 101948,
+    "bays": 50974,
+    "link_tab_contacts": 660,
+    "reachable_structures": 360,
+    "bridge_tab_contacts": 10,
+    "wheel_placements": 4,
+    "drive_angle_samples": 5430,
+    "interleaf_envelopes": 360,
+    "negative_tests": 2,
+    "rasterized_pages": 899,
+    "unique_bay_ids": 50974
+  },
+  "parts": {
+    "walls": 720,
+    "bay_pieces": 152922,
+    "roofs": 4214,
+    "links": 330,
+    "end_panels": 4942,
+    "drives": 30,
+    "bridge_pieces": 15,
+    "wheel_pieces": 16,
+    "total": 163189
+  },
+  "pages": {
+    "01_Base.pdf": 70,
+    "02_Walls.pdf": 190,
+    "03_Roofs.pdf": 120,
+    "04_Links.pdf": 12,
+    "05_End_panels.pdf": 82,
+    "06_Drives.pdf": 2,
+    "07_Bridges.pdf": 5,
+    "08_Bays_1_1.pdf": 55,
+    "08_Bays_1_2.pdf": 100,
+    "08_Bays_1_3.pdf": 51,
+    "08_Bays_2_1.pdf": 44,
+    "08_Bays_2_2.pdf": 99,
+    "08_Bays_2_3.pdf": 52,
+    "09_Fairgrounds.pdf": 4,
+    "10_Pilot.pdf": 3,
+    "Aurelia_Guide.pdf": 10
+  },
+  "limits": [
+    "Ideal zero-thickness geometry only.",
+    "No physical assembly, strength or closure test.",
+    "End panels, bridges and fairgrounds are fitted by hand at full opening and removed before closing.",
+    "The checks do not simulate glue, tape, friction or material thickness."
+  ]
+}

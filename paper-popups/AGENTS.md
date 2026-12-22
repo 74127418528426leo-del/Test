@@ -50,3 +50,8 @@ For the 22-row clock city, read [Meridian](meridian/README.md), [its engineering
 Read [the kit](azure-liner/README.md), [build notes](azure-liner/BUILD.md) and [check record](azure-liner/Checks.json). The source uses a driven root wall, linked wall lanes and three-piece folding bays. The end panels are fitted manually at 180 degrees and removed before closing. The 12,480 bay pieces are repeated structural parts, and the model has one opening input. Preserve the distinction between cut pieces and independent motion.
 
 Run `python validate.py`, `python audit.py` and `python check_viewer.py --image` from the kit folder after rebuilding. The optional viewer check needs EGL and GLES 3. Inspect the actual print sheets and the 3D views. The 433-page print edition and three-sheet trial are digitally checked. No physical build has been recorded.
+
+## Aurelia city
+
+Read [the city guide](aurelia-city/README.md) and [engineering notes](aurelia-city/BUILD.md). Run `python validate.py` and `python check_viewer.py` from aurelia-city. Preserve the two-leaf geometry and indexed print positions. End panels, bridges and wheels are hand-fitted. The simulation has no paper thickness and no physical test has been recorded.
+

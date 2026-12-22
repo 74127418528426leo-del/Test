@@ -65,3 +65,12 @@ The fonts and their individual SIL Open Font License files are bundled under [fo
 [New six-sheet sports coupe](alpenglow/README.md) · [Illustrated guide](alpenglow/Aurora_Guide.pdf) · [Engineering notes](alpenglow/DESIGN.md)
 
 The new alpine scene uses the Moonrise fold spacing with a fresh car body, station and aurora artwork. Its own verification and clean rebuild scripts live in `alpenglow/`.
+
+## Aurelia · City of Two Shores
+
+[Full city kit](aurelia-city/README.md) · [Opening simulation](aurelia-city/output/Aurelia_Opening.mp4) · [Illustrated guide](aurelia-city/output/Aurelia_Guide.pdf) · [Start with the pilot](aurelia-city/output/10_Pilot.pdf)
+
+A two-leaf city measuring 1,680 × 1,420 mm open. The 163,189 structural pieces include 50,974 three-piece balconies. End panels, bridges and wheels are hand-fitted at full opening and removed before folding. Physical closure remains untested.
+
+[![Aurelia city](aurelia-city/output/Aurelia_City.png)](aurelia-city/README.md)
+
