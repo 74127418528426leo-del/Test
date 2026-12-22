@@ -1,6 +1,16 @@
 # The paper pop-up workshop
 
-Two flat-opening paper scenes to cut with ordinary scissors. Start small with a moving heart. Then build a garden with a bridge or a convertible in a moonlit harbor. Each scene has an illustrated 21-page guide, a print file and a short video showing how the paper moves.
+Six flat-opening paper scenes to cut with scissors. Each kit includes printable parts, an illustrated guide and a short folding simulation.
+
+## Three studies from real cards
+
+[First Waltz, Fair Wind and Switchback](field-studies/README.md) recreate a heart tree with dancers, a three-masted ship and a mountain trail. See [how to study a photograph](field-studies/DESIGN.md) and [the digital checks](field-studies/BUILD.md) before adapting the designs.
+
+[![Heart tree](field-studies/heart/Preview.jpg)](field-studies/heart/Guide.pdf)
+[![Three-masted ship](field-studies/clipper/Preview.jpg)](field-studies/clipper/Guide.pdf)
+[![Alpine trail](field-studies/summit/Preview.jpg)](field-studies/summit/Guide.pdf)
+
+## Practice and original pair
 
 **First time here?** Print just [Rosewater cut sheet 8](rosewater/Rosewater_Cut_Sheets.pdf#page=8) and open [guide page 3](rosewater/Rosewater_Guide.pdf#page=3) on your phone. Choose US Letter, landscape, one side, 100%. Check the one-inch bar. This revision has a taller practice flower panel to catch the free tab.
 

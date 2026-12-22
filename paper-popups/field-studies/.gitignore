@@ -1,0 +1,5 @@
+__pycache__/
+*/tex/
+*/out/
+*.log
+proofs/

@@ -34,3 +34,9 @@ A missing file, unverified guide diagram, changed measurement, failing assertion
 ## Aurora Alpine GT
 
 Read [the Aurora construction notes](alpenglow/DESIGN.md) and [the maker's guide](alpenglow/README.md). The new design retains Moonrise's fold spacing and uses separate car profiles, three crosspieces and two raised wheel faces. Run `python alpenglow/verify.py` and `python alpenglow/rehearse.py` from the project root. Preserve the earlier releases. Check the printed PDF and animation against the same model data after every change. No physical assembly has been recorded.
+
+## Reference-based paper sculptures
+
+For a request to match a photographed card, start with [the three photographic studies](field-studies/README.md), [the design notes and corrections](field-studies/DESIGN.md) and [the verification record](field-studies/BUILD.md). Keep the visible scale, openings, main subjects and printed ground. Do not import an unrelated background from another kit. Describe the concealed geometry as inferred. Rebuild the patterns and compare the exact rendered parts from the photo angle, half-open and from behind. Inspect the negative space around connected objects. A part may be joined at the wrong end even if it passes a connectivity test.
+
+Run `python field-studies/rehearse.py` with GEOS available. Expect three model matches, 61 matched pages and 15 rejected faults. Preserve the earlier baselines. Photograph physical trials and record material behavior separately. The original reference photographs remain outside this repository.
