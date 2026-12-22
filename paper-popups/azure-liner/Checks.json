@@ -1,0 +1,39 @@
+{
+  "page_counts": {
+    "Guide": 7,
+    "Pilot": 3,
+    "Base": 64,
+    "Walls": 189,
+    "Decks": 99,
+    "Galleries": 64,
+    "Boats": 3,
+    "Caps": 6,
+    "Drives": 1
+  },
+  "rendered_pages": 436,
+  "render_dpi": 36,
+  "render_sha256": "ff83212d1ac1de4db29c709defd058e8fc6160772896c86b2a240ab74a35018c",
+  "text_blocks_in_bounds": 18686,
+  "angles_checked": 181,
+  "max_closed_reach_mm": 524,
+  "leaf_depth_mm": 530,
+  "bay_units": 4160,
+  "bay_pieces": 12480,
+  "all_structural_pieces": 13915,
+  "baseline_structural_pieces": 1236,
+  "negative_tests": [
+    "unsupported bay",
+    "duplicate ID",
+    "wrong drive length",
+    "overhang bound",
+    "wrong cap length"
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 1200,
+    "height": 750,
+    "duration": "18.900000",
+    "nb_frames": "378"
+  },
+  "physical_test": "Not performed. Thickness, friction, glue and real closure remain unverified."
+}

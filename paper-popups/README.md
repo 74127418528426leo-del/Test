@@ -1,6 +1,14 @@
 # The paper pop-up workshop
 
-Seven flat-opening paper scenes to cut with scissors. Each kit includes printable parts, an illustrated guide and a short folding simulation.
+## Azure Meridian · Folding ocean liner
+
+[Open the full kit](azure-liner/README.md) · [Watch the 3D simulation](azure-liner/output/Azure_Liner.mp4) · [Print the three-sheet trial](azure-liner/output/Pilot.pdf) · [Read the guide](azure-liner/output/Guide.pdf)
+
+The ship uses 4,160 folding balcony bays, with separate floors, rails and canopies. The 12,480 bay pieces exceed ten times the 1,236 structural pieces in the seven earlier kits combined. The bays repeat and share one opening motion. End panels are fitted by hand at full opening and removed before closing. The simulation is digitally checked and awaits a physical build.
+
+[![Azure Meridian fully open](azure-liner/output/Preview.jpg)](azure-liner/README.md)
+
+Eight flat-opening paper scenes to cut with scissors. Each kit includes printable parts, an illustrated guide and a short folding simulation.
 
 ## Meridian · The Clockmaker’s Harbor
 

@@ -44,3 +44,9 @@ Run `python field-studies/rehearse.py` with GEOS available. Expect three model m
 ## Complex multi-row builds
 
 For the 22-row clock city, read [Meridian](meridian/README.md), [its engineering notes](meridian/BUILD.md) and [its check results](meridian/Checks.json). Run `python meridian/rehearse.py` from this directory and `node check-viewer.cjs` inside meridian. Expect 107 matching pages and 1,133 distinct structural part IDs. Test all IDs across families, keep print labels away from trim seams and check skipped rows under long links. Report how complexity is counted and distinguish it from degrees of freedom. The two-sheet sample tests local joints. The complete city still needs a physical assembly and closure trial.
+
+## Azure Meridian
+
+Read [the kit](azure-liner/README.md), [build notes](azure-liner/BUILD.md) and [check record](azure-liner/Checks.json). The source uses a driven root wall, linked wall lanes and three-piece folding bays. The end panels are fitted manually at 180 degrees and removed before closing. The 12,480 bay pieces are repeated structural parts, and the model has one opening input. Preserve the distinction between cut pieces and independent motion.
+
+Run `python validate.py`, `python audit.py` and `python check_viewer.py --image` from the kit folder after rebuilding. The optional viewer check needs EGL and GLES 3. Inspect the actual print sheets and the 3D views. The 433-page print edition and three-sheet trial are digitally checked. No physical build has been recorded.
