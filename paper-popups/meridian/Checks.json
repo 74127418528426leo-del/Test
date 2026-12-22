@@ -1,0 +1,92 @@
+{
+  "earlier": [
+    [
+      "rosewater",
+      8,
+      11,
+      2
+    ],
+    [
+      "riviera",
+      6,
+      9,
+      2
+    ],
+    [
+      "alpenglow",
+      6,
+      9,
+      2
+    ],
+    [
+      "field-studies/heart",
+      5,
+      9,
+      2
+    ],
+    [
+      "field-studies/clipper",
+      4,
+      9,
+      2
+    ],
+    [
+      "field-studies/summit",
+      7,
+      8,
+      2
+    ]
+  ],
+  "geometry": {
+    "angles": 181,
+    "worst_mm": 9.237055564881302e-14,
+    "panel_feet": 575,
+    "reachable": 430,
+    "component_size": 430,
+    "unique_pairs": 654,
+    "spans": {
+      "14": 671,
+      "28": 12,
+      "84": 2
+    },
+    "connections": 703,
+    "strips": 685,
+    "supports": 18,
+    "uprights": 430,
+    "total": 1133,
+    "holes": 96,
+    "max_reach_mm": 348
+  },
+  "atlas": {
+    "opaque_rectangles": 1388,
+    "contact_pixel_centers": 1502304,
+    "px_per_mm": 4,
+    "max_layers_1mm_grid": 13,
+    "sample_xy_mm": [
+      329.5,
+      132.5
+    ]
+  },
+  "rejected": [
+    "wrong span",
+    "glue in clock aperture",
+    "missing driver pair",
+    "wrong row",
+    "overhanging leaf",
+    "duplicate numbered part",
+    "two crossing bearers",
+    "bad foot",
+    "missing transfer to flagship"
+  ],
+  "letter_pages": {
+    "Quays": 11,
+    "Bridges": 12,
+    "Towers": 11,
+    "Observatory": 13,
+    "Links": 9,
+    "Supports": 1,
+    "Base": 16,
+    "Pilot": 2,
+    "Guide": 32
+  }
+}

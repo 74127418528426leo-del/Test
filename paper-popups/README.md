@@ -1,6 +1,14 @@
 # The paper pop-up workshop
 
-Six flat-opening paper scenes to cut with scissors. Each kit includes printable parts, an illustrated guide and a short folding simulation.
+Seven flat-opening paper scenes to cut with scissors. Each kit includes printable parts, an illustrated guide and a short folding simulation.
+
+## Meridian · The Clockmaker’s Harbor
+
+[Explore the full kit](meridian/README.md) · [Watch the folding simulation](meridian/Fold.mp4) · [Print the two-sheet trial](meridian/Pilot.pdf) · [Open the illustrated instructions](meridian/Guide.pdf)
+
+One tabletop book lifts 430 uprights across 22 rows with 685 links and 18 supports. The open book measures 1,008 × 728 mm. Start with the sample before printing all 73 main sheets. This design has passed digital checks and awaits a physical build.
+
+[![Meridian, a clock above a folding harbor](meridian/Preview.jpg)](meridian/README.md)
 
 ## Three studies from real cards
 
