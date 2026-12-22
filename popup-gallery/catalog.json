@@ -117,9 +117,11 @@
       },
       {
         "path": "paper-popups/john-3-16/output/Fold.mp4",
-        "name": "Fold.mp4",
-        "size": 5573255,
-        "sha": "803cebe589ba6f5b155a6c3f6638d8946ce2afe7"
+        "name": "Fold_Web.mp4",
+        "size": 4544259,
+        "sha": "04cedb1a2c58f189455aa64b7ecca15e41a84bd4",
+        "source_sha": "803cebe589ba6f5b155a6c3f6638d8946ce2afe7",
+        "encoding": "H.264 constrained baseline level 3.1, yuv420p, fast-start MP4"
       },
       {
         "path": "paper-popups/john-3-16/output/Guide.pdf",

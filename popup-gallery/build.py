@@ -17,7 +17,7 @@ def write(p,s):
  p.parent.mkdir(parents=True,exist_ok=True)
  p.write_text(s,encoding='utf-8')
 def media(c,p):
- return 'media/'+c['slug']+'/'+posixpath.basename(p)
+ return 'media/'+c['slug']+'/'+next((f['name'] for f in c['media'] if f['path']==p),posixpath.basename(p))
 def notes(c,p):
  return 'notes/'+c['slug']+'/'+posixpath.basename(p).replace('.md','.html')
 media_map={}
@@ -103,6 +103,8 @@ def build():
   video=''
   if c['video']:
    video=f'''<section class="panel"><h2>Watch the fold</h2><video controls playsinline preload="none" poster="{rel(media(c,c['preview']),page)}" src="{rel(media(c,c['video']),page)}">Your browser does not support video. {assetlink(c,c['video'],page,'Open the video')}</video><p class="muted">Digital motion study. Physical testing varies by kit.</p>{''.join('<p>'+assetlink(c,f['path'],page,'Additional video · '+label(f['path']))+'</p>' for f in vids)}</section>'''
+   if c['slug']=='john-3-16':
+    video=f'''<section class="panel"><h2>Watch the fold</h2><video controls playsinline preload="metadata" poster="{rel(media(c,c['preview']),page)}"><source src="{rel(media(c,c['video']),page)}" type="video/mp4">Your browser does not support video.</video><p>{assetlink(c,c['video'],page,'Open compatible MP4','btn dark-outline','target="_blank" rel="noopener"')}</p><p class="muted">Digital motion study. Physical testing varies by kit.</p></section>'''
   else:
    video='<section class="panel"><h2>Watch the source tutorial</h2><p>This is a practice workbook. The referenced tutorial is available on YouTube.</p><a href="https://www.youtube.com/watch?v=ygD5HWYFy44">Open tutorial ↗</a></section>'
   def listfiles(fs):
