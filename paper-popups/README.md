@@ -1,5 +1,11 @@
 # The paper pop-up workshop
 
+## Current Crown of Life · driven tree
+
+[Open the current kit](crown-of-life-driven-tree/README.md) · [Watch opening, 360° and closing](crown-of-life-driven-tree/output/Crown_of_Life_360.mp4) · [Assembly guide](crown-of-life-driven-tree/output/Driven_Tree_Guide.pdf)
+
+The single tree has a driven crown and two hinged wings. The previous sculpted-tree edition below is historical. Physical closure of the new design remains untested.
+
 ## Azure Meridian · Folding ocean liner
 
 [Open the full kit](azure-liner/README.md) · [Watch the 3D simulation](azure-liner/output/Azure_Liner.mp4) · [Print the three-sheet trial](azure-liner/output/Pilot.pdf) · [Read the guide](azure-liner/output/Guide.pdf)
@@ -99,7 +105,7 @@ The study maps a public tutorial to original V-fold, roof and box exercises, wit
 
 Twelve districts rise on both leaves around a V-fold tree. The kit includes moving pleats, driving links and skywalks. Digital geometry checks passed. A complete physical build remains untested.
 
-## Crown of Life · sculpted tree
+## Crown of Life · sculpted tree (previous edition)
 
 [Open the revised kit](crown-of-life-3d-tree/README.md) · [Watch the tree rotate](crown-of-life-3d-tree/output/Tree_360.mp4) · [Watch the full card](crown-of-life-3d-tree/output/Crown_of_Life_360.mp4)
 

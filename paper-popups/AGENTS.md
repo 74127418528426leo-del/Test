@@ -75,3 +75,7 @@ Read [the kit](crown-of-life/README.md) and [maker’s notes](crown-of-life/BUIL
 ## Crown of Life · sculpted tree
 
 Read [the revised kit](crown-of-life-3d-tree/README.md) and [build notes](crown-of-life-3d-tree/BUILD.md). Preserve the original release. The three canopy layers follow the opening. The slotted sculpture, boughs and fruit are hand-fitted and must be removed before closing. Run `python3 crown-of-life-3d-tree/validate.py` and rebuild from its directory with `bash rebuild.sh`. Physical closure remains untested.
+
+## Crown of Life · driven tree
+
+Use [the current kit](crown-of-life-driven-tree/README.md) and [engineering notes](crown-of-life-driven-tree/BUILD.md). The active design contains only one tree, with a driven crown and two hinged wings. The two wing links remain installed during motion and require loose swivels. Run `python3 crown-of-life-driven-tree/validate.py`. The previous releases are historical. Physical assembly and closure remain untested.

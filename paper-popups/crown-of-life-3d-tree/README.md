@@ -1,3 +1,5 @@
+> Previous edition. The [current driven-tree kit](../crown-of-life-driven-tree/README.md) removes the old canopies and hand-fitted sculpture from the active card.
+
 # Crown of Life · sculpted tree revision
 
 This revision keeps the two-leaf city and replaces the single Tree of Life fold with three nested, automatically rising V-fold canopies. Two interlocking upright tree profiles, twenty-four folded boughs and twelve four-sided fruit pyramids add physical relief. The slotted sculpture, boughs and fruit are fitted by hand after opening. Remove them before closing.

@@ -1,0 +1,14 @@
+{
+  "tree_motion_samples": 721,
+  "tree_link_length_error_mm": 2.1316282072803006e-14,
+  "city_link_length_error_mm": 1.4210854715202004e-14,
+  "minimum_wing_vertex_distance_inside_leaves_mm": 0.0,
+  "open_wing_degrees": [
+    90.0,
+    90.0
+  ],
+  "tree_parts": 6,
+  "errors": [],
+  "physical_tested": false,
+  "limits": "Ideal centerline linkage and sampled leaf clearance only. Pin thickness, friction, joint travel and full collision clearance require a paper trial."
+}
