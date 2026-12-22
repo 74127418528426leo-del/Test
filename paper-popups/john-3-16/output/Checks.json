@@ -1,0 +1,305 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "A connected after 0.5 mm inset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A bounded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A foot 105 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A foot 137 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B connected after 0.5 mm inset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B bounded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B foot 119 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B foot 128 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C connected after 0.5 mm inset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C bounded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C foot 119 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C foot 129 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D connected after 0.5 mm inset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D bounded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D foot 26 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D foot 216 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E connected after 0.5 mm inset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E bounded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E foot 16 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E foot 104 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F connected after 0.5 mm inset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F bounded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F foot 138 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F foot 226 attached",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 1 donor contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 1 receiver contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 1 adjacent planes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 2 donor contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 2 receiver contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 2 adjacent planes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 3 donor contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 3 receiver contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 3 adjacent planes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 4 donor contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 4 receiver contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 4 adjacent planes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 5 donor contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 5 receiver contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 5 adjacent planes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 6 donor contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 6 receiver contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Link 6 adjacent planes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Driver 48 contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Driver 194 contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C relief 1 within panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D relief 1 within panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D relief 2 within panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D relief 3 within panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D relief 4 within panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D relief 5 within panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D relief 6 within panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Base feet do not overlap",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "181 opening angles preserve link and driver lengths",
+      "passed": true,
+      "detail": "max error 2.13e-14 mm"
+    },
+    {
+      "name": "Negative control rejects missing contact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Negative control rejects a hole",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Negative control rejects disconnected relief",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E embossed outlines on plaque",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F embossed outlines on plaque",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Natural Earth map source valid",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "limitations": [
+    "Ideal zero-thickness geometry only.",
+    "No physical paper prototype or collision test of real paper thickness.",
+    "Print scaling, glue, stiffness and assembly tolerances affect closure."
+  ]
+}

@@ -55,3 +55,7 @@ Run `python validate.py`, `python audit.py` and `python check_viewer.py --image`
 
 Read [the city guide](aurelia-city/README.md) and [engineering notes](aurelia-city/BUILD.md). Run `python validate.py` and `python check_viewer.py` from aurelia-city. Preserve the two-leaf geometry and indexed print positions. End panels, bridges and wheels are hand-fitted. The simulation has no paper thickness and no physical test has been recorded.
 
+## John 3:16 card
+
+Read [the card guide](john-3-16/README.md) and [build notes](john-3-16/BUILD.md). Run `python3 verify.py` and `python3 qa_pdf.py` from the card directory. Keep the printed contours, link positions, map source and verse emboss guides synchronized. Digital checks do not establish physical closure.
+

@@ -74,3 +74,9 @@ A two-leaf city measuring 1,680 × 1,420 mm open. The 163,189 structural pieces 
 
 [![Aurelia city](aurelia-city/output/Aurelia_City.png)](aurelia-city/README.md)
 
+## The Gift of Everlasting Life · John 3:16
+
+[Printable card and build notes](john-3-16/README.md) · [Opening simulation](john-3-16/output/Fold.mp4) · [Illustrated guide](john-3-16/output/Guide.pdf)
+
+Six linked standing panels form a pierced heart wreath, world, cross, lilies and two verse plaques. The verse can be hand embossed from the reverse guides. The model passes digital geometry checks. A physical prototype and closure test remain open.
+
