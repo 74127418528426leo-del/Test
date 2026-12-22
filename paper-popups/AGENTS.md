@@ -71,3 +71,7 @@ Read [the kit](still-waters/README.md) and [the engineering notes](still-waters/
 ## Crown of Life
 
 Read [the kit](crown-of-life/README.md) and [maker’s notes](crown-of-life/BUILD.md). The Revelation 22:2 design has 133 structural pieces, two leaves and 2,868 cut openings. Its 360° video and print patterns share the same geometry. Run `bash crown-of-life/rebuild.sh` from this directory. Check the patch joins and link lengths with `python3 crown-of-life/validate.py`. The full physical build and closure remain untested.
+
+## Crown of Life · sculpted tree
+
+Read [the revised kit](crown-of-life-3d-tree/README.md) and [build notes](crown-of-life-3d-tree/BUILD.md). Preserve the original release. The three canopy layers follow the opening. The slotted sculpture, boughs and fruit are hand-fitted and must be removed before closing. Run `python3 crown-of-life-3d-tree/validate.py` and rebuild from its directory with `bash rebuild.sh`. Physical closure remains untested.

@@ -98,3 +98,9 @@ The study maps a public tutorial to original V-fold, roof and box exercises, wit
 [Open the kit](crown-of-life/README.md) · [Watch the 360° orbit](crown-of-life/output/Crown_of_Life_360.mp4) · [Print the patterns](crown-of-life/output/Crown_of_Life_Print_Patterns.pdf) · [Assembly guide](crown-of-life/output/Crown_of_Life_Assembly_Guide.pdf)
 
 Twelve districts rise on both leaves around a V-fold tree. The kit includes moving pleats, driving links and skywalks. Digital geometry checks passed. A complete physical build remains untested.
+
+## Crown of Life · sculpted tree
+
+[Open the revised kit](crown-of-life-3d-tree/README.md) · [Watch the tree rotate](crown-of-life-3d-tree/output/Tree_360.mp4) · [Watch the full card](crown-of-life-3d-tree/output/Crown_of_Life_360.mp4)
+
+Three folded canopy layers rise with the card. Two slotted profiles, 24 boughs and 12 fruit pyramids are fitted by hand after opening. [Print the patterns](crown-of-life-3d-tree/output/Crown_of_Life_Print_Patterns.pdf) and [read the guide](crown-of-life-3d-tree/output/Crown_of_Life_Assembly_Guide.pdf). Digital checks passed. Physical assembly and closure remain untested.
