@@ -92,3 +92,9 @@ The study maps a public tutorial to original V-fold, roof and box exercises, wit
 
 [Print the 13 cut sheets](still-waters/output/Still_Waters_Cut_Sheets.pdf) and [read the illustrated guide](still-waters/output/Still_Waters_Guide.pdf). The bridge, mountain and fir folds, roof and concertina follow the leaves. The boat is hand-cranked, the flowers are hand-set and the cairn is removable. Digital checks passed. Physical assembly remains untested.
 
+
+## Crown of Life · Revelation 22:2
+
+[Open the kit](crown-of-life/README.md) · [Watch the 360° orbit](crown-of-life/output/Crown_of_Life_360.mp4) · [Print the patterns](crown-of-life/output/Crown_of_Life_Print_Patterns.pdf) · [Assembly guide](crown-of-life/output/Crown_of_Life_Assembly_Guide.pdf)
+
+Twelve districts rise on both leaves around a V-fold tree. The kit includes moving pleats, driving links and skywalks. Digital geometry checks passed. A complete physical build remains untested.

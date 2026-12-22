@@ -67,3 +67,7 @@ Read [the study](pioneers-study/README.md), [mechanism notes](pioneers-study/Mec
 
 Read [the kit](still-waters/README.md) and [the engineering notes](still-waters/BUILD.md). Rebuild with bash still-waters/rebuild.sh from this directory. The kit includes a nested bridge, V-fold peaks and firs, a roof, a concertina and an optional underside crank. Preserve the print scale and matching artwork. The flowers and cairn are hand-set. Run the digital checks after changes and report physical testing separately.
 
+
+## Crown of Life
+
+Read [the kit](crown-of-life/README.md) and [maker’s notes](crown-of-life/BUILD.md). The Revelation 22:2 design has 133 structural pieces, two leaves and 2,868 cut openings. Its 360° video and print patterns share the same geometry. Run `bash crown-of-life/rebuild.sh` from this directory. Check the patch joins and link lengths with `python3 crown-of-life/validate.py`. The full physical build and closure remain untested.

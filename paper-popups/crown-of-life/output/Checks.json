@@ -1,0 +1,18 @@
+{
+  "structural_pieces": 133,
+  "base_leaves": 2,
+  "gate_walls": 72,
+  "terrace_decks": 12,
+  "driving_links": 12,
+  "four_panel_accordions": 12,
+  "skywalks": 24,
+  "tree": 1,
+  "cut_openings": 2868,
+  "sampled_angles": 361,
+  "maximum_link_constraint_error": 1.4210854715202004e-14,
+  "maximum_patch_join_error": 2.275957200481571e-14,
+  "minimum_accordion_radicand": 0.0,
+  "errors": [],
+  "physical_build_tested": false,
+  "scope": "Checks net bounds, hole containment and overlap, and ideal hinge lengths. Does not establish collision-free closure or material strength."
+}
