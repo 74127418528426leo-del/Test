@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A gallery of printable paper pop-up cards and folding simulations."><title>The Gift of Everlasting Life · BUILD.md · Fold &amp; Story</title><link rel="icon" href="../../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"><script defer src="../../site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../index.html"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 31 21 38 40 29 23 22Z M4 31V15L22 22 40 13v16M22 22v16M22 22V8l8 4v6"/><path class="spark" d="m11 5 1.3 4.2L16.5 11l-4.2 1.5L11 17l-1.5-4.5L5 11l4.5-1.8Z"/></svg><span>Fold <i>&amp;</i> Story<small>Paper pop-up atelier</small></span></a><nav aria-label="Main navigation"><a href="../../index.html#collection">Collection</a><a href="../../making-guide.html">Making guide</a><a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">GitHub ↗</a></nav></div></header><main id="main"><article class="wrap prose"><div class="crumb"><a href="../../cards/john-3-16/index.html" >← The Gift of Everlasting Life</a></div><p class="eyebrow">Original making notes</p><h1 id="build-notes">Build notes</h1>
+<h2 id="dimensions-and-mechanism">Dimensions and mechanism</h2>
+<p>The joined base measures 254 × 368 mm when flat. Each leaf is 254 ×
+184 mm. Coordinates in <code>model.json</code> are millimetres. The x
+axis follows the spine from left to right. The b axis measures distance
+from the spine on a leaf. Panel height h starts at its foot line.</p>
+<p>The front leaf carries A at b=8, B at b=24, C at b=40, D at b=56 and
+E/F at b=72. Each panel has two 8 mm feet. Links 1–6 connect adjacent
+layers at the heights listed in the guide. Each link has a 5 mm tab at
+each end. Two 60 mm K arms connect the rear leaf to A. The geometry is
+an ideal, zero-thickness linkage. The rendered paper has thickness for
+illustration and does not solve contact or collisions.</p>
+<h2 id="requirements">Requirements</h2>
+<p>Python 3, Pillow, NumPy, fontTools, ReportLab, PyMuPDF, and the GEOS
+C library are used for generation. Blender 4.3 with Cycles renders the
+model. FFmpeg encodes the simulation. The included fonts carry their own
+OFL licenses.</p>
+<h2 id="rebuild-from-this-directory">Rebuild from this directory</h2>
+<div id="cb1"><pre><code><span id="cb1-1"><a href="#cb1-1"></a><span>python3</span> design.py</span>
+<span id="cb1-2"><a href="#cb1-2"></a><span>python3</span> lettering.py</span>
+<span id="cb1-3"><a href="#cb1-3"></a><span>python3</span> artwork.py</span>
+<span id="cb1-4"><a href="#cb1-4"></a><span>python3</span> printkit.py</span>
+<span id="cb1-5"><a href="#cb1-5"></a><span>python3</span> verify.py</span>
+<span id="cb1-6"><a href="#cb1-6"></a><span>blender</span> <span>-b</span> <span>-t</span> 12 <span>--python-exit-code</span> 1 <span>-P</span> render.py <span>--</span> 64 1600 1120 hero</span>
+<span id="cb1-7"><a href="#cb1-7"></a><span>cp</span> renders/hero.png output/Preview.png</span>
+<span id="cb1-8"><a href="#cb1-8"></a><span>python3</span> guide.py</span>
+<span id="cb1-9"><a href="#cb1-9"></a><span>blender</span> <span>-b</span> <span>-t</span> 12 <span>--python-exit-code</span> 1 <span>-P</span> render.py <span>--</span> 12 960 672 movie</span>
+<span id="cb1-10"><a href="#cb1-10"></a><span>sh</span> film.sh</span></code></pre></div>
+<p><code>guide.py</code> splits the combined local
+<code>output/Cut.pdf</code> into the four distributed print files. The
+four PDFs preserve the original 11 sheet numbers. <code>film.sh</code>
+encodes 37 rendered positions from 15° to 150° and their reverse. The
+video uses light noise reduction. The zero-angle position is omitted
+because the ideal surfaces overlap there. Rendering is CPU intensive.
+Rebuild the artwork before rendering and avoid running the renderer
+while the PNG files are being written.</p>
+<h2 id="review">Review</h2>
+<p>The design was revised after the first render showed a solid heart
+and an overly flat view of the rear leaf. The open wreath and a 150°
+view make the individual layers easier to see. A digital render can
+still conceal binding or visible glue. Verify the scale bar, dry-fit the
+paper and test the fold slowly. Reduce the lift of the petals if they
+catch. No physical assembly has been tested.</p>
+<p>The map source is included as
+<code>natural-earth-land.geojson</code>. The globe artwork projects the
+visible hemisphere and clips it to the horizon. <code>qa_pdf.py</code>
+checks the 11 print sheets and creates a contact sheet for visual
+review.</p>
+<p class="source-link"><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/john-3-16/BUILD.md" >View original on GitHub ↗</a></p></article></main><footer><div class="wrap foot"><div><b>Fold &amp; Story</b><p>A digital collection of paper engineering projects.</p></div><div><a href="../../index.html" >Collection</a> · <a href="../../making-guide.html" >Making guide</a> · <a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">Source archive ↗</a></div></div></footer></body></html>

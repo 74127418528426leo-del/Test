@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A gallery of printable paper pop-up cards and folding simulations."><title>Still Waters · README.md · Fold &amp; Story</title><link rel="icon" href="../../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"><script defer src="../../site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../index.html"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 31 21 38 40 29 23 22Z M4 31V15L22 22 40 13v16M22 22v16M22 22V8l8 4v6"/><path class="spark" d="m11 5 1.3 4.2L16.5 11l-4.2 1.5L11 17l-1.5-4.5L5 11l4.5-1.8Z"/></svg><span>Fold <i>&amp;</i> Story<small>Paper pop-up atelier</small></span></a><nav aria-label="Main navigation"><a href="../../index.html#collection">Collection</a><a href="../../making-guide.html">Making guide</a><a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">GitHub ↗</a></nav></div></header><main id="main"><article class="wrap prose"><div class="crumb"><a href="../../cards/still-waters/index.html" >← Still Waters</a></div><p class="eyebrow">Original making notes</p><h1 id="still-waters--psalm-232">Still Waters · Psalm 23:2</h1>
+<p>An illustrated paper landscape about rest and guidance. Two serrated
+mountain V-folds frame a fir grove, a nested double-arched bridge, a
+folded verse shelter and a reed concertina. A hand-operated underside
+crank moves a boat along the river. The meadow flowers are raised by
+hand and the stone cairn is removable.</p>
+<blockquote>
+<p>He maketh me to lie down in green pastures: he leadeth me beside the
+still waters.<br>
+Psalm 23:2, King James Version</p>
+</blockquote>
+<h2 id="see-and-make">See and make</h2>
+<ul>
+<li><a href="../../media/still-waters/Still_Waters_Hero.jpg">Hero view of the actual
+modeled pieces</a></li>
+<li><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/still-waters/output/Still_Waters_180.jpg">Fully open view</a> and <a href="../../media/still-waters/Still_Waters_Opening.mp4">opening simulation</a></li>
+<li><a href="../../media/still-waters/Still_Waters_Cut_Sheets.pdf">13 actual-size cutting
+sheets</a></li>
+<li><a href="../../media/still-waters/Still_Waters_Guide.pdf">Seven-page illustrated maker
+guide</a></li>
+<li><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/still-waters/output/Checks.json">Digital checks</a> and <a href="BUILD.html">engineering notes</a></li>
+</ul>
+<p>Print US Letter landscape at 100% and measure the 25.4 mm bar. Read
+the guide before cutting. The first two sheets form the base. Use light
+paper for the first trial, flexible tape at the spine and a small punch
+for the optional crank fasteners. The reverse liners on sheets 10–12 add
+thickness.</p>
+<p>The preview is an idealized rendering of the cut geometry with the
+optional liners, flowers and cairn. The opening video shows the driven
+parts with the hand-set pieces removed. No physical card has been
+assembled or tested.</p>
+<h2 id="rebuild">Rebuild</h2>
+<p>Python 3, NumPy, Pillow, ReportLab and PyMuPDF are required. FFmpeg
+is needed only for the video.</p>
+<div id="cb1"><pre><code><span id="cb1-1"><a href="#cb1-1"></a><span>python3</span> <span>-m</span> pip install <span>-r</span> requirements.txt</span>
+<span id="cb1-2"><a href="#cb1-2"></a><span>bash</span> rebuild.sh</span></code></pre></div>
+<p>The build writes the still views first, then the print sheets and
+guide, then the verification record. Video generation is optional with
+bash rebuild.sh --movie. Fonts and their licenses are in <a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/still-waters/fonts">fonts</a>. Generated frame files go to tmp/frames.</p>
+<h2 id="sources">Sources</h2>
+<p>The verse follows the <a href="https://www.biblegateway.com/passage/?search=Psalm%2023%3A2&amp;version=KJV">KJV
+text of Psalm 23:2</a>. The fold vocabulary builds on the <a href="../pioneers-study/README.html">Pioneers study</a>. The scene,
+drawings, nets and geometry are original to this kit.</p>
+<p class="source-link"><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/still-waters/README.md" >View original on GitHub ↗</a></p></article></main><footer><div class="wrap foot"><div><b>Fold &amp; Story</b><p>A digital collection of paper engineering projects.</p></div><div><a href="../../index.html" >Collection</a> · <a href="../../making-guide.html" >Making guide</a> · <a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">Source archive ↗</a></div></div></footer></body></html>

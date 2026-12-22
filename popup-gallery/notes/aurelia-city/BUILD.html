@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A gallery of printable paper pop-up cards and folding simulations."><title>Aurelia · City of Two Shores · BUILD.md · Fold &amp; Story</title><link rel="icon" href="../../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"><script defer src="../../site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../index.html"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 31 21 38 40 29 23 22Z M4 31V15L22 22 40 13v16M22 22v16M22 22V8l8 4v6"/><path class="spark" d="m11 5 1.3 4.2L16.5 11l-4.2 1.5L11 17l-1.5-4.5L5 11l4.5-1.8Z"/></svg><span>Fold <i>&amp;</i> Story<small>Paper pop-up atelier</small></span></a><nav aria-label="Main navigation"><a href="../../index.html#collection">Collection</a><a href="../../making-guide.html">Making guide</a><a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">GitHub ↗</a></nav></div></header><main id="main"><article class="wrap prose"><div class="crumb"><a href="../../cards/aurelia-city/index.html" >← Aurelia · City of Two Shores</a></div><p class="eyebrow">Original making notes</p><h1 id="engineering-and-assembly-notes">Engineering and assembly
+notes</h1>
+<h2 id="coordinates">Coordinates</h2>
+<p>The spine is the x axis. Each leaf has its own b axis pointing away
+from the spine. Height h is measured normal to that leaf. The two leaves
+are 710 mm deep. Each of 15 columns is 112 mm wide. Each leaf has nine
+plot rows, two elevated rail rows and 15 root piers. The cut sheets use
+US Letter at 100% scale.</p>
+<p>The wall faces lie at b = lo and hi. Their feet fold toward
+increasing b. Roofs span the two faces, and links join the exposed walls
+at h = 6. Each root connects to a drive on the opposite leaf. There are
+30 drives, one per column per leaf. The strip is 28 mm between
+folds.</p>
+<h2 id="motion">Motion</h2>
+<p>For opening angle theta, let s = sin(theta/2), c = cos(theta/2), ny =
+-(2/28)s and nz = sqrt(1 - ny²). The wall displacement is k = s ny + c
+nz and its height scale is m = s nz - c ny. A point on leaf 1 is (x, b +
+hk, hm). Reflect that point across the opening bisector for leaf 2,
+using (y cos(theta) + z sin(theta), y sin(theta) - z cos(theta)) for the
+last two coordinates. The drive joins the opposite leaf at b = 2, h = 0
+to the root at b = 2, h = 28. Its length is 28 mm throughout the ideal
+motion.</p>
+<p>The quantity b - h/14 is nonnegative for all structural wall
+envelopes. The roots meet at their upper edge at full opening. The
+clearance check uses this ideal separation and does not include stock
+thickness. At closure, panels overlap in the zero-thickness model and
+physical stacking requires space.</p>
+<h2 id="connection-order">Connection order</h2>
+<ol>
+<li>Print and measure the scale bar. Make the pilot and allow it to
+dry.</li>
+<li>Assemble both backing leaves from their indexed tiles and tape the
+spine.</li>
+<li>Cut wall faces, score the feet, and dry-fit each a/b pair. Glue feet
+onto the base marks.</li>
+<li>Fold roof tabs down, except the rail underside tabs marked up in the
+index. Join the wall pairs.</li>
+<li>Fit links between adjacent structures at h = 6. Fit the drives from
+the opposite leaf to the root at h = 28. Test one column before building
+the rest.</li>
+<li>Fold F and C shelves. W tabs attach to the wall and R tabs to the
+rail. F and C face each other across 4.6 mm. Check the inward flag for
+arena bays.</li>
+<li>At 180°, tape the E panels to the exposed edges. Fit the bridge
+decks and rails at the five indicated plot pairs. Build the four wheel
+frames and axles, and tape each wheel to frame A. Remove all hand-fitted
+pieces before folding.</li>
+</ol>
+<h2 id="what-can-fail">What can fail</h2>
+<p>The 1.6 mm tabs are small. Measure the print scale and test paper
+stiffness on the pilot. Glue on the spine, reversed feet, thick stock
+and inaccurate cuts can bind the motion. Release and realign the
+affected joint before trying again. Keep a record of paper weight, hinge
+thickness and any changes.</p>
+<h2 id="verification">Verification</h2>
+<p>The digital tests check tab contact rectangles against the
+silhouette, drive length at 181 angles for each root, unique bay IDs,
+the ideal opposite-leaf envelope and rasterization of every cut page.
+The shader test compiles and links the viewer shaders with EGL ES 3 and
+checks JavaScript syntax. The actual browser interface was not tested
+because a Chromium executable was unavailable. The videos use the same
+geometry with ideal hinges and manually fitted panels. No physical
+assembly or full closure test has been performed.</p>
+<p class="source-link"><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/aurelia-city/BUILD.md" >View original on GitHub ↗</a></p></article></main><footer><div class="wrap foot"><div><b>Fold &amp; Story</b><p>A digital collection of paper engineering projects.</p></div><div><a href="../../index.html" >Collection</a> · <a href="../../making-guide.html" >Making guide</a> · <a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">Source archive ↗</a></div></div></footer></body></html>

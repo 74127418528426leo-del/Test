@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A gallery of printable paper pop-up cards and folding simulations."><title>Pioneers of Pop-Up · Checks.md · Fold &amp; Story</title><link rel="icon" href="../../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"><script defer src="../../site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../index.html"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 31 21 38 40 29 23 22Z M4 31V15L22 22 40 13v16M22 22v16M22 22V8l8 4v6"/><path class="spark" d="m11 5 1.3 4.2L16.5 11l-4.2 1.5L11 17l-1.5-4.5L5 11l4.5-1.8Z"/></svg><span>Fold <i>&amp;</i> Story<small>Paper pop-up atelier</small></span></a><nav aria-label="Main navigation"><a href="../../index.html#collection">Collection</a><a href="../../making-guide.html">Making guide</a><a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">GitHub ↗</a></nav></div></header><main id="main"><article class="wrap prose"><div class="crumb"><a href="../../cards/pioneers-study/index.html" >← Pioneers of Pop-Up</a></div><p class="eyebrow">Original making notes</p><h1 id="verification-record">Verification record</h1>
+<h2 id="digital-checks">Digital checks</h2>
+<p>Run <code>python3 check.py</code> to regenerate Checks.json. The
+script evaluates four symmetric V-fold variants, two roofs and a driven
+box at 181 opening angles from 0 to 180 degrees. It checks the V face
+lengths and angles, roof slope lengths, box wall/deck/driver lengths,
+and a few base bounds. A deliberately displaced 3 mm driver must fail
+the length constraint. The numerical tolerance is 0.0000001 for the
+ideal equations.</p>
+<p>Run <code>python3 check_viewer.py</code> with Node.js installed. It
+compares the browser coordinates with the Python model at all 1,267
+poses. The largest observed coordinate difference was approximately 1.5
+× 10⁻¹⁴ mm. This checks agreement of two implementations and does not
+establish real-world accuracy.</p>
+<p>The 11-page PDF is US Letter landscape. The pages were rasterized and
+visually inspected for layout. Each has a 25.4 mm scale bar. Sheet 11
+adds an open deck window to the box strip. Its rail strength is
+untested. The patterns use cut outlines, fold lines and glue pads at
+actual size.</p>
+<h2 id="limits">Limits</h2>
+<p>No physical card was assembled. The model assumes zero-thickness,
+frictionless hinges and does not certify collision-free closure. At the
+closed limit several faces occupy the same plane. Paper thickness,
+adhesive, grain direction and imperfect scores change the stack. The
+drawing viewer depth-sorts faces approximately.</p>
+<p>The hand-set arch and accordion are not driven mechanisms. The
+video’s moving saw, nested boxes, pyramid and small 3D embellishments
+have study notes here, but no validated cut templates in this
+release.</p>
+<h2 id="physical-trial-record">Physical trial record</h2>
+<p>Record the date, paper weight, measured scale bar, glue, opening
+angle, fault and repair. Photograph both sides before and after a slow
+opening. Note whether the base lies flat and whether the card closes
+without pressure. Repeat after the glue has dried fully. Keep the
+original digital checks separate from physical observations.</p>
+<h2 id="interface-smoke-test">Interface smoke test</h2>
+<p>Run <code>node check_ui.cjs</code> to exercise 35 mode and angle
+combinations, label toggling and the drag handlers with a mock canvas.
+This checks JavaScript event execution. A real browser rendering session
+was not verified.</p>
+<p class="source-link"><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/pioneers-study/Checks.md" >View original on GitHub ↗</a></p></article></main><footer><div class="wrap foot"><div><b>Fold &amp; Story</b><p>A digital collection of paper engineering projects.</p></div><div><a href="../../index.html" >Collection</a> · <a href="../../making-guide.html" >Making guide</a> · <a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">Source archive ↗</a></div></div></footer></body></html>

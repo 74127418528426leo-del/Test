@@ -1,0 +1,956 @@
+[
+  {
+    "slug": "bethlehem-night",
+    "dir": "bethlehem-night",
+    "title": "The Birth in Bethlehem",
+    "category": "Scripture",
+    "description": "A rising Nativity scene and golden star frame the full verse from Luke 2:11.",
+    "preview": "paper-popups/bethlehem-night/output/Bethlehem_Hero.jpg",
+    "video": "paper-popups/bethlehem-night/output/Bethlehem_360.mp4",
+    "guide": "paper-popups/bethlehem-night/output/Bethlehem_Assembly_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/bethlehem-night/output/Bethlehem_360.mp4",
+        "name": "Bethlehem_360.mp4",
+        "size": 5735954,
+        "sha": "b0e85cbe74613e944739fb153be95365eacfdec6"
+      },
+      {
+        "path": "paper-popups/bethlehem-night/output/Bethlehem_Assembly_Guide.pdf",
+        "name": "Bethlehem_Assembly_Guide.pdf",
+        "size": 802433,
+        "sha": "7bd737fd433da87f8f306b88c53d912d61398f49"
+      },
+      {
+        "path": "paper-popups/bethlehem-night/output/Bethlehem_Hero.jpg",
+        "name": "Bethlehem_Hero.jpg",
+        "size": 623364,
+        "sha": "47d36759fd43be32706ca742162c030ba696e004"
+      },
+      {
+        "path": "paper-popups/bethlehem-night/output/Bethlehem_Print_Patterns.pdf",
+        "name": "Bethlehem_Print_Patterns.pdf",
+        "size": 3027076,
+        "sha": "fa852ebefff39cecd961a1de38b22d22021a3b21"
+      }
+    ],
+    "source": "paper-popups/bethlehem-night",
+    "docpaths": [
+      "paper-popups/bethlehem-night/README.md",
+      "paper-popups/bethlehem-night/BUILD.md"
+    ]
+  },
+  {
+    "slug": "still-waters",
+    "dir": "still-waters",
+    "title": "Still Waters",
+    "category": "Scripture",
+    "description": "A folded mountain landscape, arched bridge and moving boat inspired by Psalm 23:2.",
+    "preview": "paper-popups/still-waters/output/Still_Waters_Hero.jpg",
+    "video": "paper-popups/still-waters/output/Still_Waters_Opening.mp4",
+    "guide": "paper-popups/still-waters/output/Still_Waters_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/still-waters/output/Still_Waters_Cut_Sheets.pdf",
+        "name": "Still_Waters_Cut_Sheets.pdf",
+        "size": 2815024,
+        "sha": "31a4f26f8c39470bdb2850c267282a521f8cdc31"
+      },
+      {
+        "path": "paper-popups/still-waters/output/Still_Waters_Guide.pdf",
+        "name": "Still_Waters_Guide.pdf",
+        "size": 824845,
+        "sha": "79da40ab46b34d3c7f39fcbf2503bdcbf1e611bd"
+      },
+      {
+        "path": "paper-popups/still-waters/output/Still_Waters_Hero.jpg",
+        "name": "Still_Waters_Hero.jpg",
+        "size": 597267,
+        "sha": "df69caa94eaa66fcb62091db29841453b139bb21"
+      },
+      {
+        "path": "paper-popups/still-waters/output/Still_Waters_Opening.mp4",
+        "name": "Still_Waters_Opening.mp4",
+        "size": 2148924,
+        "sha": "27cb52e75bb9fdbc175db22e99ad24cf3bd2e4af"
+      }
+    ],
+    "source": "paper-popups/still-waters",
+    "docpaths": [
+      "paper-popups/still-waters/BUILD.md",
+      "paper-popups/still-waters/README.md"
+    ]
+  },
+  {
+    "slug": "john-3-16",
+    "dir": "john-3-16",
+    "title": "The Gift of Everlasting Life",
+    "category": "Scripture",
+    "description": "A pierced heart wreath, world map, cross and lilies surround the complete John 3:16 verse.",
+    "preview": "paper-popups/john-3-16/output/Preview.png",
+    "video": "paper-popups/john-3-16/output/Fold.mp4",
+    "guide": "paper-popups/john-3-16/output/Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/john-3-16/output/Cut_01.pdf",
+        "name": "Cut_01.pdf",
+        "size": 2164497,
+        "sha": "2fcc34aadcebc2186bcab0d31cd308125bb73119"
+      },
+      {
+        "path": "paper-popups/john-3-16/output/Cut_02.pdf",
+        "name": "Cut_02.pdf",
+        "size": 975989,
+        "sha": "90a89cd629b2d4b6d012b089208bb6546913f1c8"
+      },
+      {
+        "path": "paper-popups/john-3-16/output/Cut_03.pdf",
+        "name": "Cut_03.pdf",
+        "size": 782230,
+        "sha": "46f8788ce27a8c9466980b8eb71e60d878597bde"
+      },
+      {
+        "path": "paper-popups/john-3-16/output/Cut_04.pdf",
+        "name": "Cut_04.pdf",
+        "size": 250764,
+        "sha": "6e8342ca6cde872cb80d33c35dfaf3f510c6c91e"
+      },
+      {
+        "path": "paper-popups/john-3-16/output/Fold.mp4",
+        "name": "Fold.mp4",
+        "size": 5573255,
+        "sha": "803cebe589ba6f5b155a6c3f6638d8946ce2afe7"
+      },
+      {
+        "path": "paper-popups/john-3-16/output/Guide.pdf",
+        "name": "Guide.pdf",
+        "size": 3408837,
+        "sha": "1ee7fa8a876a1b6512c11523bc985fa032813b12"
+      },
+      {
+        "path": "paper-popups/john-3-16/output/Preview.png",
+        "name": "Preview.png",
+        "size": 3095732,
+        "sha": "7cc7de92e46b7f282728fa626d414006980962ef"
+      }
+    ],
+    "source": "paper-popups/john-3-16",
+    "docpaths": [
+      "paper-popups/john-3-16/BUILD.md",
+      "paper-popups/john-3-16/README.md"
+    ]
+  },
+  {
+    "slug": "crown-of-life-driven-tree",
+    "dir": "crown-of-life-driven-tree",
+    "title": "Crown of Life · Driven Tree",
+    "category": "Scripture",
+    "description": "A two-leaf city with a driven tree crown, hinged wings and twelve gate districts.",
+    "preview": "paper-popups/crown-of-life-driven-tree/output/Crown_of_Life_Hero.jpg",
+    "video": "paper-popups/crown-of-life-driven-tree/output/Crown_of_Life_360.mp4",
+    "guide": "paper-popups/crown-of-life-driven-tree/output/Driven_Tree_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/crown-of-life-driven-tree/output/Crown_of_Life_360.mp4",
+        "name": "Crown_of_Life_360.mp4",
+        "size": 10085727,
+        "sha": "eaa9a1e92e885754408c9f122aadbb311ac11953"
+      },
+      {
+        "path": "paper-popups/crown-of-life-driven-tree/output/Crown_of_Life_Cut_Paths.zip",
+        "name": "Crown_of_Life_Cut_Paths.zip",
+        "size": 179199,
+        "sha": "59db6ed2bde87454a857764774ecbe98f25d40d9"
+      },
+      {
+        "path": "paper-popups/crown-of-life-driven-tree/output/Crown_of_Life_Hero.jpg",
+        "name": "Crown_of_Life_Hero.jpg",
+        "size": 879924,
+        "sha": "f78504af09b616a143770fbc31b65f866bb36c9e"
+      },
+      {
+        "path": "paper-popups/crown-of-life-driven-tree/output/Crown_of_Life_Print_Patterns.pdf",
+        "name": "Crown_of_Life_Print_Patterns.pdf",
+        "size": 6052452,
+        "sha": "87b1eec7f4ba4e4bae2102bcf25278dfddf8279d"
+      },
+      {
+        "path": "paper-popups/crown-of-life-driven-tree/output/Crown_of_Life_Reverse_Print.pdf",
+        "name": "Crown_of_Life_Reverse_Print.pdf",
+        "size": 3715541,
+        "sha": "0452ef05b034851e78ca96310eced38470d24ed5"
+      },
+      {
+        "path": "paper-popups/crown-of-life-driven-tree/output/Driven_Tree_Guide.pdf",
+        "name": "Driven_Tree_Guide.pdf",
+        "size": 39280,
+        "sha": "d5977708cdfe4beebc9268d91c643cc63f53c879"
+      },
+      {
+        "path": "paper-popups/crown-of-life-driven-tree/output/Tree_360.mp4",
+        "name": "Tree_360.mp4",
+        "size": 864769,
+        "sha": "2d833c4d76fba8644c6b4bee6956485f970cf089"
+      }
+    ],
+    "source": "paper-popups/crown-of-life-driven-tree",
+    "docpaths": [
+      "paper-popups/crown-of-life-driven-tree/BUILD.md",
+      "paper-popups/crown-of-life-driven-tree/README.md"
+    ]
+  },
+  {
+    "slug": "aurelia-city",
+    "dir": "aurelia-city",
+    "title": "Aurelia · City of Two Shores",
+    "category": "Cities & places",
+    "description": "A large folding city with towers, stations, markets, parks, elevated rail and a harbor.",
+    "preview": "paper-popups/aurelia-city/output/Aurelia_City.png",
+    "video": "paper-popups/aurelia-city/output/Aurelia_Opening.mp4",
+    "guide": "paper-popups/aurelia-city/output/Aurelia_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/aurelia-city/viewer_template.html",
+        "name": "viewer_template.html",
+        "size": 10123,
+        "sha": "a81fdd718fff26db2fe61d100be2155526fc69e6"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/01_Base.pdf",
+        "name": "01_Base.pdf",
+        "size": 626977,
+        "sha": "9771866e1333780668c955498227183bb19e7fbe"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/02_Walls.pdf",
+        "name": "02_Walls.pdf",
+        "size": 6862966,
+        "sha": "930acef30ed0aaee4c27f9b3052900f1bfad9580"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/03_Roofs.pdf",
+        "name": "03_Roofs.pdf",
+        "size": 475579,
+        "sha": "661761637cccecf9eb4f7a81fc07da2542f2728f"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/04_Links.pdf",
+        "name": "04_Links.pdf",
+        "size": 70088,
+        "sha": "fb6118d062d91e87d2a141f5155568c18be0880a"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/05_End_panels.pdf",
+        "name": "05_End_panels.pdf",
+        "size": 432528,
+        "sha": "23050f922f10d2cdac0840998e29678fde20846b"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/06_Drives.pdf",
+        "name": "06_Drives.pdf",
+        "size": 40599,
+        "sha": "3f0c3ea87491a70a29390c74bb70c76cfb0c842c"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/07_Bridges.pdf",
+        "name": "07_Bridges.pdf",
+        "size": 53836,
+        "sha": "60587825d578103832f2e65a0665fdeef3e59e03"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/08_Bays_1_1.pdf",
+        "name": "08_Bays_1_1.pdf",
+        "size": 1351964,
+        "sha": "944cb891cceb223dec77b6ae4ae5d102f94ea0bd"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/08_Bays_1_2.pdf",
+        "name": "08_Bays_1_2.pdf",
+        "size": 2392263,
+        "sha": "16c440c3c81fd0cdc32734da44ab29f30fcb71f8"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/08_Bays_1_3.pdf",
+        "name": "08_Bays_1_3.pdf",
+        "size": 1255232,
+        "sha": "720f1798d80402877df4138c86125f6f3e4e5dc2"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/08_Bays_2_1.pdf",
+        "name": "08_Bays_2_1.pdf",
+        "size": 1084083,
+        "sha": "1dc36b026ba275f682da65ab7bff989801b4b517"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/08_Bays_2_2.pdf",
+        "name": "08_Bays_2_2.pdf",
+        "size": 2382760,
+        "sha": "61d8b69c1b85e3aba282fa86a7771846a73476e6"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/08_Bays_2_3.pdf",
+        "name": "08_Bays_2_3.pdf",
+        "size": 1270355,
+        "sha": "af008a59a35986e43e438a2e14efd2135eee4bd2"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/09_Fairgrounds.pdf",
+        "name": "09_Fairgrounds.pdf",
+        "size": 61147,
+        "sha": "3ba393c0f88c3a9f54dda6c8408586b161d2d11e"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/10_Pilot.pdf",
+        "name": "10_Pilot.pdf",
+        "size": 51060,
+        "sha": "b69253f4bec31eab1a74ab97475355b21621d8f9"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/Assembly_index.csv",
+        "name": "Assembly_index.csv",
+        "size": 588762,
+        "sha": "e69ee5108d3b7ceb664e8bc2f86cce4012cc7a9d"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/Aurelia_City.png",
+        "name": "Aurelia_City.png",
+        "size": 4501668,
+        "sha": "e1af42807462d6438a7a920cdf0c0c1df5dd6f4a"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/Aurelia_Guide.pdf",
+        "name": "Aurelia_Guide.pdf",
+        "size": 4615211,
+        "sha": "8525ede6be3e634535bed1f03169dbcd454f57f1"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/Aurelia_Opening.mp4",
+        "name": "Aurelia_Opening.mp4",
+        "size": 7421287,
+        "sha": "35cadeca673b1c1d3fe1cdd78fbaa6a68e6e9635"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/Aurelia_Viewer.html",
+        "name": "Aurelia_Viewer.html",
+        "size": 4746373,
+        "sha": "c0f176f1ff770e92e5fc5676fe7d56ac641d73e6"
+      },
+      {
+        "path": "paper-popups/aurelia-city/output/Bay_index.csv",
+        "name": "Bay_index.csv",
+        "size": 1661762,
+        "sha": "ac264ea63516c28c7753388be300776990cc706a"
+      }
+    ],
+    "source": "paper-popups/aurelia-city",
+    "docpaths": [
+      "paper-popups/aurelia-city/README.md",
+      "paper-popups/aurelia-city/BUILD.md"
+    ]
+  },
+  {
+    "slug": "meridian",
+    "dir": "meridian",
+    "title": "Meridian · The Clockmaker’s Harbor",
+    "category": "Cities & places",
+    "description": "A brass-colored dial rises above a 22-row Venetian harbor of bridges, quays and towers.",
+    "preview": "paper-popups/meridian/Preview.jpg",
+    "video": "paper-popups/meridian/Fold.mp4",
+    "guide": "paper-popups/meridian/Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/meridian/Base.pdf",
+        "name": "Base.pdf",
+        "size": 1622992,
+        "sha": "63fae888fa31276d865307706b48d2cae166e146"
+      },
+      {
+        "path": "paper-popups/meridian/Bridges.pdf",
+        "name": "Bridges.pdf",
+        "size": 491298,
+        "sha": "c1b225f82260b581ab06b2eebad20e8d7484fbe6"
+      },
+      {
+        "path": "paper-popups/meridian/Fold.mp4",
+        "name": "Fold.mp4",
+        "size": 5007824,
+        "sha": "6dffd40179c989866bb1f11841859a7fe6c803fb"
+      },
+      {
+        "path": "paper-popups/meridian/Guide.pdf",
+        "name": "Guide.pdf",
+        "size": 9968250,
+        "sha": "bf9a0e01fdd979abbe35cdc9185c8fbfae82db11"
+      },
+      {
+        "path": "paper-popups/meridian/Links.pdf",
+        "name": "Links.pdf",
+        "size": 65175,
+        "sha": "4cd56071c4f086fa5759c1e9e35219b7ad131379"
+      },
+      {
+        "path": "paper-popups/meridian/Meridian.html",
+        "name": "Meridian.html",
+        "size": 5428879,
+        "sha": "9c12d5c7fb665bd775ab2d2280fd07c0cc93da4d"
+      },
+      {
+        "path": "paper-popups/meridian/Observatory.pdf",
+        "name": "Observatory.pdf",
+        "size": 369624,
+        "sha": "bc2376da5e3c2e20ac3cc81f829f0f21b344973e"
+      },
+      {
+        "path": "paper-popups/meridian/Parts.csv",
+        "name": "Parts.csv",
+        "size": 64429,
+        "sha": "51727f83802833f921bb1c799392f8a581a6cf53"
+      },
+      {
+        "path": "paper-popups/meridian/Pilot.pdf",
+        "name": "Pilot.pdf",
+        "size": 58291,
+        "sha": "556209b4b2aee6bafbdb830bf1cbdef3ed916783"
+      },
+      {
+        "path": "paper-popups/meridian/Preview.jpg",
+        "name": "Preview.jpg",
+        "size": 1380839,
+        "sha": "1be4873d9ca9ee0c6d3ea9f04acad9f64971f4cd"
+      },
+      {
+        "path": "paper-popups/meridian/Quays.pdf",
+        "name": "Quays.pdf",
+        "size": 627158,
+        "sha": "fb6a4a785b2dec88da12205377e1a87d6e7bf869"
+      },
+      {
+        "path": "paper-popups/meridian/Supports.pdf",
+        "name": "Supports.pdf",
+        "size": 32788,
+        "sha": "77e95a62f40a06e99c037617d0c37cedc5063fe6"
+      },
+      {
+        "path": "paper-popups/meridian/Towers.pdf",
+        "name": "Towers.pdf",
+        "size": 419465,
+        "sha": "a83f331b680d3a165b8e9c0dd45b82ea92091d23"
+      }
+    ],
+    "source": "paper-popups/meridian",
+    "docpaths": [
+      "paper-popups/meridian/BUILD.md",
+      "paper-popups/meridian/README.md"
+    ]
+  },
+  {
+    "slug": "azure-liner",
+    "dir": "azure-liner",
+    "title": "Azure Meridian",
+    "category": "Transport",
+    "description": "A full-scale paper liner with a shaped hull, balcony decks, bridge and funnels.",
+    "preview": "paper-popups/azure-liner/output/Preview.jpg",
+    "video": "paper-popups/azure-liner/output/Azure_Liner.mp4",
+    "guide": "paper-popups/azure-liner/output/Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/azure-liner/viewer_template.html",
+        "name": "viewer_template.html",
+        "size": 9356,
+        "sha": "23435b7ad19e23ac54c112703fd27f33898e2d5e"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Azure_Liner.mp4",
+        "name": "Azure_Liner.mp4",
+        "size": 8278536,
+        "sha": "9f3acb656080210431240e0fe7a74bbd260312c2"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Azure_Liner.pdf",
+        "name": "Azure_Liner.pdf",
+        "size": 2716639,
+        "sha": "a9daa194568d8b4f5e39a10de7786b138cff890a"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Base.pdf",
+        "name": "Base.pdf",
+        "size": 290405,
+        "sha": "6ef530f43a81c6099eaac4b1c0abccf4685d3487"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Boats.pdf",
+        "name": "Boats.pdf",
+        "size": 48426,
+        "sha": "580283e5955fa7b324406a4b7bbfa2b3461ded9d"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Caps.pdf",
+        "name": "Caps.pdf",
+        "size": 59380,
+        "sha": "079ebfa46c61b0efc548ba13db61bb10d44fa817"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Decks.pdf",
+        "name": "Decks.pdf",
+        "size": 465047,
+        "sha": "9f046bf53b89f05aedcba89f2f2f086418533124"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Drives.pdf",
+        "name": "Drives.pdf",
+        "size": 38461,
+        "sha": "315323b44052d8d12987c8a82fdbbdbdcd07f09b"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Galleries.pdf",
+        "name": "Galleries.pdf",
+        "size": 1122044,
+        "sha": "da28b785751b8cc409c5172d591e1768befc29c7"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Guide.pdf",
+        "name": "Guide.pdf",
+        "size": 59039,
+        "sha": "656f9866359e33433470f07f5a480cf7c2c7de00"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Parts.csv",
+        "name": "Parts.csv",
+        "size": 569770,
+        "sha": "4d0ef686c709d37a4e226acddccbc33f053a362f"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Pilot.pdf",
+        "name": "Pilot.pdf",
+        "size": 49936,
+        "sha": "0bd9d9c51becc6351ad412954a72128ed598db79"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Preview.jpg",
+        "name": "Preview.jpg",
+        "size": 372949,
+        "sha": "e6199b4509961343b2aa01caed1e17cbc7f7b966"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Viewer.html",
+        "name": "Viewer.html",
+        "size": 5852515,
+        "sha": "828c739b00f8d22e4b108f4d04b4a404b088938a"
+      },
+      {
+        "path": "paper-popups/azure-liner/output/Walls.pdf",
+        "name": "Walls.pdf",
+        "size": 918449,
+        "sha": "035f56b8fe2e64322237a0ab7c17096003de49d4"
+      }
+    ],
+    "source": "paper-popups/azure-liner",
+    "docpaths": [
+      "paper-popups/azure-liner/README.md",
+      "paper-popups/azure-liner/BUILD.md"
+    ]
+  },
+  {
+    "slug": "alpenglow",
+    "dir": "alpenglow",
+    "title": "Aurora Alpine GT",
+    "category": "Transport",
+    "description": "A sports coupe against an alpine station and northern lights, with separate raised wheel faces.",
+    "preview": "paper-popups/alpenglow/Aurora_Preview.jpg",
+    "video": "paper-popups/alpenglow/Aurora_Fold.mp4",
+    "guide": "paper-popups/alpenglow/Aurora_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/alpenglow/Aurora_Cut_Sheets.pdf",
+        "name": "Aurora_Cut_Sheets.pdf",
+        "size": 275071,
+        "sha": "74f8027bbf06dbbf664acdfcb3148f575f961ece"
+      },
+      {
+        "path": "paper-popups/alpenglow/Aurora_Fold.mp4",
+        "name": "Aurora_Fold.mp4",
+        "size": 6707529,
+        "sha": "598de4a40c3d5e731160da9ca1ac6e0a7ea8498b"
+      },
+      {
+        "path": "paper-popups/alpenglow/Aurora_Guide.pdf",
+        "name": "Aurora_Guide.pdf",
+        "size": 2619258,
+        "sha": "228f61c3098ba55cb21bfa5ba3c43d3243060c31"
+      },
+      {
+        "path": "paper-popups/alpenglow/Aurora_Preview.jpg",
+        "name": "Aurora_Preview.jpg",
+        "size": 282313,
+        "sha": "684a5c357cd8e8541299a98f91573e5665d4b111"
+      }
+    ],
+    "source": "paper-popups/alpenglow",
+    "docpaths": [
+      "paper-popups/alpenglow/DESIGN.md",
+      "paper-popups/alpenglow/README.md"
+    ]
+  },
+  {
+    "slug": "riviera",
+    "dir": "riviera",
+    "title": "Moonrise Motor Club",
+    "category": "Transport",
+    "description": "A red convertible rises in front of a moonlit harbor village and mountain bay.",
+    "preview": "paper-popups/riviera/Moonrise_Preview.jpg",
+    "video": "paper-popups/riviera/Moonrise_Fold.mp4",
+    "guide": "paper-popups/riviera/Moonrise_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/riviera/Moonrise_Cut_Sheets.pdf",
+        "name": "Moonrise_Cut_Sheets.pdf",
+        "size": 747129,
+        "sha": "eb0c7cdbe39140ee16d61c5eac5cae1606c63cf0"
+      },
+      {
+        "path": "paper-popups/riviera/Moonrise_Fold.mp4",
+        "name": "Moonrise_Fold.mp4",
+        "size": 7457165,
+        "sha": "0f566130deaf9b6590eb361c008a7b94574971d0"
+      },
+      {
+        "path": "paper-popups/riviera/Moonrise_Guide.pdf",
+        "name": "Moonrise_Guide.pdf",
+        "size": 3204532,
+        "sha": "7ca32957f21e426f8cc9b5f0f4b98a5c54742a9c"
+      },
+      {
+        "path": "paper-popups/riviera/Moonrise_Preview.jpg",
+        "name": "Moonrise_Preview.jpg",
+        "size": 296144,
+        "sha": "d3401738ff7a9afb85c12dc72b03e6faa825388a"
+      }
+    ],
+    "source": "paper-popups/riviera",
+    "docpaths": [
+      "paper-popups/riviera/README.md"
+    ]
+  },
+  {
+    "slug": "first-waltz",
+    "dir": "field-studies/heart",
+    "title": "First Waltz",
+    "category": "Cities & places",
+    "description": "A heart tree, dancers and a LOVE ornament reconstructed as a paper scene.",
+    "preview": "paper-popups/field-studies/heart/Preview.jpg",
+    "video": "paper-popups/field-studies/heart/Fold.mp4",
+    "guide": "paper-popups/field-studies/heart/Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/field-studies/heart/Cut.pdf",
+        "name": "Cut.pdf",
+        "size": 328193,
+        "sha": "af0b29b21cc168ee6f5619fbec343e191003233f"
+      },
+      {
+        "path": "paper-popups/field-studies/heart/Fold.mp4",
+        "name": "Fold.mp4",
+        "size": 5313780,
+        "sha": "1d7e9c9c67ff8a8c792990450aafbca0f8e5fb48"
+      },
+      {
+        "path": "paper-popups/field-studies/heart/Guide.pdf",
+        "name": "Guide.pdf",
+        "size": 1812649,
+        "sha": "1baa2d8199d664cd6a00d4c6b0bbc1adca709df4"
+      },
+      {
+        "path": "paper-popups/field-studies/heart/Preview.jpg",
+        "name": "Preview.jpg",
+        "size": 344767,
+        "sha": "219169457c6e0a4dd29069396eff73e43aebd92b"
+      }
+    ],
+    "source": "paper-popups/field-studies/heart",
+    "docpaths": [
+      "paper-popups/field-studies/DESIGN.md",
+      "paper-popups/field-studies/BUILD.md",
+      "paper-popups/field-studies/README.md"
+    ]
+  },
+  {
+    "slug": "fair-wind",
+    "dir": "field-studies/clipper",
+    "title": "Fair Wind",
+    "category": "Transport",
+    "description": "A three-masted sailing ship with layered sails and rigging over a printed map.",
+    "preview": "paper-popups/field-studies/clipper/Preview.jpg",
+    "video": "paper-popups/field-studies/clipper/Fold.mp4",
+    "guide": "paper-popups/field-studies/clipper/Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/field-studies/clipper/Cut.pdf",
+        "name": "Cut.pdf",
+        "size": 883715,
+        "sha": "1f2eeff067da4863d64cea0da282850ea3d54cdf"
+      },
+      {
+        "path": "paper-popups/field-studies/clipper/Fold.mp4",
+        "name": "Fold.mp4",
+        "size": 6872902,
+        "sha": "87de08b38d3b81ccf7ce042176cd839b023b2fb6"
+      },
+      {
+        "path": "paper-popups/field-studies/clipper/Guide.pdf",
+        "name": "Guide.pdf",
+        "size": 4930383,
+        "sha": "04d78e58baa4cde09d05848f0f8d468bcba582fe"
+      },
+      {
+        "path": "paper-popups/field-studies/clipper/Preview.jpg",
+        "name": "Preview.jpg",
+        "size": 460721,
+        "sha": "2b17fe1c1f08882aa859969623ae9141a01cd33f"
+      }
+    ],
+    "source": "paper-popups/field-studies/clipper",
+    "docpaths": [
+      "paper-popups/field-studies/DESIGN.md",
+      "paper-popups/field-studies/BUILD.md",
+      "paper-popups/field-studies/README.md"
+    ]
+  },
+  {
+    "slug": "switchback",
+    "dir": "field-studies/summit",
+    "title": "Switchback",
+    "category": "Cities & places",
+    "description": "An alpine trail climbs past a cabin, fir trees and a bridge over a river.",
+    "preview": "paper-popups/field-studies/summit/Preview.jpg",
+    "video": "paper-popups/field-studies/summit/Fold.mp4",
+    "guide": "paper-popups/field-studies/summit/Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/field-studies/summit/Cut.pdf",
+        "name": "Cut.pdf",
+        "size": 3348134,
+        "sha": "351e7db946e6eca88dabc81f0d646484c5e72334"
+      },
+      {
+        "path": "paper-popups/field-studies/summit/Fold.mp4",
+        "name": "Fold.mp4",
+        "size": 6740158,
+        "sha": "5470eccbcaed9b1686042bd46fef520ac4cb78a1"
+      },
+      {
+        "path": "paper-popups/field-studies/summit/Guide.pdf",
+        "name": "Guide.pdf",
+        "size": 8240680,
+        "sha": "ddbccfa015b53d9d380a1c50464495512b38155d"
+      },
+      {
+        "path": "paper-popups/field-studies/summit/Preview.jpg",
+        "name": "Preview.jpg",
+        "size": 611042,
+        "sha": "4607042b7baeccc45d9dfb72c685fbdfcddf5617"
+      }
+    ],
+    "source": "paper-popups/field-studies/summit",
+    "docpaths": [
+      "paper-popups/field-studies/DESIGN.md",
+      "paper-popups/field-studies/BUILD.md",
+      "paper-popups/field-studies/README.md"
+    ]
+  },
+  {
+    "slug": "rosewater",
+    "dir": "rosewater",
+    "title": "Rosewater Lane",
+    "category": "Romance",
+    "description": "A flower garden with heart-shaped crowns, a bridge, a porch and two dancers.",
+    "preview": "paper-popups/rosewater/Rosewater_Preview.jpg",
+    "video": "paper-popups/rosewater/Rosewater_Web.mp4",
+    "guide": "paper-popups/rosewater/Rosewater_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/rosewater/Rosewater_Cut_Sheets.pdf",
+        "name": "Rosewater_Cut_Sheets.pdf",
+        "size": 2376219,
+        "sha": "fb08495ad02276b6bd24d331f8f1730b76c1655c"
+      },
+      {
+        "path": "paper-popups/rosewater/Rosewater_Guide.pdf",
+        "name": "Rosewater_Guide.pdf",
+        "size": 6525417,
+        "sha": "00725c3303521c747ee73e4fb76afe662757e28b"
+      },
+      {
+        "path": "paper-popups/rosewater/Rosewater_Preview.jpg",
+        "name": "Rosewater_Preview.jpg",
+        "size": 496394,
+        "sha": "5a7e523d9955dab10e2fe45b342d41d4c461dd69"
+      },
+      {
+        "path": "paper-popups/rosewater/Rosewater_Web.mp4",
+        "name": "Rosewater_Web.mp4",
+        "size": 7136317,
+        "sha": "d66de9135ec81fa5df25f05bf4ddff21f2739ef5"
+      }
+    ],
+    "source": "paper-popups/rosewater",
+    "docpaths": [
+      "paper-popups/rosewater/README.md"
+    ]
+  },
+  {
+    "slug": "crown-of-life-3d-tree",
+    "dir": "crown-of-life-3d-tree",
+    "title": "Crown of Life · Sculpted Tree",
+    "category": "Earlier editions",
+    "description": "An earlier city revision with nested canopies and a hand-fitted tree sculpture.",
+    "preview": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_Hero.jpg",
+    "video": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_360.mp4",
+    "guide": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_Assembly_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_360.mp4",
+        "name": "Crown_of_Life_360.mp4",
+        "size": 8733168,
+        "sha": "db42840d330e49a7b76c20b4f0a235258c59dcf2"
+      },
+      {
+        "path": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_Assembly_Guide.pdf",
+        "name": "Crown_of_Life_Assembly_Guide.pdf",
+        "size": 42136,
+        "sha": "d7163f10d8a5f3b6ef898636e635f865ff5de78f"
+      },
+      {
+        "path": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_Cut_Paths.zip",
+        "name": "Crown_of_Life_Cut_Paths.zip",
+        "size": 196866,
+        "sha": "37ac40130245751f11ea437bf236a20ac55b825a"
+      },
+      {
+        "path": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_Hero.jpg",
+        "name": "Crown_of_Life_Hero.jpg",
+        "size": 887798,
+        "sha": "43b0a9dd01da06c348880d4bfb22e07c8da7953f"
+      },
+      {
+        "path": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_Print_Patterns.pdf",
+        "name": "Crown_of_Life_Print_Patterns.pdf",
+        "size": 6743667,
+        "sha": "1a88fd2a09fe5d217d83b0f17c2a75b8e4b20a9d"
+      },
+      {
+        "path": "paper-popups/crown-of-life-3d-tree/output/Crown_of_Life_Reverse_Print.pdf",
+        "name": "Crown_of_Life_Reverse_Print.pdf",
+        "size": 4400230,
+        "sha": "c6b098993d3314fe8f0601396b3d26a3a9e34e7d"
+      },
+      {
+        "path": "paper-popups/crown-of-life-3d-tree/output/Tree_360.mp4",
+        "name": "Tree_360.mp4",
+        "size": 1359691,
+        "sha": "cb56917639ec3d29e29c988e8aa8239cc60c380f"
+      },
+      {
+        "path": "paper-popups/crown-of-life-3d-tree/output/Tree_Placement_Maps.pdf",
+        "name": "Tree_Placement_Maps.pdf",
+        "size": 418882,
+        "sha": "9e256e627289b16080a2430c12a45ad63e3c0731"
+      }
+    ],
+    "source": "paper-popups/crown-of-life-3d-tree",
+    "docpaths": [
+      "paper-popups/crown-of-life-3d-tree/README.md",
+      "paper-popups/crown-of-life-3d-tree/BUILD.md"
+    ]
+  },
+  {
+    "slug": "crown-of-life",
+    "dir": "crown-of-life",
+    "title": "Crown of Life · Original",
+    "category": "Earlier editions",
+    "description": "The original Revelation 22:2 city edition with twelve gates, terraces and skywalks.",
+    "preview": "paper-popups/crown-of-life/output/Crown_of_Life_Hero.jpg",
+    "video": "paper-popups/crown-of-life/output/Crown_of_Life_360.mp4",
+    "guide": "paper-popups/crown-of-life/output/Crown_of_Life_Assembly_Guide.pdf",
+    "media": [
+      {
+        "path": "paper-popups/crown-of-life/output/Crown_of_Life_360.mp4",
+        "name": "Crown_of_Life_360.mp4",
+        "size": 8269542,
+        "sha": "2981a758ce85348e9606f0fa61fa6d7acb682e2a"
+      },
+      {
+        "path": "paper-popups/crown-of-life/output/Crown_of_Life_Assembly_Guide.pdf",
+        "name": "Crown_of_Life_Assembly_Guide.pdf",
+        "size": 36516,
+        "sha": "c51fab92de873575540263e4130d27d2c29dcdfc"
+      },
+      {
+        "path": "paper-popups/crown-of-life/output/Crown_of_Life_Cut_Paths.zip",
+        "name": "Crown_of_Life_Cut_Paths.zip",
+        "size": 177002,
+        "sha": "b9cffff745d00ebc3228945219cd916ec692faa2"
+      },
+      {
+        "path": "paper-popups/crown-of-life/output/Crown_of_Life_Hero.jpg",
+        "name": "Crown_of_Life_Hero.jpg",
+        "size": 917554,
+        "sha": "b9d190c67567e5dfd7a549af24a15cb55f69d0e6"
+      },
+      {
+        "path": "paper-popups/crown-of-life/output/Crown_of_Life_Print_Patterns.pdf",
+        "name": "Crown_of_Life_Print_Patterns.pdf",
+        "size": 5989502,
+        "sha": "fc272071d11b68fcacde180cc82c52807ea4eb21"
+      },
+      {
+        "path": "paper-popups/crown-of-life/output/Crown_of_Life_Reverse_Print.pdf",
+        "name": "Crown_of_Life_Reverse_Print.pdf",
+        "size": 3808393,
+        "sha": "98c2fe0bb8e7c6a21fe0e167ddccde426b934797"
+      }
+    ],
+    "source": "paper-popups/crown-of-life",
+    "docpaths": [
+      "paper-popups/crown-of-life/README.md",
+      "paper-popups/crown-of-life/BUILD.md"
+    ]
+  },
+  {
+    "slug": "pioneers-study",
+    "dir": "pioneers-study",
+    "title": "Pioneers of Pop-Up",
+    "category": "Workshop",
+    "description": "A mechanism workbook with V-folds, driven boxes and roof folds for hands-on practice.",
+    "preview": null,
+    "video": null,
+    "guide": null,
+    "media": [
+      {
+        "path": "paper-popups/pioneers-study/Lab.html",
+        "name": "Lab.html",
+        "size": 6038,
+        "sha": "0a71340a0563519529baab9e6b8f27ccdee55145"
+      },
+      {
+        "path": "paper-popups/pioneers-study/Practice_Sheets.pdf",
+        "name": "Practice_Sheets.pdf",
+        "size": 18659,
+        "sha": "8dbdd3cc369b38638e105161ae413aeb9b30fa1e"
+      },
+      {
+        "path": "paper-popups/pioneers-study/viewer.html",
+        "name": "viewer.html",
+        "size": 1367,
+        "sha": "5ea5444bcc1ed4d83edbf7ca3127ab68a4d02365"
+      }
+    ],
+    "source": "paper-popups/pioneers-study",
+    "docpaths": [
+      "paper-popups/pioneers-study/Checks.md",
+      "paper-popups/pioneers-study/Extensions.md",
+      "paper-popups/pioneers-study/Mechanisms.md",
+      "paper-popups/pioneers-study/README.md",
+      "paper-popups/pioneers-study/Guide.md"
+    ]
+  }
+]

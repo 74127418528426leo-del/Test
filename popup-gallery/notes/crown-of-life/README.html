@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A gallery of printable paper pop-up cards and folding simulations."><title>Crown of Life · Original · README.md · Fold &amp; Story</title><link rel="icon" href="../../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"><script defer src="../../site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../index.html"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 31 21 38 40 29 23 22Z M4 31V15L22 22 40 13v16M22 22v16M22 22V8l8 4v6"/><path class="spark" d="m11 5 1.3 4.2L16.5 11l-4.2 1.5L11 17l-1.5-4.5L5 11l4.5-1.8Z"/></svg><span>Fold <i>&amp;</i> Story<small>Paper pop-up atelier</small></span></a><nav aria-label="Main navigation"><a href="../../index.html#collection">Collection</a><a href="../../making-guide.html">Making guide</a><a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">GitHub ↗</a></nav></div></header><main id="main"><article class="wrap prose"><div class="crumb"><a href="../../cards/crown-of-life/index.html" >← Crown of Life · Original</a></div><p class="eyebrow">Original making notes</p><h1 id="crown-of-life">Crown of Life</h1>
+<p>A dimensioned, two-leaf pop-up sculpture inspired by Revelation 22:2
+(KJV). Six gate districts rise from each side of the river. The Tree of
+Life folds across the spine, with twelve printed fruits and pierced
+leaves. Each district has six walls, a pierced terrace, a driving link
+and a four-panel pleat. Twenty-four skywalks join neighboring
+terraces.</p>
+<p><img src="../../media/crown-of-life/Crown_of_Life_Hero.jpg" alt="Rendered paper sculpture" loading="lazy"></p>
+<h2 id="see-and-make-it">See and make it</h2>
+<ul>
+<li><a href="../../media/crown-of-life/Crown_of_Life_360.mp4">360° opening and orbit
+video</a> shows the opening followed by a full camera revolution around
+the open card.</li>
+<li><a href="../../media/crown-of-life/Crown_of_Life_Assembly_Guide.pdf">Assembly guide</a>
+has six illustrated pages.</li>
+<li><a href="../../media/crown-of-life/Crown_of_Life_Print_Patterns.pdf">Print patterns</a>
+contains 18 landscape US Letter sheets at 1:1 scale.</li>
+<li><a href="../../media/crown-of-life/Crown_of_Life_Reverse_Print.pdf">Reverse print</a>
+provides optional mirrored reverse ink for short-edge duplex printing.
+Pair pages with the same number and test registration first. The first
+four reverse pages are intentionally blank.</li>
+<li><a href="../../media/crown-of-life/Crown_of_Life_Cut_Paths.zip">Cut paths</a> contains
+135 dimensioned SVG nets with separate CUT and SCORE groups.</li>
+<li><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/crown-of-life/output/Crown_of_Life_Reverse.jpg">Reverse view</a> shows
+the other side of the modeled sculpture.</li>
+<li><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/crown-of-life/output/Checks.json">Digital checks</a> records the tested
+constraints and their limits.</li>
+</ul>
+<p>The finished base is 480 × 360 mm open and 480 × 180 mm closed. The
+print pattern uses four tiled base sheets. Print at 100%, check the 20
+mm ruler and join the tiles with flexible tape. Red lines are cuts, blue
+dashed lines are scores and gold tabs take glue. The cut paths are sized
+in millimetres. The artwork is printed ink. The walls, openings, decks,
+skywalks, links, pleats and tree are physical pieces.</p>
+<h2 id="verse">Verse</h2>
+<blockquote>
+<p>In the midst of the street of it, and on either side of the river,
+was there the tree of life, which bare twelve manner of fruits, and
+yielded her fruit every month: and the leaves of the tree were for the
+healing of the nations.</p>
+</blockquote>
+<p>Revelation 22:2, King James Version. <a href="https://www.biblegateway.com/passage/?search=Revelation%2022%3A2&amp;version=KJV">Text
+reference</a></p>
+<h2 id="build-and-verification">Build and verification</h2>
+<p>Read <a href="BUILD.html">BUILD.md</a> before cutting. This is an
+ambitious cutting-machine or precision-knife project. The 2,868 internal
+openings are real cut paths. There are 133 structural pieces plus two
+base leaves. The mechanism has one opening input and many coupled folds.
+The video is a digital thin-paper model, not footage of a manufactured
+card.</p>
+<p>Digital checks cover net bounds, hole containment and overlap, and
+hinge/link lengths over 361 angles. Full physical closure, paper
+strength, glue performance and manufacturing tolerances remain untested.
+Build one district first. No numerical claim of a 100-fold improvement
+over previous designs is made.</p>
+<h2 id="rebuild">Rebuild</h2>
+<p>Install Python 3, the packages in <a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/crown-of-life/requirements.txt">requirements.txt</a>, a C++17 compiler named
+<code>g++</code>, and FFmpeg with libx264. Run
+<code>bash rebuild.sh</code> from this directory. The renderer and the
+print generator use the same net definitions in <code>parts.py</code>.
+The folding geometry is in <code>model.py</code>, and the rasterizer is
+in <code>raster.cpp</code>. <code>printkit.py</code> generates the print
+PDFs and SVGs, <code>guide.py</code> creates the maker’s guide, and
+<code>validate.py</code> checks the nets and hinge equations.</p>
+<p>The original generated illumination is used as printed decoration.
+Playfair Display font files are included under the SIL Open Font License
+in <code>assets/OFL.txt</code>.</p>
+<p class="source-link"><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/crown-of-life/README.md" >View original on GitHub ↗</a></p></article></main><footer><div class="wrap foot"><div><b>Fold &amp; Story</b><p>A digital collection of paper engineering projects.</p></div><div><a href="../../index.html" >Collection</a> · <a href="../../making-guide.html" >Making guide</a> · <a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">Source archive ↗</a></div></div></footer></body></html>

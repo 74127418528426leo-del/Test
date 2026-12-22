@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A gallery of printable paper pop-up cards and folding simulations."><title>Switchback · DESIGN.md · Fold &amp; Story</title><link rel="icon" href="../../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"><script defer src="../../site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../index.html"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 31 21 38 40 29 23 22Z M4 31V15L22 22 40 13v16M22 22v16M22 22V8l8 4v6"/><path class="spark" d="m11 5 1.3 4.2L16.5 11l-4.2 1.5L11 17l-1.5-4.5L5 11l4.5-1.8Z"/></svg><span>Fold <i>&amp;</i> Story<small>Paper pop-up atelier</small></span></a><nav aria-label="Main navigation"><a href="../../index.html#collection">Collection</a><a href="../../making-guide.html">Making guide</a><a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">GitHub ↗</a></nav></div></header><main id="main"><article class="wrap prose"><div class="crumb"><a href="../../cards/switchback/index.html" >← Switchback</a></div><p class="eyebrow">Original making notes</p><h1 id="how-to-turn-an-open-card-photograph-into-a-folding-pattern">How
+to turn an open-card photograph into a folding pattern</h1>
+<h2 id="what-to-preserve">What to preserve</h2>
+<p>Begin with the dominant silhouette and empty space. Estimate height
+relative to width using the pictured subject, excluding the table.
+Record what rises from the page, what crosses a gap, what appears behind
+the subject through holes and what lies flat. Sketch the open view
+before choosing a hinge. Avoid borrowing scenery from a previous release
+just because its mechanism works.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Evidence in the picture</th>
+<th>Choice for the working pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First Waltz</td>
+<td>A very broad pink and red crown, small central opening, raised LOVE
+to the left, unframed black dancers on the right, blush ground with
+hearts and envelope</td>
+<td>Keep this scene free of houses and bridges. Stagger four irregular
+curved crowns, offset their openings, preserve the gap below the
+pendant, and give the dancers a narrow rear leg.</td>
+</tr>
+<tr>
+<td>Fair Wind</td>
+<td>Three masts, cream scallops and jibs, dark stays, open air, two
+flags, black and white topsides above brown wood, blue chart under the
+hull</td>
+<td>Separate sails from masts and keep real air between them. Use thread
+on one rigid plane. Preserve the 3 mm deck step. Print tiny fittings and
+ladder rungs.</td>
+</tr>
+<tr>
+<td>Switchback</td>
+<td>Warm rock faces over darker firs, golden trail with tiny hikers,
+brown cabin right of center, a cascade and a wooden bridge over water at
+left</td>
+<td>Put painted distance on the rear peak. Move the cabin and cascade
+into the next row. Advance the hikers and two spruces. Drive the rail
+pair through the right pier.</td>
+</tr>
+</tbody>
+</table>
+<p>The reference tree suggests intersecting vertical ribs. Its interior
+cuts and slot locations are hidden. The working pattern uses parallel
+crowns and horizontal crosspieces. The ship uses cut paper sails with
+drawn highlights. The alpine base uses a flat painted stream instead of
+a recessed bed. These choices preserve scissor access and the same
+parallel-hinge motion across all three studies. No manufacturer's
+cutting geometry or hidden dimensions were available.</p>
+<h2 id="plan-in-millimetres">Plan in millimetres</h2>
+<p>Every front and rear leaf is 254 × 184. Measure x from the left end
+of the spine and b from the spine toward the viewer. The height h starts
+at each panel's foot fold. A face-down panel covers points (x, b + h).
+The feet are 8 mm deep. All free spans equal the difference between the
+foot offsets. Gold A glues below the hinge, and blue B meets the next
+white back above it. Both tabs are 5 mm deep. K tops are 6 mm deep.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Crease offsets and standing parts, far to near</th>
+<th>K offset / free arm</th>
+<th>K reaches the back at</th>
+<th>Largest folded reach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First Waltz</td>
+<td>6 A and W, 22 B, 38 C, 54 D</td>
+<td>6 / 35</td>
+<td>41–47</td>
+<td>179</td>
+</tr>
+<tr>
+<td>Fair Wind</td>
+<td>3 R, 19 M, 33 S, 47 N</td>
+<td>3 / 18</td>
+<td>21–27</td>
+<td>176</td>
+</tr>
+<tr>
+<td>Switchback</td>
+<td>6 M, 33 F and C, 55 H and T, 78 B, 98 P</td>
+<td>6 / 44</td>
+<td>50–56</td>
+<td>159</td>
+</tr>
+</tbody>
+</table>
+<p>For each model.json, the panel key identifies its guide letter. The
+box is [left, width, height]. The first ring gives the outside cut path,
+and remaining rings are interior windows. Each foot is an x interval. A
+leg specifies its driven panel and x interval. Links give [number,
+donor, receiver, left, right, hinge height, free span, surface]. Each
+thread gives [panel, x1, h1, x2, h2, line width]. Each relief leaf gives
+[x, h, rotation in degrees, color index]. These last two groups are
+optional.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Paths from the driving supports</th>
+<th>Assemble in this order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First Waltz</td>
+<td>K to A, then A to B to C to D. A second K drives W directly.</td>
+<td>D, C, B, A, W, then both K legs</td>
+</tr>
+<tr>
+<td>Fair Wind</td>
+<td>Both K legs drive R. R opens M, M opens S, and S opens N.</td>
+<td>N, S, M, R, then both K legs</td>
+</tr>
+<tr>
+<td>Switchback</td>
+<td>Two K legs lift M. One chain runs through F, H, B and P. The other
+runs through C and T.</td>
+<td>P, B, T, H, C, F, M, then both K legs</td>
+</tr>
+</tbody>
+</table>
+<p>The rear leg has equal front and rear foot offsets d and equal arms
+L. For interior angle θ, take s = sin(θ/2), c = cos(θ/2), e = (s,c), n =
+(−ds/L, √(1 − (ds/L)²)). A panel point has section position b e + h n.
+The driven joint d e + L n lies on the bisector. Two points at equal h
+remain separated by (b₂ − b₁) e. At closure the reach is b + h. Rotate
+the entire section to show the front page on the table. This
+idealization models no thickness, hinge stiffness, adhesive buildup or
+slack.</p>
+<h2 id="corrections-to-keep">Corrections to keep</h2>
+<ul>
+<li>A circular crown gave the wrong outline. Two separate shoulder
+curves, a low notch and tapered sides restored the heart. The lettering
+needed to move left to stay legible through the front layers.</li>
+<li>A pendant can pass a connected-component test by accidentally
+touching the lower branches. Inspect its intended support and the air
+beneath it separately. The current test checks the stem and five clear
+locations around the drop.</li>
+<li>A bowsprit appeared connected at normal scale but broke away after a
+0.5 mm outline inset. Extending the spar into the hull fixed it. Check
+the outer profile and all internal windows.</li>
+<li>Two waterfall joints extended into the cut edge. Final links 2 and 5
+use x = 67–83 and 81–89 respectively. Copying the same x interval onto
+two different sloping edges is unsafe.</li>
+<li>Verify the front texture against the printed sheet. The spine is the
+top in the front-page PDF and the bottom on the back. The first preview
+inverted the front image. Look for the envelope in the foreground and
+the river meeting the correct side of the seam.</li>
+<li>Inspect the actual last decoded video frame. A container can report
+one more frame than decodes. The encoder now assigns consecutive
+timestamps after joining the stills and reverse pass.</li>
+</ul>
+<h2 id="next-photograph">Next photograph</h2>
+<p>Preserve the image's subject count, handedness, gaps, scale and
+printed ground. Choose a camera that exposes the important overlaps.
+Print the details too small for the intended scissors. Give each
+structural layer a plausible drive and a named press point. Render the
+actual masks and inspect front, back, folded and half-open views. Save
+the visible tradeoffs, failure cases and reproducible tests. A reader
+must be able to identify the same pieces in the video, guide and cut
+sheets.</p>
+<p class="source-link"><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/field-studies/DESIGN.md" >View original on GitHub ↗</a></p></article></main><footer><div class="wrap foot"><div><b>Fold &amp; Story</b><p>A digital collection of paper engineering projects.</p></div><div><a href="../../index.html" >Collection</a> · <a href="../../making-guide.html" >Making guide</a> · <a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">Source archive ↗</a></div></div></footer></body></html>

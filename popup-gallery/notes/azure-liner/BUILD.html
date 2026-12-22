@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A gallery of printable paper pop-up cards and folding simulations."><title>Azure Meridian · BUILD.md · Fold &amp; Story</title><link rel="icon" href="../../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"><script defer src="../../site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../index.html"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 31 21 38 40 29 23 22Z M4 31V15L22 22 40 13v16M22 22v16M22 22V8l8 4v6"/><path class="spark" d="m11 5 1.3 4.2L16.5 11l-4.2 1.5L11 17l-1.5-4.5L5 11l4.5-1.8Z"/></svg><span>Fold <i>&amp;</i> Story<small>Paper pop-up atelier</small></span></a><nav aria-label="Main navigation"><a href="../../index.html#collection">Collection</a><a href="../../making-guide.html">Making guide</a><a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">GitHub ↗</a></nav></div></header><main id="main"><article class="wrap prose"><div class="crumb"><a href="../../cards/azure-liner/index.html" >← Azure Meridian</a></div><p class="eyebrow">Original making notes</p><h1 id="azure-meridian--build-and-verification">Azure Meridian · Build
+and verification</h1>
+<h2 id="environment">Environment</h2>
+<p>Python 3.12 or newer, the packages in requirements.txt and the GEOS C
+shared library are used for the print geometry. Blender 4.3.2 with
+Cycles renders the moving surfaces. FFmpeg with drawtext and libx264
+encodes the film. The optional shader check needs EGL and GLES 3. The
+bundled font licenses are in fonts/.</p>
+<h2 id="regenerate">Regenerate</h2>
+<p>Run these commands from a scratch copy of this folder. The render
+stage creates many large PNGs under frames/. Keep the released files
+until the rebuild passes.</p>
+<div id="cb1"><pre><code><span id="cb1-1"><a href="#cb1-1"></a><span>python</span> <span>-m</span> pip install <span>-r</span> requirements.txt</span>
+<span id="cb1-2"><a href="#cb1-2"></a><span>python</span> design.py</span>
+<span id="cb1-3"><a href="#cb1-3"></a><span>python</span> scene_data.py</span>
+<span id="cb1-4"><a href="#cb1-4"></a><span>python</span> artwork.py</span>
+<span id="cb1-5"><a href="#cb1-5"></a><span>python</span> capart.py</span>
+<span id="cb1-6"><a href="#cb1-6"></a><span>python</span> printkit.py</span>
+<span id="cb1-7"><a href="#cb1-7"></a><span>python</span> pilot.py</span>
+<span id="cb1-8"><a href="#cb1-8"></a><span>python</span> guide.py</span>
+<span id="cb1-9"><a href="#cb1-9"></a><span>python</span> viewer_data.py</span>
+<span id="cb1-10"><a href="#cb1-10"></a><span>blender</span> <span>-b</span> <span>-t</span> 8 <span>--python-exit-code</span> 1 <span>-P</span> render.py <span>--</span> 36 1800 1125 hero bow stern top</span>
+<span id="cb1-11"><a href="#cb1-11"></a><span>blender</span> <span>-b</span> <span>-t</span> 8 <span>--python-exit-code</span> 1 <span>-P</span> render.py <span>--</span> 12 1200 750 movie</span>
+<span id="cb1-12"><a href="#cb1-12"></a><span>python</span> movie.py</span>
+<span id="cb1-13"><a href="#cb1-13"></a><span>ffmpeg</span> <span>-y</span> <span>-hide_banner</span> <span>-loglevel</span> error <span>-i</span> frames/hero.png <span>-q:v</span> 2 output/Preview.jpg</span>
+<span id="cb1-14"><a href="#cb1-14"></a><span>python</span> bundle.py</span>
+<span id="cb1-15"><a href="#cb1-15"></a><span>python</span> validate.py</span>
+<span id="cb1-16"><a href="#cb1-16"></a><span>python</span> audit.py</span>
+<span id="cb1-17"><a href="#cb1-17"></a><span>python</span> check_viewer.py <span>--image</span></span></code></pre></div>
+<p>The optional last command compiles and links the viewer shaders on
+surfaceless EGL and renders the packed 3D buffers. Its image is written
+to /tmp/azure-viewer-check.png. Browser interaction still depends on
+WebGL 2 support. The generated HTML contains its textures and geometry
+and can run offline.</p>
+<h2 id="source-and-outputs">Source and outputs</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>design.py, caps.py</td>
+<td>Millimetre geometry, folds, drives and developed end panels</td>
+</tr>
+<tr>
+<td>scene_data.py</td>
+<td>Shared wall faces and part data in scene.json</td>
+</tr>
+<tr>
+<td>artwork.py, capart.py</td>
+<td>Original printed textures</td>
+</tr>
+<tr>
+<td>printkit.py, pilot.py, guide.py, bundle.py</td>
+<td>Cutting sheets, trial, instructions, index and combined PDF</td>
+</tr>
+<tr>
+<td>render.py, movie.py</td>
+<td>Cycles simulation and video encoding</td>
+</tr>
+<tr>
+<td>viewer_data.py, viewer_template.html</td>
+<td>Offline 3D viewer</td>
+</tr>
+<tr>
+<td>validate.py, audit.py, check_viewer.py</td>
+<td>Geometry, page, video and shader checks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="coordinates">Coordinates</h2>
+<p>The x axis runs from bow to stern. The b axis runs away from the
+spine on each leaf. The h axis measures distance up a wall from its
+foot. The front leaf remains fixed. The rear leaf rotates through theta.
+Wall motion in the transverse section is</p>
+<pre><code>s = sin(theta / 2)
+c = cos(theta / 2)
+ny = -(2 / 28) s
+nz = sqrt(1 - ny^2)
+k = s ny + c nz
+m = s nz - c ny
+y = b + h k
+z = h m</code></pre>
+<p>A rear point at b moves to (b cos(theta), b sin(theta)). The drive at
+b = 2 joins that point to the root wall at h = 28. Its length stays 28
+mm. Deck links and gallery spans connect points at equal h. The
+connection graph runs from the driven root wall through the adjacent
+wall lanes to each gallery rail. The end panels are outside this motion
+and are fitted at 180°.</p>
+<h2 id="verification">Verification</h2>
+<p>Checks.json records the page render digest, page counts, video
+metadata, angle count and deliberate faults. validate.py checks tab
+coverage, tile coverage, wall connectivity, part IDs, the 181-angle
+motion and cap lengths. audit.py rasterizes every separate PDF page at
+36 dpi, checks text bounds and tests several damaged inputs. The video
+was also decoded with FFmpeg. The viewer shaders were compiled and
+linked on EGL and its packed buffers were rendered offscreen.</p>
+<p>The earlier seven kits contain 36 upright panels, 55 moving strips
+and 12 rear supports in the first six kits, plus 1,133 parts in the
+Meridian kit. The baseline is revision
+e7dc92a21b2795c281a5338399fd7b9d0f177c92 of the pop-up-cards branch. The
+12,480 gallery parts alone exceed ten times that total. Repetition and
+segmentation contribute to the new count. The assembly has one opening
+input.</p>
+<p>The simulation does not measure glue strength, paper thickness,
+friction, or the behavior of stacked tabs. No physical prototype has
+been assembled or tested. Use Pilot.pdf first and stop if the paper
+binds.</p>
+<p class="source-link"><a href="https://github.com/74127418528426leo-del/Test/blob/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups/azure-liner/BUILD.md" >View original on GitHub ↗</a></p></article></main><footer><div class="wrap foot"><div><b>Fold &amp; Story</b><p>A digital collection of paper engineering projects.</p></div><div><a href="../../index.html" >Collection</a> · <a href="../../making-guide.html" >Making guide</a> · <a href="https://github.com/74127418528426leo-del/Test/tree/6fcaa38b88c66e79d355957245894e96eded6c22/paper-popups">Source archive ↗</a></div></div></footer></body></html>
