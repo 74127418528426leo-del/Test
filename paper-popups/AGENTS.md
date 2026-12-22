@@ -63,3 +63,7 @@ Read [the card guide](john-3-16/README.md) and [build notes](john-3-16/BUILD.md)
 
 Read [the study](pioneers-study/README.md), [mechanism notes](pioneers-study/Mechanisms.md), [maker’s guide](pioneers-study/Guide.md), [extensions](pioneers-study/Extensions.md) and [checks](pioneers-study/Checks.md). Preserve the video and subtitle files outside the public repository. Use the documented source links and original patterns. Run the PDF, geometry, viewer and interface checks after changes. Distinguish hand-set pieces, proposed extensions and digitally checked driven mechanisms. Physical closure remains untested.
 
+## Still Waters
+
+Read [the kit](still-waters/README.md) and [the engineering notes](still-waters/BUILD.md). Rebuild with bash still-waters/rebuild.sh from this directory. The kit includes a nested bridge, V-fold peaks and firs, a roof, a concertina and an optional underside crank. Preserve the print scale and matching artwork. The flowers and cairn are hand-set. Run the digital checks after changes and report physical testing separately.
+

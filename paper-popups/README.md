@@ -86,3 +86,9 @@ Six linked standing panels form a pierced heart wreath, world, cross, lilies and
 
 The study maps a public tutorial to original V-fold, roof and box exercises, with hand-set arch and accordion additions. Advanced mechanisms have design notes and proposed trials. The release has digital checks and awaits physical assembly.
 
+## Still Waters · Psalm 23:2
+
+[Open the card kit](still-waters/README.md) · [View the modeled sculpture](still-waters/output/Still_Waters_Hero.jpg) · [Watch it unfold](still-waters/output/Still_Waters_Opening.mp4)
+
+[Print the 13 cut sheets](still-waters/output/Still_Waters_Cut_Sheets.pdf) and [read the illustrated guide](still-waters/output/Still_Waters_Guide.pdf). The bridge, mountain and fir folds, roof and concertina follow the leaves. The boat is hand-cranked, the flowers are hand-set and the cairn is removable. Digital checks passed. Physical assembly remains untested.
+

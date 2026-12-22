@@ -1,0 +1,12 @@
+{
+  "opening_samples": 361,
+  "rigid_face_checks": 22021,
+  "max_gram_error": 5.329070518200751e-15,
+  "crank_samples": 301,
+  "nominal_travel_mm": 7.056300936005002,
+  "pages": {
+    "Still_Waters_Cut_Sheets.pdf": 13,
+    "Still_Waters_Guide.pdf": 7
+  },
+  "physical_test": false
+}
