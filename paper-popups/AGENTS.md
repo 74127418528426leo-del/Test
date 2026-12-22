@@ -79,3 +79,8 @@ Read [the revised kit](crown-of-life-3d-tree/README.md) and [build notes](crown-
 ## Crown of Life · driven tree
 
 Use [the current kit](crown-of-life-driven-tree/README.md) and [engineering notes](crown-of-life-driven-tree/BUILD.md). The active design contains only one tree, with a driven crown and two hinged wings. The two wing links remain installed during motion and require loose swivels. Run `python3 crown-of-life-driven-tree/validate.py`. The previous releases are historical. Physical assembly and closure remain untested.
+
+
+## The Birth in Bethlehem
+
+Read [the card guide](bethlehem-night/README.md), [engineering notes](bethlehem-night/BUILD.md) and [digital checks](bethlehem-night/output/Checks.json). Run `bash rebuild.sh` inside the card directory with Python, a C++17 compiler and FFmpeg installed. Preserve the matching print nets, eight links, folded reliefs and optional cover. Digital checks do not establish physical closure.

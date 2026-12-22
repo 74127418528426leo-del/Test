@@ -110,3 +110,8 @@ Twelve districts rise on both leaves around a V-fold tree. The kit includes movi
 [Open the revised kit](crown-of-life-3d-tree/README.md) · [Watch the tree rotate](crown-of-life-3d-tree/output/Tree_360.mp4) · [Watch the full card](crown-of-life-3d-tree/output/Crown_of_Life_360.mp4)
 
 Three folded canopy layers rise with the card. Two slotted profiles, 24 boughs and 12 fruit pyramids are fitted by hand after opening. [Print the patterns](crown-of-life-3d-tree/output/Crown_of_Life_Print_Patterns.pdf) and [read the guide](crown-of-life-3d-tree/output/Crown_of_Life_Assembly_Guide.pdf). Digital checks passed. Physical assembly and closure remain untested.
+
+
+## The Birth in Bethlehem
+
+[The Nativity card](bethlehem-night/README.md) features five driven panels, eight links, a folded star and a raised Luke 2:11 verse. The kit includes [actual-size patterns](bethlehem-night/output/Bethlehem_Print_Patterns.pdf), an [illustrated guide](bethlehem-night/output/Bethlehem_Assembly_Guide.pdf) and a [360° digital animation](bethlehem-night/output/Bethlehem_360.mp4). Physical assembly remains untested.

@@ -1,0 +1,16 @@
+{
+  "opening_samples": 721,
+  "max_link_length_error_mm": 2.842170943040401e-14,
+  "sampled_crossings": 0,
+  "checked_link_glue_rectangles": 8,
+  "negative_control": "1 mm shortened link rejected",
+  "physical_test": "Not performed. Thickness, friction and adhesive are outside the ideal model.",
+  "Bethlehem_Print_Patterns.pdf": {
+    "pages": 7,
+    "rasterized": true
+  },
+  "Bethlehem_Assembly_Guide.pdf": {
+    "pages": 6,
+    "rasterized": true
+  }
+}
