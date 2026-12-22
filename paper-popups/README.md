@@ -80,3 +80,9 @@ A two-leaf city measuring 1,680 × 1,420 mm open. The 163,189 structural pieces 
 
 Six linked standing panels form a pierced heart wreath, world, cross, lilies and two verse plaques. The verse can be hand embossed from the reverse guides. The model passes digital geometry checks. A physical prototype and closure test remain open.
 
+## Pioneers of Pop-Up study
+
+[Study and practice kit](pioneers-study/README.md) · [Print the 11 sheets](pioneers-study/Practice_Sheets.pdf) · [Maker’s guide](pioneers-study/Guide.md) · [Interactive folding lab](pioneers-study/Lab.html)
+
+The study maps a public tutorial to original V-fold, roof and box exercises, with hand-set arch and accordion additions. Advanced mechanisms have design notes and proposed trials. The release has digital checks and awaits physical assembly.
+

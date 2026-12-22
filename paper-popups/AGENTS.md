@@ -59,3 +59,7 @@ Read [the city guide](aurelia-city/README.md) and [engineering notes](aurelia-ci
 
 Read [the card guide](john-3-16/README.md) and [build notes](john-3-16/BUILD.md). Run `python3 verify.py` and `python3 qa_pdf.py` from the card directory. Keep the printed contours, link positions, map source and verse emboss guides synchronized. Digital checks do not establish physical closure.
 
+## Pioneers study
+
+Read [the study](pioneers-study/README.md), [mechanism notes](pioneers-study/Mechanisms.md), [maker’s guide](pioneers-study/Guide.md), [extensions](pioneers-study/Extensions.md) and [checks](pioneers-study/Checks.md). Preserve the video and subtitle files outside the public repository. Use the documented source links and original patterns. Run the PDF, geometry, viewer and interface checks after changes. Distinguish hand-set pieces, proposed extensions and digitally checked driven mechanisms. Physical closure remains untested.
+

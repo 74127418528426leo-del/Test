@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper mechanism lab</title>
+<style>body{margin:0;background:#f6f0e4;color:#25364a;font:16px system-ui}main{max-width:950px;margin:auto;padding:18px}h1{font-family:Georgia,serif}canvas{width:100%;height:auto;touch-action:none;background:#fffaf0;border:1px solid #d6c4a8;border-radius:12px}label,select,input{font:inherit}select{padding:8px;max-width:100%}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}input[type=range]{flex:1;min-width:120px}small{color:#52616e}</style>
+<main><h1>Paper mechanism lab</h1><p>Explore the same ideal hinge geometry used by the printable patterns.</p>
+<div class="controls"><select id="mode" aria-label="Mechanism"></select><label for="angle">Opening</label><input id="angle" type="range" min="0" max="180" value="120"><output id="read"></output></div>
+<canvas width="900" height="600" aria-label="Rotatable mechanism diagram"></canvas>
+<p id="desc"></p><div class="controls"><label><input type="checkbox" id="labels" checked> Show joints</label></div>
+<small>Drag the diagram to rotate. Faces are opaque and depth-sorted approximately. The model excludes paper thickness, glue and friction. See Guide.md for assembly.</small></main>
+<script src="viewer.js"></script></html>

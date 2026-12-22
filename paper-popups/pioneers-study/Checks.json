@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Acute rigid face lengths and angles",
+      "passed": true,
+      "error_mm": 0.0
+    },
+    {
+      "name": "Acute rises at 180 degrees",
+      "passed": true,
+      "error_mm": 0
+    },
+    {
+      "name": "Right rigid face lengths and angles",
+      "passed": true,
+      "error_mm": 0.0
+    },
+    {
+      "name": "Right rises at 180 degrees",
+      "passed": true,
+      "error_mm": 0
+    },
+    {
+      "name": "Obtuse rigid face lengths and angles",
+      "passed": true,
+      "error_mm": 0.0
+    },
+    {
+      "name": "Obtuse rises at 180 degrees",
+      "passed": true,
+      "error_mm": 0
+    },
+    {
+      "name": "Diagonal lift rigid face lengths and angles",
+      "passed": true,
+      "error_mm": 0.0
+    },
+    {
+      "name": "Diagonal lift rises at 180 degrees",
+      "passed": true,
+      "error_mm": 0
+    },
+    {
+      "name": "Symmetric roof lengths",
+      "passed": true,
+      "error_mm": 0.0
+    },
+    {
+      "name": "Symmetric roof closes flat",
+      "passed": true,
+      "error_mm": 0
+    },
+    {
+      "name": "Asymmetric roof lengths",
+      "passed": true,
+      "error_mm": 0.0
+    },
+    {
+      "name": "Asymmetric roof closes flat",
+      "passed": true,
+      "error_mm": 0
+    },
+    {
+      "name": "Box walls, deck and driver preserve length",
+      "passed": true,
+      "error_mm": 0.0
+    },
+    {
+      "name": "Box flat stack fits front leaf",
+      "passed": true,
+      "error_mm": 0
+    },
+    {
+      "name": "V tab endpoints inside base",
+      "passed": true,
+      "error_mm": 0
+    },
+    {
+      "name": "Reject 3 mm displaced driver",
+      "passed": true,
+      "error_mm": 0
+    }
+  ],
+  "limits": [
+    "Zero-thickness idealization",
+    "No physical build or collision certification"
+  ]
+}
