@@ -107,6 +107,11 @@ def build():
     video=f'''<section class="panel"><h2>Watch the fold</h2><video controls playsinline preload="metadata" poster="{rel(media(c,c['preview']),page)}"><source src="{rel(media(c,c['video']),page)}" type="video/mp4">Your browser does not support video.</video><p>{assetlink(c,c['video'],page,'Open compatible MP4','btn dark-outline','target="_blank" rel="noopener"')}</p><p class="muted">Digital motion study. Physical testing varies by kit.</p></section>'''
   else:
    video='<section class="panel"><h2>Watch the source tutorial</h2><p>This is a practice workbook. The referenced tutorial is available on YouTube.</p><a href="https://www.youtube.com/watch?v=ygD5HWYFy44">Open tutorial ↗</a></section>'
+  if c['slug']=='john-3-16':
+   tutor='media/john-3-16/Step_by_Step.mp4'
+   captions='media/john-3-16/Step_by_Step.vtt'
+   chapterpage='tutorials/john-3-16/index.html'
+   video=f'''<section class="panel"><h2>Step-by-step assembly</h2><p>Follow the narrated 15-part tutorial with diagrams and on-screen captions.</p><video controls playsinline preload="metadata" poster="{rel(media(c,c['preview']),page)}"><source src="{rel(tutor,page)}" type="video/mp4"><track kind="captions" src="{rel(captions,page)}" srclang="en" label="English"></video><p>{link(rel(tutor,page),page,'Open tutorial MP4','btn dark-outline','target="_blank" rel="noopener"')} {link(rel(chapterpage,page),page,'Chapters and transcript','btn dark-outline')}</p><p class="muted">Digital assembly diagrams. Make a plain-paper trial to check closure.</p></section>''' + video
   def listfiles(fs):
    return '<ul class="file-list">'+''.join('<li>'+assetlink(c,f['path'],page,label(f['path']),'','target="_blank" rel="noopener"')+' <small>'+str(max(1,round(f['size']/1024)))+' KB</small></li>' for f in fs)+'</ul>'
   noteitems=''.join('<li>'+link(rel(notes(c,p),page),page,posixpath.basename(p).replace('.md','').replace('_',' '))+'</li>' for p in c['docpaths'])
@@ -119,6 +124,14 @@ def build():
    rw=Rewrite(p,page);rw.feed(html)
    body=f'<article class="wrap prose"><div class="crumb">{link(rel("cards/"+c["slug"]+"/index.html",page),page,"← "+c["title"])}</div><p class="eyebrow">Original making notes</p>'+''.join(rw.out)+f'<p class="source-link">{link(srcurl(p),page,"View original on GitHub ↗")}</p></article>'
    write(page,shell(page,c['title']+' · '+posixpath.basename(p),body))
+ page='tutorials/john-3-16/index.html'
+ chapters=json.loads((ROOT/'media/john-3-16/Chapters.json').read_text())
+ items=''
+ for ch in chapters:
+  t=ch['seconds'];stamp=f'{int(t)//60}:{int(t)%60:02d}'
+  items+=f'<li><h2><button type="button" class="chapter-seek" data-seek="{t}">{stamp} · {E(ch["title"])}</button></h2><p>{E(ch["text"])}</p></li>'
+ body=f'''<article class="wrap prose"><div class="crumb">{link(rel("cards/john-3-16/index.html",page),page,"← The Gift of Everlasting Life")}</div><p class="eyebrow">Assembly workshop</p><h1>Video chapters and transcript</h1><video id="tutorial-video" controls playsinline preload="metadata" src="{rel("media/john-3-16/Step_by_Step.mp4",page)}"><track kind="captions" src="{rel("media/john-3-16/Step_by_Step.vtt",page)}" srclang="en" label="English"></video><p class="notice">The diagrams and fold motion are digital. Test the kit in plain paper before using cardstock.</p><ol class="steps">{items}</ol><script>document.querySelectorAll("[data-seek]").forEach(b=>b.addEventListener("click",()=>{{const v=document.getElementById("tutorial-video");v.currentTime=Number(b.dataset.seek);v.scrollIntoView({{behavior:"smooth",block:"center"}});v.play().catch(()=>{{}});}}));</script></article>'''
+ write(page,shell(page,'John 3:16 assembly tutorial',body))
  page='making-guide.html'
  body='''<article class="wrap prose"><p class="eyebrow">Getting started</p><h1>Making a paper pop-up</h1><p class="lead">Start with a kit’s own guide. Each design has its own scale, materials and fold sequence.</p><ol class="steps"><li><h2>Choose a kit</h2><p>Open its page to watch the digital fold and read its illustrated instructions. Larger builds may include a pilot sheet.</p></li><li><h2>Check the print scale</h2><p>Use the paper size and actual-size setting specified in the guide. Measure the calibration bar before cutting. Disable fit-to-page scaling.</p></li><li><h2>Score, cut and sort</h2><p>Follow the guide’s line legend. Score folds before cutting, keep the tabs attached and label the pieces. Use a cutting mat when working with a craft knife.</p></li><li><h2>Assemble and test</h2><p>Dry-fit joints, glue in the order shown, and allow them to dry. Open slowly. Some editions include hand-fitted pieces that must be removed before closing.</p></li></ol><p class="notice">The animations are digital simulations. Physical closure and paper behavior require a real test.</p><p><a class="btn gold" href="index.html#collection">Browse kits</a></p></article>'''
  write(page,shell(page,'Making guide',body))
