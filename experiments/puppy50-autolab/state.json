@@ -2715,6 +2715,34 @@
         "uefi2": "RuntimeError('Guest Firefox post-eject HTTP200 missing after three actual QMP navigation attempts; no fake host GET substituted')"
       },
       "vm_passed": false
+    },
+    {
+      "at": "2026-12-24T19:38:49.375914+00:00",
+      "candidate_id": "nice-12_zstd5",
+      "frames": {
+        "bios1": 9.03,
+        "bios2": 7.92,
+        "uefi1": 11.08,
+        "uefi2": 11.05
+      },
+      "iso_sha256": "6b6623df79104aa7f05ae542eb697462552c3c58ad66028bddea2af3d991e8be",
+      "matched_prefetch_control": null,
+      "post_eject_http200_by_boot": {
+        "bios1": true,
+        "bios2": true,
+        "uefi1": true,
+        "uefi2": true
+      },
+      "ram_ready_seconds": {
+        "bios1": 17.18,
+        "bios2": 15.55,
+        "uefi1": 19.21,
+        "uefi2": 19.17
+      },
+      "reason": "not all four Firefox frames strictly below five seconds; observed 4/4 frames, worst 11.08s; 0 functional diagnostics; NOT a passing VM experiment",
+      "run_id": "51653120442",
+      "vm_diagnostics": {},
+      "vm_passed": false
     }
   ],
   "schema": 1,
