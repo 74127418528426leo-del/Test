@@ -9,6 +9,10 @@ on:
       - 'orchestra/benchmark.py'
       - 'orchestra/codec.py'
       - 'orchestra/corpus.py'
+      - 'orchestra/bundle.py'
+      - 'orchestra/questions.py'
+      - 'orchestra/stats.py'
+      - 'orchestra/test_codec.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,3 +48,17 @@ jobs:
           python -m pip install --quiet -r requirements.txt
       - name: Verify reference checkpoint and forward pass
         run: python reference.py
+      - name: Run codec and evaluation tests
+        run: python -m unittest discover -v
+      - name: Profile matrices, allocate precision, reconstruct and evaluate
+        run: |
+          python benchmark.py
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save reports and experimental packages
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: orchestra-experiment
+          path: orchestra/out/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
