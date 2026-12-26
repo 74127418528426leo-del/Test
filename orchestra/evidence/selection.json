@@ -1,0 +1,39 @@
+{
+  "selected": "mixed4_repair",
+  "sizes": {
+    "mixed4": 73748444,
+    "mixed4_repair": 73748444,
+    "reference": 271165812,
+    "uniform3": 56938460,
+    "uniform4": 73748444,
+    "uniform4_repair": 73748444,
+    "uniform6": 107368412,
+    "uniform8": 140988380
+  },
+  "validation": {
+    "mixed4": {
+      "accuracy_pct": 30.403645833333332,
+      "agreement_pct": 66.14583333333334,
+      "kl_nats": 0.43616880492360605,
+      "ppl": 62.53060188741463
+    },
+    "mixed4_repair": {
+      "accuracy_pct": 33.13802083333333,
+      "agreement_pct": 70.44270833333334,
+      "kl_nats": 0.27673437040328014,
+      "ppl": 50.26631836023898
+    },
+    "uniform4": {
+      "accuracy_pct": 28.645833333333332,
+      "agreement_pct": 56.510416666666664,
+      "kl_nats": 0.5930243598082541,
+      "ppl": 70.385047899751
+    },
+    "uniform4_repair": {
+      "accuracy_pct": 30.208333333333332,
+      "agreement_pct": 60.546875,
+      "kl_nats": 0.4709232419379437,
+      "ppl": 60.56902555556546
+    }
+  }
+}
