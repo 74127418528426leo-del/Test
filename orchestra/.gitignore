@@ -14,3 +14,4 @@ Orchestra-Results.html
 preview-*.png
 .venv/
 exact-out/
+extended-out/
