@@ -15,3 +15,6 @@ preview-*.png
 .venv/
 exact-out/
 extended-out/
+unpack.so
+resident.json
+resident.md
