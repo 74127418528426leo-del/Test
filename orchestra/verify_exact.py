@@ -1,8 +1,6 @@
 """Lock physical archives first. Then compare predictions on a third, disjoint sample."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import filecmp
-import hashlib
 import json
 import os
 import subprocess

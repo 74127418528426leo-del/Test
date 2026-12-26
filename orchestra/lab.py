@@ -23,10 +23,11 @@ def build():
 
 def main():
     p = argparse.ArgumentParser(description="Run bounded CPU experiments or audit archived evidence.")
-    p.add_argument("action", choices=["audit", "test", "compress", "train", "rebuild", "runtime", "all"])
+    p.add_argument("action", choices=["audit", "test", "compress", "protect", "train", "rebuild", "runtime", "all"])
     args = p.parse_args()
     if args.action == "audit":
         run(["audit.py"])
+        run(["screen.py"])
         return
     if args.action == "rebuild":
         run(["rebuild.py"])
@@ -39,12 +40,15 @@ def main():
         run(["redesign.py"])
     if args.action in {"compress", "all"}:
         run(["benchmark.py"])
+    if args.action in {"protect", "all"}:
+        run(["protect.py"])
     if args.action == "runtime":
         run(["rebuild.py"])
         run(["speed.py", "replay"])
     if args.action == "all":
         run(["speed.py", "out"])
         run(["audit.py", "--fresh"])
+        run(["screen.py", "--fresh"])
 
 
 if __name__ == "__main__":

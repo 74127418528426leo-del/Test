@@ -10,6 +10,7 @@ import codec
 import questions
 import stats
 from runtime import inventory
+from reference import digest
 
 
 def read(folder, name):
@@ -78,6 +79,31 @@ def check_design(folder):
     dense, tight, medium = [], [], []
     check(report["test_byte_predictions"] == 65536 and report["skipped_old_windows"] == 512, "new windows")
     check([t["seed"] for t in report["trials"]] == [7, 29, 61], "training seeds")
+    scores = folder/"design-windows.npz"
+    if scores.exists():
+        with np.load(scores, allow_pickle=False) as data:
+            values = {k: data[k].astype(float) for k in data.files}
+    else:
+        values = {f"{trial['seed']}_{k}": np.array(v, dtype=float)
+                  for trial in report["trials"] for k,v in read(folder, f"{trial['seed']}-windows.json").items()}
+    idx = np.random.default_rng(291).integers(1024, size=(4000, 1024))
+    for t in report["trials"]:
+        records = t["records"]
+        base = values[f"{t['seed']}_dense"]
+        for k,r in records.items():
+            x = values[f"{t['seed']}_{k}"]
+            check(x.shape == (1024, 2), "window shape")
+            equivalent(r["test_bpb"], float(x[:, 0].mean()), k+" BPB")
+            equivalent(r["byte_accuracy_pct"], float(100*x[:, 1].mean()), k+" accuracy")
+            diff = x-base
+            for col, key, mul in ((0, "delta_bpb_ci95", 1), (1, "accuracy_delta_pp_ci95", 100)):
+                expected = np.percentile(mul*diff[idx, col].mean(1), [2.5, 97.5]).tolist()
+                equivalent(r[key], expected, key)
+    if scores.exists():
+        for group in ("medium", "tight"):
+            best = min((t["records"][t["selected"][group]] for t in report["trials"]),
+                       key=lambda r: r["validation_bpb"])
+            check(digest(folder.parent/"examples"/best["file"]) == best["sha256"], "saved weights")
     for t in report["trials"]:
         records = t["records"]
         dense.append(records["dense"])

@@ -5,7 +5,6 @@ a sensitivity-dependent number of high fraction bits. Two refinement sets
 complete the fractions. No model download or original weights during decoding.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,6 +17,9 @@ from reference import digest, SHA256, REV
 
 WEIGHTS = "model.safetensors"
 FILES = ("config.json", "tokenizer.json", WEIGHTS)
+EXPECTED = {WEIGHTS: SHA256,
+            "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+            "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"}
 STAGES = ("base", "fine", "exact")
 HOME = Path(__file__).resolve().parent
 
@@ -57,8 +59,8 @@ def recover(exps, bits, n):
     for block, shift in zip(buf, [15, *range(6, missing-1, -1)], strict=True):
         w |= np.unpackbits(block, bitorder="little").astype("<u2") << shift
     if missing:
-        # Round the center of each retained interval to its nearest even BF16 neighbor.
-        # The innermost bucket uses the two adjacent choices with alternating parity.
+        # Alternate the two central BF16 neighbors using retained parity.
+        # Keep zero exponents free of midpoint bias.
         active = (w & 0x7f80) != 0
         midpoint = (1 << (missing-1)) - ((w >> missing) & 1)
         w |= np.where(active, midpoint, 0).astype("<u2")
@@ -90,7 +92,7 @@ def add(z, name, data, compress=False):
 def pack(source, path):
     src, path = Path(source), Path(path)
     hashes = {name: digest(src / name) for name in FILES}
-    if hashes[WEIGHTS] != SHA256:
+    if hashes != EXPECTED:
         raise ValueError("wrong source")
     allocation = json.loads((HOME/"evidence/plans.json").read_text())["mixed6_repair"]
     # Protect the sensitive matrices. Leave layer norms intact at every stage.
@@ -142,7 +144,7 @@ def restore(path, folder, level="exact"):
         if len(names) != len(z.infolist()) or any(i.file_size > 6_000_000 for i in z.infolist()):
             raise ValueError("bad archive members")
         meta = json.loads(z.read("manifest.json"))
-        if meta["version"] != 1 or meta["sha256"][WEIGHTS] != SHA256:
+        if meta["version"] != 1 or meta["sha256"] != EXPECTED:
             raise ValueError("wrong checkpoint")
         for key in (*FILES[:2], "LICENSE", "NOTICE"):
             (tmp/key).write_bytes(z.read(key))
