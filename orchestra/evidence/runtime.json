@@ -1,0 +1,105 @@
+{
+  "records": [
+    {
+      "variant": "mixed4_repair",
+      "archive_bytes": 73748444,
+      "sha256": "71dbab58969da2697a7c0ab301655b0c5e37fba4689d957766a826c659c9095f",
+      "matches_original": false,
+      "packed": {
+        "method": "packed",
+        "load_seconds": 0.31466691200000696,
+        "weight_bytes": 96853248,
+        "kv_bytes": 2949120,
+        "median_tokens_s": 30.768894811360997,
+        "seconds": [
+          2.086498613999993,
+          2.078775639000014,
+          2.0800227109999696
+        ],
+        "peak_rss_kib_linux": 153588
+      },
+      "dense": {
+        "method": "dense",
+        "load_seconds": 0.5642277709999917,
+        "weight_bytes": 538060032,
+        "kv_bytes": 2949120,
+        "median_tokens_s": 27.49225596308335,
+        "seconds": [
+          2.2841377849999844,
+          2.3279282750000334,
+          2.33397639399999
+        ],
+        "peak_rss_kib_linux": 600436
+      },
+      "hf": {
+        "method": "hf",
+        "tokens": 64
+      },
+      "packed_check": {
+        "max_logit_diff": 7.82012939453125e-05,
+        "kl_nats": 1.136895501545371e-11,
+        "matching_top1": 64
+      },
+      "dense_check": {
+        "max_logit_diff": 8.344650268554688e-05,
+        "kl_nats": 1.1736078405608308e-11,
+        "matching_top1": 64
+      }
+    },
+    {
+      "variant": "uniform8",
+      "archive_bytes": 140988380,
+      "sha256": "5bf4daacb46d7f89024bf08d9cd7ea5a53bfc5660bd6a631178266090a37c567",
+      "matches_original": true,
+      "packed": {
+        "method": "packed",
+        "load_seconds": 0.19171402099999568,
+        "weight_bytes": 143025408,
+        "kv_bytes": 2949120,
+        "median_tokens_s": 27.913939965769874,
+        "seconds": [
+          2.2944593130000044,
+          2.292761254000027,
+          2.289431397000044
+        ],
+        "peak_rss_kib_linux": 197084
+      },
+      "dense": {
+        "method": "dense",
+        "load_seconds": 0.44640969100004213,
+        "weight_bytes": 538060032,
+        "kv_bytes": 2949120,
+        "median_tokens_s": 27.237078595006295,
+        "seconds": [
+          2.406825586000025,
+          2.3497380519999638,
+          2.3069709110000076
+        ],
+        "peak_rss_kib_linux": 587832
+      },
+      "hf": {
+        "method": "hf",
+        "tokens": 64
+      },
+      "packed_check": {
+        "max_logit_diff": 0.00010859966278076172,
+        "kl_nats": 1.1217128363357735e-11,
+        "matching_top1": 64
+      },
+      "dense_check": {
+        "max_logit_diff": 0.00011730194091796875,
+        "kl_nats": 1.2598166445436303e-11,
+        "matching_top1": 64
+      }
+    }
+  ],
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "tokens": 64,
+  "repeats": 3,
+  "source_run": "51996716610",
+  "run": "51998483732",
+  "commit": "010c01980aa0b27b4f3e4f517ff4e72d18610532",
+  "limit": "Single CPU thread, fixed short stream, Linux"
+}

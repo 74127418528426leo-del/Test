@@ -1,0 +1,43 @@
+name: Orchestra offline report
+on:
+  push:
+    branches: [orchestra-efficiency]
+    paths:
+      - '.github/workflows/orchestra-report.yml'
+      - 'orchestra/report/**'
+      - 'orchestra/evidence/guard.json'
+      - 'orchestra/audit.py'
+      - 'orchestra/lab.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout: orchestra
+          sparse-checkout-cone-mode: false
+      - name: Recheck experiment receipts and test the stand-alone reader
+        working-directory: orchestra
+        run: |
+          python3 -m venv "$RUNNER_TEMP/report"
+          source "$RUNNER_TEMP/report/bin/activate"
+          python -m pip install --quiet numpy==2.3.5 playwright==1.56.0
+          python lab.py audit
+          python report/build.py
+          python report/ui_test.py
+          sha256sum Orchestra-Results.html
+      - name: Save the report and viewport checks
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: orchestra-report
+          path: |
+            orchestra/Orchestra-Results.html
+            orchestra/preview-*.png
+          if-no-files-found: error
+          retention-days: 7

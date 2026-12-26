@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Orchestra · CPU model experiments</title>
+<style>
+:root{--ink:#102a29;--teal:#006c61;--slate:#4d6763;--line:#cddbd4;--mint:#d9f3e2;--paper:#f4f6f1;--white:#fff;--rule:1px solid var(--line)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+header,main,footer{width:min(95%,980px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 17px;border-bottom:var(--rule);font-size:14px}
+.brand{display:flex;gap:10px;align-items:center;letter-spacing:-.7px;font-size:22px;font-weight:740}
+.mark{width:32px;height:32px;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:10px;background:var(--ink)}
+.mark i{height:43%;width:3px;background:#b0efc6;border-radius:3px}.mark i:nth-child(2){height:70%}.mark i:nth-child(4){height:28%}
+a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}h1,h2{letter-spacing:-1.2px;line-height:1.06}h1{font:normal clamp(38px,6.8vw,66px)/1.04 Georgia,serif;letter-spacing:-2.1px;max-width:730px}
+h2{font-size:clamp(24px,4.2vw,32px);line-height:1.15;letter-spacing:-.8px}
+.lead{margin:30px 0 24px}
+p{color:var(--slate);max-width:760px}.lead p{margin-top:13px;font-size:17px}
+.demo{overflow:hidden;background:white;display:grid;grid-template-columns:1fr 1fr;border-radius:20px;border:1px solid #c4d6cb}
+.controls,.scores{padding:28px 32px}
+.controls{background:#102f2e;color:white;display:flex;gap:20px;flex-direction:column}
+.controls p{color:#c3d6ce;font-size:14px}.tabs{display:flex;gap:4px;background:#061f1e;border-radius:12px;padding:4px}
+button,input{font:inherit}button{border:none;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabs button{border-radius:9px;flex:1;color:#d3dfd9;padding:10px 3px;font-weight:600;font-size:15px}
+.tabs [aria-pressed="true"]{color:#11392d;background:#b6f0cd}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:8px}
+input{width:100%;padding:12px 13px;border:1px solid #51807a;background:#1a403e;color:white;caret-color:#bcffbc;border-radius:9px;font:18px/1.3 ui-monospace,SFMono-Regular,monospace}
+input::placeholder{color:#afc3ba}
+:focus-visible{outline:3px solid #e6b948;outline-offset:3px}
+.tools{display:flex;justify-content:space-between;gap:8px;margin-top:9px}
+.tools button{color:#b6f0cd;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0}
+.scores{display:flex;flex-direction:column;gap:15px}
+.scores strong{font-size:17px;letter-spacing:-.3px}
+.scores p{font-size:13px}
+#rows{display:grid;gap:8px}
+.choice{display:grid;width:100%;grid-template-columns:56px 1fr 58px;gap:8px;align-items:center;text-align:left;padding:0;color:var(--ink);min-height:34px}
+.choice:not(:disabled):hover .char{background:var(--mint);border-color:#73b5a2}
+.char{border-radius:6px;min-width:36px;max-width:55px;background:#f4f6f1;border:var(--rule);font:600 15px/32px ui-monospace,monospace;text-align:center;overflow:hidden}
+.choice:first-child .char{background:var(--mint);border-color:#87c9a6}
+.choice:disabled{cursor:default}.choice:disabled .char{font-size:12px;font-weight:400}
+.track{background:#e8eeea;height:11px;border-radius:4px;overflow:hidden}
+.fill{background:#6ba397;display:block;height:100%;border-radius:4px}
+.choice:first-child .fill{background:#007465}
+.perc{font-size:15px;text-align:right}
+.results{margin:34px 0 0;padding-top:25px;border-top:var(--rule)}
+.results>p{margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:17px 0 10px;font-size:15px}
+th,td{padding:13px 9px;text-align:right;border-bottom:var(--rule)}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:500;color:var(--slate);font-size:13px}
+tr.best td{background:#ddf1e4;color:#124631;font-weight:600}
+.note{font-size:14px;color:var(--slate)}
+details{margin:16px 0 0;padding:15px 0;border-top:var(--rule)}
+summary{cursor:pointer;font-weight:600}details p{margin:9px 0;font-size:14px}
+footer{border-top:var(--rule);padding:22px 0 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;margin-top:22px}
+@media(max-width:690px){header,main,footer{width:calc(100% - 32px)}header{padding:16px 0 12px;font-size:13px}
+.lead{margin:21px 0}.lead p{font-size:15px;margin-top:9px}
+.demo{grid-template-columns:1fr;border-radius:16px}.controls,.scores{padding:18px;gap:13px}.controls p{font-size:13px}
+th,td{font-size:13px;padding:11px 4px}th{font-size:12px}.results>p{font-size:15px}#rows{gap:5px}
+.choice{grid-template-columns:53px 1fr 52px}.results{margin-top:23px;padding-top:20px}
+}
+@media(max-width:365px){td,th{font-size:12px}header,main,footer{width:calc(100% - 24px)}.controls,.scores{padding:14px}.tabs button{font-size:13px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Orchestra</div><a href="https://github.com/74127418528426leo-del/Test/tree/orchestra-efficiency/orchestra">GitHub project</a></header>
+<main>
+<div class="lead"><h1>What comes next?</h1>
+<p>Compare two tiny models trained from scratch. Edit the text or switch models to see how the next-byte probabilities change.</p></div>
+<section class="demo" aria-label="Live byte prediction">
+<div class="controls">
+<div class="tabs" role="group" aria-label="Model size"><button id="medium" aria-pressed="true">79,942 bytes</button><button id="tight" aria-pressed="false">16,697 bytes</button></div>
+<div><label for="sample">Your text</label>
+<input type="text" id="sample" value="The sun rises in the morni" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try a short English phrase">
+<div class="tools"><button id="reset">Reset example</button><button id="back">Delete last character</button></div></div>
+<p id="status">Runs on this device. Both models use the last 64 bytes of your text. English letters and spaces each take one byte.</p>
+</div>
+<div class="scores">
+<strong>Most likely next bytes</strong>
+<div id="rows" aria-live="polite"></div><p>Tap a plain-text prediction to add it. The bars use a 0–100% scale and show the five highest probabilities.</p>
+</div>
+</section>
+<section class="results"><h2>The smaller designs</h2>
+<p>The 79,942-byte model predicted the next byte more accurately than the larger Transformer in all three runs. The smallest model passed our quality check once.</p>
+<table><thead><tr><th>Model</th><th>File size</th><th>Accuracy</th><th>Checks<br>passed</th></tr></thead>
+<tbody><tr><td>Transformer</td><td>1.14 MB</td><td>40.28%</td><td>Baseline</td></tr>
+<tr class="best"><td>LSTM · 128</td><td>79.94 KB</td><td>45.67%</td><td>3 of 3</td></tr>
+<tr><td>LSTM · 64</td><td>16.70 KB</td><td>40.17%</td><td>1 of 3</td></tr></tbody></table>
+<p class="note">These ratios compare separately trained architectures. Accuracy measures one byte at a time. It tells us little about reasoning, factual knowledge or conversation.</p>
+<details><summary>How the comparison works</summary>
+<p>Each training run used the same sequence of 1,228,800 target bytes from WikiText-2. Each seed was evaluated on the same 65,536 previously unused target bytes. Scores are averaged over three seeds. One KB equals 1,000 bytes.</p>
+<p>The lab used paired bootstrap intervals over 1,024 test windows. To pass, the upper 95% interval bound for added prediction loss had to stay at or below 0.03 bits per byte, and the lower bound for accuracy change at or above −1 percentage point.</p>
+<p>Retraining at low precision raised the 16,697-byte model’s average accuracy from 36.70% to 40.17%. The average hides a decline of 4.59 percentage points against one of the Transformer runs.</p>
+<p>The live reader uses the best validation checkpoint in each size group, seeds 61 and 29 respectively. The files are embedded here and unpacked for inference. Memory use exceeds file size.</p>
+<a href="https://github.com/74127418528426leo-del/Test/actions/runs/51997708273">Open training run</a></details>
+</section>
+__LARGE__
+</main>
+<footer><span>Orchestra · 26 December 2026</span><a href="https://huggingface.co/datasets/Salesforce/wikitext">WikiText-2 · CC BY-SA 3.0</a></footer>
+<script>
+__ENGINE__
+const data={medium:"__MEDIUM__",tight:"__TIGHT__"};
+const predictors={medium:makeBytePredictor(data.medium),tight:makeBytePredictor(data.tight)};
+const el=id=>document.getElementById(id);
+const field=el("sample"), rows=el("rows");
+let mode="medium";
+function redraw(){
+  rows.replaceChildren();
+  if(!field.value){rows.textContent="Type some text to see predictions.";return;}
+  const p=predictors[mode](field.value);
+  const sorted=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]).slice(0,5);
+  for(const byte of sorted){
+    const simple=byte>=32 && byte<127;
+    const label=byte===32?"Space":simple?String.fromCharCode(byte):byte===10?"LF":"0x"+byte.toString(16).padStart(2,'0');
+    const button=document.createElement("button");button.className="choice";button.disabled=!simple||field.value.length>=512;
+    const chip=document.createElement("span");chip.className="char";chip.textContent=label;
+    const bar=document.createElement("span");bar.className="track";
+    const fill=document.createElement("span");fill.className="fill";fill.style.width=p[byte]*100+"%";bar.append(fill);
+    const value=document.createElement("span");value.className="perc";value.textContent=(100*p[byte]).toFixed(1)+"%";
+    button.setAttribute("aria-label", (simple?"Add ":"Byte ")+label+" "+value.textContent);
+    button.append(chip,bar,value);
+    button.onclick=()=>{field.value+=String.fromCharCode(byte);redraw();field.scrollLeft=field.scrollWidth;};
+    rows.appendChild(button);
+  }
+}
+for(const key of Object.keys(predictors)){
+  el(key).onclick=()=>{mode=key;for(const k of Object.keys(predictors))el(k).setAttribute("aria-pressed",String(k===mode));redraw();};
+}
+el("back").onclick=()=>{field.value=Array.from(field.value).slice(0,-1).join("");redraw();};
+el("reset").onclick=()=>{field.value=field.defaultValue;redraw();};
+field.addEventListener("input",redraw);
+redraw();
+</script>
+</body>
+</html>
