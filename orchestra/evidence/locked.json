@@ -1,0 +1,46 @@
+{
+  "tested": [
+    "uniform6",
+    "uniform8",
+    "mixed6_repair",
+    "mixed7_repair"
+  ],
+  "validation": {
+    "mixed6": {
+      "accuracy_pct": 38.15104166666667,
+      "agreement_pct": 89.19270833333334,
+      "kl_nats": 0.026882591280444974,
+      "ppl": 29.96933395344427
+    },
+    "mixed6_repair": {
+      "accuracy_pct": 38.28125,
+      "agreement_pct": 91.73177083333334,
+      "kl_nats": 0.015360803358375344,
+      "ppl": 29.889490156943484
+    },
+    "mixed7": {
+      "accuracy_pct": 39.2578125,
+      "agreement_pct": 94.59635416666666,
+      "kl_nats": 0.01019522226599238,
+      "ppl": 29.436412190141134
+    },
+    "mixed7_repair": {
+      "accuracy_pct": 38.99739583333333,
+      "agreement_pct": 95.76822916666666,
+      "kl_nats": 0.004879285565028961,
+      "ppl": 29.366266425290537
+    },
+    "uniform6": {
+      "accuracy_pct": 37.82552083333333,
+      "agreement_pct": 85.80729166666666,
+      "kl_nats": 0.0694229584272783,
+      "ppl": 30.718335597348098
+    },
+    "uniform8": {
+      "accuracy_pct": 38.671875,
+      "agreement_pct": 95.8984375,
+      "kl_nats": 0.006923208245602774,
+      "ppl": 29.42985374305507
+    }
+  }
+}
