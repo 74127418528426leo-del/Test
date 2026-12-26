@@ -1,0 +1,65 @@
+name: Orchestra CPU decoder
+on:
+  push:
+    branches: [orchestra-efficiency]
+    paths:
+      - '.github/workflows/orchestra-runtime.yml'
+      - 'orchestra/runtime.py'
+      - 'orchestra/speed.py'
+      - 'orchestra/test_runtime.py'
+      - 'orchestra/rebuild.py'
+      - 'orchestra/kernel.cpp'
+      - 'orchestra/evidence/report.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orchestra-decoder-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: orchestra
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '3'
+      MKL_NUM_THREADS: '3'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout: orchestra
+          sparse-checkout-cone-mode: false
+      - name: Install CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+          python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
+          python -m pip install --quiet -r requirements.txt
+      - name: Build single-threaded kernel and check numeric agreement
+        run: |
+          g++ -O3 -ffast-math -march=native -std=c++17 -shared -fPIC kernel.cpp -o kernel.so
+          python -m unittest discover -v
+      - name: Rebuild from locked precision choices
+        run: python rebuild.py
+      - name: Verify logits and compare memory and decoding speed
+        run: |
+          python speed.py replay
+          cat runtime.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save performance evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: orchestra-runtime
+          path: |
+            orchestra/runtime.md
+            orchestra/runtime.json
+            orchestra/replay/report.json
+          if-no-files-found: error
+          retention-days: 14

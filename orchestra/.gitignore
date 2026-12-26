@@ -8,3 +8,4 @@ design-out/
 kernel.so
 runtime.json
 runtime.md
+replay/
