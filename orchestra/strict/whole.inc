@@ -1,6 +1,7 @@
 // Net methods for the original framework's whole-prompt execution order.
 // Materialize only the current FP32 matrix and release it after use.
 // During greedy decoding, use the fast single-token projections.
+bool vector_prompt=true;
 Tensor prompt_linear(int k,const Tensor& x,int cols=D){
     auto& block=store.blocks[k];
     int rows=int(block.info.n)/cols;
@@ -9,6 +10,16 @@ Tensor prompt_linear(int k,const Tensor& x,int cols=D){
     if(tiled_layout()){
         materialize(store.get(block),block.info.size,store.temp.data(),block.info.n);
         for(unsigned j=0;j<block.info.n;j++)dst[j]=expand(store.temp[j]);
+    }else if(vector_prompt){
+        int groups=rows/(wide?fusion::R:B);
+        #pragma omp parallel for if(threads>1) num_threads(threads) schedule(static)
+        for(int g=0;g<groups;g++){
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+            if(wide)unrotate(rotated[k],g,dst);
+            else
+#endif
+            unpanel(panel[k],g,dst);
+        }
     }else{
         #pragma omp parallel for if(threads>1) num_threads(threads) schedule(static)
         for(int r=0;r<rows;r++){

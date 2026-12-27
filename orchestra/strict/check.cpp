@@ -1,5 +1,6 @@
 #include "stream.hpp"
 #include "reuse.hpp"
+#include "unpanel.hpp"
 #include "wide.hpp"
 #include "../fusion/fused.hpp"
 #include <iostream>
@@ -35,6 +36,12 @@ int main(){
             for(bool packed:{true,false}){
                 Panel p;
                 p.build(w.data(),m,n,packed);
+                std::vector<float> dense(n*m);
+                for(int g=0;g<m/B;g++)unpanel(p,g,dense.data());
+                for(int j=0;j<n*m;j++){
+                    auto z=expand(w[j]);
+                    if(std::memcmp(&z,&dense[j],4))return 11;
+                }
                 for(int g=0;g<m/B;g++)p.group(g,x.data(),y.data());
                 if(std::memcmp(y.data(),ref.data(),m*4))return 1;
                 checked+=m;
@@ -68,6 +75,13 @@ int main(){
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
             fusion::Aligned aligned;
             aligned.build(w.data(),m,n);
+            std::vector<float> plain(n*m+1,7.f);
+            for(int ix=0;ix<m/8;ix++)unrotate(aligned,ix,plain.data());
+            if(plain.back()!=7.f)return 12;
+            for(int j=0;j<n*m;j++){
+                auto z=expand(w[j]);
+                if(std::memcmp(&z,&plain[j],4))return 13;
+            }
             for(int ix=0;ix<m/8;ix++)aligned.group(ix,x.data(),y.data());
             for(int i=0;i<m;i++){
                 float z=reference_wide(w.data()+i*n,x.data(),n);

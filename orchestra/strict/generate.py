@@ -96,7 +96,7 @@ def run(tmp):
              archive=trace['archive'],archive_bytes=trace['archive_bytes'],
              source=weights.EXPECTED,maximum=NEW,reference=ref,readers={})
     raw=tmp/'candidate.bin'
-    for mode in ['prefix','whole']:
+    for mode in ['prefix','scalar','whole']:
         row=json.loads(subprocess.check_output([HERE/'engine',mode,arc,args,str(NEW),'1',raw,str(threads)],
                                                text=True,env=env))
         assert row['threads']==threads and len(row['samples'])==len(items)
@@ -132,7 +132,7 @@ def run(tmp):
         (OUT/'generate.json').write_text(json.dumps(doc,separators=(',',':'))+'\n')
         print(cpu,mode,row['choices'],len(truth),row['equal_rows'],row['identical'],truth.size,
               row['effective_speedup'],row['peak_kib'])
-    if doc['readers']['whole']['raw_sha256']!=ref['raw_sha256']:
+    if any(doc['readers'][name]['raw_sha256']!=ref['raw_sha256'] for name in ('scalar','whole')):
         raise ValueError('Whole-prompt test found a numerical difference. Keep the reference default.')
 
 if __name__=='__main__':

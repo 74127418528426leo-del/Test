@@ -2,6 +2,7 @@
 #include "stream.hpp"
 #include "wide.hpp"
 #include "reuse.hpp"
+#include "unpanel.hpp"
 #include "../fusion/fused.hpp"
 #include <ATen/ATen.h>
 #include <ATen/Parallel.h>
@@ -327,7 +328,7 @@ int execute(int argc,char** argv){
     else if(mode=="bf16")kind=Kind::bf16;
     else if(mode=="packed")kind=Kind::packed;
     else if(mode=="stream")kind=Kind::stream;
-    else if(mode=="fused"||mode=="prefix"||mode=="whole")kind=Kind::fused;
+    else if(mode=="fused"||mode=="prefix"||mode=="whole"||mode=="scalar")kind=Kind::fused;
     else if(mode=="tiled")kind=Kind::tiled;
     else if(mode=="window")kind=Kind::window;
     else throw std::runtime_error("unknown mode");
@@ -355,6 +356,7 @@ int execute(int argc,char** argv){
     if(dump){output.open(argv[6],std::ios::binary);require(bool(output));}
     auto start=Clock::now();
     Net net(argv[2],kind,threads,cap);
+    net.vector_prompt=mode!="scalar";
     if(kind!=Kind::control)net.check_order();
     std::vector<float> batch(mode=="prefix"?Net::span*V:0);
     double load=elapsed(start);
@@ -381,7 +383,7 @@ int execute(int argc,char** argv){
             };
             start=Clock::now();
             int t=0;
-            if(mode=="whole"){
+            if(mode=="whole"||mode=="scalar"){
                 require(gen>0);
                 next=net.whole(input);
                 record(net.logits.data());
