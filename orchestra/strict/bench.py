@@ -138,8 +138,12 @@ def bench(src,work):
         doc['corruption_rejected']=True
     # Exercise both the independent strict run and the public, fail-closed option.
     def cli(mode):
-        return subprocess.run([sys.executable,ROOT/'run.py',archive['adaptive'],'The mountain path',
-                      '--mode',mode,'--tokens','12'],capture_output=True,text=True,check=True)
+        r=subprocess.run([sys.executable,ROOT/'run.py',archive['adaptive'],'The mountain path',
+                      '--mode',mode,'--tokens','12'],capture_output=True,text=True)
+        if r.returncode:
+            print(r.stderr)
+            r.check_returncode()
+        return r
     checked=cli('checked')
     strict=cli('strict')
     base=cli('reference')

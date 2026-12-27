@@ -1,4 +1,5 @@
 #include "stream.hpp"
+#include "wide.hpp"
 #include <iostream>
 #include <random>
 using namespace strict;
@@ -16,6 +17,12 @@ int main(){
             if(variant==1) for(size_t i=0;i<w.size();i+=3547)w[i]=0x8000;
             if(variant==2) for(size_t i=0;i<w.size();i+=3)w[i]=u16(0x4100+gen()%256);
             for(int r=0;r<m;r++)ref[r]=reference_row(w.data()+r*n,x.data(),n);
+            for(int r=0;r<m;r+=8)wide_rows(w.data()+r*n,x.data(),n,y.data()+r);
+            for(int r=0;r<m;r++){
+                float target=reference_wide(w.data()+r*n,x.data(),n);
+                if(std::memcmp(&target,&y[r],4))return 5;
+            }
+            checked+=m;
             auto encoded=encode(w.data(),std::min<size_t>(w.size(),size_t(n)*192),2);
             std::vector<u16> unpacked(size_t(n)*192);
             materialize(encoded.data(),encoded.size(),unpacked.data(),unpacked.size());

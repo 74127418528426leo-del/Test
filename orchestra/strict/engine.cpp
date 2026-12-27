@@ -1,5 +1,6 @@
 // Single-sequence incremental decoding. Run through the verified launcher.
 #include "stream.hpp"
+#include "wide.hpp"
 #include <ATen/ATen.h>
 #include <ATen/Parallel.h>
 #include <c10/core/InferenceMode.h>
@@ -31,6 +32,7 @@ struct Net {
     std::array<Panel,N> panel;
     std::array<Tensor,N> norm,dense;
     Kind kind;
+    bool wide=false;
     int threads,cap;
     uint64_t bytes=0;
     Tensor inv;
@@ -40,6 +42,7 @@ struct Net {
       kv(size_t(L)*384*cap),logits(V) {
         auto f=at::arange(0,64,2,at::TensorOptions().dtype(at::kFloat))/64.f;
         inv=at::reciprocal(at::pow(100000.,f));
+        if(kind!=Kind::control)wide=detect_order();
         for(unsigned i=0;i<N;++i){
             auto &b=store.blocks[i];
             const auto count=b.info.n;
@@ -55,12 +58,48 @@ struct Net {
                     auto p=dense[i].data_ptr<float>();
                     for(unsigned j=0;j<count;j++)p[j]=expand(store.temp[j]);
                     bytes+=count*4;
+                }else if(wide){
+                    if(kind==Kind::bf16){
+                        b.bf.assign(store.temp.begin(),store.temp.begin()+count);
+                        bytes+=count*2;
+                    }else{
+                        auto lanes=encode(store.temp.data(),count,2);
+                        std::vector<u16> proof(count);
+                        materialize(lanes.data(),lanes.size(),proof.data(),count);
+                        require(std::equal(proof.begin(),proof.end(),store.temp.begin()));
+                        b.data.assign(lanes.begin(),lanes.end());
+                        b.info.size=u32(b.data.size());
+                        bytes+=b.data.size();
+                    }
                 }else{
                     panel[i].build(store.temp.data(),rows,cols,how==Kind::packed);
                     bytes+=panel[i].bytes();
                 }
             }
         }
+    }
+    bool detect_order(){
+        constexpr int rows=192,cols=576;
+        auto& b=store.blocks[52];
+        require(b.info.n==rows*cols);
+        decode(store.get(b),b.info.size,store.temp.data(),b.info.n);
+        auto w=at::empty({rows,cols},at::kFloat);
+        auto p=w.data_ptr<float>();
+        for(int j=0;j<rows*cols;++j)p[j]=expand(store.temp[j]);
+        alignas(64) float x[cols],a[rows],v[rows];
+        uint32_t seed=5813;
+        for(float& value:x){
+            seed=seed*1664525u+1013904223u;
+            value=float(int(seed>>8)-8388608)*1.1920928955078125e-7f;
+        }
+        for(int i=0;i<rows;i+=8){
+            stream_rows(store.temp.data()+i*cols,x,cols,a+i);
+            wide_rows(store.temp.data()+i*cols,x,cols,v+i);
+        }
+        auto expected=at::linear(at::from_blob(x,{1,1,cols},at::kFloat),w);
+        if(!std::memcmp(expected.data_ptr<float>(),a,rows*4))return false;
+        if(!std::memcmp(expected.data_ptr<float>(),v,rows*4))return true;
+        throw std::runtime_error("Unrecognized CPU reduction. Use reference mode.");
     }
     // A different BLAS implementation may use a different reduction.
     // Refuse the fast path if any actual trial projection differs.
@@ -88,7 +127,7 @@ struct Net {
     void embedding(int id,float* x){
         int slot=id/1024,row=id%1024;
         if(kind==Kind::control)std::copy_n(dense[slot].data_ptr<float>()+row*D,D,x);
-        else if(kind==Kind::stream)store.embedding(id,x);
+        else if(wide||kind==Kind::stream)store.embedding(id,x);
         else panel[slot].embedding(row,x);
     }
     void project(int k,const float* x,float* out,int cols=D){
@@ -98,11 +137,17 @@ struct Net {
             auto a=at::from_blob(const_cast<float*>(x),{1,1,cols},at::kFloat);
             auto y=at::linear(a,dense[k]);
             std::copy_n(y.data_ptr<float>(),rows,out);
-        }else if(kind==Kind::stream){
-            materialize(store.get(b),b.info.size,store.temp.data(),b.info.n);
+        }else if(wide||kind==Kind::stream){
+            const auto* data=b.bf.data();
+            if(b.bf.empty()){
+                materialize(store.get(b),b.info.size,store.temp.data(),b.info.n);
+                data=store.temp.data();
+            }
             #pragma omp parallel for if(threads>1) num_threads(threads) schedule(static)
-            for(int r=0;r<rows;r+=8)
-                stream_rows(store.temp.data()+r*cols,x,cols,out+r);
+            for(int r=0;r<rows;r+=8){
+                if(wide)wide_rows(data+r*cols,x,cols,out+r);
+                else stream_rows(data+r*cols,x,cols,out+r);
+            }
         }else{
             const auto &p=panel[k];
             if(threads==1) for(int g=0;g<rows/B;g++)p.group(g,x,out);
@@ -211,6 +256,7 @@ int execute(int argc,char** argv){
     if(kind!=Kind::control)net.check_order();
     double load=elapsed(start);
     std::cout<<std::setprecision(12)<<"{\"mode\":\""<<mode<<"\",\"threads\":"<<threads
+        <<",\"reduction\":\""<<(kind==Kind::control?"aten":net.wide?"fused16":"separate4")<<"\""
         <<",\"vector_bits\":"<<U*32<<",\"weights\":"<<net.bytes
         <<",\"load_s\":"<<load<<",\"samples\":[";
     for(size_t i=0;i<all.size();++i){
