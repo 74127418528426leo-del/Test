@@ -10,6 +10,7 @@ import struct
 from tempfile import TemporaryDirectory
 import zlib
 
+import tokenizer_codec
 from progressive import EXPECTED, WEIGHTS
 from reference import digest, REV
 from runtime import inventory
@@ -17,7 +18,7 @@ from runtime import inventory
 HOME=Path(__file__).resolve().parent
 MAGIC=b"ORCHBW01"
 ENTRY=struct.Struct("<IIQ")
-MODES={"compact":1,"fast":2,"adaptive":3}
+MODES={"compact":1,"fast":2,"adaptive":3,"bpe":3}
 META=("header","config.json","tokenizer.json","LICENSE","NOTICE")
 LIMIT=4*1024*1024
 
@@ -78,7 +79,7 @@ def pack(folder, output, mode):
             if len(raw)!=n*2:
                 raise ValueError("weight count")
             buf=ctypes.create_string_buffer(2*n+1)
-            tag=4 if mode=="adaptive" and k.endswith("down_proj.weight") else MODES[mode]
+            tag=4 if MODES[mode]==3 and k.endswith("down_proj.weight") else MODES[mode]
             size=lib.compress_tile(raw,n,buf,tag)
             if not 0<size<=len(buf):
                 raise ValueError("encoder failed")
@@ -88,8 +89,13 @@ def pack(folder, output, mode):
                   (HOME/"APACHE-2.0.txt").read_bytes(),
                   (f"Hugging Face SmolLM2-135M {REV}. Reversibly encoded by Orchestra.\n"
                    "https://huggingface.co/HuggingFaceTB/SmolLM2-135M\n").encode()]
-        for data in metadata:
-            packed=lzma.compress(data,preset=6) if mode=="adaptive" and len(data)>LIMIT//3 else zlib.compress(data,9)
+        for name,data in zip(META,metadata,strict=True):
+            if name=="tokenizer.json" and mode=="bpe":
+                packed=tokenizer_codec.encode(data)
+            elif name=="tokenizer.json" and mode=="adaptive":
+                packed=lzma.compress(data,preset=6)
+            else:
+                packed=zlib.compress(data,9)
             out.write(struct.pack("<I",len(packed)))
             out.write(packed)
         out.seek(12)
@@ -117,6 +123,9 @@ def directory(f):
         packed=f.read(size)
         if len(packed)!=size:
             raise ValueError("truncated metadata")
+        if name=="tokenizer.json" and packed.startswith(tokenizer_codec.MAGIC):
+            metadata[name]=tokenizer_codec.decode(packed)
+            continue
         if packed.startswith(b"\xfd7zXZ\x00"):
             dec=lzma.LZMADecompressor(memlimit=32*1024*1024)
         else:

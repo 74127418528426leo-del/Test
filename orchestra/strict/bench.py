@@ -107,14 +107,15 @@ def execute(mode,archive,work,threads,gen):
           str(gen),str(REPS),dest,str(threads)]
     return json.loads(subprocess.check_output(args,text=True))
 
-def bench(src,work,fusion=False):
+def bench(src,work,fusion=False,bpe=False):
     doc=dict(run=os.getenv('GITHUB_RUN_ID'),commit=os.getenv('GITHUB_SHA'),length=LENGTH,
              repeats=REPS,generated=GEN,samples=len(SAMPLES),
              cpu=json.loads((OUT/'probe.json').read_text())['cpu'],
              original_bytes=sum((src/f).stat().st_size for f in weights.EXPECTED),
              archives={},runs=[])
     archive={}
-    for mode in ['adaptive','fast']:
+    smallest='bpe' if bpe else 'adaptive'
+    for mode in [smallest,'fast']:
         path=work/(mode+'.orc')
         weights.pack(src,path,mode)
         verify_file(path)
@@ -125,7 +126,7 @@ def bench(src,work,fusion=False):
     # Deliberately alter a compressed byte, never the source or the distribution copy.
     damaged=work/'bad.orc'
     import shutil
-    shutil.copyfile(archive['adaptive'],damaged)
+    shutil.copyfile(archive[smallest],damaged)
     with damaged.open('r+b') as f:
         f.seek(100000)
         v=f.read(1)[0]
@@ -138,7 +139,7 @@ def bench(src,work,fusion=False):
         doc['corruption_rejected']=True
     # Exercise both the independent strict run and the public, fail-closed option.
     def cli(mode):
-        r=subprocess.run([sys.executable,ROOT/'run.py',archive['adaptive'],'The mountain path',
+        r=subprocess.run([sys.executable,ROOT/'run.py',archive[smallest],'The mountain path',
                       '--mode',mode,'--tokens','12'],capture_output=True,text=True)
         if r.returncode:
             print(r.stderr)
@@ -167,8 +168,9 @@ def bench(src,work,fusion=False):
         doc['runs'].append(dict(reference=ref,results=entries))
         modes=['control','packed','bf16']+(['stream'] if threads==1 else [])
         if fusion:modes=['control','packed','fused','tiled','bf16','window']
+        if bpe:modes=['control','packed','fused','bf16']
         for mode in modes:
-            package='fast' if mode in ('stream','window') else 'adaptive'
+            package='fast' if mode in ('stream','window') else smallest
             path=archive[package]
             item=execute(mode,path,work,threads,0)
             item['archive']=package
@@ -209,4 +211,4 @@ if __name__=='__main__':
     else:
         OUT.mkdir(exist_ok=True)
         with TemporaryDirectory() as tmp:
-            bench(reference.download(ROOT/'.cache/smol'),Path(tmp),fusion=sys.argv[1:]==['--fusion'])
+            bench(reference.download(ROOT/'.cache/smol'),Path(tmp),fusion='--fusion' in sys.argv,bpe='--bpe' in sys.argv)

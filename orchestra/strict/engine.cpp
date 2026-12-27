@@ -207,6 +207,46 @@ struct Net {
             }
         }
     }
+    // The query, key and value projections read the same activation. So do
+    // the MLP gate and up projection. Share one team launch per set without
+    // ever combining partial sums from different workers.
+    bool shared_groups()const{
+        return threads>1&&kind==Kind::fused&&(!wide||rotated_layout());
+    }
+    void grouped(int k,const float* x,float* first,float* second,float* third=nullptr)const {
+        int stride=wide?fusion::R:B;
+        int a=third?D:M;
+        int b=third?192:M;
+        int n=(a+b+(third?b:0))/stride;
+        #pragma omp parallel for num_threads(threads) schedule(static)
+        for(int g=0;g<n;g++){
+            int r=g*stride;
+            int j=r<a?0:r<a+b?1:2;
+            int row=j==0?r:j==1?r-a:r-a-b;
+            float* out=j==0?first:j==1?second:third;
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+            if(wide)rotated[k+j].group(row/stride,x,out);
+            else
+#endif
+            panel[k+j].group(row/stride,x,out);
+        }
+    }
+    void vocabulary(const float* x){
+        if(!shared_groups()){
+            for(int i=0;i<48;i++)project(i,x,logits.data()+1024*i);
+            return;
+        }
+        #pragma omp parallel for num_threads(threads) schedule(static)
+        for(int tile=0;tile<48;tile++){
+            float* out=logits.data()+tile*1024;
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+            if(wide){
+                for(int ix=0;ix<1024/fusion::R;ix++)rotated[tile].group(ix,x,out);
+            }else
+#endif
+            for(int ix=0;ix<1024/B;ix++)panel[tile].group(ix,x,out);
+        }
+    }
     Tensor rms(const Tensor& x,int layer) const {
         return (x*at::rsqrt(x.pow(2).mean(-1,true)+1e-5))*norm[layer];
     }
@@ -232,9 +272,12 @@ struct Net {
             auto a=h.data_ptr<float>();
             float* keys=kv.data()+size_t(layer)*384*cap;
             float* values=keys+192*cap;
-            project(k+2,a,q);
-            project(k+3,a,keys+t*192);
-            project(k+4,a,values+t*192);
+            if(shared_groups())grouped(k+2,a,q,keys+t*192,values+t*192);
+            else{
+                project(k+2,a,q);
+                project(k+3,a,keys+t*192);
+                project(k+4,a,values+t*192);
+            }
             for(int j=0;j<3;j++)rotate(keys+t*192+64*j,c,s);
             for(int j=0;j<9;j++)rotate(q+64*j,c,s);
             auto repeat_heads=[t](float* base){
@@ -247,8 +290,11 @@ struct Net {
             project(k+5,mix.data_ptr<float>(),y);
             for(unsigned j=0;j<D;++j)x[j]+=y[j];
             auto mid=rms(hidden,k+1);
-            project(k+6,mid.data_ptr<float>(),up);
-            project(k+7,mid.data_ptr<float>(),gate);
+            if(shared_groups())grouped(k+6,mid.data_ptr<float>(),up,gate);
+            else{
+                project(k+6,mid.data_ptr<float>(),up);
+                project(k+7,mid.data_ptr<float>(),gate);
+            }
             auto act=at::silu(at::from_blob(gate,{M},at::kFloat));
             const float* v=act.data_ptr<float>();
             for(unsigned j=0;j<M;++j)up[j]*=v[j];
@@ -257,7 +303,7 @@ struct Net {
         }
         if(!need)return -1;
         auto last=rms(hidden,48);
-        for(int i=0;i<48;i++)project(i,last.data_ptr<float>(),logits.data()+1024*i);
+        vocabulary(last.data_ptr<float>());
         for(float v:logits)require(std::isfinite(v));
         return int(std::max_element(logits.begin(),logits.end())-logits.begin());
     }
@@ -311,6 +357,7 @@ int execute(int argc,char** argv){
     std::cout<<std::setprecision(12)<<"{\"mode\":\""<<mode<<"\",\"threads\":"<<threads
         <<",\"reduction\":\""<<(kind==Kind::control?"aten":net.wide?"fused16":"separate4")<<"\""
         <<",\"rotated\":"<<(net.rotated_layout()?"true":"false")
+        <<",\"shared_groups\":"<<(net.shared_groups()?"true":"false")
         <<",\"tiled\":"<<(net.tiled_layout()?"true":"false")
         <<",\"vector_bits\":"<<U*32<<",\"weights\":"<<net.bytes
         <<",\"load_s\":"<<load<<",\"samples\":[";
