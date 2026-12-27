@@ -60,15 +60,16 @@ def native_tokens(path,ids,count,mode):
 
 def aligned_tokens(path,ids,count,mode,threads=1):
     kinds={"strict":"packed","strict-bf16":"bf16","strict-stream":"stream",
-           "strict-fused":"fused","strict-prefix":"prefix","strict-whole":"whole","strict-tiled":"tiled","strict-window":"window"}
+           "strict-fused":"fused","strict-prefix":"prefix","strict-whole":"whole","strict-tiled":"tiled","strict-window":"window",
+           "strict-stripe":"stripe","strict-paged":"paged"}
     engine=weights.HOME/"strict/engine"
     if not engine.is_file():
         raise RuntimeError("Build the exact-order reader with python strict/build.py")
     if not 1<=threads<=16:
         raise ValueError("choose 1 to 16 threads")
-    if mode=="strict-whole" and not 1<=len(ids)<=512:
+    if mode in ("strict-whole","strict-stripe","strict-paged") and not 1<=len(ids)<=512:
         raise ValueError("whole-prompt mode supports 1 to 512 input tokens. Use reference for longer prompts.")
-    if mode in ("strict-stream","strict-window"):
+    if mode in ("strict-stream","strict-window","strict-paged"):
         # Re-decoding entropy-coded weights for each token is prohibitively slow.
         with path.open("rb") as f:
             index,_=weights.directory(f)
@@ -111,7 +112,7 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive",type=Path)
     cli.add_argument("prompt",nargs="?")
-    cli.add_argument("--mode",choices=("reference","checked","strict","strict-bf16","strict-stream","strict-fused","strict-whole","strict-prefix","strict-tiled","strict-window","packed","stream","bf16","dense"),default="reference")
+    cli.add_argument("--mode",choices=("reference","checked","strict","strict-bf16","strict-stream","strict-fused","strict-whole","strict-prefix","strict-tiled","strict-window","strict-stripe","strict-paged","packed","stream","bf16","dense"),default="reference")
     cli.add_argument("--threads",type=int,default=1,help="threads for the strict CPU reader")
     cli.add_argument("--tokens",type=int,default=32)
     cli.add_argument("--verify-only",action="store_true")
@@ -127,8 +128,8 @@ if __name__=="__main__":
     original=tok.encode(args.prompt,add_special_tokens=False).ids
     if not original or len(original)+args.tokens>8192:
         cli.error("use a nonempty input and stay within the 8,192-token context")
-    if args.mode=="strict-whole" and len(original)>512:
-        cli.error("strict-whole supports up to 512 prompt tokens. Use reference for longer prompts.")
+    if args.mode in ("strict-whole","strict-stripe","strict-paged") and len(original)>512:
+        cli.error("whole-prompt readers support up to 512 prompt tokens. Use reference for longer prompts.")
     if not 1<=args.threads<=16:
         cli.error("choose 1 to 16 threads")
     if args.mode=="reference":

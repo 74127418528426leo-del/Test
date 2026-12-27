@@ -161,6 +161,7 @@ inline void decode_lanes(Reader& in, u16* w, size_t n) {
     }
 }
 #include "shape.hpp"
+#include "conditional.hpp"
 inline Bytes encode(const u16* w, size_t n, int codec) {
     require(n && n%64==0 && n<=1048576);
     Bytes b;
@@ -185,6 +186,7 @@ inline void decode(const u8* data, size_t len, u16* w, size_t n) {
         case 1: decode_entropy(in,w,n); break;
         case 2: decode_lanes(in,w,n); break;
         case 3: shape::unpack(in,w,n); break;
+        case 4: conditional::unpack(in,w,n); break;
         default: require(false);
     }
     require(in.p==in.end);

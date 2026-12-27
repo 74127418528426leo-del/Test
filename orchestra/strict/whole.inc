@@ -8,14 +8,32 @@ Tensor prompt_linear(int k,const Tensor& x,int cols=D){
     auto matrix=at::empty({rows,cols},at::kFloat);
     auto dst=matrix.data_ptr<float>();
     if(tiled_layout()){
-        materialize(store.get(block),block.info.size,store.temp.data(),block.info.n);
-        for(unsigned j=0;j<block.info.n;j++)dst[j]=expand(store.temp[j]);
+        // The prompt needs a single FP32 matrix. Expand directly from the
+        // compressed lanes into its final location and apply every correction.
+        auto p=store.get(block);
+        fusion::Pieces data(p,block.info.size,block.info.n);
+        #pragma omp parallel num_threads(threads)
+        {
+            int id=omp_get_thread_num(),jobs=omp_get_num_threads();
+            int groups=rows/fusion::R;
+            int a=groups*id/jobs,b=groups*(id+1)/jobs,n=fusion::R*cols;
+            auto patch=data.start(a*n);
+            alignas(64) u16 tmp[fusion::R*M];
+            for(int g=a;g<b;g++){
+                data.rows(tmp,g*n,n,patch);
+                for(int j=0;j<n;j+=8){
+                    auto words=_mm_load_si128(reinterpret_cast<const __m128i*>(tmp+j));
+                    _mm256_storeu_ps(dst+g*n+j,Sum::convert(words));
+                }
+            }
+        }
     }else if(vector_prompt){
         int groups=rows/(wide?fusion::R:B);
         #pragma omp parallel for if(threads>1) num_threads(threads) schedule(static)
         for(int g=0;g<groups;g++){
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
-            if(wide)unrotate(rotated[k],g,dst);
+            if(kind==Kind::stripe)stripe[k].unpack(g,dst+g*stripe[k].height()*cols);
+            else if(wide)unrotate(rotated[k],g,dst);
             else
 #endif
             unpanel(panel[k],g,dst);
@@ -35,7 +53,7 @@ Tensor prompt_linear(int k,const Tensor& x,int cols=D){
 
 int whole(const std::vector<int>& ids){
     const int n=int(ids.size());
-    require(kind==Kind::fused&&n>=1&&n<=cap&&n<=512);
+    require((kind==Kind::fused||kind==Kind::stripe||kind==Kind::window)&&n>=1&&n<=cap&&n<=512);
     if(n==1)return step(ids[0],0,true);
     auto x=at::empty({1,n,D},at::kFloat);
     for(int i=0;i<n;i++)embedding(ids[i],x.data_ptr<float>()+D*i);

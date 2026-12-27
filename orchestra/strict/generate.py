@@ -40,7 +40,7 @@ PROMPTS=[
     'Consider this sequence of events. First, the librarian put the map in the blue folder and placed the folder on a shelf. Then she took the map out, folded it twice, and returned it to the wooden desk. Her assistant carried the empty blue folder to the storage room. Where is the map now?'
 ]
 
-def reference_run(src,tmp,n):
+def reference_run(src,tmp,n,repeats=1):
     import torch
     import transformers
     torch.set_num_threads(n)
@@ -63,11 +63,13 @@ def reference_run(src,tmp,n):
             assert scores.shape==(len(expected),49152) and np.isfinite(scores).all()
             assert scores.argmax(1).tolist()==expected
             scores.tofile(f)
-            t=time.perf_counter()
-            got=model.generate(x,**kw)
-            elapsed=time.perf_counter()-t
-            if got[0,len(ids):].tolist()!=expected:raise ValueError('repeat mismatch')
-            rows.append(dict(input=ids,ids=expected,seconds=elapsed))
+            times=[]
+            for _ in range(repeats):
+                t=time.perf_counter()
+                got=model.generate(x,**kw)
+                times.append(time.perf_counter()-t)
+                if got[0,len(ids):].tolist()!=expected:raise ValueError('repeat mismatch')
+            rows.append(dict(input=ids,ids=expected,seconds=times[0] if repeats==1 else times))
     ref['peak_kib']=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     ref['raw_sha256']=reference.digest(tmp/'truth.bin')
     (tmp/'baseline.json').write_text(json.dumps(ref))
@@ -139,4 +141,8 @@ if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='--reference':
         reference_run(Path(sys.argv[2]),Path(sys.argv[3]),int(sys.argv[4]))
     else:
-        with TemporaryDirectory() as td:run(Path(td))
+        if '--legacy' in sys.argv:
+            with TemporaryDirectory() as td:run(Path(td))
+        else:
+            from compare import main
+            main()

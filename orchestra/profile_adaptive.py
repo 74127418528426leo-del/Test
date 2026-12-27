@@ -46,7 +46,7 @@ def profile(src,archive):
         for key,j,n,size,pos in entries:
             f.seek(pos+size-1)
             codec=f.read(1)[0]
-            label={0:'literal',1:'exponent',2:'lanes',3:'adaptive'}[codec]
+            label={0:'literal',1:'exponent',2:'lanes',3:'adaptive',4:'conditional'}[codec]
             formats[label]+=1
             sizes[key.split('.')[-2]]+=size
             model.seek(len(head)+inv[key]['data_offsets'][0]+j*2)

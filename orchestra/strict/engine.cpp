@@ -4,6 +4,7 @@
 #include "reuse.hpp"
 #include "unpanel.hpp"
 #include "../fusion/fused.hpp"
+#include "../fusion/stripe.hpp"
 #include <ATen/ATen.h>
 #include <ATen/Parallel.h>
 #include <c10/core/InferenceMode.h>
@@ -28,7 +29,7 @@ long peak(){
         return std::stol(line.substr(6));
     throw std::runtime_error("Linux peak RSS unavailable");
 }
-enum class Kind {control,bf16,packed,stream,fused,tiled,window};
+enum class Kind {control,bf16,packed,stream,fused,tiled,window,stripe};
 
 struct Net {
     Store store;
@@ -38,6 +39,7 @@ struct Net {
     bool wide=false;
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
     std::array<fusion::Aligned,N> rotated;
+    std::array<fusion::Stripe,N> stripe;
 #endif
     bool rotated_layout() const{
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
@@ -59,6 +61,9 @@ struct Net {
       kv(size_t(L)*384*cap),logits(V) {
         auto f=at::arange(0,64,2,at::TensorOptions().dtype(at::kFloat))/64.f;
         inv=at::reciprocal(at::pow(100000.,f));
+#if !defined(__AVX512BW__) || !defined(__AVX512DQ__)
+        if(kind==Kind::stripe)throw std::runtime_error("stripe requires AVX-512 BW and DQ");
+#endif
         if(kind!=Kind::control)wide=detect_order();
         for(unsigned i=0;i<N;++i){
             auto &b=store.blocks[i];
@@ -77,6 +82,10 @@ struct Net {
                     bytes+=count*4;
                 }
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
+                else if(kind==Kind::stripe){
+                    stripe[i].build(store.temp.data(),rows,cols,wide);
+                    bytes+=stripe[i].size();
+                }
                 else if(rotated_layout()){
                     rotated[i].build(store.temp.data(),rows,cols);
                     bytes+=rotated[i].size();
@@ -152,6 +161,7 @@ struct Net {
         int slot=id/1024,row=id%1024;
         if(kind==Kind::control)std::copy_n(dense[slot].data_ptr<float>()+row*D,D,x);
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
+        else if(kind==Kind::stripe)stripe[slot].embedding(row,x);
         else if(rotated_layout())rotated[slot].embedding(row,x);
 #endif
         else if(wide||tiled_layout()||kind==Kind::stream)store.embedding(id,x);
@@ -166,6 +176,12 @@ struct Net {
             std::copy_n(y.data_ptr<float>(),rows,out);
         }
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
+        else if(kind==Kind::stripe){
+            const auto& p=stripe[k];
+            int groups=rows/p.height();
+            #pragma omp parallel for num_threads(threads) schedule(static)
+            for(int ix=0;ix<groups;ix++)p.group(ix,x,out);
+        }
         else if(rotated_layout()){
             const auto& p=rotated[k];
             if(threads==1)for(int ix=0;ix<rows/fusion::R;ix++)p.group(ix,x,out);
@@ -213,7 +229,7 @@ struct Net {
     // the MLP gate and up projection. Share one team launch per set without
     // ever combining partial sums from different workers.
     bool shared_groups()const{
-        return threads>1&&kind==Kind::fused&&(!wide||rotated_layout());
+        return threads>1&&(kind==Kind::stripe||(kind==Kind::fused&&(!wide||rotated_layout())));
     }
     void grouped(int k,const float* x,float* first,float* second,float* third=nullptr)const {
         int stride=wide?fusion::R:B;
@@ -227,7 +243,8 @@ struct Net {
             int row=j==0?r:j==1?r-a:r-a-b;
             float* out=j==0?first:j==1?second:third;
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
-            if(wide)rotated[k+j].group(row/stride,x,out);
+            if(kind==Kind::stripe)stripe[k+j].group(row/stride,x,out);
+            else if(wide)rotated[k+j].group(row/stride,x,out);
             else
 #endif
             panel[k+j].group(row/stride,x,out);
@@ -242,7 +259,10 @@ struct Net {
         for(int tile=0;tile<48;tile++){
             float* out=logits.data()+tile*1024;
 #if defined(__AVX512BW__) && defined(__AVX512DQ__)
-            if(wide){
+            if(kind==Kind::stripe){
+                const auto& p=stripe[tile];
+                for(int ix=0;ix<1024/p.height();ix++)p.group(ix,x,out);
+            }else if(wide){
                 for(int ix=0;ix<1024/fusion::R;ix++)rotated[tile].group(ix,x,out);
             }else
 #endif
@@ -330,7 +350,8 @@ int execute(int argc,char** argv){
     else if(mode=="stream")kind=Kind::stream;
     else if(mode=="fused"||mode=="prefix"||mode=="whole"||mode=="scalar")kind=Kind::fused;
     else if(mode=="tiled")kind=Kind::tiled;
-    else if(mode=="window")kind=Kind::window;
+    else if(mode=="window"||mode=="paged")kind=Kind::window;
+    else if(mode=="stripe")kind=Kind::stripe;
     else throw std::runtime_error("unknown mode");
     int gen=std::stoi(argv[4]), reps=std::stoi(argv[5]),threads=std::stoi(argv[7]);
     require(threads>0 && threads<=16 && gen>=0 && gen<=512 && reps>=0 && reps<=32);
@@ -383,7 +404,7 @@ int execute(int argc,char** argv){
             };
             start=Clock::now();
             int t=0;
-            if(mode=="whole"||mode=="scalar"){
+            if(mode=="whole"||mode=="scalar"||mode=="stripe"||mode=="paged"){
                 require(gen>0);
                 next=net.whole(input);
                 record(net.logits.data());
