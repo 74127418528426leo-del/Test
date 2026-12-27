@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchestra • Exact model tests</title>
+<style>
+:root{--ink:#112742;--muted:#48607a;--paper:#f1f4f6;--edge:#d9e1e8;--teal:#007768;--blue:#2555b5;--gold:#9c4b08;--on:#a2f5dd}
+*{box-sizing:border-box}
+html{background:var(--paper);font:16px/1.54 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}
+main,header>div,footer{width:min(1060px,92%);margin:auto}
+header{background:#0d223b;color:white;padding:27px 0 38px}
+nav,.split,.legend,.row,.title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+nav{padding-bottom:25px;border-bottom:1px solid #28435e}
+.logo{display:flex;align-items:center;gap:11px;letter-spacing:.18em;font-weight:750;font-size:13px}
+svg{display:block}
+.eyebrow,.badge{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.badge{padding:6px 10px;border:1px solid #507089;border-radius:6px;color:#d1e6ff}
+h1{font-size:clamp(28px,4.25vw,49px);line-height:1.1;font-weight:670;letter-spacing:-.04em;margin:27px 0 14px;max-width:870px}
+h1 em{color:var(--on);font-style:normal}
+header p{color:#c6d7e5;max-width:790px;font-size:clamp(15px,1.85vw,18px)}
+main{padding-top:24px}
+section{margin-bottom:20px;background:white;padding:clamp(17px,3vw,30px);border-radius:16px;border:1px solid var(--edge)}
+h2{letter-spacing:-.025em;font-size:clamp(21px,2.5vw,26px);line-height:1.2;margin-bottom:8px}
+h3{font-size:17px}
+p{color:var(--muted)}
+label{display:block;font-size:13px;color:var(--muted);font-weight:600;min-width:0}
+select{font:inherit;font-size:15px;border:1px solid #a8bdcc;background:#fff;color:var(--ink);padding:10px;margin-top:5px;border-radius:8px;width:100%;min-height:45px}
+select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f5973d;outline-offset:3px}
+.filters{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:16px;margin:18px 0}
+#note{background:#f2f7fd;color:#21466a;border-left:3px solid var(--blue);padding:13px 16px;border-radius:3px 10px 10px 3px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 12px}
+article{padding:18px 15px;border:1px solid var(--edge);border-radius:12px;min-width:0}
+.eyebrow{color:var(--muted)}
+.big{font-size:clamp(29px,3vw,36px);letter-spacing:-.045em;line-height:1.12;display:block;margin:10px 0 3px;font-weight:650;overflow-wrap:anywhere}
+.small,article p,.legend,footer{font-size:13px;color:var(--muted)}
+.row{font-size:13px;margin:13px 0 5px;gap:2px}
+.track{height:9px;background:#eaf0f4;border-radius:4px;overflow:hidden;position:relative}
+.fill{height:100%;border-radius:3px;background:var(--blue)}
+.fill.src{background:#9aaec0}.fill.pass{background:var(--teal)}
+.goal{color:var(--gold);font-size:13px;font-weight:650;margin:15px 0 0}
+.passText{color:var(--teal)}.warn{color:var(--gold)}
+summary{cursor:pointer;font-size:15px;font-weight:630;color:var(--blue);padding:8px 0}
+details{margin-top:14px;padding-top:8px;border-top:1px solid var(--edge)}
+details p{margin:8px 0}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.proof>div{padding:18px 0;border-top:1px solid var(--edge);margin-top:12px;min-width:0}
+.result{display:block;color:var(--teal);font-size:clamp(22px,2.7vw,31px);letter-spacing:-.035em;font-weight:680}
+.result.warn{color:var(--gold)}
+hr{border:0;border-top:1px solid var(--edge);margin:18px 0}
+table{width:100%;font-size:14px;border-collapse:collapse;table-layout:fixed}
+td,th{text-align:right;padding:9px 2px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600;color:var(--muted)}
+a{color:var(--blue);text-underline-offset:3px}
+code{overflow-wrap:anywhere;font-size:.95em}
+footer{padding:0 0 34px}
+.breakdown{display:flex;gap:3px;height:18px;margin:15px 0 10px;border-radius:4px;overflow:hidden}
+.breakdown div{background:#90a7ba}
+.breakdown div:first-child{background:var(--teal)}
+.breakdown div:last-child{background:#e3eaef}
+.legend{justify-content:flex-start;gap:5px 15px}
+.legend span:before{display:inline-block;content:'';width:10px;height:10px;background:#90a7ba;margin-right:5px;border-radius:2px}
+.legend span:first-child:before{background:var(--teal)}.legend span:last-child:before{background:#e3eaef}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.proof{grid-template-columns:1fr}.proof>div{padding:12px 0}.filters{grid-template-columns:1fr;gap:10px}.big{font-size:29px}.logo{letter-spacing:.11em}.badge{font-size:10px}nav{padding-bottom:17px}header{padding:20px 0 26px}h1{margin-top:21px}main{padding-top:15px}}
+@media print{body,header,html{background:white;color:black}header p,h1 em,.badge{color:black}section,article{break-inside:avoid}select{appearance:none}.fill,.track,.breakdown{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div>
+<nav><span class="logo"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="#a2f5dd" stroke-width="3" stroke-linecap="round"><path d="M2 10v6M8 5v16M14 2v22M20 5v16M26 9v8"/></svg>ORCHESTRA</span><span class="badge">SmolLM2 · 135M</span></nav>
+<h1>All original weights recovered.<br><em>How close is 10×?</em></h1>
+<p>The smallest package stores 134,515,008 weights, the tokenizer and configuration in 175.94 MB. The 10× target is 27.12 MB. No tested configuration reached all three performance targets.</p>
+</div></header>
+<main>
+<section>
+<h2>Compare a single configuration</h2>
+<p id="cpu"></p>
+<div class="filters">
+<label>Processor threads<select id="threads"></select></label>
+<label>Weight reader<select id="mode"></select></label>
+</div>
+<p id="note"></p>
+<div aria-live="polite" class="grid" id="metrics"></div>
+<p class="small" id="cache"></p>
+<details><summary>How we measured speed and memory</summary>
+<p>Each configuration ran on the same machine and thread budget as its reference. Eight prompts covered English, Spanish, arithmetic and code. Generation includes processing the eight-token prefix and producing 32 greedy tokens. We took 32 divided by the median elapsed seconds. A fixed-length loop continued through end-of-text markers. Inputs were fed one token at a time.</p>
+<p>Compilation, model preparation, file verification, loading, tokenization and score dumps are outside the timing. Each pass ran after a warm-up. Peak resident memory includes model loading and runtime state. The native worker starts with token IDs, while the Python baseline includes the framework and tokenizer. Cached pages are a separate Linux residency snapshot. They may overlap resident memory.</p>
+<p id="timing"></p>
+<table><thead><tr><th>Prompt</th><th>PyTorch<br>seconds</th><th>Reader<br>seconds</th></tr></thead><tbody id="timings"></tbody></table>
+</details>
+</section>
+<section>
+<h2>Did the predictions change?</h2>
+<p>We checked all 49,152 possible next-token scores at every tested position. Equal scores mean identical bytes, including the last bit.</p>
+<div class="proof" id="proof"></div>
+<p id="drift"></p>
+<details><summary>Which mode preserves the original answer?</summary>
+<p>Use <code>reference</code> for the original PyTorch generation. The optional <code>checked</code> mode also runs the accelerated reader and compares both continuations before releasing the original answer. It pays for both runs. The faster timing above belongs only to the selected reader.</p>
+<p>Incremental and whole-prompt processing can use different floating-point operations. Finite tests cannot guarantee all future predictions or correctness. Exact preservation also preserves original errors.</p>
+</details>
+</section>
+<section>
+<h2>Why the archive is still 6.49× over budget</h2>
+<p>The encoder studies rows and columns to predict which weight values are common. It stores the information needed to reverse every prediction. With the previous method this package took 178.58 MB. The new one saved another 2.64 MB.</p>
+<div class="breakdown" aria-label="Breakdown of the original 271.17 MB"><div style="flex:67.26"></div><div style="flex:108.69"></div><div style="flex:95.22"></div></div>
+<div class="legend"><span>Low four bits 67.26 MB</span><span>Other data 108.69 MB</span><span>Saved 95.22 MB</span></div>
+<p class="small" style="margin-top:13px">The low four bits alone exceed the entire storage target. For the observed distribution, using the other 12 bits to predict those four still costs about 3.998 bits per weight. This tests a specific coding approach. It cannot rule out every possible compression method.</p>
+<details><summary>Check the archive and the evidence</summary>
+<p id="hash"></p><p><a id="run" href="#">Measured GitHub run</a> · <a href="https://github.com/74127418528426leo-del/Test/blob/orchestra-efficiency/orchestra/README.md">Run instructions</a> · <a href="https://github.com/74127418528426leo-del/Test/blob/orchestra-efficiency/orchestra/evidence/strict.json">Timing records and score fingerprints</a></p>
+</details></section>
+</main>
+<footer>CPU inference · Batch size one · MB uses 1,000,000 bytes. MiB uses 1,048,576 bytes. The comparisons work offline. Source links require a connection.</footer>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US'),fmt=x=>x.toFixed(2);
+const label={packed:'Strict · packed weights',bf16:'Strict · BF16 weights',stream:'Strict · streamed weights',control:'Control · native FP32'};
+const help={packed:'The CPU keeps a packed layout in memory. On this Intel machine, four threads were slower than one in this mode.',bf16:'The smallest file expands to the original 16-bit weights in RAM. This was the fastest tested generation mode at four threads.',stream:'The worker reads one block at a time from the larger fast file. File caching matters for this result.',control:'This comparison expands weights to 32 bits and uses the native PyTorch operators. It helps separate the effect of changing the runtime from that of compressing weights.'};
+function bar(name,x,cap,unit,cl){return '<div class="row"><span>'+name+'</span><strong>'+fmt(x)+' '+unit+'</strong></div><div class="track"><div class="fill '+cl+'" style="width:'+Math.min(100,x/cap*100)+'%"></div></div>'}
+function metric(name,a,b,unit,up,meaning){
+ let ratio=up?b/a:a/b,ok=ratio>=10;
+ let headline=up?fmt(ratio)+'×':fmt(Math.abs(1-b/a)*100)+'%';
+ let caption=up?'the original generation rate':(b<=a?'less ':'more ')+meaning;
+ let cap=Math.max(a,b),goal=up?10*a:a/10;
+ return '<article><div class="eyebrow">'+name+'</div><b class="big">'+headline+'</b><p>'+caption+'</p>'+bar('Original',a,cap,unit,'src')+bar('Selected',b,cap,unit,ok?'pass':'')+'<p class="goal '+(ok?'passText':'')+'">'+(ok?'Met':'Goal')+' · '+(up?'≥ ':'≤ ')+fmt(goal)+' '+unit+'</p></article>';
+}
+function proof(n,m,title){return '<div><b class="result '+(m===n?'':'warn')+'">'+num(n)+' / '+num(m)+'</b><p>'+title+'</p></div>'}
+function change(){
+ const row=d.threads[+$('threads').value],m=$('mode').value,r=row.options[m],a=row.base;
+ $('note').textContent=help[m];
+ $('metrics').innerHTML=metric('Storage',d.storage.source_bytes/1e6,d.files[r.file]/1e6,'MB',false,'storage')+metric('Generation',a.rate,r.rate,'tokens/s',true)+metric('Peak worker memory',a.peak,r.peak,'MiB',false,'peak worker memory');
+ $('cache').textContent='The selected file also had '+fmt(r.cache)+' MiB in the OS file cache. The separate launcher also uses memory. The worker figure measures only its own process.';
+ $('proof').innerHTML=proof(134515008,134515008,'Original weights recovered')+proof(r.same,r.raw,'Raw prediction scores matched')+proof(r.top,512,'Next-token choices matched')+proof(r.new,256,'Generated tokens matched');
+ $('drift').textContent=(r.delta===0&&r.same===r.raw?'Zero score differences in this test.':'Maximum absolute score difference was '+r.delta.toPrecision(5)+'.')+' These are the same eight prompts across readers.';
+ $('timing').textContent='The separate 64-position scoring test ran at '+fmt(r.prompt)+' tokens/s versus '+fmt(a.prompt)+' tokens/s for PyTorch. The worker took '+fmt(r.load)+' s to load for that test.';
+ $('timings').innerHTML=r.times.map((t,i)=>'<tr><td>'+(i+1)+'</td><td>'+r.baselineTimes[i].toFixed(4)+'</td><td>'+t.toFixed(4)+'</td></tr>').join('');
+}
+function menu(){
+ const row=d.threads[+$('threads').value],old=$('mode').value;
+ $('mode').replaceChildren(...Object.keys(label).filter(k=>row.options[k]).map(k=>new Option(label[k],k)));
+ $('mode').value=row.options[old]?old:'bf16';change();
+}
+$('threads').replaceChildren(...d.threads.map((r,i)=>new Option(r.n+(r.n===1?' thread':' threads'),i)));
+$('cpu').textContent=d.cpu+' · PyTorch 2.9.1 CPU';
+$('run').href='https://github.com/74127418528426leo-del/Test/actions/runs/'+d.run;
+$('hash').innerHTML='Adaptive file SHA-256<br><code>'+d.storage.archive_sha256+'</code>';
+$('threads').selectedIndex=d.threads.length-1;
+$('threads').onchange=menu;$('mode').onchange=change;menu();
+</script>
+</body></html>

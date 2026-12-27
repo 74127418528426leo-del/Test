@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 def run(args):
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2",
                HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
-    if args in (["direct_bench.py"], ["resident_bench.py"]):
+    if args in (["direct_bench.py"], ["resident_bench.py"], ["strict/bench.py"]):
         env.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     if args == ["benchmark.py"] or args == ["rebuild.py"]:
         env.update(OMP_NUM_THREADS="3", MKL_NUM_THREADS="3")
@@ -28,19 +28,27 @@ def build():
 
 def main():
     p = argparse.ArgumentParser(description="Run bounded CPU experiments or audit archived evidence.")
-    p.add_argument("action", choices=["audit", "test", "compress", "protect", "train", "rebuild", "runtime", "all", "lossless", "targets", "extended"])
+    p.add_argument("action", choices=["audit", "test", "compress", "protect", "train", "rebuild", "runtime", "all", "lossless", "targets", "extended", "strict"])
     args = p.parse_args()
     if args.action == "targets":
         from verify_evidence import direct
-        passed=direct()
+        from strict_audit import strict
+        passed=direct()+strict(verbose=True)
         if not passed:
             raise SystemExit("HOLD. No single measured configuration meets every requirement.")
-        print("Eligible configurations:",passed)
+        print("Passed on the recorded samples only",passed)
         return
     if args.action == "audit":
         run(["audit.py"])
         run(["screen.py"])
         run(["verify_evidence.py"])
+        run(["strict_audit.py"])
+        return
+    if args.action == "strict":
+        build()
+        run(["strict/build.py"])
+        run(["strict/probe.py"])
+        run(["strict/bench.py"])
         return
     if args.action == "rebuild":
         run(["rebuild.py"])

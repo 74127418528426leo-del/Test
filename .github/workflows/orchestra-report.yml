@@ -6,6 +6,9 @@ on:
       - '.github/workflows/orchestra-report.yml'
       - 'orchestra/report/**'
       - 'orchestra/evidence/guard.json'
+      - 'orchestra/evidence/adaptive.json'
+      - 'orchestra/evidence/strict.json'
+      - 'orchestra/strict_audit.py'
       - 'orchestra/evidence/direct*.json'
       - 'orchestra/verify_evidence.py'
       - 'orchestra/test_dot.cpp'
@@ -35,7 +38,9 @@ jobs:
           python lab.py audit
           python report/build.py
           python report/ui_test.py
-          sha256sum Orchestra-Results.html
+          python report/exact.py
+          python report/exact_test.py
+          sha256sum Orchestra-Results.html Orchestra-Exact.html
       - name: Save the report and viewport checks
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -43,6 +48,7 @@ jobs:
           name: orchestra-report
           path: |
             orchestra/Orchestra-Results.html
+            orchestra/Orchestra-Exact.html
             orchestra/preview-*.png
           if-no-files-found: error
           retention-days: 7

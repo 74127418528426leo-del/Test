@@ -1,6 +1,6 @@
 # Can one lossless model meet the three 10× goals?
 
-**No tested configuration met them together.** Both new archives reproduce the three original SmolLM2-135M files byte for byte. The native CPU kernel can multiply from compressed data without holding a full expanded checkpoint. For identical arithmetic to the original implementation, use the default `reference` mode in [run.py](run.py).
+**No tested configuration met them together.** See the [follow-up with the 175.94 MB file and CPU arithmetic checks](EXACT.md). The rest of this page covers the earlier direct readers. Both new archives reproduce the three original SmolLM2-135M files byte for byte. The native CPU kernel can multiply from compressed data without holding a full expanded checkpoint. For identical arithmetic to the original implementation, use the default `reference` mode in [run.py](run.py).
 
 [Run instructions](README.md) · [First benchmark](https://github.com/74127418528426leo-del/Test/actions/runs/52040716501) · [Follow-up benchmark](https://github.com/74127418528426leo-del/Test/actions/runs/52041051874)
 

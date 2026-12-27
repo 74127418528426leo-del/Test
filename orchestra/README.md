@@ -1,56 +1,70 @@
 # Orchestra · exact model storage and CPU inference
 
-Orchestra now runs SmolLM2-135M from a lossless archive on one CPU thread. It verifies the original configuration, tokenizer and all 134,515,008 parameters before inference. The default uses the original PyTorch computation. The optional native reader uses the compressed weights directly. All experiments use local computation without model agents, hosted inference, credentials for inference or scheduled jobs.
+Orchestra runs SmolLM2-135M from a standalone lossless archive on a Linux CPU. It verifies the original configuration, tokenizer and all 134,515,008 parameters before inference. The default uses the original PyTorch computation. The optional strict CPU reader measures the arithmetic used on the machine and verifies its projections before inference. All experiments use local computation without model agents, hosted inference, credentials for inference or scheduled jobs.
 
-[Detailed results](RESULTS.md) · [Experiment register](EXPERIMENTS.md) · [First CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52040716501) · [Second CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52041051874) · [Stored evidence](evidence/)
+[Exact CPU measurements](EXACT.md) · [Earlier direct readers](RESULTS.md) · [Experiment register](EXPERIMENTS.md) · [First CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52040716501) · [Second CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52041051874) · [Stored evidence](evidence/)
 
 ## Which file should I use?
 
 | Package | On disk | Recommended use |
 |---|---:|---|
 | Original three files | 271.17 MB | Reference |
-| `SmolLM2-135M-compact.orc` | 178.58 MB | Smallest exact archive. Select `packed` to convert one tile at a time into the fast layout in memory. |
+| `SmolLM2-135M-adaptive.orc` | 175.94 MB | Smallest exact archive. Use the default for original generation or choose `strict` for incremental CPU inference. |
+| `SmolLM2-135M-compact.orc` | 178.58 MB | Previous format. Select `packed` to convert one tile at a time into the fast layout in memory. |
 | `SmolLM2-135M-fast.orc` | 202.48 MB | Shorter startup for the direct CPU path. Select `stream` to read one tile at a time. |
 
-These are alternative, independent files. Either one can restore all three original files. The extension is specific to this project. The earlier `.oq` format below changes the weights. Choose `.orc` for preservation.
+These are alternative, independent files. Each one can restore all three original files. The extension is specific to this project. The earlier `.oq` format below changes the weights. Choose `.orc` for preservation.
 
-**The 10× target remains open.** A successful configuration must meet all the size, speed, memory and equality requirements together. See [the measurements and limitations](RESULTS.md). The offline report can be rebuilt with `python report/build.py`.
+**The 10× target remains open.** A successful configuration must meet all the size, speed, memory and equality requirements together. See [the measurements and limitations](EXACT.md). Build the new offline report with `python report/exact.py`. The earlier report remains available through `python report/build.py`.
 
 ## Quick start
 
-Tested on Linux x86-64 with AVX2 and FMA for the native reader, Python 3.12 and a C++17 compiler. Start in the `orchestra` directory and place the chosen archive there, or pass its full path. Reference mode also needs CPU PyTorch and Transformers. The shorter installation below supports the native modes.
+Run from the `orchestra` directory on Linux x86-64 with AVX2, FMA, Python 3.12 and a C++17 compiler. Build on the machine where you will run inference. Place one archive here or pass an absolute path. The `.orc` files use the Orchestra reader.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install numpy==2.3.5 tokenizers==0.22.1
-bash native/build.sh
-python run.py SmolLM2-135M-compact.orc --verify-only
-python run.py SmolLM2-135M-compact.orc "The mountain path" --mode packed --tokens 32
-```
-
-For exact recovery or original-model generation use the following commands. Recovery creates a new directory. Reference mode reconstructs the original in temporary storage, uses the pinned CPU implementation and removes the temporary directory on exit. Allow space for the expanded model. After installing the dependencies, inference from the archive requires no network.
-
-```sh
-python weights.py restore SmolLM2-135M-compact.orc recovered
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
 python -m pip install -r requirements.txt
-python run.py SmolLM2-135M-compact.orc "The mountain path" --mode reference --tokens 32
+bash native/build.sh
+python strict/build.py
+python run.py SmolLM2-135M-adaptive.orc --verify-only
+python run.py SmolLM2-135M-adaptive.orc "The mountain path" --tokens 32
 ```
 
-The direct engine computes FP32 dot products with a fixed reduction order in every native mode. Rounding may differ from PyTorch. Choose `reference` for applications that require the original scoring path. Native modes use greedy decoding, a single sequence and a bounded context. For streaming, prefer the fast archive. It rereads about 203 MB per token and is especially sensitive to disk speed and available file cache.
+The default `reference` mode temporarily restores the original files and runs PyTorch generation. Allow extra disk and memory for the restored model. To keep a permanent restored copy in a new directory, run `python weights.py restore SmolLM2-135M-adaptive.orc recovered`. After installation, inference from an archive works offline.
+
+### Choose a reader
+
+| Mode | What it does |
+|---|---|
+| `reference` | Runs the original generation code. Use this when preserving the original prediction takes priority. |
+| `checked` | Runs the strict candidate, compares visible token IDs and returns the original PyTorch answer. Falls back when the candidate fails. Pays the cost of both readers. |
+| `strict` | Verifies the CPU arithmetic and executes one token at a time using a packed, lossless layout. |
+| `strict-bf16` | Expands to exact 16-bit weights in memory and uses the same CPU arithmetic checks. |
+| `strict-stream` | Reads one projection at a time. Requires the fast package. File caching and storage bandwidth strongly influence its performance. |
 
 ```sh
-python run.py SmolLM2-135M-fast.orc "The mountain path" --mode stream --tokens 32
-python run.py SmolLM2-135M-fast.orc "The mountain path" --mode packed --tokens 32
+python run.py SmolLM2-135M-adaptive.orc "The mountain path" --mode checked --tokens 32
+python run.py SmolLM2-135M-adaptive.orc "The mountain path" --mode strict --threads 1 --tokens 32
+python run.py SmolLM2-135M-adaptive.orc "The mountain path" --mode strict-bf16 --tokens 32
+python run.py SmolLM2-135M-fast.orc "The mountain path" --mode strict-stream --tokens 32
 ```
 
-To recreate both files from the original public checkpoint, use the full environment above and run the commands below. The archives include the license and a notice. Use only trusted files.
+The `--threads` argument sets the strict worker's CPU thread count. Every strict reader is experimental. It checks the projection arithmetic of the current host and stops if it cannot match the trial outputs. Incremental decoding can differ from processing a whole prompt at once. Only the reference and checked modes always return the original generation when successful. Reproducibility requires matching runtime, hardware and settings.
+
+Earlier AVX2 readers remain available with `packed`, `bf16`, `stream` and `dense`. These use a different reduction order and can change raw scores. They require only NumPy, tokenizers and `bash native/build.sh`. Use the fast file for streaming.
+
+### Build the packages
+
+Use the full environment above for the original public checkpoint. Files include the license and notice. Each archive is independently restorable. Choose a new path for each output.
 
 ```sh
 python reference.py
+python weights.py pack .cache/smol SmolLM2-135M-adaptive.orc --mode adaptive
 python weights.py pack .cache/smol SmolLM2-135M-compact.orc --mode compact
 python weights.py pack .cache/smol SmolLM2-135M-fast.orc --mode fast
+python profile_adaptive.py .cache/smol SmolLM2-135M-adaptive.orc
 ```
 
 ## Independent checks
@@ -58,6 +72,7 @@ python weights.py pack .cache/smol SmolLM2-135M-fast.orc --mode fast
 * `python lab.py test` builds the kernels and runs the unit tests. Install the full environment to include PyTorch tests.
 * `python lab.py audit` checks stored evidence using NumPy, including paired uncertainty intervals, per-question predictions, score array fingerprints, timing ratios and package decisions.
 * `python lab.py targets` returns a nonzero status when no single configuration passes every target. An audit can succeed and this check can still reject the performance claim.
+* `python lab.py strict` builds and reruns the CPU arithmetic probes, recovery, scoring and actual generation benchmark. It writes `strict-out/strict.json` and leaves archived results untouched.
 * `python lab.py lossless` runs the lossless benchmark, including two archive checks and same-host comparisons. See `direct-out/direct.json`. The committed evidence stays unchanged.
 * `python lab.py extended` reruns the longer training comparison with three initializations. A rebuilt short training control can differ numerically across hosts. The archived controls are identified by their hashes.
 

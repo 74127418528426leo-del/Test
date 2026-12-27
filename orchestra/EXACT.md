@@ -1,0 +1,91 @@
+# Orchestra | Full-precision CPU tests
+
+This experiment uses the public, pinned SmolLM2-135M checkpoint. Each candidate must restore the source file, tokenizer and config exactly. Disk size, generation speed, scoring speed, resident memory and raw score agreement are tested together on one configuration. No tested configuration reached all three 10× performance goals.
+
+[Run instructions](README.md) · [Local byte audit](evidence/adaptive.json) · [First CPU run](https://github.com/74127418528426leo-del/Test/actions/runs/52043994939) · [Follow-up results](evidence/strict.json)
+
+## What changed
+
+* **File size.** The new file uses the shape of each matrix to predict which BF16 words are likely. Its size includes the row and column statistics, every escape value, the tokenizer, original model header, index, configuration, license and notice. The compressor needs no external weight file during recovery.
+* **Arithmetic.** Earlier kernels sometimes changed floating-point scores even when the winning token stayed the same. The new reader detects how the linked CPU library groups its multiplications and additions. It keeps each row's arithmetic order intact and checks trial outputs against that library. Unsupported arithmetic stops the strict worker.
+* **Generation.** The default reader runs the original PyTorch model. The optional `checked` path compares a strict draft with the original generation and only returns the authoritative result. It cannot release a draft if the original fails. It runs both models sequentially and offers no speed guarantee.
+* **Measurement.** The follow-up times 32 greedy output tokens from eight input tokens on each prompt, plus a separate 64-position scoring pass. Generation timing includes incremental prompt processing. The PyTorch and accelerated calculations process one token per step, with attention state carried between steps. Timing excludes setup, archive verification, tokenization and score dumps.
+
+## Follow-up on the adaptive archive
+
+The [generation benchmark](https://github.com/74127418528426leo-del/Test/actions/runs/52045089664) ran on INTEL(R) XEON(R) PLATINUM 8573C. Each ratio uses the PyTorch reference with the same thread count. Generation measures 32 tokens including the cost of the prefix. Scoring uses a fixed sequence of 64 input tokens.
+
+### 1 thread
+
+| Reader | File MB | Generated tokens/s | Generation gain | Score tokens/s | Peak MiB | File cache MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| PyTorch | 271.17 | 17.76 | 1.00× | 21.54 | 1091.41 | — |
+| Native FP32 | 175.94 | 22.52 | 1.27× | 26.33 | 632.82 | 167.80 |
+| Packed | 175.94 | 25.95 | 1.46× | 30.26 | 322.75 | 167.80 |
+| BF16 | 175.94 | 30.97 | 1.74× | 36.46 | 379.06 | 167.80 |
+| Streamed | 202.48 | 15.96 | 0.90× | 18.66 | 121.04 | 193.11 |
+
+All readers reproduced 512 of 512 top choices and 256 of 256 generated tokens. Each matched all 37,748,736 raw FP32 scores byte for byte with zero maximum absolute difference on these inputs.
+
+The packed reader generated 1.15× as many tokens per second as the native control.
+
+### 4 threads
+
+| Reader | File MB | Generated tokens/s | Generation gain | Score tokens/s | Peak MiB | File cache MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| PyTorch | 271.17 | 26.68 | 1.00× | 32.19 | 1092.05 | — |
+| Native FP32 | 175.94 | 39.28 | 1.47× | 45.90 | 633.16 | 167.80 |
+| Packed | 175.94 | 23.09 | 0.87× | 26.85 | 324.41 | 167.80 |
+| BF16 | 175.94 | 66.65 | 2.50× | 76.39 | 379.40 | 167.80 |
+
+All readers reproduced 512 of 512 top choices and 256 of 256 generated tokens. Each matched all 37,748,736 raw FP32 scores byte for byte with zero maximum absolute difference on these inputs.
+
+The packed reader generated 0.59× as many tokens per second as the native control.
+
+The fastest configuration was `strict-bf16 --threads 4`. It generated 66.65 tokens/s, 2.50× the Python baseline and 1.70× the native FP32 control. It expanded the exact BF16 weights in RAM. The four-thread packed reader was slower than its single-thread counterpart on this host. The one-thread streaming reader used 9.02× less process memory than PyTorch but generated more slowly. Its cached file occupied an additional 193.11 MiB.
+
+The tables compare native readers with Python PyTorch and a C++ control using the original FP32 linear operator. A speedup over Python combines changes to the execution engine with changes to how it reads weights. Compare the native control to isolate more of the cost. Each timed pass follows a warm-up. The eight measured durations per reader are in the JSON, which also records all choices and full-array fingerprints. The timing sample is small.
+
+The memory column covers peak process RSS across loading and computation. The C++ worker receives token IDs. The separate Python launcher and tokenizer are outside its peak. The PyTorch baseline includes its framework and tokenizer. Linux file pages are a separate residency snapshot. A snapshot may overlap process memory, and an OS may reclaim those pages. The conservative target check includes the full cached file in the candidate budget. It does not establish a whole-machine measurement. Streaming rereads about 203 MB of weights per step from the fast archive and can be substantially slower on a cold drive.
+
+The four prompts from the early experiment plus four new prompts cover short English, Spanish, arithmetic and code examples. Some short texts are repeated to fill the input window. Generation continues for the fixed number of steps, including across any end-of-text token, while the user-facing launcher stops at the first one. Multiple readers and thread counts reuse those prompts. The comparisons establish neither universal prediction identity nor accuracy on a general reasoning task.
+
+## Independent first run
+
+The [first strict measurement](evidence/strict-pilot.json) used the earlier compact file on an AMD EPYC 9V74. Its timing covers scoring only. For each reader, three repeated passes covered eight input streams. The median of those 24 durations sets its rate. The separate untimed continuation had 16 tokens per prompt.
+
+| Threads | PyTorch tokens/s | Native FP32 tokens/s | Packed tokens/s | Packed vs PyTorch | Packed vs native |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 19.29 | 23.08 | 88.21 | 4.57× | 3.82× |
+| 4 | 17.34 | 21.33 | 120.03 | 6.92× | 5.63× |
+
+All 512 top choices, 128 continuation tokens and 31,457,280 raw scores matched on each tested path. The four-thread packed process peaked at 319.91 MiB versus 1,091.29 MiB for PyTorch. The previous fast-file streaming path peaked at 117.64 MiB but scored only 7.68 tokens/s. The follow-up reader uses a vectorized streaming decoder. The pilot results are kept separate from the follow-up.
+
+## Accounting for the missing space
+
+| Item | Bytes |
+|---|---:|
+| Original model, tokenizer and configuration | 271,165,812 |
+| Previous compact package | 178,582,740 |
+| Adaptive package | 175,944,997 |
+| Bytes removed by the adaptive upgrade | 2,637,743 |
+| 10× file limit, rounded down | 27,116,581 |
+| Still to remove from adaptive | 148,828,416 |
+
+The adaptive model predicts magnitudes from a quantized row scale and a column scale. A signed column mean predicts asymmetry. A deterministic, integer probability table feeds four interleaved asymmetric numeral system states. A literal path preserves unusual words, and the low four fraction bits are always stored. Each of 258 matrix tiles selected this layout. The 61 normalization vectors selected the earlier entropy code. Any tile that benefits from neither can stay literal. The verification pass reconstructs the exact BF16 words, including every fractional bit. The [local audit](profile_adaptive.py) also compares all recovered file bytes directly with the source.
+
+This archive uses 10.464 bits per weight including overhead. The target allows 1.613. The four lowest bits alone take 67,257,504 bytes. DEFLATE produced 67,275,202 bytes on that stream. The empirical conditional entropy of these bits given the higher twelve bits was about 3.9985 bits per word. Conditioning on the previous low nibble yielded about 3.9996 bits. These particular predictors cannot close the gap. This evidence does not exclude other structural descriptions. A smaller lossy checkpoint, an omitted base model or a remote copy would fail the standalone recovery requirement.
+
+## Reproducing the checks
+
+```sh
+python lab.py test
+python lab.py strict
+python lab.py audit
+python lab.py targets
+python report/exact.py
+```
+
+The benchmark downloads the checksum-pinned model if the original is absent. The offline audit checks the archived receipts, and the target command exits nonzero while the joint threshold is unmet. A passing audit does not certify unseen inputs. The strict build links to the pinned CPU PyTorch library for normalization, rotary frequencies, attention and activations. Different hardware, a different library or different generation settings can alter results.
+
+For numerical regression testing, `strict/probe.py` records linear operations on synthetic weights and uses large cancelling values to identify the addition order. The first two samples came from [EPYC 7763](https://github.com/74127418528426leo-del/Test/actions/runs/52043292669) and [EPYC 9V45](https://github.com/74127418528426leo-del/Test/actions/runs/52043476243). On a [Xeon 8573C](https://github.com/74127418528426leo-del/Test/actions/runs/52044673261), the first reader stopped when projections changed. The resulting probe exposed a second arithmetic order. The updated implementation supports both paths and runs trial comparisons at startup. Its tests retain the recorded output fingerprints separately from inference. These tests are independent of the model's prompt results.
