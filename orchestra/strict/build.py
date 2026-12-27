@@ -13,5 +13,5 @@ opts=['g++','-std=c++17','-O3','-fopenmp','-march=native','-ffp-contract=off',
 subprocess.run([*opts,'check.cpp','-o','check'],cwd=here,check=True)
 subprocess.run([here/'check'],check=True)
 subprocess.run([*opts,f'-D_GLIBCXX_USE_CXX11_ABI={abi}',f'-I{lib}/include',
-                'engine.cpp',f'-L{lib}/lib',f'-Wl,-rpath,{lib}/lib','-ltorch_cpu','-lc10',
+                'engine.cpp',f'-L{lib}/lib',f'-Wl,-rpath,{lib}/lib','-ltorch_cpu','-lc10','-lcrypto',
                 '-o','engine'],cwd=here,check=True)

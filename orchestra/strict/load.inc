@@ -25,6 +25,7 @@ void parallel_stripes(){
                 done+=size_t(got);
             }
             decode(buf.compressed.data(),info.size,buf.temp.data(),info.n);
+            if(proof)proof->record(k,buf.temp.data(),info.n);
             const int cols=k>=49&&(k-49)%9==8?M:D;
             stripe[k].build(buf.temp.data(),info.n/cols,cols,wide);
         }catch(...){failures[k]=std::current_exception();}

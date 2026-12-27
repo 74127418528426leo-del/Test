@@ -1,5 +1,6 @@
 // Single-sequence incremental decoding. Run through the verified launcher.
 #include "stream.hpp"
+#include "integrity.hpp"
 #include "wide.hpp"
 #include "reuse.hpp"
 #include "unpanel.hpp"
@@ -57,10 +58,12 @@ struct Net {
     uint64_t bytes=0;
     Tensor inv;
     std::vector<float> kv,logits;
+    Integrity* proof;
     #include "load.inc"
-    Net(const char* path,Kind how,int jobs,int limit,bool concurrent):
+    Net(const char* path,Kind how,int jobs,int limit,bool concurrent,Integrity* verify):
       store(Mode::stream,path),kind(how),threads(jobs),cap(limit),
-      kv(size_t(L)*384*cap),logits(V) {
+      kv(size_t(L)*384*cap),logits(V),proof(verify) {
+        if(proof)proof->norms(store);
         auto f=at::arange(0,64,2,at::TensorOptions().dtype(at::kFloat))/64.f;
         inv=at::reciprocal(at::pow(100000.,f));
 #if !defined(__AVX512BW__) || !defined(__AVX512DQ__)
@@ -83,6 +86,7 @@ struct Net {
                 int cols=i>=49&&((i-49)%9==8)?M:D;
                 int rows=int(count)/cols;
                 decode(store.get(b),b.info.size,store.temp.data(),count);
+                if(proof)proof->record(i,store.temp.data(),count);
                 if(kind==Kind::control){
                     dense[i]=at::empty({rows,cols},at::kFloat);
                     auto p=dense[i].data_ptr<float>();
@@ -348,9 +352,12 @@ template<class T> void print(const std::vector<T>& v){
 }
 
 int execute(int argc,char** argv){
-    if(argc!=8)throw std::runtime_error("expected MODE ARCHIVE IDS NEW_TOKENS REPEATS DUMP_OR_DASH THREADS");
+    bool verify=argc==9&&std::string(argv[8])=="--verify-resident";
+    if(argc!=8&&!verify)throw std::runtime_error("expected MODE ARCHIVE IDS NEW_TOKENS REPEATS DUMP_OR_DASH THREADS");
     c10::InferenceMode no_autograd;
     std::string mode=argv[1];
+    if(verify&&mode!="whole"&&mode!="stripe"&&mode!="parallel")
+        throw std::runtime_error("verification requires a whole-prompt resident reader");
     Kind kind;
     if(mode=="control")kind=Kind::control;
     else if(mode=="bf16")kind=Kind::bf16;
@@ -384,7 +391,9 @@ int execute(int argc,char** argv){
     bool dump=std::string(argv[6])!="-";
     if(dump){output.open(argv[6],std::ios::binary);require(bool(output));}
     auto start=Clock::now();
-    Net net(argv[2],kind,threads,cap,mode=="parallel");
+    Integrity proof;
+    Net net(argv[2],kind,threads,cap,mode=="parallel",verify?&proof:nullptr);
+    if(verify)proof.verify();
     net.vector_prompt=mode!="scalar";
     if(kind!=Kind::control)net.check_order();
     std::vector<float> batch(mode=="prefix"?Net::span*V:0);
@@ -395,6 +404,7 @@ int execute(int argc,char** argv){
         <<",\"shared_groups\":"<<(net.shared_groups()?"true":"false")
         <<",\"tiled\":"<<(net.tiled_layout()?"true":"false")
         <<",\"vector_bits\":"<<U*32<<",\"weights\":"<<net.bytes
+        <<",\"verified_root\":\"" <<(verify?Integrity::expected:"")<<"\""
         <<",\"load_s\":"<<load<<",\"samples\":[";
     for(size_t i=0;i<all.size();++i){
         auto &input=all[i];

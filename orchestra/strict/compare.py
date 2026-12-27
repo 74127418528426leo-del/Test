@@ -118,6 +118,9 @@ def run(tmp):
     for name,row in doc['readers'].items():
         if row['raw_sha256']!=ref['raw_sha256']:
             raise ValueError(f'{name} disagrees with the reference')
+    reader='parallel' if 'parallel' in doc['readers'] else 'whole'
+    subprocess.run([sys.executable,HERE/'boundaries.py',src,paths['conditional'],
+                    paths['refit'],tmp,reader,str(threads)],env=env,check=True)
 
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='--reference':
