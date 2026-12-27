@@ -1,6 +1,7 @@
 """Benchmark exact incremental decoding. Run this file with the pinned CPU environment."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import argparse
 import json
 import os
 import resource
@@ -114,10 +115,17 @@ def bench(src,work,fusion=False,bpe=False,prefix=False):
              original_bytes=sum((src/f).stat().st_size for f in weights.EXPECTED),
              archives={},runs=[])
     archive={}
-    smallest='bpe' if bpe else 'adaptive'
+    smallest='refit' if prefix else 'bpe' if bpe else 'adaptive'
     for mode in ([smallest] if prefix else [smallest,'fast']):
         path=work/(mode+'.orc')
-        weights.pack(src,path,mode)
+        if mode=='refit':
+            from storage.refit import optimize
+            base_file=work/'bpe.orc'
+            weights.pack(src,base_file,'bpe')
+            doc['refit']=optimize(base_file,path)
+            base_file.unlink()
+        else:
+            weights.pack(src,path,mode)
         verify_file(path)
         weights.restore(path,work/mode)
         doc['archives'][mode]=dict(size=path.stat().st_size,sha256=reference.digest(path),
@@ -157,7 +165,7 @@ def bench(src,work,fusion=False,bpe=False,prefix=False):
     for threads in [budget] if fusion else sorted({1,budget}):
         if any(r['reference']['threads']==threads for r in doc['runs']):continue
         env=dict(os.environ,OMP_NUM_THREADS=str(threads),MKL_NUM_THREADS=str(threads))
-        subprocess.run([sys.executable,__file__,src,work,str(threads)],env=env,check=True)
+        subprocess.run([sys.executable,__file__,'--original',src,work,str(threads)],env=env,check=True)
         ref=json.loads((work/'original.json').read_text())
         ref.update(tokens_s=timing(ref),generated_s=GEN/statistics.median(ref['generation_s']),sha256=reference.digest(work/'reference.raw'),
                    greedy_sha256=reference.digest(work/'generation.raw'))
@@ -221,10 +229,26 @@ def bench(src,work,fusion=False,bpe=False,prefix=False):
     if not all(v['exact_test'] for r in doc['runs'] for v in r['results'].values()):
         raise RuntimeError('At least one numerical path differed. Inspect results before use.')
 
+def arguments(args=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--original',nargs=3,metavar=('SOURCE','OUTPUT','THREADS'))
+    p.add_argument('--fusion',action='store_true')
+    p.add_argument('--bpe',action='store_true')
+    p.add_argument('--prefix',action='store_true')
+    a=p.parse_args(args)
+    if a.original and (a.bpe or a.fusion or a.prefix):p.error('choose a single run type')
+    if a.prefix:a.bpe=True
+    if a.bpe:a.fusion=True
+    return a
+
+
 if __name__=='__main__':
-    if len(sys.argv)==4:original(Path(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3]))
+    a=arguments()
+    if a.original:
+        source,dest,workers=a.original
+        original(Path(source),Path(dest),int(workers))
     else:
         OUT.mkdir(exist_ok=True)
         with TemporaryDirectory() as tmp:
-            bench(reference.download(ROOT/'.cache/smol'),Path(tmp),fusion='--fusion' in sys.argv,bpe='--bpe' in sys.argv,
-                  prefix='--prefix' in sys.argv)
+            bench(reference.download(ROOT/'.cache/smol'),Path(tmp),
+                  fusion=a.fusion,bpe=a.bpe,prefix=a.prefix)

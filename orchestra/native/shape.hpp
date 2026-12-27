@@ -140,10 +140,8 @@ inline void read_array(Reader& in,Bytes& a){
     }
     require(x==low);
 }
-inline Bytes pack(const u16* w,size_t n,int width){
-    if(n<65536||(width!=576&&width!=1536)||n%width)return {};
-    Stats s(n,width);
-    if(!s.fit(w))return {};
+inline Bytes serialize(const u16* w,size_t n,const Stats& s){
+    const int width=s.cols;
     Bytes stream;
     stream.reserve(n*4/5);
     u32 state[4]={low,low,low,low};
@@ -173,6 +171,12 @@ inline Bytes pack(const u16* w,size_t n,int width){
     for(auto x:state)append(out,x);
     out.insert(out.end(),stream.rbegin(),stream.rend());
     return out;
+}
+inline Bytes pack(const u16* w,size_t n,int width){
+    if(n<65536||(width!=576&&width!=1536)||n%width)return {};
+    Stats s(n,width);
+    if(!s.fit(w))return {};
+    return serialize(w,n,s);
 }
 inline void unpack(Reader& in,u16* w,size_t n){
     int width=in.read<u16>();
