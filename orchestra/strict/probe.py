@@ -30,6 +30,23 @@ def fingerprint():
             if not np.array_equal(y,np.broadcast_to(y[0],y.shape)):
                 raise ValueError('Row grouping changes arithmetic')
             out[str(m)+'x'+str(n)]=y[0].view('u4').tolist()
+        # Treat each partial sum as a tree. Two opposite large values
+        # swallow the unit inputs until their partial sums meet.
+        # Each result measures how many leaves fall inside their common node.
+        sizes={}
+        for anchor in [0,1,2,3,15,31,64,n//2+1,n-1]:
+            result=[]
+            for start in range(0,n,576):
+                width=min(576,n-start)
+                row=torch.ones(576,n)
+                row[:,anchor]=2**40
+                row[torch.arange(width),torch.arange(start,start+width)]=-2**40
+                sums=F.linear(torch.ones(1,1,n),row).view(-1)[:width]
+                result.extend((n-sums).int().tolist())
+            result[anchor]=1
+            sizes[anchor]=result
+        out['clusters'+str(n)]=sizes
+        print('NODE',n, sizes[0][:24],sizes[0][-8:])
         # A large cancellation and a single 1 identify which lanes meet first.
         # The unit survives if it joins the two cancelling terms after they meet.
         rows=torch.zeros(576,n)
