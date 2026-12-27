@@ -90,7 +90,7 @@ $('play').onclick=()=>{
   if(!tex)return;
   if(playing){stop();return;}
   playing=true;
-  if(angle>=179.99)phase=0;
+  if(angle>=179.99)phase=.61;
   $('play').innerHTML=icon('pause');$('play').setAttribute('aria-label','Pause animation');
   let last=performance.now();
   function tick(time){
@@ -234,6 +234,63 @@ $('generate').onclick=async()=>{
     $('reason').textContent=candidates+' layouts ranked. Target '+lift+' mm, achieved '+m.report.peak.toFixed(1)+' mm at 180°.';
   }catch(e){$('reason').textContent=e.message;}finally{$('generate').disabled=false;}
 };
+// The visual editor changes the same program as Source. For moved wall
+// offsets, re-derive every intervening span, then validate the whole assembly.
+$('adjust').onclick=()=>{
+  if(!safeToChange())return;
+  stop();
+  const fields=[];
+  const row=(part,subtitle,props)=>{
+    let html='<div class="dimension"><div><b>'+part.id+'</b><span class="muted">'+subtitle+'</span></div><div class="fields">';
+    for(const [key,label] of props){
+      const index=fields.push({part,key})-1;
+      html+='<label>'+label+'<input id="dim'+index+'" aria-label="'+part.id+' '+label+'" type="number" inputmode="decimal" step=".1" min="1" max="253" value="'+part[key]+'"></label>';
+    }
+    return html+'</div></div>';
+  };
+  let rows=m.walls.map(w=>row(w,w.style+' panel',[['d','Offset'],['height','Height']])).join('');
+  if(m.drives.length)rows+=row(m.drives[0],'Rear drive'+(m.drives.length>1?'s · shared':'') ,[['rise','Free length']]);
+  rows+=m.links.map(l=>row(l,l.from+' → '+l.to,[['rise','Height'],['width','Width']])).join('');
+  rows+=m.wings.map(v=>row(v,'V-fold',[['ray','Ray'],['ridge','Ridge']])).join('');
+  dialog('Edit dimensions','<p class="muted">All measurements are in mm. Moving a panel updates its link spans. Check the new print patterns before cutting.</p><div id="geometry">'+rows+'</div><div id="fitmsg" role="status"></div><button id="commitGeometry" class="primary wide">Update model</button>');
+  let candidate;
+  function fit(){
+    const values=new Map();
+    for(const op of m.ops)if(op.id)values.set(op.id,{...op});
+    try{
+      fields.forEach(({part,key},i)=>{
+        const input=$('dim'+i),n=input.valueAsNumber;
+        if(!Number.isFinite(n)||n<=0)throw Error('Use a positive value for '+part.id+'.');
+        values.get(part.id)[key]=n;
+        if(part.type==='drive')for(const d of m.drives)values.get(d.id).rise=n;
+      });
+      const lines=m.src.split('\n');
+      for(const op of m.ops){
+        if(op.type==='outline'){
+          const wall=values.get(op.wall),ratio=wall.height/m.byId[op.wall].height;
+          lines[op.line-1]='outline '+op.wall+' '+op.points.map(([x,h])=>x+','+Number((h*ratio).toFixed(2))).join(' ');
+        }
+        if(!op.id)continue;
+        const next=values.get(op.id);
+        if(op.type==='link')next.span=Number((values.get(op.to).d-values.get(op.from).d).toFixed(2));
+        const comment=lines[op.line-1].match(/\s*#.*$/)?.[0]||'';
+        lines[op.line-1]=[next.type,...commands[next.type].map(k=>next[k])].join(' ')+comment;
+      }
+      candidate=compile(lines.join('\n'));
+      $('fitmsg').className='';
+      $('fitmsg').textContent='Checked · '+candidate.report.peak.toFixed(1)+' mm high · '+candidate.report.margin.toFixed(1)+' mm folded margin';
+      $('commitGeometry').disabled=false;
+    }catch(e){
+      candidate=null;$('commitGeometry').disabled=true;$('fitmsg').className='bad';$('fitmsg').textContent=e.message;
+    }
+  }
+  $('geometry').oninput=fit;fit();
+  $('commitGeometry').onclick=async()=>{
+    if(!candidate)return;
+    $('modal').close();
+    try{await install(candidate,true,true);}catch(e){toast(e.message);}
+  };
+};
 function sample(){
   return m.src.trim()===examples.harbor.trim()?'Harbor':m.src.trim()===examples.pilot.trim()?'Pilot':null;
 }
@@ -318,7 +375,7 @@ $('export').onclick=()=>{
   if(hasRecorder)$('record').onclick=record;
 };
 async function start(){
-  $('work').inert=true;
+  $('work').inert=true;$('head').inert=true;
   try{
     let first=examples.harbor;
     try{const key=location.hash.slice(1);first=Object.hasOwn(examples,key)?examples[key]:localStorage.getItem(storage)||first;}catch{}
@@ -326,6 +383,6 @@ async function start(){
     try{model=compile(first);}catch{model=compile(examples.harbor);}
     await install(model);tab('design');
   }catch(e){$('loading').textContent='Could not draw the card. '+e.message;}
-  finally{$('work').inert=false;}
+  finally{$('work').inert=false;$('head').inert=false;}
 }
 start();

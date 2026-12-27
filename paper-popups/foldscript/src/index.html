@@ -17,7 +17,7 @@
   <button class="ghost" id="open" title="Open a .fold file" aria-label="Open a FoldScript file" data-icon="folder"></button>
   <input hidden id="file" type="file" accept=".fold,.txt,text/plain">
   <button id="export" aria-label="Export" data-icon="download">Export</button>
-  <button class="primary" id="print" data-icon="printer">Print &amp; build</button>
+  <button class="primary" id="print" aria-label="Print &amp; build" data-icon="printer">Print &amp; build</button>
 </header>
 <main id="work">
 <section id="viewport" aria-label="Interactive 3D simulation">
@@ -71,6 +71,7 @@
       <hr>
       <div class="spread"><h2>Mechanism</h2><button id="detail" class="text" data-icon="check">Checked</button></div>
       <div class="summary" id="overview"></div>
+      <button id="adjust" data-icon="edit">Edit dimensions</button>
       <div class="assistant">
         <h2 data-icon="spark">Design assistant</h2>
         <textarea id="brief" rows="2" maxlength="300" aria-label="Describe a design" placeholder="Try a sunset mountain scene with two layers, 60 mm tall…"></textarea>

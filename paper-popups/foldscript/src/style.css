@@ -155,3 +155,23 @@ dialog .preview{width:100%;background:#f3f4f9;border-radius:10px;padding:10px;ma
  #printing svg{display:block;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  #printing svg:last-child{break-after:auto}
 }
+@media(min-width:831px){
+ #work{grid-template-rows:minmax(0,1fr)}
+ aside{min-height:0}
+}
+#adjust{width:100%;font-size:13px;margin-top:13px;padding:7px 9px}
+#geometry{display:grid;gap:9px;margin:15px 0}
+.dimension{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);gap:8px;padding:8px 0}
+.dimension b{font-size:14px}
+.dimension .muted{display:block;font-size:12px}
+.dimension input{font-size:16px;border:1px solid #d8dce9;border-radius:7px;padding:6px 7px;width:75px}
+.dimension label{display:flex;flex-direction:column;gap:3px;font-weight:400;font-size:12px;margin:0;color:var(--muted)}
+.dimension .fields{display:flex;gap:9px}
+#fitmsg{font-size:13px;margin:8px 0 14px;color:var(--green)}
+#fitmsg.bad{color:#ac1836}
+@media(max-width:360px){
+ #open{display:flex}
+ #head button#print{font-size:0;gap:0}
+ #head button#print svg{display:block}
+ .dimension input{width:65px}
+}

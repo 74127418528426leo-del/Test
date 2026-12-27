@@ -110,7 +110,7 @@ test('safe title handling in SVG',()=>{
 test('local classifier and inverse design on bilingual briefs',()=>{
   assert.equal(classify('puerto con velas'),'harbor');
   assert.equal(classify('an old city tower'),'city');
-  for(const [brief,theme,n,wings] of [['green harbor two layers','harbor',2,2],['montaña alta sin alas','alpine',3,0],['iglesia dos capas 64mm','chapel',2,2],['easy city','city',1,0],['small harbor three layers 50mm','harbor',3,2]]){
+  for(const [brief,theme,n,wings] of [['green harbor two layers','harbor',2,2],['montaña alta sin alas','alpine',3,0],['una iglesia con dos capas 64mm','chapel',2,2],['una ciudad con tres capas','city',3,2],['easy city','city',1,0],['small harbor three layers 50mm','harbor',3,2]]){
     const {model,candidates}=design(brief);
     assert.equal(model.theme,theme);assert.equal(model.walls.length,n);assert.equal(model.wings.length,wings);
     assert.equal(candidates,675);verifySheets(model);

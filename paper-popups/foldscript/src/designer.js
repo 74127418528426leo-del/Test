@@ -52,15 +52,17 @@ function plan(theme,color,count,wings,h,gap,drive,seconds=10,title=titles[theme]
 // Inverse design in millimetres. Score the actual heights on the chosen
 // fold branch, then sweep the best constrained candidate before returning it.
 function design(prompt,base={}){
-  const q=words(prompt).join(' '),theme=classify(q,base.theme||'harbor');
+  const brief=prompt.replace(/"[^"\n]*"/g,' ');
+  const q=words(brief).join(' '),theme=classify(q,base.theme||'harbor');
   const color=/violet|purple|morado|violeta|lavender/.test(q)?'violet':
     /sunset|dawn|sunrise|gold|warm|red|orange|pink|amanecer|atardecer/.test(q)?'dawn':
     /green|jade|emerald|teal|verde/.test(q)?'jade':
     /night|blue|moon|noche|azul|midnight/.test(q)?'midnight':base.color||'midnight';
-  const count=/\b(one|single|una|uno|simple|easy|facil)\b/.test(q)||/\b1\s*(row|layer|capa)/i.test(prompt)?1:
-    /\b(two|double|dos)\b/.test(q)||/\b2\s*(row|layer|capa)/i.test(prompt)?2:3;
+  const requested=brief.toLowerCase().match(/\b(1|2|3|one|two|three|una|uno|dos|tres)\s*[- ]?\s*(?:row|layer|capa|fila)s?\b/);
+  const count=requested?({one:1,una:1,uno:1,two:2,dos:2,three:3,tres:3}[requested[1]]||Number(requested[1])):
+    /\b(one|single|simple|easy|facil)\b/.test(q)?1:/\b(two|double|dos)\b/.test(q)?2:3;
   const wings=!/no v|without v|sin v|no wings|sin alas|without wings|simple|easy|facil/.test(q);
-  const lift=+(prompt.match(/(\d+(?:\.\d+)?)\s*mm/i)?.[1]||(/tall|high|alto|grande/.test(q)?75:/low|small|bajo|pequeno/.test(q)?51:71));
+  const lift=+(brief.match(/(\d+(?:\.\d+)?)\s*mm/i)?.[1]||(/tall|high|alto|grande/.test(q)?75:/low|small|bajo|pequeno/.test(q)?51:71));
   const target=/deep|wide|profundo/.test(q)?22:/compact|shallow|estrecho/.test(q)?14:20;
   const title=prompt.match(/"([^"\n]{1,32})"/)?.[1]||titles[theme][0];
   const options=[];
