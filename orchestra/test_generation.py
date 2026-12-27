@@ -42,3 +42,9 @@ class FullPromptTests(TestCase):
             run,'reference_tokens',return_value=[7,0]),patch('sys.stderr'):
             self.assertEqual(run.checked_tokens('file',[2],2,4),[7])
             worker.assert_called_once_with('file',[2],2,'strict-whole',4)
+
+    def test_vector_and_scalar_records(self):
+        doc=read(E,'vector.json')
+        self.assertFalse(validate(doc,self.profile,vector=True))
+        del doc['readers']['scalar']
+        with self.assertRaises(ValueError):validate(doc,self.profile,vector=True)

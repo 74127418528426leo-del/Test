@@ -31,6 +31,23 @@ Each request had a warm-up for score capture, followed by a timed generation wit
 
 These results are on 16 prompts, one hardware and library combination and greedy decoding. The accelerated mode is experimental. The reference mode restores and runs the original. Checked mode now tries the whole-prompt draft for short prompts, then returns the original answer after verification. Longer prompts use an incremental draft before the same reference calculation.
 
+### Vector conversion follow-up
+
+[Measured run](https://github.com/74127418528426leo-del/Test/actions/runs/52076342281) · [Full records](evidence/vector.json) · [Conversion code](strict/unpanel.hpp) · [Exhaustive layout test](STORAGE.md#from-the-file-to-arithmetic)
+
+This independent four-thread test reused the same 16 prompt ID sequences on an Intel Xeon Platinum 8573C. We ran the original model, the prefix reader and both versions of the whole-prompt reader in the same environment. The vector implementation expands groups of adjacent values during the initial matrix operations. In the four-lane layout it transposes the 16-bit values before expanding to FP32. In the 16-lane layout used here, it reverses the column rotation and masks the final duplicated value. Only the prompt conversion code changed between the scalar and vector whole-prompt readers.
+
+| Reader | Warm seconds, total | Tokens/s | Gain | Peak MiB | Exact score vectors | Matching tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| Original generate | 13.792 | 27.84 | 1.00× | 1,091.04 | Reference | Reference |
+| Strict prefix | 6.377 | 60.22 | 2.16× | 321.33 | 24 / 384 | 384 / 384 |
+| Whole prompt, scalar | 7.626 | 50.36 | 1.81× | 328.10 | 384 / 384 | 384 / 384 |
+| Whole prompt, vector | 5.547 | 69.22 | 2.49× | 328.02 | 384 / 384 | 384 / 384 |
+
+Vector conversion increased observed throughput by 37.46% over scalar conversion here. It matched every one of the 18,874,368 reference scores. Its 3.33× lower worker peak excludes the separate launcher and a 167.41 MiB cached file. Loading took 2.78 s. The prefix reader matched 2,103,378 raw scores. Its largest absolute difference was 0.00006008. The original model made the same 384 greedy choices on the two machines, with different full-score fingerprints. Both whole-prompt measurements use the same prompts, so the second processor adds hardware coverage without doubling the number of prompts.
+
+The current `strict-whole` command uses the vector implementation, with the fallback for unsupported layouts. The older implementation is retained as a benchmark control. The two experiments do not establish gains for other lengths, CPUs, sampling configurations or unseen inputs.
+
 ## Four-thread CPU experiments
 
 These runs use the same 512 fixed positions and 256 generated positions as the earlier adaptive benchmark below. Each configuration has a corresponding set of eight prompt timings and a new reference on the same machine. The figures are batch-one warm rates. Speedup uses the ratio of rates, with each rate computed from its median time. Tests used one timing pass after warm-up per prompt. Scoring and generation are separate workloads.

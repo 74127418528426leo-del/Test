@@ -7,14 +7,15 @@ from progressive import EXPECTED
 E=Path(__file__).resolve().parent/'evidence'
 
 
-def validate(doc,p,verbose=False):
+def validate(doc,p,verbose=False,vector=False):
     check(doc['archive']==p['archive_sha256'] and doc['archive_bytes']==p['archive_bytes'],'full-prompt package')
     check(p['restored_bytewise'] and doc['source']==EXPECTED==p['checkpoint_sha256'],'original identity')
     ref=doc['reference']
     inputs=ref['samples']
     check(len(inputs)==len({tuple(r['input']) for r in inputs})==16,'16 distinct prompts')
     check(doc['maximum']==24 and ref['threads']==4,'whole-prompt plan')
-    check(set(doc['readers'])=={'prefix','whole'},'comparison paths')
+    expected={'prefix','scalar','whole'} if vector else {'prefix','whole'}
+    check(set(doc['readers'])==expected,'comparison paths')
     total=sum(len(r['ids']) for r in inputs)
     seconds=sum(r['seconds'] for r in inputs)
     check(len(bytes.fromhex(ref['raw_sha256']))==32 and ref['peak_kib']>0,'reference measurements')
@@ -59,7 +60,14 @@ def validate(doc,p,verbose=False):
 
 
 def audit(folder=E,verbose=True):
-    return validate(read(folder,'generate.json'),read(folder,'refit-profile.json'),verbose)
+    p=read(folder,'refit-profile.json')
+    doc=read(folder,'generate.json')
+    more=read(folder,'vector.json')
+    check([s['input'] for s in doc['reference']['samples']]==
+          [s['input'] for s in more['reference']['samples']],'common prompt ids')
+    initial=validate(doc,p,verbose)
+    updated=validate(more,p,verbose,vector=True)
+    return initial+updated
 
 
 if __name__=='__main__':

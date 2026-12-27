@@ -13,6 +13,7 @@ on:
       - 'orchestra/evidence/refit*.json'
       - 'orchestra/evidence/prefix.json'
       - 'orchestra/evidence/generate.json'
+      - 'orchestra/evidence/vector.json'
       - 'orchestra/generate_audit.py'
       - 'orchestra/evidence/coverage.json'
       - 'orchestra/evidence/rank.json'
@@ -44,6 +45,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/report"
           source "$RUNNER_TEMP/report/bin/activate"
+          python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
           python -m pip install --quiet numpy==2.3.5 playwright==1.56.0
           python lab.py test
           python lab.py audit

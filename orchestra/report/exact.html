@@ -63,6 +63,8 @@ footer{padding:0 0 34px}
 .legend{justify-content:flex-start;gap:5px 15px}
 .legend span:before{display:inline-block;content:'';width:10px;height:10px;background:#90a7ba;margin-right:5px;border-radius:2px}
 .legend span:first-child:before{background:var(--teal)}.legend span:last-child:before{background:#e3eaef}
+#wholeGoal{margin-top:16px;padding:14px;border-radius:9px;background:#fff7ea;color:#733a0c;font-size:14px}
+@media(min-width:801px){#raw.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.proof{grid-template-columns:1fr}.proof>div{padding:12px 0}.filters{grid-template-columns:1fr;gap:10px}.big{font-size:29px}.logo{letter-spacing:.11em}.badge{font-size:10px}nav{padding-bottom:17px}header{padding:20px 0 26px}h1{margin-top:21px}main{padding-top:15px}}
 @media print{body,header,html{background:white;color:black}header p,h1 em,.badge{color:black}section,article{break-inside:avoid}select{appearance:none}.fill,.track,.breakdown{print-color-adjust:exact}}
 </style>
@@ -75,7 +77,21 @@ footer{padding:0 0 34px}
 </div></header>
 <main>
 <section>
-<h2>Compare a single configuration</h2>
+<h2>Normal whole-prompt generation</h2>
+<label style="margin:12px 0">Generation experiment<select id="wholeRun"></select></label>
+<p id="wholecpu"></p>
+<p style="margin-top:10px">The original <code>generate()</code> call reads the entire prompt together. For this separate test, we compared that call with native readers on 16 additional prompts. Each produced up to 24 new tokens. Any original stop token counts as a prediction.</p>
+<table id="whole"><thead><tr><th>Reader</th><th>Tokens/s</th><th>Peak MiB</th><th>Gain</th></tr></thead><tbody id="wholebody"></tbody></table>
+<div id="raw" class="proof"></div>
+<p id="wholeGoal" aria-live="polite"></p>
+<details><summary>How to interpret these results</summary>
+<p>We divided the total number of original output positions by total warm generation time. The native readers compute all 24 steps, including any past the original stop. The comparison uses the original length and charges the full native runtime. File preparation, tokenization and loading are excluded. Peak native memory excludes the launcher and cached file. A reference run includes Python and its tokenizer.</p>
+<p>Prompt blocks keep the per-token calculation order. The whole-prompt reader expands one matrix at a time to follow the framework’s prompt calculation, then reads packed weights to produce new tokens. The follow-up compares scalar conversion with vector conversion of the same weights on one host. Both experiments reuse the same prompts. A matched top choice can hide different raw scores.</p>
+<p><a id="generateRun" href="#">Full-prompt GitHub run</a> · <a id="wholeData" href="#">Generation data</a></p>
+</details>
+</section>
+<section>
+<h2>Incremental benchmark</h2>
 <p id="cpu"></p>
 <div class="filters">
 <label>Processor, threads and experiment<select id="threads"></select></label>
@@ -100,18 +116,6 @@ footer{padding:0 0 34px}
 <p>Use <code>reference</code> for the original PyTorch generation. The optional <code>checked</code> mode also runs the accelerated reader and compares both continuations before releasing the original answer. It pays for both runs. The faster timing above belongs only to the selected reader.</p>
 <p>The original PyTorch model chose the same 768 tokens on the Intel adaptive and AMD BPE runs. Its raw score files differed between those processors. The figures above compare each reader with the original on its own host.</p>
 <p>Incremental and whole-prompt processing can use different floating-point operations. Finite tests cannot guarantee all future predictions or correctness. Exact preservation also preserves original errors.</p>
-</details>
-</section>
-<section>
-<h2>What happens in normal generation?</h2>
-<p id="wholecpu"></p>
-<p style="margin-top:10px">The original <code>generate()</code> call reads the entire prompt together. For this separate test, we compared that call with two readers on 16 new prompts. Each produced up to 24 new tokens. The original stop token counts as a prediction.</p>
-<table id="whole"><thead><tr><th>Reader</th><th>Tokens/s</th><th>Peak MiB</th><th>Gain</th></tr></thead><tbody id="wholebody"></tbody></table>
-<div id="raw" class="proof"></div>
-<details><summary>How to interpret these results</summary>
-<p>We divided the total number of original output positions by total warm generation time. The native readers compute all 24 steps, including any past the original stop. The comparison uses the original length and charges the full native runtime. File preparation, tokenization and loading are excluded. Peak native memory excludes the launcher and cached file.</p>
-<p>Prompt blocks keep the per-token calculation order. The whole-prompt reader expands one matrix at a time to follow the framework’s prompt calculation, then reads packed weights to produce new tokens. A matched top choice can hide different raw scores.</p>
-<p><a id="generateRun" href="#">Full-prompt GitHub run</a> · <a href="https://github.com/74127418528426leo-del/Test/blob/orchestra-efficiency/orchestra/evidence/generate.json">Generation data</a></p>
 </details>
 </section>
 <section>
@@ -144,14 +148,23 @@ function metric(name,a,b,unit,up,meaning){
 }
 function proof(n,m,title){return '<div><b class="result '+(m===n?'':'warn')+'">'+num(n)+' / '+num(m)+'</b><p>'+title+'</p></div>'}
 function whole(){
- const h=d.whole;
+ const h=d.whole[+$('wholeRun').value];
+ $('wholeData').href='https://github.com/74127418528426leo-del/Test/blob/orchestra-efficiency/orchestra/evidence/'+h.record+'.json';
  $('wholecpu').textContent=h.cpu+' · 4 threads · Refit archive';
  $('generateRun').href='https://github.com/74127418528426leo-del/Test/actions/runs/'+h.run;
  const cell=(name,row)=>'<tr><td>'+name+'</td><td>'+fmt(row.rate)+'</td><td>'+fmt(row.peak)+'</td><td>'+fmt(row.gain||1)+'×</td></tr>';
- const rows=[['Prompt blocks',h.readers.prefix],['Whole prompt',h.readers.whole]];
+ const rows=[['Prompt blocks',h.readers.prefix]];
+ if(h.readers.scalar)rows.push(['Whole · scalar',h.readers.scalar]);
+ rows.push([h.readers.scalar?'Whole · vector':'Whole · scalar',h.readers.whole]);
+ const v=h.readers.whole;
+ $('raw').classList.toggle('three',rows.length===3);
+ $('wholeGoal').textContent='Whole-prompt result · '+fmt(v.gain)+'× generation speed and '+fmt(h.peak/v.peak)+'× lower peak worker memory. On this machine, 10× calls for at least '+fmt(h.rate*10)+' tokens/s and no more than '+fmt(h.peak/10)+' MiB of RAM, including overhead. The file still needs to shrink from 175.54 MB to 27.12 MB.';
  $('wholebody').innerHTML=cell('PyTorch',h)+rows.map(([k,v])=>cell(k,v)).join('');
  $('raw').innerHTML=rows.map(([k,r])=>'<div><h3>'+k+'</h3><b class="result '+(r.same===r.total?'':'warn')+'">'+num(r.rows)+' / '+num(h.positions)+'</b><p>Positions with all 49,152 scores identical</p><p class="small">'+num(r.same)+' / '+num(r.total)+' raw scores matched. '+num(r.choices)+' / '+num(h.positions)+' identical tokens across '+num(r.matches)+' of 16 fully matching continuations. Cached file · '+fmt(r.cache)+' MiB.</p></div>').join('');
 }
+$('wholeRun').replaceChildren(...d.whole.map((h,i)=>new Option((i?'Follow-up · vector':'First run · scalar')+' · '+(h.cpu.toUpperCase().includes('INTEL')?'Xeon':'EPYC'),i)));
+$('wholeRun').selectedIndex=d.whole.length-1;
+$('wholeRun').onchange=whole;
 whole();
 function change(){
  const row=d.threads[+$('threads').value],m=$('mode').value,r=row.options[m],a=row.base;

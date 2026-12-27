@@ -56,6 +56,12 @@ We also tested approximate factors while paying for every bit needed to restore 
 
 All 1,266 matrix round trips passed. Projected totals include the adaptive package’s unchanged files and vectors, format and length fields, and actual encoded correction lengths. These are payload accounting experiments, without a new archive format. The budgeted rank uses floor(hw / (5(h+w+4))) with minimum one. The BPE improvement would save the same 282,188 bytes from each projection. These trials rule out the tested choices only.
 
+## From the file to arithmetic
+
+The file is smaller than the packed working layout. During inference each packed block represents all BF16 bits, including outliers. The whole-prompt calculation expands the current matrix to FP32 by appending sixteen zero bits per BF16 word. This is exactly the source model’s FP32 conversion on these finite weights. The vector reader uses integer transposes on four-lane CPUs and reverses a column rotation on supported 16-lane CPUs.
+
+An exhaustive [layout test](test_layouts.cpp) checks every FP32 bit in every reconstructed matrix and embedding tile against the original decoded word. Locally both layouts produced 134,479,872 of 134,479,872 exact entries across the 258 matrix packets, on a machine supporting AVX-512. The 35,136 separate normalization entries are part of the independent file identity check. Equality of weight conversion alone cannot certify all future attention or generation calculations.
+
 ## Reproduce
 
 Run in the orchestra directory with the CPU dependencies from the [README](README.md), compiled native libraries and the extracted source files in `recovered`. Use a machine with several GB of free RAM. Increasing partitions reduces the scan’s peak working memory. Results for the factor experiment may vary slightly with numerical libraries.
@@ -65,6 +71,9 @@ python storage/measure.py recovered --partitions 4 > my-coverage.json
 python storage/rank.py recovered > my-rank.json
 OPENBLAS_NUM_THREADS=2 python storage/factors.py recovered SmolLM2-135M-adaptive.orc > my-factors.json
 python storage_audit.py
+python run.py SmolLM2-135M-refit.orc --verify-only
+g++ -O3 -ffp-contract=off -fopenmp -std=c++17 -march=native test_layouts.cpp -o test_layouts
+OMP_NUM_THREADS=4 ./test_layouts SmolLM2-135M-refit.orc
 ```
 
-The last command audits the committed counts, identities and arithmetic. The first three regenerate the measurements from the weights. Those are different checks.
+The storage audit checks the committed counts, identities and arithmetic. The last three commands check the candidate archive and its two working layouts on a supported CPU. The first three regenerate the measurements from the weights. Those are different checks.
