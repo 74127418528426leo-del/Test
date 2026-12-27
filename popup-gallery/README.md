@@ -14,3 +14,7 @@ python3 check.py
 `catalog.json` records the source paths, Git blob SHAs and sizes of the media. The published `media/` files reuse those blobs from the pinned `pop-up-cards` commit. The source Markdown is kept under `source-docs/`. Update the catalog, source notes and media tree entries together when adding a kit.
 
 The gallery lives in `popup-gallery/` on `main` so it can coexist with the existing Scripture City homepage. GitHub Pages serves the directory from the repository's published site. Videos use native playback controls and load on demand. The site has no external JavaScript dependencies.
+
+## FoldScript Studio
+
+The hero links to [FoldScript Studio](foldscript/index.html). It is an interactive design tool with its own source and verification on the [pop-up-cards branch](https://github.com/74127418528426leo-del/Test/tree/pop-up-cards/paper-popups/foldscript). Copy the entire generated `site/` directory there to `popup-gallery/foldscript/` here when releasing a new edition. The gallery build leaves it intact. The original featured Nativity kit remains linked from its preview.
