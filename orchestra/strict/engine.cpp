@@ -259,6 +259,7 @@ struct Net {
         }
     }
     #include "prefix.inc"
+    #include "whole.inc"
     int step(int id,int t,bool need){
         require(id>=0 && id<int(V) && t>=0 && t<cap);
         alignas(64) float x[D],q[D],y[D],gate[M],up[M];
@@ -326,7 +327,7 @@ int execute(int argc,char** argv){
     else if(mode=="bf16")kind=Kind::bf16;
     else if(mode=="packed")kind=Kind::packed;
     else if(mode=="stream")kind=Kind::stream;
-    else if(mode=="fused"||mode=="prefix")kind=Kind::fused;
+    else if(mode=="fused"||mode=="prefix"||mode=="whole")kind=Kind::fused;
     else if(mode=="tiled")kind=Kind::tiled;
     else if(mode=="window")kind=Kind::window;
     else throw std::runtime_error("unknown mode");
@@ -380,7 +381,12 @@ int execute(int argc,char** argv){
             };
             start=Clock::now();
             int t=0;
-            if(mode=="prefix"){
+            if(mode=="whole"){
+                require(gen>0);
+                next=net.whole(input);
+                record(net.logits.data());
+                t=int(input.size());
+            }else if(mode=="prefix"){
                 while(t<int(input.size())){
                     const int count=std::min(Net::span,int(input.size())-t);
                     const int from=gen ? count-int(t+count==int(input.size())) : 0;
