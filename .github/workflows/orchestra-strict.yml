@@ -40,6 +40,12 @@ jobs:
           python -m pip install --quiet -r requirements.txt
       - name: Profile projection arithmetic
         run: python strict/probe.py
+      - name: Compile the CPU reader with identical arithmetic
+        run: |
+          bash native/build.sh
+          python strict/build.py
+      - name: Measure and compare every score
+        run: python strict/bench.py
       - name: Save measurement records
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
