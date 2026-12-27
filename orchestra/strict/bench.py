@@ -107,7 +107,7 @@ def execute(mode,archive,work,threads,gen):
           str(gen),str(REPS),dest,str(threads)]
     return json.loads(subprocess.check_output(args,text=True))
 
-def bench(src,work,fusion=False,bpe=False):
+def bench(src,work,fusion=False,bpe=False,prefix=False):
     doc=dict(run=os.getenv('GITHUB_RUN_ID'),commit=os.getenv('GITHUB_SHA'),length=LENGTH,
              repeats=REPS,generated=GEN,samples=len(SAMPLES),
              cpu=json.loads((OUT/'probe.json').read_text())['cpu'],
@@ -115,7 +115,7 @@ def bench(src,work,fusion=False,bpe=False):
              archives={},runs=[])
     archive={}
     smallest='bpe' if bpe else 'adaptive'
-    for mode in [smallest,'fast']:
+    for mode in ([smallest] if prefix else [smallest,'fast']):
         path=work/(mode+'.orc')
         weights.pack(src,path,mode)
         verify_file(path)
@@ -169,6 +169,21 @@ def bench(src,work,fusion=False,bpe=False):
         modes=['control','packed','bf16']+(['stream'] if threads==1 else [])
         if fusion:modes=['control','packed','fused','tiled','bf16','window']
         if bpe:modes=['control','packed','fused','bf16']
+        if prefix:
+            modes=['control','fused','prefix']
+            # Cover a partial tile and the transition from scoring to generation.
+            original_ids=(work/'short.ids').read_bytes()
+            try:
+                (work/'short.ids').write_text(''.join(' '.join(map(str,ids[:n]))+'\n'
+                    for ids,n in zip(ref['inputs'],[1,2,7,9,15,17,23,43],strict=True)))
+                tests=[]
+                for opt in ['fused','prefix']:
+                    v=execute(opt,archive[smallest],work,threads,7)
+                    tests.append(([s['ids'] for s in v['samples']],reference.digest(work/'native.raw')))
+                if tests[0]!=tests[1]:raise ValueError('prefix boundary error')
+                doc['ragged']=dict(lengths=[1,2,7,9,15,17,23,43],tokens=7,matched=True,sha256=tests[0][1])
+            finally:
+                (work/'short.ids').write_bytes(original_ids)
         for mode in modes:
             package='fast' if mode in ('stream','window') else smallest
             path=archive[package]
@@ -211,4 +226,5 @@ if __name__=='__main__':
     else:
         OUT.mkdir(exist_ok=True)
         with TemporaryDirectory() as tmp:
-            bench(reference.download(ROOT/'.cache/smol'),Path(tmp),fusion='--fusion' in sys.argv,bpe='--bpe' in sys.argv)
+            bench(reference.download(ROOT/'.cache/smol'),Path(tmp),fusion='--fusion' in sys.argv,bpe='--bpe' in sys.argv,
+                  prefix='--prefix' in sys.argv)

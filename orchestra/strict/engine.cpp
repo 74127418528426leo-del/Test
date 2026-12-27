@@ -1,6 +1,7 @@
 // Single-sequence incremental decoding. Run through the verified launcher.
 #include "stream.hpp"
 #include "wide.hpp"
+#include "reuse.hpp"
 #include "../fusion/fused.hpp"
 #include <ATen/ATen.h>
 #include <ATen/Parallel.h>
@@ -257,6 +258,7 @@ struct Net {
             r[j+32]=b*c[j]+a*s[j];
         }
     }
+    #include "prefix.inc"
     int step(int id,int t,bool need){
         require(id>=0 && id<int(V) && t>=0 && t<cap);
         alignas(64) float x[D],q[D],y[D],gate[M],up[M];
@@ -324,7 +326,7 @@ int execute(int argc,char** argv){
     else if(mode=="bf16")kind=Kind::bf16;
     else if(mode=="packed")kind=Kind::packed;
     else if(mode=="stream")kind=Kind::stream;
-    else if(mode=="fused")kind=Kind::fused;
+    else if(mode=="fused"||mode=="prefix")kind=Kind::fused;
     else if(mode=="tiled")kind=Kind::tiled;
     else if(mode=="window")kind=Kind::window;
     else throw std::runtime_error("unknown mode");
@@ -353,6 +355,7 @@ int execute(int argc,char** argv){
     auto start=Clock::now();
     Net net(argv[2],kind,threads,cap);
     if(kind!=Kind::control)net.check_order();
+    std::vector<float> batch(mode=="prefix"?Net::span*V:0);
     double load=elapsed(start);
     std::cout<<std::setprecision(12)<<"{\"mode\":\""<<mode<<"\",\"threads\":"<<threads
         <<",\"reduction\":\""<<(kind==Kind::control?"aten":net.wide?"fused16":"separate4")<<"\""
@@ -368,17 +371,33 @@ int execute(int argc,char** argv){
         std::vector<double> times;
         for(int r=0;r<=reps;++r){
             int next=0,j=0;
+            auto record=[&](const float* scores){
+                if(!r){
+                    choices.push_back(next);
+                    if(dump)output.write(reinterpret_cast<const char*>(scores),V*4);
+                }else if(choices.at(j)!=next)throw std::runtime_error("token mismatch on repeat");
+                j++;
+            };
             start=Clock::now();
-            for(int t=0;t<steps;++t){
+            int t=0;
+            if(mode=="prefix"){
+                while(t<int(input.size())){
+                    const int count=std::min(Net::span,int(input.size())-t);
+                    const int from=gen ? count-int(t+count==int(input.size())) : 0;
+                    net.prefix(input.data()+t,t,count,from,batch.data());
+                    for(int z=0;z<count-from;z++){
+                        const float* values=batch.data()+z*V;
+                        for(unsigned c=0;c<V;c++)require(std::isfinite(values[c]));
+                        next=int(std::max_element(values,values+V)-values);
+                        record(values);
+                    }
+                    t+=count;
+                }
+            }
+            for(;t<steps;++t){
                 bool need=!gen || t+1>=int(input.size());
                 next=net.step(t<int(input.size())?input[t]:next,t,need);
-                if(need){
-                    if(!r){
-                        choices.push_back(next);
-                        if(dump)output.write(reinterpret_cast<char*>(net.logits.data()),V*4);
-                    }else if(choices.at(j)!=next)throw std::runtime_error("token mismatch on repeat");
-                    j++;
-                }
+                if(need)record(net.logits.data());
             }
             if(r)times.push_back(elapsed(start));
         }

@@ -1,4 +1,5 @@
 #include "stream.hpp"
+#include "reuse.hpp"
 #include "wide.hpp"
 #include "../fusion/fused.hpp"
 #include <iostream>
@@ -37,6 +38,14 @@ int main(){
                 for(int g=0;g<m/B;g++)p.group(g,x.data(),y.data());
                 if(std::memcmp(y.data(),ref.data(),m*4))return 1;
                 checked+=m;
+                std::vector<float> other(m),back(x.rbegin(),x.rend());
+                for(int g=0;g<m/B;g++)pair_group(p,g,x.data(),back.data(),y.data(),other.data());
+                if(std::memcmp(y.data(),ref.data(),m*4))return 9;
+                for(int r=0;r<m;r++){
+                    float z=reference_row(w.data()+r*n,back.data(),n);
+                    if(std::memcmp(&z,&other[r],4))return 10;
+                }
+                checked+=m*2;
                 for(int r=0;r<m;r+=5){
                     p.embedding(r,emb.data());
                     for(int c=0;c<n;c++)if(emb[c]!=expand(w[r*n+c]))return 2;
