@@ -1,0 +1,164 @@
+{
+  "archive_sha256": {
+    "base": "3f1a279e616c02376a315dee3a1007d96f743fc5c6eaa152651b3307de9bf63f",
+    "exact": "9dca1fddd80ff1379eebb057362652524ff251ee9a8e3fae62bc9f03d3268984",
+    "fine": "26274e367021158e2d41db9c1ed617ee5c9e2095fbff6d5220b7f73e98fcf717"
+  },
+  "bytes": {
+    "base": 124793257,
+    "exact": 179980903,
+    "fine": 163148827,
+    "reference": 271165812
+  },
+  "commit": "f1166f96e33cc699c7f1c732148c07f00c62e6aa",
+  "deflate_bytes": 214293216,
+  "matching_log_probabilities": 402653184,
+  "matching_parameters": 134515008,
+  "parameters": 134515008,
+  "restored": {
+    "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+    "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "results": {
+    "base": {
+      "accuracy_change_pp": 0.08544921875,
+      "accuracy_pct": 34.60693359375,
+      "agreement_pct": 93.603515625,
+      "arc": {
+        "correct": 108,
+        "gained": 2,
+        "lost": 1,
+        "n": 192,
+        "paired_ci95_pp": [
+          -1.0416666666666665,
+          2.604166666666667
+        ],
+        "switches": 4
+      },
+      "kl_nats": 0.009626412904696985,
+      "paired_ci95": {
+        "accuracy_change_pp": [
+          -0.2197265625,
+          0.3909301757812511
+        ],
+        "agreement_change_pp": [
+          -6.9091796875,
+          -5.908203125
+        ],
+        "kl_change_nats": [
+          0.00918390308471924,
+          0.010106391586808938
+        ],
+        "ppl_change_pct": [
+          -0.3236099042348616,
+          0.3441849612536242
+        ]
+      },
+      "ppl": 38.33791206452429,
+      "ppl_change_pct": 0.013227141341568669,
+      "screen_pass": true
+    },
+    "exact": {
+      "accuracy_change_pp": 0.0,
+      "accuracy_pct": 34.521484375,
+      "agreement_pct": 100.0,
+      "arc": {
+        "correct": 107,
+        "gained": 0,
+        "lost": 0,
+        "n": 192,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "switches": 0
+      },
+      "kl_nats": 0.0,
+      "paired_ci95": {
+        "accuracy_change_pp": [
+          0.0,
+          0.0
+        ],
+        "agreement_change_pp": [
+          0.0,
+          0.0
+        ],
+        "kl_change_nats": [
+          0.0,
+          0.0
+        ],
+        "ppl_change_pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "ppl": 38.332841725369036,
+      "ppl_change_pct": 0.0,
+      "screen_pass": true
+    },
+    "fine": {
+      "accuracy_change_pp": 0.10986328125,
+      "accuracy_pct": 34.63134765625,
+      "agreement_pct": 97.81494140625,
+      "arc": {
+        "correct": 107,
+        "gained": 0,
+        "lost": 0,
+        "n": 192,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "switches": 0
+      },
+      "kl_nats": 0.0010478087946398443,
+      "paired_ci95": {
+        "accuracy_change_pp": [
+          -0.03662109375,
+          0.25634765625
+        ],
+        "agreement_change_pp": [
+          -2.490234375,
+          -1.904296875
+        ],
+        "kl_change_nats": [
+          0.0009953142956949683,
+          0.0011069756082700735
+        ],
+        "ppl_change_pct": [
+          0.06325295160344085,
+          0.26121808058337287
+        ]
+      },
+      "ppl": 38.39403504060997,
+      "ppl_change_pct": 0.15963678268192183,
+      "screen_pass": true
+    },
+    "reference": {
+      "accuracy_pct": 34.521484375,
+      "agreement_pct": 100.0,
+      "arc": {
+        "correct": 107,
+        "gained": 0,
+        "lost": 0,
+        "n": 192,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "switches": 0
+      },
+      "kl_nats": 0.0,
+      "ppl": 38.332841725369036
+    }
+  },
+  "run": "52000991770",
+  "source": {
+    "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+    "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "test_sha": "335bceb75ded9a0d628dabf80a443f93a94b10b0ec99a1c316f6a055ef2ee3a6",
+  "test_tokens": 8192
+}

@@ -1,0 +1,2543 @@
+{
+  "source": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+  "modulus": 65521,
+  "scale_power": 133,
+  "total": 211,
+  "certified": 211,
+  "parameters": 134479872,
+  "dense_factor_entries": 186789888,
+  "minors": {
+    "model.embed_tokens.weight": {
+      "shape": [
+        49152,
+        576
+      ],
+      "start": [
+        48576,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 51631
+    },
+    "model.layers.0.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 39818
+    },
+    "model.layers.0.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 55096
+    },
+    "model.layers.0.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 62199
+    },
+    "model.layers.0.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 39885
+    },
+    "model.layers.0.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 53546
+    },
+    "model.layers.0.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 8878
+    },
+    "model.layers.0.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 30916
+    },
+    "model.layers.1.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 40790
+    },
+    "model.layers.1.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 33392
+    },
+    "model.layers.1.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 42325
+    },
+    "model.layers.1.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 20372
+    },
+    "model.layers.1.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 8
+    },
+    "model.layers.1.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 51186
+    },
+    "model.layers.1.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 12891
+    },
+    "model.layers.10.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 2605
+    },
+    "model.layers.10.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 16627
+    },
+    "model.layers.10.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 18174
+    },
+    "model.layers.10.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 47502
+    },
+    "model.layers.10.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 18727
+    },
+    "model.layers.10.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 15492
+    },
+    "model.layers.10.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 62594
+    },
+    "model.layers.11.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 46778
+    },
+    "model.layers.11.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 30170
+    },
+    "model.layers.11.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 48035
+    },
+    "model.layers.11.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 13212
+    },
+    "model.layers.11.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 19417
+    },
+    "model.layers.11.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 19468
+    },
+    "model.layers.11.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 37045
+    },
+    "model.layers.12.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 42118
+    },
+    "model.layers.12.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 57808
+    },
+    "model.layers.12.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 12750
+    },
+    "model.layers.12.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 45162
+    },
+    "model.layers.12.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 50297
+    },
+    "model.layers.12.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 50812
+    },
+    "model.layers.12.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 63062
+    },
+    "model.layers.13.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 61711
+    },
+    "model.layers.13.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 11369
+    },
+    "model.layers.13.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 59871
+    },
+    "model.layers.13.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 59408
+    },
+    "model.layers.13.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 9817
+    },
+    "model.layers.13.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 34430
+    },
+    "model.layers.13.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 50457
+    },
+    "model.layers.14.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 64501
+    },
+    "model.layers.14.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 4365
+    },
+    "model.layers.14.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 53728
+    },
+    "model.layers.14.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 20265
+    },
+    "model.layers.14.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 26952
+    },
+    "model.layers.14.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 20697
+    },
+    "model.layers.14.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 25974
+    },
+    "model.layers.15.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 29763
+    },
+    "model.layers.15.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 39239
+    },
+    "model.layers.15.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 28773
+    },
+    "model.layers.15.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 13082
+    },
+    "model.layers.15.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 27245
+    },
+    "model.layers.15.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 6830
+    },
+    "model.layers.15.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 49031
+    },
+    "model.layers.16.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 23272
+    },
+    "model.layers.16.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 8099
+    },
+    "model.layers.16.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 9531
+    },
+    "model.layers.16.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 63366
+    },
+    "model.layers.16.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 28706
+    },
+    "model.layers.16.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 15580
+    },
+    "model.layers.16.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 8473
+    },
+    "model.layers.17.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 12311
+    },
+    "model.layers.17.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 62290
+    },
+    "model.layers.17.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 32349
+    },
+    "model.layers.17.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 40671
+    },
+    "model.layers.17.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 1792
+    },
+    "model.layers.17.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 62698
+    },
+    "model.layers.17.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 35040
+    },
+    "model.layers.18.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 45346
+    },
+    "model.layers.18.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 8742
+    },
+    "model.layers.18.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 57838
+    },
+    "model.layers.18.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 7346
+    },
+    "model.layers.18.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 61267
+    },
+    "model.layers.18.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 61470
+    },
+    "model.layers.18.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 6911
+    },
+    "model.layers.19.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 47228
+    },
+    "model.layers.19.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 21157
+    },
+    "model.layers.19.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 50452
+    },
+    "model.layers.19.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 25281
+    },
+    "model.layers.19.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 32916
+    },
+    "model.layers.19.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 52550
+    },
+    "model.layers.19.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 17604
+    },
+    "model.layers.2.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 18924
+    },
+    "model.layers.2.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 65403
+    },
+    "model.layers.2.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 53864
+    },
+    "model.layers.2.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 36698
+    },
+    "model.layers.2.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 28530
+    },
+    "model.layers.2.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 53129
+    },
+    "model.layers.2.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 43878
+    },
+    "model.layers.20.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 60405
+    },
+    "model.layers.20.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 31295
+    },
+    "model.layers.20.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 64282
+    },
+    "model.layers.20.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 3475
+    },
+    "model.layers.20.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 7353
+    },
+    "model.layers.20.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 61031
+    },
+    "model.layers.20.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 36244
+    },
+    "model.layers.21.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 11980
+    },
+    "model.layers.21.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 45342
+    },
+    "model.layers.21.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 62934
+    },
+    "model.layers.21.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 31548
+    },
+    "model.layers.21.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 27548
+    },
+    "model.layers.21.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 13225
+    },
+    "model.layers.21.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 32481
+    },
+    "model.layers.22.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 47373
+    },
+    "model.layers.22.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 27373
+    },
+    "model.layers.22.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 40237
+    },
+    "model.layers.22.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 35657
+    },
+    "model.layers.22.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 17903
+    },
+    "model.layers.22.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 44581
+    },
+    "model.layers.22.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 47278
+    },
+    "model.layers.23.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 34761
+    },
+    "model.layers.23.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 17293
+    },
+    "model.layers.23.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 11499
+    },
+    "model.layers.23.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 59581
+    },
+    "model.layers.23.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 23584
+    },
+    "model.layers.23.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 45949
+    },
+    "model.layers.23.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 44347
+    },
+    "model.layers.24.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 61853
+    },
+    "model.layers.24.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 16364
+    },
+    "model.layers.24.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 5524
+    },
+    "model.layers.24.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 51544
+    },
+    "model.layers.24.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 61819
+    },
+    "model.layers.24.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 55341
+    },
+    "model.layers.24.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 2892
+    },
+    "model.layers.25.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 1980
+    },
+    "model.layers.25.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 62136
+    },
+    "model.layers.25.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 30244
+    },
+    "model.layers.25.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 46389
+    },
+    "model.layers.25.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 36172
+    },
+    "model.layers.25.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 48164
+    },
+    "model.layers.25.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 11413
+    },
+    "model.layers.26.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 57369
+    },
+    "model.layers.26.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 57024
+    },
+    "model.layers.26.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 31418
+    },
+    "model.layers.26.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 45165
+    },
+    "model.layers.26.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 35071
+    },
+    "model.layers.26.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 47578
+    },
+    "model.layers.26.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 27336
+    },
+    "model.layers.27.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 1424
+    },
+    "model.layers.27.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 36596
+    },
+    "model.layers.27.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 30132
+    },
+    "model.layers.27.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 14318
+    },
+    "model.layers.27.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 11223
+    },
+    "model.layers.27.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 39570
+    },
+    "model.layers.27.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 44064
+    },
+    "model.layers.28.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 46117
+    },
+    "model.layers.28.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 23512
+    },
+    "model.layers.28.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 9398
+    },
+    "model.layers.28.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 55141
+    },
+    "model.layers.28.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 43112
+    },
+    "model.layers.28.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 30943
+    },
+    "model.layers.28.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 13899
+    },
+    "model.layers.29.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 8352
+    },
+    "model.layers.29.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 11880
+    },
+    "model.layers.29.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 44763
+    },
+    "model.layers.29.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 46728
+    },
+    "model.layers.29.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 53202
+    },
+    "model.layers.29.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 6686
+    },
+    "model.layers.29.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 52756
+    },
+    "model.layers.3.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 46147
+    },
+    "model.layers.3.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 62374
+    },
+    "model.layers.3.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 27065
+    },
+    "model.layers.3.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 16010
+    },
+    "model.layers.3.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 718
+    },
+    "model.layers.3.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 57559
+    },
+    "model.layers.3.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 32731
+    },
+    "model.layers.4.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 4263
+    },
+    "model.layers.4.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 40889
+    },
+    "model.layers.4.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 47566
+    },
+    "model.layers.4.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 52671
+    },
+    "model.layers.4.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 64857
+    },
+    "model.layers.4.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 10404
+    },
+    "model.layers.4.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 5290
+    },
+    "model.layers.5.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 12988
+    },
+    "model.layers.5.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 2963
+    },
+    "model.layers.5.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 52623
+    },
+    "model.layers.5.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 33829
+    },
+    "model.layers.5.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 2526
+    },
+    "model.layers.5.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 6588
+    },
+    "model.layers.5.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 21014
+    },
+    "model.layers.6.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 47404
+    },
+    "model.layers.6.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 2174
+    },
+    "model.layers.6.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 58653
+    },
+    "model.layers.6.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 8300
+    },
+    "model.layers.6.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 32560
+    },
+    "model.layers.6.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 11331
+    },
+    "model.layers.6.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 47930
+    },
+    "model.layers.7.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 480
+    },
+    "model.layers.7.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 26669
+    },
+    "model.layers.7.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 44851
+    },
+    "model.layers.7.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 15465
+    },
+    "model.layers.7.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 19853
+    },
+    "model.layers.7.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 25082
+    },
+    "model.layers.7.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 56308
+    },
+    "model.layers.8.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 48534
+    },
+    "model.layers.8.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 63742
+    },
+    "model.layers.8.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 13993
+    },
+    "model.layers.8.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 36745
+    },
+    "model.layers.8.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 47296
+    },
+    "model.layers.8.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 62826
+    },
+    "model.layers.8.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 9307
+    },
+    "model.layers.9.mlp.down_proj.weight": {
+      "shape": [
+        576,
+        1536
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 29144
+    },
+    "model.layers.9.mlp.gate_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 22805
+    },
+    "model.layers.9.mlp.up_proj.weight": {
+      "shape": [
+        1536,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 61293
+    },
+    "model.layers.9.self_attn.k_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 24096
+    },
+    "model.layers.9.self_attn.o_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 45833
+    },
+    "model.layers.9.self_attn.q_proj.weight": {
+      "shape": [
+        576,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 576,
+      "determinant_mod": 53143
+    },
+    "model.layers.9.self_attn.v_proj.weight": {
+      "shape": [
+        192,
+        576
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "order": 192,
+      "determinant_mod": 30243
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "records": [
+    {
+      "variant": "mixed4_repair",
+      "archive_bytes": 73748444,
+      "sha256": "45250d11329fee6bff2fc3e1aa7ea1e2690f1a30e2087f4d94220f34c5679cc1",
+      "matches_original": true,
+      "packed": {
+        "method": "packed",
+        "load_seconds": 0.40974736000003986,
+        "weight_bytes": 96853248,
+        "kv_bytes": 2949120,
+        "median_tokens_s": 36.409985157616774,
+        "seconds": [
+          1.7601221719999671,
+          1.7553138749999562,
+          1.7577595740000334
+        ],
+        "peak_rss_kib_linux": 153712
+      },
+      "dense": {
+        "method": "dense",
+        "load_seconds": 0.6319211580000683,
+        "weight_bytes": 538060032,
+        "kv_bytes": 2949120,
+        "median_tokens_s": 32.839308188046445,
+        "seconds": [
+          1.9349629530000811,
+          1.951718686999925,
+          1.9488839299999654
+        ],
+        "peak_rss_kib_linux": 599224
+      },
+      "hf": {
+        "method": "hf",
+        "tokens": 64
+      },
+      "packed_check": {
+        "max_logit_diff": 0.00013756752014160156,
+        "kl_nats": 8.328431096470025e-12,
+        "matching_top1": 64
+      },
+      "dense_check": {
+        "max_logit_diff": 0.00012922286987304688,
+        "kl_nats": 8.648144271018962e-12,
+        "matching_top1": 64
+      }
+    },
+    {
+      "variant": "uniform8",
+      "archive_bytes": 140988380,
+      "sha256": "5bf4daacb46d7f89024bf08d9cd7ea5a53bfc5660bd6a631178266090a37c567",
+      "matches_original": true,
+      "packed": {
+        "method": "packed",
+        "load_seconds": 0.22346098200000597,
+        "weight_bytes": 143025408,
+        "kv_bytes": 2949120,
+        "median_tokens_s": 35.96009812897304,
+        "seconds": [
+          1.7829631580000296,
+          1.7784298560000025,
+          1.7797504269999536
+        ],
+        "peak_rss_kib_linux": 197180
+      },
+      "dense": {
+        "method": "dense",
+        "load_seconds": 0.4653971119998914,
+        "weight_bytes": 538060032,
+        "kv_bytes": 2949120,
+        "median_tokens_s": 32.7694832065808,
+        "seconds": [
+          1.964624793999974,
+          1.9530365980000397,
+          1.952768939000066
+        ],
+        "peak_rss_kib_linux": 588540
+      },
+      "hf": {
+        "method": "hf",
+        "tokens": 64
+      },
+      "packed_check": {
+        "max_logit_diff": 0.00011801719665527344,
+        "kl_nats": 8.421906654369442e-12,
+        "matching_top1": 64
+      },
+      "dense_check": {
+        "max_logit_diff": 0.00010347366333007812,
+        "kl_nats": 9.040133822348987e-12,
+        "matching_top1": 64
+      }
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "tokens": 64,
+  "repeats": 3,
+  "source_run": "51996716610",
+  "run": "51998907949",
+  "commit": "1d773204ab3ce5e68798536c3e758e90d10e7ea8",
+  "limit": "Single CPU thread, fixed short stream, Linux"
+}

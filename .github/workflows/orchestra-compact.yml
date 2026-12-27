@@ -1,0 +1,57 @@
+name: Orchestra compact model training
+on:
+  push:
+    branches: [orchestra-efficiency]
+    paths:
+      - '.github/workflows/orchestra-compact.yml'
+      - 'orchestra/compact.py'
+      - 'orchestra/train.py'
+      - 'orchestra/test_compact.py'
+      - 'orchestra/codec.py'
+      - 'orchestra/corpus.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orchestra-training-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: orchestra
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout: orchestra
+          sparse-checkout-cone-mode: false
+      - name: Install CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+          python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
+          python -m pip install --quiet numpy==2.3.5 pyarrow==22.0.0
+      - name: Test causality, sharing, bit packing and training gradients
+        run: python -m unittest discover -v
+      - name: Train paired models from scratch and evaluate saved checkpoints
+        run: |
+          python train.py
+          cat compact-out/compact.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save compact models and paired scores
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: orchestra-compact
+          path: orchestra/compact-out/
+          if-no-files-found: error
+          retention-days: 14

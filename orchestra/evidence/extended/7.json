@@ -1,0 +1,65 @@
+{
+  "seed": 7,
+  "sizes": {
+    "original": 1140555,
+    "compact": 16697,
+    "long": 1140555
+  },
+  "elapsed": {
+    "compact": 34.600131970999996,
+    "long": 243.58829392500002
+  },
+  "steps": 7200,
+  "archived": true,
+  "sha256": {
+    "original": "b294a00042c522c6ca2c0776c64ac2e97a4abb39fd8b54165ea239e122d53166",
+    "compact": "3b3eead63061a58bc53e4ddd77c82b149fcaa401633fd54bfe7838217b5b73ff",
+    "long": "da3e71a61a7489388c23a5533de84f27fcb68124d75cc173bf227331e78565fe"
+  },
+  "results": {
+    "original": {
+      "bpb": 2.9749646708369255,
+      "accuracy": 39.97802734375,
+      "bytes_s": 82635.81122934405
+    },
+    "compact": {
+      "bpb": 2.6827022389043123,
+      "accuracy": 46.38214111328125,
+      "bytes_s": 612798.6345937029
+    },
+    "long": {
+      "bpb": 2.241831958061084,
+      "accuracy": 54.6600341796875,
+      "bytes_s": 80179.13773289113
+    }
+  },
+  "comparisons": {
+    "original": {
+      "bpb_delta_ci": [
+        -0.3028892774542328,
+        -0.28173336999316234
+      ],
+      "accuracy_delta_pp_ci": [
+        6.077537536621094,
+        6.7291259765625
+      ],
+      "passed": true
+    },
+    "long": {
+      "bpb_delta_ci": [
+        0.4290195932990173,
+        0.4525529292295687
+      ],
+      "accuracy_delta_pp_ci": [
+        -8.62884521484375,
+        -7.91778564453125
+      ],
+      "passed": false
+    }
+  },
+  "predictions": 65536,
+  "skipped_windows": 1536,
+  "run": "52001253917",
+  "commit": "ac13f850fd5e6d50ddbbea29256c53fa7cc59184",
+  "torch": "2.9.1+cpu"
+}

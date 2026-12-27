@@ -1,0 +1,59 @@
+name: Orchestra exact CPU reader
+on:
+  push:
+    branches: [orchestra-efficiency]
+    paths:
+      - '.github/workflows/orchestra-resident.yml'
+      - 'orchestra/resident.py'
+      - 'orchestra/resident_bench.py'
+      - 'orchestra/unpack.cpp'
+      - 'orchestra/test_resident.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orchestra-resident-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: orchestra
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout: orchestra
+          sparse-checkout-cone-mode: false
+      - name: Install CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+          python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
+          python -m pip install --quiet -r requirements.txt
+      - name: Check all BF16 encodings, run exact CPU comparison and report
+        run: |
+          g++ -O3 -march=native -std=c++17 -shared -fPIC unpack.cpp -o unpack.so
+          g++ -O3 -ffast-math -march=native -std=c++17 -shared -fPIC kernel.cpp -o kernel.so
+          python -m unittest discover -v
+          python resident_bench.py
+          cat resident.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep runtime measurements
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: orchestra-resident
+          path: |
+            orchestra/resident.md
+            orchestra/resident.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,47 @@
+{
+  "run": "52001568039",
+  "commit": "45bb66c6d33394c438ea44a453edd9bcb96824ca",
+  "tokens": 64,
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "standard": {
+    "mode": "standard",
+    "threads": 1,
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.3",
+    "after_load_kib": 862512,
+    "steady_kib": 881980,
+    "peak_kib": 1102648,
+    "seconds": [
+      2.805632149999994,
+      2.8057513760000035,
+      2.8246906410000037
+    ],
+    "load_s": 0.35809826000000555,
+    "median_tokens_s": 22.810289089563266,
+    "resident_weight_bytes": 538060032
+  },
+  "resident": {
+    "mode": "resident",
+    "threads": 1,
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.3",
+    "after_load_kib": 607840,
+    "steady_kib": 625140,
+    "peak_kib": 861516,
+    "seconds": [
+      4.088751307999999,
+      4.0451841710000025,
+      4.054166718999994
+    ],
+    "load_s": 1.0514046079999986,
+    "median_tokens_s": 15.786227956551901,
+    "packed_matrices": 210,
+    "exceptions": 27462,
+    "resident_weight_bytes": 272858928,
+    "max_scratch_bytes": 3538944
+  },
+  "logits": 3145728,
+  "logits_equal": 3145728,
+  "max_absolute_delta": 0.0,
+  "generated_equal": 16
+}

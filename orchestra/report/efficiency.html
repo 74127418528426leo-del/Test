@@ -1,0 +1,67 @@
+<div class="lead"><h1>Running the original model in less space</h1>
+<p>Both archives restored every one of SmolLM2’s 134,515,008 parameters. No tested configuration reached all three 10× targets together.</p></div>
+<section class="dashboard" aria-label="Measured performance">
+<div class="filters">
+<div><label for="run">CPU experiment</label><select id="run"></select></div>
+<div><label for="reader">Reading mode</label><select id="reader"></select></div>
+</div>
+<p class="hint" id="method"></p>
+<div id="bars"></div>
+<div class="scale"><span>0×</span><span>5×</span><span>Goal &nbsp;10×</span></div>
+<div class="equality"><div><strong id="match"></strong><span>Next-token choices</span></div><div><strong id="gen"></strong><span>Generated tokens</span></div><div><strong>100%</strong><span>Weights preserved</span></div></div>
+<p class="hint" id="scores"></p>
+<div class="cost"><b>Where the memory goes</b><p id="cache"></p></div>
+<a id="evidence">See this GitHub run</a>
+</section>
+<details><summary>What counts as a pass?</summary>
+<p>All comparisons in this panel use the same CPU runner and one thread. The reference uses PyTorch with 32-bit arithmetic and the original BF16 weights. The candidate must restore all original bytes, preserve the output and meet the three performance targets in one configuration. Failed checks stay visible in the saved evidence.</p>
+<p>Storage includes the weights, tokenizer, configuration, archive metadata, notices and recovery data. Speed uses the median duration of twelve 64-token passes with a key and value cache. Timing excludes initial loading, verification and tokenization. It measures the model stepping through known input, separately from the 16-token greedy generation checks on four prompts.</p>
+<p>Peak memory is the highest resident memory of each measured process, including its own loading. The native worker receives token IDs. The Python launcher, tokenizer and operating system cache are outside its peak. The operating system can reclaim cached file pages, and rereading from disk can slow generation. The bar chart stops at 10×. Ratios use unrounded measurements.</p>
+<p>All native modes returned byte-identical score arrays to the native 32-bit control in these tests. The original PyTorch calculation can give slightly different scores. Use reference mode when exact arithmetic matters. A finite test cannot guarantee the same future choices for every input.</p></details>
+<script>
+(() => {
+ const runs=__RUNS__;
+ const $=id=>document.getElementById(id);
+ const info={
+  packed:['Packed weights','The CPU uses compressed weights directly. It expands most values in vector registers and handles rare values separately.'],
+  converted:['Compact file → packed weights','The smaller file is converted into the fast layout one block at a time. Each block must pass a byte comparison.'],
+  bf16:['Full 16-bit weights','The compact file expands to all original 16-bit weights in memory. This is a speed comparison.'],
+  stream:['Stream from file','The reader keeps a small working buffer. It rereads parts of the file throughout generation.'],
+  dense:['Full 32-bit weights','This native control loads every weight as a 32-bit number. It isolates the effect of changing the software.']
+ };
+ const fmt=(v,n=2)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+ const show=()=>{
+  const d=runs[+$('run').value],r=d.modes[$('reader').value];
+  $('method').textContent=info[$('reader').value][1];
+  $('bars').replaceChildren();
+  const add=(label,ratio,before,after,unit)=>{
+   const div=document.createElement('div');div.className='measure';
+   const header=document.createElement('div');header.className='heading';
+   const desc=document.createElement('span');desc.textContent=label;
+   const number=document.createElement('strong');number.textContent=fmt(ratio)+'×';
+   header.append(desc,number);
+   const v=document.createElement('p');v.textContent=fmt(before)+' → '+fmt(after)+' '+unit;
+   const base=document.createElement('div');base.className='barbase';
+   const fill=document.createElement('div');fill.style.width=Math.min(ratio*10,100)+'%';
+   base.append(fill);div.append(header,v,base);$('bars').append(div);
+  };
+  add('File size reduction',d.mb/r.mb,d.mb,r.mb,'MB');
+  add('Inference speed',r.speed/d.speed,d.speed,r.speed,'tokens/s');
+  add('Peak process RAM reduction',d.ram/r.ram,d.ram,r.ram,'MiB');
+  $('match').textContent=r.next+' / 256';$('gen').textContent=r.gen+' / 64';
+  $('scores').textContent='Compared with the original PyTorch model. The largest absolute score difference was '+r.delta.toPrecision(3)+'. A match can include an incorrect answer.';
+  $('cache').textContent=fmt(r.pages)+' MiB of archive data was also in the operating system file cache after the test.'+
+    (r.io?' This reader requested '+fmt(r.io)+' MB of file data per token. The cache can serve repeated reads.':' The timed loop read no additional bytes from the weight file.');
+  $('evidence').href='https://github.com/74127418528426leo-del/Test/actions/runs/'+d.run;
+ };
+ runs.forEach((r,i)=>$('run').add(new Option('Run '+(i+1)+' · '+r.cpu,i)));
+ const setup=()=>{
+  const d=runs[+$('run').value],prev=$('reader').value;
+  $('reader').replaceChildren();
+  for(const key of Object.keys(info)) if(d.modes[key]) $('reader').add(new Option(info[key][0],key));
+  $('reader').value=d.modes[prev]?prev:'packed';show();
+ };
+ $('run').value=String(runs.length-1);
+ $('run').addEventListener('change',setup);$('reader').addEventListener('change',show);setup();
+})();
+</script>

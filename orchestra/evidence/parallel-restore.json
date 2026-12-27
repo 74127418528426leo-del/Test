@@ -1,0 +1,105 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "archive": "0bdf2845081bc2fe4f6044cd3e84fe651ae2f197723257b4e153647516eb8b97",
+  "trials": [
+    {
+      "jobs": 1,
+      "parameters": 134515008,
+      "seconds": 17.779642947999946,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 55280
+    },
+    {
+      "jobs": 4,
+      "parameters": 134515008,
+      "seconds": 6.096128177000082,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 55276
+    },
+    {
+      "jobs": 8,
+      "parameters": 134515008,
+      "seconds": 3.5483321680001154,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 78640
+    },
+    {
+      "jobs": 4,
+      "parameters": 134515008,
+      "seconds": 5.813125122999963,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 56116
+    },
+    {
+      "jobs": 8,
+      "parameters": 134515008,
+      "seconds": 3.550553614999899,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 79924
+    },
+    {
+      "jobs": 1,
+      "parameters": 134515008,
+      "seconds": 18.152195995000056,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 55240
+    },
+    {
+      "jobs": 8,
+      "parameters": 134515008,
+      "seconds": 3.6280174800001532,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 77288
+    },
+    {
+      "jobs": 1,
+      "parameters": 134515008,
+      "seconds": 17.96858961000021,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 55280
+    },
+    {
+      "jobs": 4,
+      "parameters": 134515008,
+      "seconds": 5.6656224109999584,
+      "restored": {
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "peak_kib": 55236
+    }
+  ]
+}
