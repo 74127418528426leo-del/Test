@@ -161,7 +161,17 @@ struct Store {
                     for(unsigned j=0;j<n;j++) b.fp[j]=expand(temp[j]);
                 } else b.bf.assign(temp.begin(),temp.begin()+n);
             } else if(how==Mode::packed) {
-                b.data.resize(len); read_bytes(b.data.data(),len,off);
+                read_bytes(compressed.data(),len,off);
+                if(compressed[len-1]==1) {
+                    // Change only one entropy-coded tile at a time to vector lanes.
+                    decode(compressed.data(),len,temp.data(),n);
+                    auto lanes=encode(temp.data(),n,2);
+                    std::vector<u16> proof(n);
+                    decode(lanes.data(),lanes.size(),proof.data(),n);
+                    require(std::equal(proof.begin(),proof.end(),temp.begin()));
+                    b.data.assign(lanes.begin(),lanes.end());
+                    b.info.size=static_cast<u32>(b.data.size());
+                } else { b.data.assign(compressed.begin(),compressed.begin()+len); }
             }
             active_bytes+=b.data.size()+b.bf.size()*2+b.fp.size()*4;
         }

@@ -5,13 +5,13 @@ Tokenization, compilation, archive construction and checkpoint loading are untim
 """
 import argparse
 import ctypes
-import hashlib
 import json
 import mmap
 import os
 from pathlib import Path
 import platform
 import resource
+import shutil
 import statistics
 import subprocess
 import sys
@@ -28,7 +28,6 @@ ROOT=Path(__file__).resolve().parent
 N=64
 REPS=3
 OUT=Path("direct-out")
-MODES=("dense","bf16","packed","stream")
 LIMITS=dict(storage=.1,ram=.1,speed=10.)
 SAMPLES=[
     PROMPT*2,
@@ -138,6 +137,7 @@ def gates(doc,results):
 
 def benchmark(src,work):
     OUT.mkdir(exist_ok=True)
+    from run import verify_file
     packs={k:OUT/f"SmolLM2-135M-{k}.orc" for k in weights.MODES}
     doc=dict(commit=os.getenv("GITHUB_SHA"),run=os.getenv("GITHUB_RUN_ID"),
              cpu=next((s.split(":",1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines()
@@ -146,7 +146,9 @@ def benchmark(src,work):
              sizes={"original":sum((src/key).stat().st_size for key in weights.EXPECTED)},
              hashes={},restored={},verified={})
     for label,path in packs.items():
-        weights.pack(src,path,label)
+        if not path.exists():
+            weights.pack(src,path,label)
+        verify_file(path)
         dest=work/label
         weights.restore(path,dest)
         doc["hashes"][label]=reference.digest(path)
@@ -154,23 +156,39 @@ def benchmark(src,work):
         doc["verified"][label]=doc["restored"][label]==weights.EXPECTED
         doc["sizes"][label]=path.stat().st_size
         print("PROOF",label,path.stat().st_size,doc["verified"][label])
+    altered=work/"altered.orc"
+    shutil.copyfile(packs["fast"],altered)
+    with altered.open("r+b") as f:
+        f.seek(8000)
+        byte=f.read(1)[0]
+        f.seek(-1,1)
+        f.write(bytes([byte^1]))
+    try:
+        verify_file(altered)
+    except ValueError:
+        doc["corruption_rejected"]=True
+    else:
+        raise ValueError("accepted a corrupted archive")
     subprocess.run([sys.executable,__file__,"--worker",src,work],check=True)
     ref=json.loads((work/"torch.json").read_text())
     ref["tokens_s"]=N/statistics.median(t for s in ref["samples"] for t in s["seconds"])
     doc["original"]=ref
+    ref["pages_after_bytes"]=page_bytes(src/weights.WEIGHTS)
+    ref["per_file_bytes"]={k:(src/k).stat().st_size for k in weights.EXPECTED}
     print("PYTORCH",ref["tokens_s"],ref["peak_kib"])
     results={}
     base_hash=[]
     # The compact encoder keeps its smaller storage, expanding one time at BF16 load.
     for name,mode,profile in [("dense","dense","fast"),("bf16","bf16","compact"),
-                              ("packed","packed","fast"),("stream","stream","fast")]:
+                              ("packed","packed","fast"),("converted","packed","compact"),
+                              ("stream","stream","fast")]:
         pack=packs[profile]
         measurements=[]
         before=page_bytes(pack)
         for i,s in enumerate(ref["samples"]):
             dump=work/"candidate.raw"
             entry=engine(mode,pack,work/f"{i}.ids",dump)
-            full=engine(mode,pack,work/f"{i}.ids",new=16,repeats=1)
+            full=engine(mode,pack,work/f"{i}.ids",new=16,repeats=0)
             entry["greedy"]=full["ids"]
             entry["scores_sha"]=reference.digest(dump)
             if name=="dense":
@@ -197,6 +215,20 @@ def benchmark(src,work):
             raise ValueError("compressed arithmetic differs from the dense native calculation")
         results[name]=result
         print("READOUT",name,{k:v for k,v in result.items() if k!="samples"})
+    # Exercise the public tokenizer and strict/accelerated front ends on actual text.
+    import run
+    from tokenizers import Tokenizer
+    tokenizer=Tokenizer.from_str(run.verify_file(packs['compact']).decode())
+    ids=tokenizer.encode('The mountain path', add_special_tokens=False).ids
+    original_ids=run.reference_tokens(packs['compact'],ids,8)
+    cli={}
+    for key in ('compact','fast'):
+        text=subprocess.check_output([sys.executable,ROOT/'run.py',packs[key],'The mountain path',
+                                      '--mode','packed','--tokens','8'],text=True).strip()
+        if text!=tokenizer.decode(ids+original_ids).strip():
+            raise ValueError('prompt continuation mismatch')
+        cli[key]=text
+    doc['prompt_check']=cli
     gates(doc,results)
     doc["results"]=results
     save(OUT/"direct.json",doc)
@@ -206,7 +238,7 @@ def benchmark(src,work):
       "", "| Mode | Package MB | Tokens/s | Peak MiB | Cached file MiB | Next-token matches | Greedy matches |",
       "|---|---:|---:|---:|---:|---:|---:|",
       f'| Original PyTorch | {doc["sizes"]["original"]/1e6:.2f} | {ref["tokens_s"]:.2f} | '
-      f'{ref["peak_kib"]/1024:.2f} | {page_bytes(src/weights.WEIGHTS)/2**20:.2f} | reference | reference |']
+      f'{ref["peak_kib"]/1024:.2f} | {ref["pages_after_bytes"]/2**20:.2f} | reference | reference |']
     for k,r in results.items():
         lines.append(f'|{k}|{doc["sizes"][r["archive"]]/1e6:.2f}|{r["tokens_s"]:.2f}|'
                     f'{r["peak_kib"]/1024:.2f}|{r["pages_after_bytes"]/2**20:.2f}|'

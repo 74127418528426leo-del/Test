@@ -120,7 +120,7 @@ int execute(int argc, char** argv) {
     while(input>>id) {require(id>=0 && id<int(V) && ids.size()<8192);ids.push_back(id);}
     const int generate=std::stoi(argv[4]), repeats=std::stoi(argv[5]);
     require(input.eof() && !ids.empty() && generate>=0 && generate<=8192 &&
-            ids.size()+generate<=8192 && repeats>=1 && repeats<=100);
+            ids.size()+generate<=8192 && repeats>=0 && repeats<=100);
     const auto begin=clock_type::now();
     Decoder net(mode,argv[2],int(ids.size())+generate);
     const double setup=elapsed(begin);
@@ -158,7 +158,7 @@ int execute(int argc, char** argv) {
     std::cout<<std::setprecision(12)<<"{\"mode\":\""<<name<<"\",\"load_seconds\":"<<setup
              <<",\"rss_loaded_kib\":"<<load_kib<<",\"peak_kib\":"<<memory("VmHWM")
              <<",\"rss_end_kib\":"<<memory("VmRSS")<<",\"weight_bytes\":"<<net.weights.active_bytes
-             <<",\"read_bytes_per_pass\":"<<(net.weights.io-before)/repeats
+             <<",\"read_bytes_per_pass\":"<<(repeats?(net.weights.io-before)/repeats:0)
              <<",\"seconds\":";
     array(times);std::cout<<",\"ids\":";array(predicted);std::cout<<"}\n";
     return 0;

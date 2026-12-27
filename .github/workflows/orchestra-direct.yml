@@ -6,6 +6,7 @@ on:
       - '.github/workflows/orchestra-direct.yml'
       - 'orchestra/native/**'
       - 'orchestra/weights.py'
+      - 'orchestra/run.py'
       - 'orchestra/direct_bench.py'
       - 'orchestra/test_tiles.py'
   workflow_dispatch:
@@ -13,7 +14,7 @@ permissions:
   contents: read
 concurrency:
   group: orchestra-direct-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   benchmark:
     runs-on: ubuntu-24.04
@@ -47,7 +48,7 @@ jobs:
           g++ -O3 -march=native -std=c++17 -shared -fPIC unpack.cpp -o unpack.so
           g++ -O3 -ffast-math -march=native -std=c++17 -shared -fPIC kernel.cpp -o kernel.so
           python -m unittest discover -v
-      - name: Verify the lossless files and compare four native modes to PyTorch
+      - name: Verify the lossless files and compare five reader configurations to PyTorch
         run: |
           python direct_bench.py
           cat direct-out/direct.md >> "$GITHUB_STEP_SUMMARY"
