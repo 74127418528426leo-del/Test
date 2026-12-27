@@ -10,6 +10,17 @@ with sync_playwright() as p:
   page.goto(Path("Orchestra-Results.html").absolute().as_uri())
   assert page.locator(".choice").count()==5
   assert page.locator(".char").first.inner_text()=="n"
+  assert page.locator('#reader').input_value()=='packed'
+  assert page.locator('.measure').count()==3
+  page.select_option('#reader','stream')
+  assert 'per token' in page.locator('#cache').inner_text()
+  page.select_option('#run','0')
+  assert page.locator('#reader').input_value()=='stream'
+  page.select_option('#run','1')
+  page.select_option('#reader','converted')
+  assert 'one block' in page.locator('#method').inner_text()
+  page.select_option('#reader','packed')
+  assert page.locator('#evidence').get_attribute('href').startswith('https://github.com/')
   page.screenshot(path=f"preview-{width}.png",full_page=True)
   page.locator("#tight").click()
   assert page.locator(".char").first.inner_text()=="c"

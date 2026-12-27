@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Orchestra · CPU model experiments</title>
+<title>Orchestra · Exact model compression</title>
 <style>
 :root{--ink:#102a29;--teal:#006c61;--slate:#4d6763;--line:#cddbd4;--mint:#d9f3e2;--paper:#f4f6f1;--white:#fff;--rule:1px solid var(--line)}
 *{box-sizing:border-box}
@@ -61,11 +61,13 @@ th,td{font-size:13px;padding:11px 4px}th{font-size:12px}.results>p{font-size:15p
 .choice{grid-template-columns:53px 1fr 52px}.results{margin-top:23px;padding-top:20px}
 }
 @media(max-width:365px){td,th{font-size:12px}header,main,footer{width:calc(100% - 24px)}.controls,.scores{padding:14px}.tabs button{font-size:13px}}
+__CSS__
 </style></head>
 <body>
 <header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Orchestra</div><a href="https://github.com/74127418528426leo-del/Test/tree/orchestra-efficiency/orchestra">GitHub project</a></header>
 <main>
-<div class="lead"><h1>What comes next?</h1>
+__TESTS__
+<div class="lead"><h2>Try two small models</h2>
 <p>Compare two tiny models trained from scratch. Edit the text or switch models to see how the next-byte probabilities change.</p></div>
 <section class="demo" aria-label="Live byte prediction">
 <div class="controls">
@@ -80,7 +82,7 @@ th,td{font-size:13px;padding:11px 4px}th{font-size:12px}.results>p{font-size:15p
 <div id="rows" aria-live="polite"></div><p>Tap a plain-text prediction to add it. The bars use a 0–100% scale and show the five highest probabilities.</p>
 </div>
 </section>
-<section class="results"><h2>The smaller designs</h2>
+<section class="results"><h2>The first design trial</h2>
 <p>The 79,942-byte model predicted the next byte more accurately than the larger Transformer in all three runs. The smallest model passed our quality check once.</p>
 <table><thead><tr><th>Model</th><th>File size</th><th>Accuracy</th><th>Checks<br>passed</th></tr></thead>
 <tbody><tr><td>Transformer</td><td>1.14 MB</td><td>40.28%</td><td>Baseline</td></tr>
@@ -94,6 +96,7 @@ th,td{font-size:13px;padding:11px 4px}th{font-size:12px}.results>p{font-size:15p
 <p>The live reader uses the best validation checkpoint in each size group, seeds 61 and 29 respectively. The files are embedded here and unpacked for inference. Memory use exceeds file size.</p>
 <a href="https://github.com/74127418528426leo-del/Test/actions/runs/51997708273">Open training run</a></details>
 </section>
+__EXTENDED__
 __LARGE__
 </main>
 <footer><span>Orchestra · 26 December 2026</span><a href="https://huggingface.co/datasets/Salesforce/wikitext">WikiText-2 · CC BY-SA 3.0</a></footer>

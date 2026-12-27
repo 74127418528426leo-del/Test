@@ -1,0 +1,11 @@
+{
+  "parameters": 134515008,
+  "original_bytes": 271165812,
+  "target_bytes": 27116581,
+  "target_bits_per_parameter": 1.6127021900782996,
+  "empirical_bits_per_parameter": {
+    "word": 10.543330651722416,
+    "exponent": 2.619111914690151,
+    "sign_fraction": 7.971102037986666
+  }
+}

@@ -6,6 +6,10 @@ on:
       - '.github/workflows/orchestra-report.yml'
       - 'orchestra/report/**'
       - 'orchestra/evidence/guard.json'
+      - 'orchestra/evidence/direct*.json'
+      - 'orchestra/verify_evidence.py'
+      - 'orchestra/test_dot.cpp'
+      - 'orchestra/test_direct.py'
       - 'orchestra/audit.py'
       - 'orchestra/lab.py'
   workflow_dispatch:
@@ -27,6 +31,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/report"
           source "$RUNNER_TEMP/report/bin/activate"
           python -m pip install --quiet numpy==2.3.5 playwright==1.56.0
+          python lab.py test
           python lab.py audit
           python report/build.py
           python report/ui_test.py

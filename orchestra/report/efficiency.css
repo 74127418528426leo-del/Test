@@ -1,0 +1,20 @@
+.dashboard{background:white;border-radius:20px;border:1px solid #c4d6cb;padding:clamp(16px,3.1vw,30px);margin-bottom:16px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.filters>div{min-width:0}
+.filters select{font-size:16px;font-family:inherit;color:var(--ink);width:100%;min-width:0;border:1px solid #acbeb7;background:#f5f8f4;border-radius:9px;padding:11px 7px}
+.filters label{font-size:14px;font-weight:600}
+.dashboard .hint,.cost p,.measure p{font-size:14px;line-height:1.4}
+.dashboard .hint{margin-top:12px}
+.measure{margin-top:20px}
+.heading{display:flex;align-items:baseline;gap:5px;justify-content:space-between;font-size:16px;font-weight:600}
+.heading strong{color:var(--teal);font-size:21px;letter-spacing:-.6px}
+.barbase{height:13px;background:#e5ebe7;border-radius:4px;overflow:hidden;margin-top:7px;position:relative}
+.barbase:after{content:"";display:block;width:1px;height:100%;background:#fff;position:absolute;left:50%;top:0}
+.barbase>div{height:100%;background:#007466;border-radius:4px}
+.scale{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;color:var(--slate);margin:6px 0 20px}
+.scale span:nth-child(2){text-align:center}.scale span:last-child{text-align:right}
+.equality{display:grid;grid-template-columns:repeat(3,1fr);border-block:var(--rule);padding:16px 0;gap:12px}
+.equality strong,.equality span{display:block}.equality strong{font-size:21px}.equality span{font-size:13px;color:var(--slate)}
+.cost{border-radius:9px;padding:14px 16px;margin:15px 0;background:#eff5eb}
+.cost b{font-size:15px}.cost p{margin-top:4px}.dashboard>a{font-size:14px}
+@media(max-width:660px){.filters{grid-template-columns:1fr}.equality{grid-template-columns:1fr;gap:10px}.equality>div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center}.equality strong{font-size:16px}.heading{font-size:14px}.heading strong{font-size:18px}.dashboard .hint,.cost p,.measure p{font-size:13px}.cost{padding:12px}.filters select{font-size:15px}.dashboard{border-radius:14px}}
