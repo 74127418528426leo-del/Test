@@ -6,6 +6,7 @@ here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent))
 from strict_audit import read,E,strict
 from storage_audit import verify
+from generate_audit import audit as whole_audit
 
 strict()
 verify()
@@ -34,5 +35,18 @@ for key in ['strict','fusion','bpe','prefix']:
                 'delta':max(r[k]['max_delta'] for k in ('scores','continuation')),
                 'times':r['generation_s'],'baselineTimes':src['generation_s']}
         report['threads'].append(row)
+whole_audit(verbose=False)
+generated=read(E,'generate.json')
+reference=generated['reference']
+rows=reference['samples']
+n=sum(len(s['ids']) for s in rows)
+seconds=sum(s['seconds'] for s in rows)
+detail=dict(run=generated['run'],cpu=generated['cpu'],positions=n,rate=n/seconds,
+            peak=reference['peak_kib']/1024,readers={})
+for key,r in generated['readers'].items():
+    detail['readers'][key]=dict(rate=r['effective_tokens_s'],gain=r['effective_speedup'],
+        peak=r['peak_kib']/1024,cache=r['cache_bytes']/2**20,same=r['identical'],
+        total=r['scores'],matches=r['matching_prompts'],choices=r['choices'],rows=r['equal_rows'])
+report['whole']=detail
 html=(here/'exact.html').read_text().replace('__DATA__',json.dumps(report,allow_nan=False).replace('<','\\u003c'))
 Path('Orchestra-Exact.html').write_text(html)

@@ -17,6 +17,8 @@ Orchestra runs SmolLM2-135M from a standalone lossless archive on a Linux CPU. I
 
 These are alternative, independent files. Each one can restore all three original files. The extension is specific to this project. The earlier `.oq` format below changes the weights. Choose `.orc` for preservation.
 
+For the closest comparison with everyday generation, see [the whole-prompt test](EXACT.md#normal-whole-prompt-generation). On 16 additional prompts the four-thread `strict-whole` reader reproduced every generated token and all 18,874,368 recorded scores at 62.33 tokens/s versus 16.92 for the original Transformers `generate()` call. That is 3.68× the warm throughput and 3.25× lower peak worker memory on this AMD EPYC 7763. This test uses the 175.54 MB Refit archive. It does not guarantee every unseen prediction.
+
 On a four-thread Intel Xeon 6975P-C, the latest prefix reader generated 103.65 tokens/s from the Refit archive, versus 29.35 for incremental PyTorch. Every raw score matched across the eight test prompts. On a different four-thread AMD EPYC 9V74, the BPE fused reader generated 106.71 versus 13.55 tokens/s. Peak worker memory was lower by factors of 3.41 and 3.37 respectively. These comparisons exclude file cache and the native reader’s launcher. Different CPU libraries can give different score bytes on the original checkpoint.
 
 **The 10× target remains open.** A successful configuration must meet all the size, speed, memory and equality requirements together. See [the measurements and limitations](EXACT.md). Build the new offline report with `python report/exact.py`. The earlier report remains available through `python report/build.py`.
@@ -45,6 +47,7 @@ The default `reference` mode temporarily restores the original files and runs Py
 | `reference` | Runs the original generation code. Use this when preserving the original prediction takes priority. |
 | `checked` | Runs the strict candidate, compares visible token IDs and returns the original PyTorch answer. Falls back when the candidate fails. Pays the cost of both readers. |
 | `strict` | Verifies the CPU arithmetic and executes one token at a time using a packed, lossless layout. |
+| `strict-whole` | Runs the whole-prompt matrix operations for 1 to 512 input tokens, then reads the packed weights for each new token. |
 | `strict-fused` | Shares CPU threads across projections with the same input and checks the host’s reduction order. |
 | `strict-prefix` | Reuses weights across blocks of up to eight known prompt positions and decodes one unknown token at a time. |
 | `strict-tiled` | Decodes small groups of rows to thread-local buffers. |
@@ -54,6 +57,7 @@ The default `reference` mode temporarily restores the original files and runs Py
 
 ```sh
 python run.py SmolLM2-135M-refit.orc "The mountain path" --mode checked --tokens 32
+python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-whole --threads 4 --tokens 32
 python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-fused --threads 4 --tokens 32
 python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-prefix --threads 4 --tokens 32
 python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-bf16 --tokens 32
@@ -84,6 +88,7 @@ python profile_adaptive.py .cache/smol SmolLM2-135M-refit.orc
 * `python lab.py audit` checks stored evidence using NumPy, including paired uncertainty intervals, per-question predictions, score array fingerprints, timing ratios and package decisions.
 * `python lab.py targets` returns a nonzero status when no single configuration passes every target. An audit can succeed and this check can still reject the performance claim.
 * `python lab.py strict` builds and reruns the CPU arithmetic probes, recovery, scoring and actual generation benchmark. It writes `strict-out/strict.json` and leaves archived results untouched.
+* `python lab.py generate` compares the prefix and whole-prompt readers against natural greedy generation. The test records 16 input and output ID sequences, raw score fingerprints, memory and paired durations.
 * `python lab.py fusion`, `python lab.py bpe` and `python lab.py prefix` reproduce the four-thread follow-ups. Each tests fresh PyTorch scores against every reader in that run. The prefix experiment rebuilds the optimized archive and compares partial blocks against the single-position path.
 * `python lab.py lossless` runs the lossless benchmark, including two archive checks and same-host comparisons. See `direct-out/direct.json`. The committed evidence stays unchanged.
 * `python lab.py extended` reruns the longer training comparison with three initializations. A rebuilt short training control can differ numerically across hosts. The archived controls are identified by their hashes.

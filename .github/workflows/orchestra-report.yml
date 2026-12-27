@@ -12,6 +12,8 @@ on:
       - 'orchestra/evidence/bpe*.json'
       - 'orchestra/evidence/refit*.json'
       - 'orchestra/evidence/prefix.json'
+      - 'orchestra/evidence/generate.json'
+      - 'orchestra/generate_audit.py'
       - 'orchestra/evidence/coverage.json'
       - 'orchestra/evidence/rank.json'
       - 'orchestra/evidence/factors.json'

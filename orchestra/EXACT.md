@@ -11,6 +11,26 @@ This experiment uses the public, pinned SmolLM2-135M checkpoint. Each candidate 
 * **Generation.** The default reader runs the original PyTorch model. The optional `checked` path compares a strict draft with the original generation and only returns the authoritative result. It cannot release a draft if the original fails. It runs both models sequentially and offers no speed guarantee.
 * **Measurement.** The follow-up times 32 greedy output tokens from eight input tokens on each prompt, plus a separate 64-position scoring pass. Generation timing includes prompt processing. The incremental PyTorch baseline takes one token per step. The prefix experiment groups up to eight known positions and keeps the original causal attention boundaries. All generated tokens use one step per prediction. Timing excludes setup, archive verification, tokenization and score dumps.
 
+## Normal whole-prompt generation
+
+[Measured run](https://github.com/74127418528426leo-del/Test/actions/runs/52075714577) · [Recorded data](evidence/generate.json) · [Prompts and test](strict/generate.py) · [Recheck](generate_audit.py)
+
+We used the original Transformers `generate()` with greedy decoding, an all-ones prompt mask, the original EOS ID for padding and a limit of 24 new tokens. The 16 fresh prompts ranged from 1 to 62 input tokens. They included English, Spanish, code, arithmetic and directions. Every prompt reached the limit, so each reader produced 384 tokens in total. Both native readers used the identical 175,540,615-byte Refit package. Four CPU threads on an AMD EPYC 7763 were used throughout.
+
+| Reader | Warm seconds, total | Tokens/s | Gain | Peak MiB | Exact score vectors | Matching tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| Original generate | 22.692 | 16.92 | 1.00× | 1,091.03 | Reference | Reference |
+| Strict prefix | 8.070 | 47.58 | 2.81× | 324.46 | 24 / 384 | 384 / 384 |
+| Strict whole | 6.161 | 62.33 | 3.68× | 335.73 | 384 / 384 | 384 / 384 |
+
+For the prefix reader, only 2,032,020 of 18,874,368 raw scores were bit-identical. Its largest absolute difference was 0.00005531. The top choice stayed the same at every position. The whole-prompt reader matched every score byte and had zero maximum absolute difference. This difference is why we test the complete prediction scores and the actual generation call.
+
+The whole-prompt algorithm reads one matrix at a time into an FP32 buffer for the initial prompt. It applies the original framework’s linear, masking, attention, normalization and activation operations. It keeps the keys and values and switches to packed projections for autoregressive output. This retains the original prompt calculation order on the tested backend. Input length for this experimental mode is limited to 512 to bound its quadratic attention buffers. The reference mode supports longer inputs within the model context.
+
+Each request had a warm-up for score capture, followed by a timed generation with no raw output dump. Rates use the total original output count divided by summed elapsed time. Workers compute all requested positions. If the original stops early, comparison ends at its stop symbol while full native elapsed time is still charged. Warm times exclude tokenization, verification and load. The whole-prompt worker took another 2.23 seconds to load. Peak worker RSS excludes launcher and tokenizer, and 167.41 MiB of archive pages were cached separately. The PyTorch peak includes loading the model and tokenizer. Neither a cold-start gain nor a whole-machine RAM ratio is established.
+
+These results are on 16 prompts, one hardware and library combination and greedy decoding. The accelerated mode is experimental. The reference mode restores and runs the original. Checked mode now tries the whole-prompt draft for short prompts, then returns the original answer after verification. Longer prompts use an incremental draft before the same reference calculation.
+
 ## Four-thread CPU experiments
 
 These runs use the same 512 fixed positions and 256 generated positions as the earlier adaptive benchmark below. Each configuration has a corresponding set of eight prompt timings and a new reference on the same machine. The figures are batch-one warm rates. Speedup uses the ratio of rates, with each rate computed from its median time. Tests used one timing pass after warm-up per prompt. Scoring and generation are separate workloads.
@@ -149,6 +169,7 @@ python lab.py strict
 python lab.py fusion
 python lab.py bpe
 python lab.py prefix
+python lab.py generate
 python lab.py audit
 python lab.py targets
 python report/exact.py

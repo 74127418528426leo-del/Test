@@ -5,6 +5,7 @@ import shutil
 from playwright.sync_api import sync_playwright
 
 docs=[(k,json.loads(Path('evidence/'+k+'.json').read_text())) for k in ('strict','fusion','bpe','prefix')]
+whole=json.loads(Path('evidence/generate.json').read_text())
 rows=[(k,doc,row) for k,doc in docs for row in doc['runs']]
 binary=shutil.which('google-chrome') or shutil.which('chromium')
 with sync_playwright() as p:
@@ -16,6 +17,10 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(Path('Orchestra-Exact.html').absolute().as_uri())
         assert page.locator('#mode').input_value()=='prefix'
+        assert page.locator('#generateRun').get_attribute('href').endswith(str(whole['run']))
+        for reader in whole['readers'].values():
+            assert f"{reader['effective_tokens_s']:.2f}" in page.locator('#wholebody').inner_text()
+            assert f"{reader['identical']:,}" in page.locator('#raw').inner_text()
         page.screenshot(path=f'preview-exact-{width}.png')
         for locator in page.locator('summary').all():locator.click()
         assert page.locator('#threads option').count()==len(rows)

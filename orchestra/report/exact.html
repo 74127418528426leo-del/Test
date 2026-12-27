@@ -103,6 +103,18 @@ footer{padding:0 0 34px}
 </details>
 </section>
 <section>
+<h2>What happens in normal generation?</h2>
+<p id="wholecpu"></p>
+<p style="margin-top:10px">The original <code>generate()</code> call reads the entire prompt together. For this separate test, we compared that call with two readers on 16 new prompts. Each produced up to 24 new tokens. The original stop token counts as a prediction.</p>
+<table id="whole"><thead><tr><th>Reader</th><th>Tokens/s</th><th>Peak MiB</th><th>Gain</th></tr></thead><tbody id="wholebody"></tbody></table>
+<div id="raw" class="proof"></div>
+<details><summary>How to interpret these results</summary>
+<p>We divided the total number of original output positions by total warm generation time. The native readers compute all 24 steps, including any past the original stop. The comparison uses the original length and charges the full native runtime. File preparation, tokenization and loading are excluded. Peak native memory excludes the launcher and cached file.</p>
+<p>Prompt blocks keep the per-token calculation order. The whole-prompt reader expands one matrix at a time to follow the framework’s prompt calculation, then reads packed weights to produce new tokens. A matched top choice can hide different raw scores.</p>
+<p><a id="generateRun" href="#">Full-prompt GitHub run</a> · <a href="https://github.com/74127418528426leo-del/Test/blob/orchestra-efficiency/orchestra/evidence/generate.json">Generation data</a></p>
+</details>
+</section>
+<section>
 <h2>Why the archive is still 6.47× over budget</h2>
 <p>The encoder studies rows and columns to predict which weight values are common. It stores the information needed to reverse every prediction. The BPE version stores the tokenizer as a sequence of reversible word-piece merges. The tokenizer shrank from 2.10 MB to 0.154 MB. Refitting the scale and mean codes in each matrix block saved a further 122,194 bytes with the same decoder.</p>
 <div class="breakdown" aria-label="Breakdown of the original 271.17 MB"><div style="flex:67.26"></div><div style="flex:108.28"></div><div style="flex:95.63"></div></div>
@@ -131,6 +143,16 @@ function metric(name,a,b,unit,up,meaning){
  return '<article><div class="eyebrow">'+name+'</div><b class="big">'+headline+'</b><p>'+caption+'</p>'+bar('Original',a,cap,unit,'src')+bar('Selected',b,cap,unit,ok?'pass':'')+'<p class="goal '+(ok?'passText':'')+'">'+(ok?'Met':'Goal')+' · '+(up?'≥ ':'≤ ')+fmt(goal)+' '+unit+'</p></article>';
 }
 function proof(n,m,title){return '<div><b class="result '+(m===n?'':'warn')+'">'+num(n)+' / '+num(m)+'</b><p>'+title+'</p></div>'}
+function whole(){
+ const h=d.whole;
+ $('wholecpu').textContent=h.cpu+' · 4 threads · Refit archive';
+ $('generateRun').href='https://github.com/74127418528426leo-del/Test/actions/runs/'+h.run;
+ const cell=(name,row)=>'<tr><td>'+name+'</td><td>'+fmt(row.rate)+'</td><td>'+fmt(row.peak)+'</td><td>'+fmt(row.gain||1)+'×</td></tr>';
+ const rows=[['Prompt blocks',h.readers.prefix],['Whole prompt',h.readers.whole]];
+ $('wholebody').innerHTML=cell('PyTorch',h)+rows.map(([k,v])=>cell(k,v)).join('');
+ $('raw').innerHTML=rows.map(([k,r])=>'<div><h3>'+k+'</h3><b class="result '+(r.same===r.total?'':'warn')+'">'+num(r.rows)+' / '+num(h.positions)+'</b><p>Positions with all 49,152 scores identical</p><p class="small">'+num(r.same)+' / '+num(r.total)+' raw scores matched. '+num(r.choices)+' / '+num(h.positions)+' identical tokens across '+num(r.matches)+' of 16 fully matching continuations. Cached file · '+fmt(r.cache)+' MiB.</p></div>').join('');
+}
+whole();
 function change(){
  const row=d.threads[+$('threads').value],m=$('mode').value,r=row.options[m],a=row.base;
  $('cpu').textContent=row.cpu+' · PyTorch '+row.version;
