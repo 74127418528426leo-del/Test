@@ -1,5 +1,6 @@
 #include "stream.hpp"
 #include "wide.hpp"
+#include "../fusion/fused.hpp"
 #include <iostream>
 #include <random>
 using namespace strict;
@@ -41,6 +42,30 @@ int main(){
                     for(int c=0;c<n;c++)if(emb[c]!=expand(w[r*n+c]))return 2;
                 }
             }
+            for(auto &v:w)v=u16(((53+gen()%8)<<8)|(gen()&0x80ff));
+            for(size_t i=0;i<w.size();i+=2231)w[i]=0x3541;
+            const size_t limit=size_t(192)*n;
+            auto lanes=encode(w.data(),limit,2);
+            if(lanes.back()!=2)return 6;
+            fusion::Pieces src(lanes.data(),lanes.size(),limit);
+            for(bool wide:{false,true}){
+                for(int ix=0;ix<5;ix++)fusion::process(src,24*ix/5,24*(ix+1)/5,n,x.data(),y.data(),wide);
+                for(int i=0;i<192;i++){
+                    float z=(wide?reference_wide:reference_row)(w.data()+i*n,x.data(),n);
+                    if(std::memcmp(&z,y.data()+i,4))return 7;
+                }
+                checked+=192;
+            }
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+            fusion::Aligned aligned;
+            aligned.build(w.data(),m,n);
+            for(int ix=0;ix<m/8;ix++)aligned.group(ix,x.data(),y.data());
+            for(int i=0;i<m;i++){
+                float z=reference_wide(w.data()+i*n,x.data(),n);
+                if(std::memcmp(&z,y.data()+i,4))return 8;
+            }
+            checked+=m;
+#endif
         }
     }
     std::cout<<checked<<" exact projections; "<<U*32<<"-bit SIMD.\n";

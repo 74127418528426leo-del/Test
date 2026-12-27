@@ -59,20 +59,21 @@ def native_tokens(path,ids,count,mode):
 
 
 def aligned_tokens(path,ids,count,mode,threads=1):
-    kinds={"strict":"packed","strict-bf16":"bf16","strict-stream":"stream"}
+    kinds={"strict":"packed","strict-bf16":"bf16","strict-stream":"stream",
+           "strict-fused":"fused","strict-tiled":"tiled","strict-window":"window"}
     engine=weights.HOME/"strict/engine"
     if not engine.is_file():
         raise RuntimeError("Build the exact-order reader with python strict/build.py")
     if not 1<=threads<=16:
         raise ValueError("choose 1 to 16 threads")
-    if mode=="strict-stream":
+    if mode in ("strict-stream","strict-window"):
         # Re-decoding entropy-coded weights for each token is prohibitively slow.
         with path.open("rb") as f:
             index,_=weights.directory(f)
             for _,_,n,size,off in index:
                 f.seek(off+size-1)
                 if n>576 and f.read(1)!=b"\x02":
-                    raise ValueError("strict-stream requires the fast archive")
+                    raise ValueError("the streaming readers require the fast archive")
     with TemporaryDirectory() as tmp:
         inputs=Path(tmp)/"input.txt"
         inputs.write_text(" ".join(map(str,ids))+"\n")
@@ -107,7 +108,7 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive",type=Path)
     cli.add_argument("prompt",nargs="?")
-    cli.add_argument("--mode",choices=("reference","checked","strict","strict-bf16","strict-stream","packed","stream","bf16","dense"),default="reference")
+    cli.add_argument("--mode",choices=("reference","checked","strict","strict-bf16","strict-stream","strict-fused","strict-tiled","strict-window","packed","stream","bf16","dense"),default="reference")
     cli.add_argument("--threads",type=int,default=1,help="threads for the strict CPU reader")
     cli.add_argument("--tokens",type=int,default=32)
     cli.add_argument("--verify-only",action="store_true")

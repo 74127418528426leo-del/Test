@@ -1,6 +1,7 @@
 // Single-sequence incremental decoding. Run through the verified launcher.
 #include "stream.hpp"
 #include "wide.hpp"
+#include "../fusion/fused.hpp"
 #include <ATen/ATen.h>
 #include <ATen/Parallel.h>
 #include <c10/core/InferenceMode.h>
@@ -25,7 +26,7 @@ long peak(){
         return std::stol(line.substr(6));
     throw std::runtime_error("Linux peak RSS unavailable");
 }
-enum class Kind {control,bf16,packed,stream};
+enum class Kind {control,bf16,packed,stream,fused,tiled,window};
 
 struct Net {
     Store store;
@@ -33,6 +34,20 @@ struct Net {
     std::array<Tensor,N> norm,dense;
     Kind kind;
     bool wide=false;
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+    std::array<fusion::Aligned,N> rotated;
+#endif
+    bool rotated_layout() const{
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+        return wide && kind==Kind::fused;
+#else
+        return false;
+#endif
+    }
+    bool tiled_layout() const{
+        return kind==Kind::tiled||kind==Kind::window||
+               (wide&&kind==Kind::fused&&!rotated_layout());
+    }
     int threads,cap;
     uint64_t bytes=0;
     Tensor inv;
@@ -49,7 +64,7 @@ struct Net {
             if(count==D) {
                 norm[i]=at::from_blob(b.fp.data(),{D},at::kFloat);
                 bytes+=D*4;
-            } else if(kind!=Kind::stream) {
+            } else if(kind!=Kind::stream&&kind!=Kind::window) {
                 int cols=i>=49&&((i-49)%9==8)?M:D;
                 int rows=int(count)/cols;
                 decode(store.get(b),b.info.size,store.temp.data(),count);
@@ -58,7 +73,14 @@ struct Net {
                     auto p=dense[i].data_ptr<float>();
                     for(unsigned j=0;j<count;j++)p[j]=expand(store.temp[j]);
                     bytes+=count*4;
-                }else if(wide){
+                }
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+                else if(rotated_layout()){
+                    rotated[i].build(store.temp.data(),rows,cols);
+                    bytes+=rotated[i].size();
+                }
+#endif
+                else if(wide||kind==Kind::tiled){
                     if(kind==Kind::bf16){
                         b.bf.assign(store.temp.begin(),store.temp.begin()+count);
                         bytes+=count*2;
@@ -72,7 +94,7 @@ struct Net {
                         bytes+=b.data.size();
                     }
                 }else{
-                    panel[i].build(store.temp.data(),rows,cols,how==Kind::packed);
+                    panel[i].build(store.temp.data(),rows,cols,how==Kind::packed||how==Kind::fused);
                     bytes+=panel[i].bytes();
                 }
             }
@@ -127,7 +149,10 @@ struct Net {
     void embedding(int id,float* x){
         int slot=id/1024,row=id%1024;
         if(kind==Kind::control)std::copy_n(dense[slot].data_ptr<float>()+row*D,D,x);
-        else if(wide||kind==Kind::stream)store.embedding(id,x);
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+        else if(rotated_layout())rotated[slot].embedding(row,x);
+#endif
+        else if(wide||tiled_layout()||kind==Kind::stream)store.embedding(id,x);
         else panel[slot].embedding(row,x);
     }
     void project(int k,const float* x,float* out,int cols=D){
@@ -137,7 +162,32 @@ struct Net {
             auto a=at::from_blob(const_cast<float*>(x),{1,1,cols},at::kFloat);
             auto y=at::linear(a,dense[k]);
             std::copy_n(y.data_ptr<float>(),rows,out);
-        }else if(wide||kind==Kind::stream){
+        }
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+        else if(rotated_layout()){
+            const auto& p=rotated[k];
+            if(threads==1)for(int ix=0;ix<rows/fusion::R;ix++)p.group(ix,x,out);
+            else{
+                #pragma omp parallel for num_threads(threads) schedule(static)
+                for(int ix=0;ix<rows/fusion::R;ix++)p.group(ix,x,out);
+            }
+        }
+#endif
+        else if(tiled_layout()){
+            auto p=store.get(b);
+            if(p[b.info.size-1]!=2)throw std::runtime_error("tiled reader requires exact lane coding");
+            fusion::Pieces data(p,b.info.size,b.info.n);
+            const int groups=rows/fusion::R;
+            if(threads==1)fusion::process(data,0,groups,cols,x,out,wide);
+            else{
+                #pragma omp parallel num_threads(threads)
+                {
+                    const int id=omp_get_thread_num(),jobs=omp_get_num_threads();
+                    fusion::process(data,groups*id/jobs,groups*(id+1)/jobs,cols,x,out,wide);
+                }
+            }
+        }
+        else if(wide||kind==Kind::stream){
             const auto* data=b.bf.data();
             if(b.bf.empty()){
                 materialize(store.get(b),b.info.size,store.temp.data(),b.info.n);
@@ -228,6 +278,9 @@ int execute(int argc,char** argv){
     else if(mode=="bf16")kind=Kind::bf16;
     else if(mode=="packed")kind=Kind::packed;
     else if(mode=="stream")kind=Kind::stream;
+    else if(mode=="fused")kind=Kind::fused;
+    else if(mode=="tiled")kind=Kind::tiled;
+    else if(mode=="window")kind=Kind::window;
     else throw std::runtime_error("unknown mode");
     int gen=std::stoi(argv[4]), reps=std::stoi(argv[5]),threads=std::stoi(argv[7]);
     require(threads>0 && threads<=16 && gen>=0 && gen<=512 && reps>=0 && reps<=32);
@@ -257,6 +310,8 @@ int execute(int argc,char** argv){
     double load=elapsed(start);
     std::cout<<std::setprecision(12)<<"{\"mode\":\""<<mode<<"\",\"threads\":"<<threads
         <<",\"reduction\":\""<<(kind==Kind::control?"aten":net.wide?"fused16":"separate4")<<"\""
+        <<",\"rotated\":"<<(net.rotated_layout()?"true":"false")
+        <<",\"tiled\":"<<(net.tiled_layout()?"true":"false")
         <<",\"vector_bits\":"<<U*32<<",\"weights\":"<<net.bytes
         <<",\"load_s\":"<<load<<",\"samples\":[";
     for(size_t i=0;i<all.size();++i){

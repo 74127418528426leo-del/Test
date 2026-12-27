@@ -107,7 +107,7 @@ def execute(mode,archive,work,threads,gen):
           str(gen),str(REPS),dest,str(threads)]
     return json.loads(subprocess.check_output(args,text=True))
 
-def bench(src,work):
+def bench(src,work,fusion=False):
     doc=dict(run=os.getenv('GITHUB_RUN_ID'),commit=os.getenv('GITHUB_SHA'),length=LENGTH,
              repeats=REPS,generated=GEN,samples=len(SAMPLES),
              cpu=json.loads((OUT/'probe.json').read_text())['cpu'],
@@ -152,7 +152,8 @@ def bench(src,work):
                     status=checked.stderr.strip().splitlines()[-1],sample=base.stdout.strip())
     print('CLI',doc['cli'])
     save(OUT/'strict.json',doc)
-    for threads in sorted({1,min(4,len(os.sched_getaffinity(0)))}):
+    budget=min(4,len(os.sched_getaffinity(0)))
+    for threads in [budget] if fusion else sorted({1,budget}):
         if any(r['reference']['threads']==threads for r in doc['runs']):continue
         env=dict(os.environ,OMP_NUM_THREADS=str(threads),MKL_NUM_THREADS=str(threads))
         subprocess.run([sys.executable,__file__,src,work,str(threads)],env=env,check=True)
@@ -164,8 +165,10 @@ def bench(src,work):
             (work/f'{name}.ids').write_text(''.join(' '.join(map(str,ids[:n]))+'\n' for ids in ref['inputs']))
         entries={}
         doc['runs'].append(dict(reference=ref,results=entries))
-        for mode in ['control','packed','bf16']+(['stream'] if threads==1 else []):
-            package='fast' if mode=='stream' else 'adaptive'
+        modes=['control','packed','bf16']+(['stream'] if threads==1 else [])
+        if fusion:modes=['control','packed','fused','tiled','bf16','window']
+        for mode in modes:
+            package='fast' if mode in ('stream','window') else 'adaptive'
             path=archive[package]
             item=execute(mode,path,work,threads,0)
             item['archive']=package
@@ -202,8 +205,8 @@ def bench(src,work):
         raise RuntimeError('At least one numerical path differed. Inspect results before use.')
 
 if __name__=='__main__':
-    if len(sys.argv)>1:original(Path(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3]))
+    if len(sys.argv)==4:original(Path(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3]))
     else:
         OUT.mkdir(exist_ok=True)
         with TemporaryDirectory() as tmp:
-            bench(reference.download(ROOT/'.cache/smol'),Path(tmp))
+            bench(reference.download(ROOT/'.cache/smol'),Path(tmp),fusion=sys.argv[1:]==['--fusion'])

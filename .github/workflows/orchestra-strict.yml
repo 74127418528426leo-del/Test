@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/orchestra-strict.yml'
       - 'orchestra/strict/**'
+      - 'orchestra/fusion/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,7 +46,7 @@ jobs:
           bash native/build.sh
           python strict/build.py
       - name: Measure and compare every score
-        run: python strict/bench.py
+        run: python strict/bench.py --fusion
       - name: Save measurement records
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
