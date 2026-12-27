@@ -16,6 +16,15 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse(results['passed'])
         self.assertTrue(all(r['positions']==results['positions'] for r in results['rows'].values()))
 
+    def test_followup(self):
+        results=audit(verbose=False,followup=True)
+        self.assertFalse(results['passed'])
+        self.assertTrue(all(r['positions']==results['positions'] for r in results['rows'].values()))
+        doc=read(E,'parallel.json')
+        if 'refit' in doc['readers']:
+            doc['readers']['refit']['file']='conditional'
+            with self.assertRaises(ValueError):validate(doc,self.s,self.prev,True)
+
     def test_archive_substitution(self):
         self.doc['readers']['paged']['file']='conditional'
         with self.assertRaises(ValueError):validate(self.doc,self.s,self.prev)
@@ -33,7 +42,7 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate(self.doc,self.s,self.prev)
 
     def test_input_length(self):
-        for mode in ['strict-stripe','strict-paged']:
+        for mode in ['strict-stripe','strict-parallel','strict-paged']:
             with patch.object(Path,'is_file',return_value=True), self.assertRaises(ValueError):
                 run.aligned_tokens('file',[1]*513,1,mode,4)
 

@@ -34,7 +34,8 @@ def main():
         from verify_evidence import direct
         from strict_audit import strict
         from generate_audit import audit as normal_generation
-        passed=direct()+strict(verbose=True)+normal_generation()
+        from conditional_audit import audit as conditional
+        passed=direct()+strict(verbose=True)+normal_generation()+conditional()['passed']+conditional(followup=True)['passed']
         if not passed:
             raise SystemExit("HOLD. No single measured configuration meets every requirement.")
         print("Passed on the recorded samples only",passed)
@@ -46,6 +47,7 @@ def main():
         run(["strict_audit.py"])
         run(["storage_audit.py"])
         run(["generate_audit.py"])
+        run(["conditional_audit.py"])
         return
     if args.action in {"strict","fusion","bpe","prefix","generate"}:
         build()

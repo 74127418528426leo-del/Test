@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 docs=[(k,json.loads(Path('evidence/'+k+'.json').read_text())) for k in ('strict','fusion','bpe','prefix')]
 whole_set=[json.loads(Path('evidence/'+k+'.json').read_text()) for k in ('generate','vector')]
+comparisons=[json.loads(Path('evidence/'+k+'.json').read_text()) for k in ('comparison','parallel')]
 rows=[(k,doc,row) for k,doc in docs for row in doc['runs']]
 binary=shutil.which('google-chrome') or shutil.which('chromium')
 with sync_playwright() as p:
@@ -17,6 +18,34 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(Path('Orchestra-Exact.html').absolute().as_uri())
         assert page.locator('#mode').input_value()=='prefix'
+        for ix,recent in enumerate(comparisons):
+            page.select_option('#experiment',str(ix))
+            assert page.locator('#newRun').get_attribute('href').endswith(str(recent['run']))
+            assert page.locator('#caseRows tr').count()==20
+            assert page.locator('#chooser button').count()==len(recent['readers'])
+            for key,r in recent['readers'].items():
+                page.locator('#chooser [data-name="'+key+'"]').click()
+                stats=page.locator('#latestMetrics').inner_text()
+                identity=recent['files'][r['file']]
+                assert f"{identity['bytes']/1e6:.2f}" in stats
+                assert f"{r['effective_tokens_s']:.2f}" in stats
+                assert f"{r['peak_kib']/1024:.2f}" in stats
+                assert f"{sum(s['same_scores'] for s in r['samples']):,}" in page.locator('#newProof').inner_text()
+                assert identity['sha256'] in page.locator('#newHash').text_content()
+                sec=sum(sum(s['seconds'])/2 for s in r['samples'])
+                for want in (False,True):
+                    page.locator('#includeLoad').set_checked(want)
+                    t=sec+(r['load_s'] if want else 0)
+                    assert f"{t:.2f} seconds" in page.locator('#elapsedBars').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.select_option('#experiment','0')
+        page.locator('#exampleArea summary').click()
+        examples=json.loads(Path('evidence/completions.json').read_text())['samples']
+        for i in [0,1,2,11,19]:
+            page.select_option('#exampleChoice',str(i))
+            assert page.locator('#inputText').text_content()==examples[i]['prompt']
+            assert page.locator('#outputText').text_content()==examples[i]['output']
+        page.reload()
         for idx,whole in enumerate(whole_set):
             page.select_option('#wholeRun',str(idx))
             assert not page.evaluate("document.documentElement.scrollWidth>innerWidth")

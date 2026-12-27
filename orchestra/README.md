@@ -2,14 +2,15 @@
 
 Orchestra runs SmolLM2-135M from a standalone lossless archive on a Linux CPU. It verifies the original configuration, tokenizer and all 134,515,008 parameters before inference. The default uses the original PyTorch computation. The optional strict CPU reader measures the arithmetic used on the machine and verifies its projections before inference. All experiments use local computation without model agents, hosted inference, credentials for inference or scheduled jobs.
 
-[Exact CPU measurements](EXACT.md) · [Storage research](STORAGE.md) · [Earlier direct readers](RESULTS.md) · [Experiment register](EXPERIMENTS.md) · [First CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52040716501) · [Second CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52041051874) · [Stored evidence](evidence/)
+[Conditional archive and 20-prompt test](CONDITIONAL.md) · [Earlier CPU measurements](EXACT.md) · [Storage research](STORAGE.md) · [Earlier direct readers](RESULTS.md) · [Experiment register](EXPERIMENTS.md) · [First CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52040716501) · [Second CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52041051874) · [Stored evidence](evidence/)
 
 ## Which file should I use?
 
 | Package | On disk | Recommended use |
 |---|---:|---|
 | Original three files | 271.17 MB | Reference |
-| `SmolLM2-135M-refit.orc` | 175.54 MB | Smallest exact file. Reuses the same decoder as BPE. |
+| `SmolLM2-135M-conditional.orc` | 174.93 MB | Smallest tested file. Requires the updated reader. It learns from already decoded weights. |
+| `SmolLM2-135M-refit.orc` | 175.54 MB | Loads faster. Reuses the same decoder as BPE. |
 | `SmolLM2-135M-bpe.orc` | 175.66 MB | Stores the tokenizer using pairs of prior token IDs. |
 | `SmolLM2-135M-adaptive.orc` | 175.94 MB | First row and column probability model. |
 | `SmolLM2-135M-compact.orc` | 178.58 MB | Previous format. Select `packed` to convert one tile at a time into the fast layout in memory. |
@@ -17,9 +18,13 @@ Orchestra runs SmolLM2-135M from a standalone lossless archive on a Linux CPU. I
 
 These are alternative, independent files. Each one can restore all three original files. The extension is specific to this project. The earlier `.oq` format below changes the weights. Choose `.orc` for preservation.
 
-For the closest comparison with everyday generation, see [the whole-prompt test](EXACT.md#normal-whole-prompt-generation). The four-thread `strict-whole` reader reproduced all 384 generated tokens and 18,874,368 scores on 16 prompts. The [vector version](EXACT.md#vector-conversion-follow-up) produced 69.22 tokens/s versus 27.84 for the original Transformers `generate()` call on a Xeon Platinum 8573C. It reached 2.49× warm throughput with 3.33× lower peak worker memory. On an AMD EPYC 7763, the previous scalar version produced 62.33 versus 16.92 tokens/s with identical scores against that machine’s baseline. This test uses the 175.54 MB Refit archive. It does not guarantee every unseen prediction.
+The [20-prompt comparison](CONDITIONAL.md) reproduced all 480 generated IDs and 23,592,960 raw scores on each of two CPUs. On the four-thread AMD EPYC 9V74 run, the Conditional archive with `strict-whole` generated **94.28 tokens/s versus 15.37**, or **6.14×** the warm rate of the original call. The worker used 335.92 MiB and there were 166.83 MiB of cached archive pages. A separate four-thread Intel Xeon test reached 2.52× with Stripe. The same inputs were used for both tests. A finite test cannot guarantee equality for every possible input.
 
-On a four-thread Intel Xeon 6975P-C, the latest prefix reader generated 103.65 tokens/s from the Refit archive, versus 29.35 for incremental PyTorch. Every raw score matched across the eight test prompts. On a different four-thread AMD EPYC 9V74, the BPE fused reader generated 106.71 versus 13.55 tokens/s. Peak worker memory was lower by factors of 3.41 and 3.37 respectively. These comparisons exclude file cache and the native reader’s launcher. Different CPU libraries can give different score bytes on the original checkpoint.
+For short sessions on a supported CPU, the Refit file with `strict-parallel` loaded in 0.84 seconds on the AMD test, compared with 6.31 seconds for Conditional in that reader. It costs 610,092 extra bytes. These figures exclude the separate verification and tokenization step. Use the default reference path to run the original computation.
+
+For the earlier 16-prompt comparison, see [the whole-prompt test](EXACT.md#normal-whole-prompt-generation). The four-thread `strict-whole` reader reproduced all 384 generated tokens and 18,874,368 scores on 16 prompts. The [vector version](EXACT.md#vector-conversion-follow-up) produced 69.22 tokens/s versus 27.84 for the original Transformers `generate()` call on a Xeon Platinum 8573C. It reached 2.49× warm throughput with 3.33× lower peak worker memory. On an AMD EPYC 7763, the previous scalar version produced 62.33 versus 16.92 tokens/s with identical scores against that machine’s baseline. This test uses the 175.54 MB Refit archive. It does not guarantee every unseen prediction.
+
+On a four-thread Intel Xeon 6975P-C, the prefix reader generated 103.65 tokens/s from the Refit archive, versus 29.35 for incremental PyTorch. Every raw score matched across the eight test prompts. On a different four-thread AMD EPYC 9V74, the BPE fused reader generated 106.71 versus 13.55 tokens/s. Peak worker memory was lower by factors of 3.41 and 3.37 respectively. These comparisons exclude file cache and the native reader’s launcher. Different CPU libraries can give different score bytes on the original checkpoint.
 
 **The 10× target remains open.** A successful configuration must meet all the size, speed, memory and equality requirements together. See [the measurements and limitations](EXACT.md). Build the new offline report with `python report/exact.py`. The earlier report remains available through `python report/build.py`.
 
@@ -34,11 +39,13 @@ python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.
 python -m pip install -r requirements.txt
 bash native/build.sh
 python strict/build.py
-python run.py SmolLM2-135M-refit.orc --verify-only
-python run.py SmolLM2-135M-refit.orc "The mountain path" --tokens 32
+python run.py SmolLM2-135M-conditional.orc --verify-only
+python run.py SmolLM2-135M-conditional.orc "The mountain path" --tokens 32
 ```
 
 The default `reference` mode temporarily restores the original files and runs PyTorch generation. Allow extra disk and memory for the restored model. To keep a permanent restored copy in a new directory, run `python weights.py restore SmolLM2-135M-refit.orc recovered`. After installation, inference from an archive works offline.
+
+For a separate four-thread recovery, run `python storage/restore_parallel.py SmolLM2-135M-conditional.orc recovered --jobs 4` with a fresh output directory. To compare the score bytes on your own prompt, use `python score_check.py SmolLM2-135M-conditional.orc "The mountain path" --mode whole --threads 4 --tokens 24`. This extra check runs both paths, prints the original answer and exits with an error if the comparison fails. The model runs offline. No prompt or answer is uploaded.
 
 ### Choose a reader
 
@@ -47,6 +54,9 @@ The default `reference` mode temporarily restores the original files and runs Py
 | `reference` | Runs the original generation code. Use this when preserving the original prediction takes priority. |
 | `checked` | Runs the strict candidate, compares visible token IDs and returns the original PyTorch answer. Falls back when the candidate fails. Pays the cost of both readers. |
 | `strict` | Verifies the CPU arithmetic and executes one token at a time using a packed, lossless layout. |
+| `strict-parallel` | Loads up to four packets concurrently, checks each converted matrix and uses the Stripe calculation. |
+| `strict-stripe` | Uses AVX-512 BW and DQ to unpack 64 weights per group. Supports whole prompts up to 512 tokens. |
+| `strict-paged` | Requires the Fast file. Reads one projection at a time for the prompt and for each output token. File-backed memory matters. |
 | `strict-whole` | Runs the whole-prompt matrix operations for 1 to 512 input tokens, then reads the packed weights for each new token. |
 | `strict-fused` | Shares CPU threads across projections with the same input and checks the host’s reduction order. |
 | `strict-prefix` | Reuses weights across blocks of up to eight known prompt positions and decodes one unknown token at a time. |
@@ -56,6 +66,9 @@ The default `reference` mode temporarily restores the original files and runs Py
 | `strict-stream` | Reads one projection at a time. Requires the fast package. File caching and storage bandwidth strongly influence its performance. |
 
 ```sh
+python run.py SmolLM2-135M-conditional.orc "The mountain path" --mode strict-parallel --threads 4 --tokens 32
+python run.py SmolLM2-135M-conditional.orc "The mountain path" --mode strict-stripe --threads 4 --tokens 32
+python run.py SmolLM2-135M-fast.orc "The mountain path" --mode strict-paged --threads 4 --tokens 32
 python run.py SmolLM2-135M-refit.orc "The mountain path" --mode checked --tokens 32
 python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-whole --threads 4 --tokens 32
 python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-fused --threads 4 --tokens 32
@@ -79,7 +92,8 @@ python weights.py pack .cache/smol SmolLM2-135M-compact.orc --mode compact
 python weights.py pack .cache/smol SmolLM2-135M-fast.orc --mode fast
 python weights.py pack .cache/smol SmolLM2-135M-bpe.orc --mode bpe
 python storage/refit.py SmolLM2-135M-bpe.orc SmolLM2-135M-refit.orc
-python profile_adaptive.py .cache/smol SmolLM2-135M-refit.orc
+python storage/conditional.py SmolLM2-135M-refit.orc SmolLM2-135M-conditional.orc --replay
+python profile_adaptive.py .cache/smol SmolLM2-135M-conditional.orc
 ```
 
 ## Independent checks
@@ -88,7 +102,7 @@ python profile_adaptive.py .cache/smol SmolLM2-135M-refit.orc
 * `python lab.py audit` checks stored evidence using NumPy, including paired uncertainty intervals, per-question predictions, score array fingerprints, timing ratios and package decisions.
 * `python lab.py targets` returns a nonzero status when no single configuration passes every target. An audit can succeed and this check can still reject the performance claim.
 * `python lab.py strict` builds and reruns the CPU arithmetic probes, recovery, scoring and actual generation benchmark. It writes `strict-out/strict.json` and leaves archived results untouched.
-* `python lab.py generate` compares the prefix and whole-prompt readers against natural greedy generation. The test records 16 input and output ID sequences, raw score fingerprints, memory and paired durations. The latest test writes `strict-out/generate.json`. The archived follow-up is `evidence/vector.json`.
+* `python lab.py generate` compares the whole-prompt, striped (when supported) and paged readers against natural greedy generation. The test records 20 input and output ID sequences, raw score fingerprints, memory and paired durations. It compares serial and parallel loading on supported processors and writes `strict-out/parallel.json`. To run the earlier comparison after building and probing, use `python strict/generate.py --legacy`.
 * `python lab.py fusion`, `python lab.py bpe` and `python lab.py prefix` reproduce the four-thread follow-ups. Each tests fresh PyTorch scores against every reader in that run. The prefix experiment rebuilds the optimized archive and compares partial blocks against the single-position path.
 * `python lab.py lossless` runs the lossless benchmark, including two archive checks and same-host comparisons. See `direct-out/direct.json`. The committed evidence stays unchanged.
 * `python lab.py extended` reruns the longer training comparison with three initializations. A rebuilt short training control can differ numerically across hosts. The archived controls are identified by their hashes.

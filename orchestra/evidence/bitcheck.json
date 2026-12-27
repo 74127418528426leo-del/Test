@@ -1,0 +1,11 @@
+{
+  "archive": "0bdf2845081bc2fe4f6044cd3e84fe651ae2f197723257b4e153647516eb8b97",
+  "tensor": "model.layers.29.mlp.down_proj.weight",
+  "weight_index": 884735,
+  "archive_offset": 174053389,
+  "xor_byte": 16,
+  "weight_bits_changed": 1,
+  "decodable": true,
+  "rejected": true,
+  "reason": "original weight digest does not match"
+}

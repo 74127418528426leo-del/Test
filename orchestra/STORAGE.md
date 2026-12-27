@@ -1,5 +1,7 @@
 # Where the bytes go
 
+The [Conditional archive](CONDITIONAL.md) now uses 174,930,523 bytes. The [new low-bit search](evidence/lowbits.json) tests a second family of predictors. The comparisons below describe the earlier Refit experiment.
+
 The standalone target is 27,116,581 bytes, including the original configuration and tokenizer. The reference weighs 271,165,812 bytes. The [refitted package](evidence/refit-profile.json) has 175,540,615 bytes. Reaching the target leaves 1.613 bits per weight for the entire file. The current cost is 10.440. The remaining gap is 148,424,034 bytes.
 
 ## A part that worked

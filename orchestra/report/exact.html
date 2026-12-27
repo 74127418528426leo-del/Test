@@ -67,17 +67,85 @@ footer{padding:0 0 34px}
 @media(min-width:801px){#raw.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.proof{grid-template-columns:1fr}.proof>div{padding:12px 0}.filters{grid-template-columns:1fr;gap:10px}.big{font-size:29px}.logo{letter-spacing:.11em}.badge{font-size:10px}nav{padding-bottom:17px}header{padding:20px 0 26px}h1{margin-top:21px}main{padding-top:15px}}
 @media print{body,header,html{background:white;color:black}header p,h1 em,.badge{color:black}section,article{break-inside:avoid}select{appearance:none}.fill,.track,.breakdown{print-color-adjust:exact}}
+#chooser{display:flex;margin:18px 0 15px;padding:4px;background:#edf3f6;border-radius:10px}
+#chooser{flex-wrap:wrap}#chooser button{min-width:84px;font:inherit;font-weight:640;font-size:15px;min-height:44px;cursor:pointer;flex:1;border:none;background:none;border-radius:7px;color:#46647d}
+#chooser button[aria-pressed=true]{background:#15375f;color:white}
+#chooser button:focus-visible{outline:3px solid #f5973d;outline-offset:2px}
+#latestMetrics .big small{font-size:17px;font-weight:550;letter-spacing:0}
+#newProof{margin:18px 0 12px;padding:14px 16px;border-radius:8px;font-size:15px}
+.exactChoice{color:#075e50;background:#e5f6f1}.difference{color:#8b4106;background:#fff7e9}
+#budget,#description,#newHash{font-size:14px}
+#elapsedPanel{margin-top:15px;background:#f4f7fb;border-radius:9px;padding:16px}
+#elapsedPanel input{width:17px;height:17px;accent-color:var(--blue);margin:0 4px 0 0;vertical-align:middle}
+#elapsedPanel .small{margin-top:13px}
+#elapsedPanel label{padding:7px 0;cursor:pointer}
+#newHash code{font-size:12px}#newHash p{margin-bottom:1px}
+.quoteBox{white-space:pre-wrap;color:#203650;overflow-wrap:anywhere;font-size:15px;margin-top:13px;line-height:1.65;background:#f3f7fb;padding:16px;border-radius:9px}
+.quoteBox mark{color:#074238;background:#b7eedc}
+#cases{font-size:13px}.fresh{border-top:2px solid #829bb0}
+@media(max-width:500px){#latestMetrics article{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:12px 14px}
+#latestMetrics .big{grid-column:1/-1;grid-row:2;font-size:26px;margin:2px 0 5px}
+#latestMetrics .eyebrow{grid-column:1/-1}#latestMetrics p{grid-column:1/-1}
+#latestMetrics .row,#latestMetrics .track{grid-column:1/-1}#latestMetrics .goal{margin-top:6px}
+#latestMetrics .row{margin-top:6px}#latestMetrics{gap:8px}
+#chooser{display:grid;grid-template-columns:repeat(3,1fr)}#chooser button{min-width:0}#cases{font-size:11px}#chooser button{font-size:14px;padding:4px}}
 </style>
 </head>
 <body>
 <header><div>
 <nav><span class="logo"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="#a2f5dd" stroke-width="3" stroke-linecap="round"><path d="M2 10v6M8 5v16M14 2v22M20 5v16M26 9v8"/></svg>ORCHESTRA</span><span class="badge">SmolLM2 · 135M</span></nav>
 <h1>All original weights recovered.<br><em>How close is 10×?</em></h1>
-<p>The smallest package stores 134,515,008 weights, the tokenizer and configuration in 175.54 MB. The 10× target is 27.12 MB. No tested configuration reached all three performance targets.</p>
+<p>The smallest package stores 134,515,008 weights, the tokenizer and configuration in 174.93 MB. The 10× target is 27.12 MB. No tested configuration reached all three performance targets.</p>
 </div></header>
 <main>
+<section id="latest">
+<div class="split"><span class="eyebrow">Latest test · 20 prompts · 4 CPU threads</span><a id="newRun" class="small" href="#">GitHub run ↗</a></div>
+<h2 style="margin:12px 0">Full-prompt generation</h2>
+<label style="margin:14px 0">Experiment<select id="experiment"><option value="0">First run · original loader</option><option value="1" selected>Follow-up · faster loading</option></select></label>
+<p id="host"></p>
+<div id="chooser" role="group" aria-label="Select a reader"></div>
+<div id="result" aria-live="polite">
+<p id="description"></p>
+<div class="grid" id="latestMetrics"></div>
+<div id="newProof"></div>
+<p id="budget"></p>
+<div id="elapsedPanel">
+<div class="split"><h3>Total for 20 prompts</h3><label><input type="checkbox" id="includeLoad" checked> Include worker loading</label></div>
+<div id="elapsedBars"></div>
+<p class="small">This adds the recorded loading time once to the measured generation times. It excludes verification, tokenization and preparing the file. Each reader runs on the same CPU as its reference.</p>
+</div>
+</div>
+<details><summary>Compare all readers on this CPU</summary>
+<table><thead><tr><th>Reader</th><th>File MB</th><th>Tokens/s</th><th>Peak MiB</th></tr></thead><tbody id="newTable"></tbody></table>
+<p class="small">Every row uses the complete file for that reader. Each request processes its full prompt and generates up to 24 greedy tokens. Times use the average of two warm runs after a separate run that captured all the original scores. The two experiments reuse the same inputs. Keep the same experiment selected when comparing readers. Total original output count divided by total average time gives each rate. The native readers pay for all 24 steps even if the reference stops early.</p>
+<p class="small">The original peak includes Python and the tokenizer. Native peak memory covers the worker including loading. The launcher and operating system file cache are separate. Adding cached file pages to the worker peak gives a conservative budget estimate. The two measurements can overlap and do not establish peak memory for the whole computer.</p>
+</details>
+<details id="exampleArea"><summary>Read the actual predictions</summary>
+<p>The highlighted text is the original model’s continuation. Each response stops at the test limit. Preserving a model also preserves its mistakes.</p>
+<label>Prompt number<select id="exampleChoice"></select></label>
+<div class="quoteBox"><span id="inputText"></span><mark id="outputText"></mark></div>
+<p class="small" id="sampleExact"></p>
+</details>
+<details><summary>Check each prompt and the score fingerprints</summary>
+<p class="small">The first 16 prompts repeat the previous test. The final four are new. Input and output counts are in tokens. Times include prompt processing.</p>
+<table id="cases"><thead><tr><th>Input</th><th>Output</th><th>Original s</th><th>Reader s</th><th>Scores equal</th></tr></thead><tbody id="caseRows"></tbody></table>
+<div id="newHash"></div>
+<p><a id="newRecord" href="#">Full measurements</a> · <a id="newDocs" href="#">How to reproduce the test</a></p>
+</details>
+</section>
 <section>
-<h2>Normal whole-prompt generation</h2>
+<h2>What changed inside the file?</h2>
+<p>The previous file used 175.54 MB. As the new decoder restores each matrix, it learns from the values it already recovered. It uses those patterns to spend fewer bits on likely values. Every correction needed to recover the original weights stays in the file.</p>
+<div class="proof"><div><span class="result">610,092 bytes</span><p>saved across all 258 matrix blocks after 1,164 trials. All 61 normalization blocks stayed unchanged.</p></div><div><span class="result warn">147.81 MB</span><p>still to remove. The complete file uses 10.40 bits per weight. The 10× budget allows 1.61.</p></div></div>
+<details><summary>Would verification catch a single altered bit?</summary>
+<p>Yes, in the corruption test. We changed the last bit of one weight in a disposable copy. The file could still be decoded. Comparing the recovered checkpoint with the original checksum detected the change and stopped the run.</p>
+<p><a href="https://github.com/74127418528426leo-del/Test/blob/orchestra-efficiency/orchestra/evidence/bitcheck.json">See the test result</a></p>
+</details>
+<p class="small" style="margin-top:12px">This version takes longer to decode. Load time appears separately above. The default reader restores the files and runs the original PyTorch computation. Use the same software and hardware settings for reproducibility.</p>
+</section>
+
+<section>
+<h2>Earlier whole-prompt tests</h2>
 <label style="margin:12px 0">Generation experiment<select id="wholeRun"></select></label>
 <p id="wholecpu"></p>
 <p style="margin-top:10px">The original <code>generate()</code> call reads the entire prompt together. For this separate test, we compared that call with native readers on 16 additional prompts. Each produced up to 24 new tokens. Any original stop token counts as a prediction.</p>
@@ -119,11 +187,12 @@ footer{padding:0 0 34px}
 </details>
 </section>
 <section>
-<h2>Why the archive is still 6.47× over budget</h2>
+<h2>Why the archive is still 6.45× the target</h2>
 <p>The encoder studies rows and columns to predict which weight values are common. It stores the information needed to reverse every prediction. The BPE version stores the tokenizer as a sequence of reversible word-piece merges. The tokenizer shrank from 2.10 MB to 0.154 MB. Refitting the scale and mean codes in each matrix block saved a further 122,194 bytes with the same decoder.</p>
-<div class="breakdown" aria-label="Breakdown of the original 271.17 MB"><div style="flex:67.26"></div><div style="flex:108.28"></div><div style="flex:95.63"></div></div>
-<div class="legend"><span>Low four bits 67.26 MB</span><span>Other data 108.28 MB</span><span>Saved 95.63 MB</span></div>
+<div class="breakdown" aria-label="Breakdown of the original 271.17 MB"><div style="flex:67.26"></div><div style="flex:107.67"></div><div style="flex:96.24"></div></div>
+<div class="legend"><span>Low four bits 67.26 MB</span><span>Other data 107.67 MB</span><span>Saved 96.24 MB</span></div>
 <p class="small" style="margin-top:13px">The low four bits alone exceed the entire storage target. For the observed distribution, using the other 12 bits to predict those four still costs about 3.998 bits per weight. This tests a specific coding approach. It cannot rule out every possible compression method.</p>
+<p style="margin-top:14px"><strong>Could we predict those four bits?</strong> We tried 496 prediction rules per group of 16 weights. Even if we supply every rule choice, frequency table and upper bit for free, this approach still needs at least 42.03 MB for the remaining information. That exceeds the full 27.12 MB budget.</p>
 <details><summary>What else could we compress?</summary>
 <p>We scanned all 268,993,431 four-weight sequences along rows and columns, allowing reversal and sign flips. Repeated sequences cover just 0.41% of the weights. Even if every matching sequence and all upper bits cost zero, our tested family of local predictors still needs at least 57.53 MB for the remaining low bits.</p>
 <p>All 211 matrices have full rank. We tried three sizes of smaller factors with two ways to store missing bits. All 1,266 reconstructions were exact. None gave a smaller matrix. <a href="https://github.com/74127418528426leo-del/Test/blob/orchestra-efficiency/orchestra/STORAGE.md">Read the assumptions and tests</a>.</p>
@@ -188,5 +257,55 @@ function menu(){
 $('threads').replaceChildren(...d.threads.map((r,i)=>new Option(r.model+' · '+r.n+(r.n===1?' thread':' threads')+' · '+r.series,i)));
 $('threads').selectedIndex=d.threads.length-1;
 $('threads').onchange=menu;$('mode').onchange=change;menu();
+let latest,rows;
+const names={whole:'Whole',stripe:'Stripe',paged:'Paged',parallel:'Parallel',refit:'Refit'};
+const describe={parallel:'Four threads load the Conditional file. The Stripe reader then uses those weights for generation.',refit:'Four threads load the earlier Refit file. It trades a little storage for a shorter wait before generation. The same Stripe reader handles the math.',whole:'The Whole reader unpacks the Conditional archive into a compact layout in RAM. It expands one matrix at a time for the prompt.',stripe:'The Stripe reader uses the Conditional archive. It rearranges bytes so one group of CPU instructions can expand 64 weights at a time.',paged:'The Paged reader loads one matrix at a time from the larger Fast archive. The operating system can keep the file in memory between reads.'};
+const branchUrl='https://github.com/74127418528426leo-del/Test/';
+function targetCard(label,value,unit,original,more){
+ const gain=more?value/original:original/value, goal=more?original*10:original/10;
+ return '<article><div class="eyebrow">'+label+'</div><strong class="big">'+fmt(value)+' <small>'+unit+'</small></strong><p>Original '+fmt(original)+' '+unit+'</p><div class="row"><strong>'+fmt(gain)+'× '+(more?'as fast':label==='File size'?'compression':'RAM ratio')+'</strong><span>10×</span></div><div class="track"><div class="fill" style="width:'+Math.min(100,gain*10)+'%"></div></div><p class="goal">Target '+fmt(goal)+' '+unit+'</p></article>'
+}
+$('exampleChoice').replaceChildren(...d.examples.map((eg,i)=>new Option((i+1)+' · '+eg.prompt.replace(/\s+/g,' ').slice(0,42)+(eg.prompt.length>42?'…':''),i)));
+$('exampleChoice').value='19';
+function chooseReader(key){
+ const x=rows[key],total=latest.positions*49152,ok=x.identical===total&&x.choices===latest.positions;
+ for(const a of $('chooser').children)a.setAttribute('aria-pressed',String(a.dataset.name===key));
+ $('description').textContent=describe[key];
+ $('exampleArea').hidden=!latest.same_examples;
+ function example(){
+   const i=+$('exampleChoice').value,eg=d.examples[i],part=x.prompts[i];
+   $('inputText').textContent=eg.prompt;$('outputText').textContent=eg.output;
+   $('sampleExact').textContent=names[key]+' matched '+num(part.scores)+' of '+num(part.tokens*49152)+' original scores on this prompt.';
+ }
+ $('exampleChoice').onchange=example;example();
+ $('latestMetrics').innerHTML=targetCard('File size',x.bytes/1e6,'MB',latest.original/1e6,false)+targetCard('Generation',x.rate,'tokens/s',latest.rate,true)+targetCard('Worker peak',x.peak,'MiB',latest.peak,false);
+ $('newProof').className=ok?'exactChoice':'difference';
+ $('newProof').innerHTML='<strong>'+num(x.choices)+' of '+num(latest.positions)+' token choices matched.</strong> '+num(x.identical)+' of '+num(total)+' raw scores matched bit for bit. These checks cover the tested inputs and processor. They cannot guarantee every future prediction.';
+ $('budget').innerHTML='Worker loading took <b>'+fmt(x.load_s)+' s</b> before timing. Verification and tokenization are separate. The OS cached '+fmt(x.cache)+' MiB of file pages. Counting that cache gives a memory reduction factor of <b>'+fmt(x.budget_gain)+'×</b>.';
+ function elapsedBars(){
+  const load=$('includeLoad').checked,original=latest.ref_s+(load?latest.host_s:0),actual=x.seconds+(load?x.load_s:0),scale=Math.max(original,actual);
+  $('elapsedBars').innerHTML=bar('Original',original,scale,'seconds','src')+bar(names[key],actual,scale,'seconds',actual<=original?'pass':'');
+ }
+ $('includeLoad').onchange=elapsedBars;elapsedBars();
+ $('caseRows').innerHTML=x.prompts.map((s,i)=>'<tr'+(i===16?' class="fresh"':'')+'><td>'+s.length+'</td><td>'+s.tokens+'</td><td>'+s.reference.toFixed(3)+'</td><td>'+s.measured.toFixed(3)+'</td><td>'+(s.scores===s.tokens*49152?'All':num(s.scores))+'</td></tr>').join('');
+ $('newHash').innerHTML='<p>Original scores</p><code>'+latest.digest+'</code><p>Reader scores</p><code>'+x.hash+'</code><p>SmolLM2-135M-'+x.file+'.orc</p><code>'+latest.archives[x.file].sha256+'</code>';
+}
+function showExperiment(){
+latest=d.latest[+$('experiment').value];rows=latest.rows;
+$('chooser').replaceChildren();
+$('newRun').href=branchUrl+'actions/runs/'+latest.run;
+$('newRecord').href=branchUrl+'blob/orchestra-efficiency/orchestra/evidence/'+latest.record+'.json';
+$('newDocs').href=branchUrl+'blob/orchestra-efficiency/orchestra/CONDITIONAL.md';
+$('host').textContent=latest.cpu+' · '+num(latest.positions)+' output tokens';
+$('newTable').innerHTML='<tr><td>Original</td><td>'+fmt(latest.original/1e6)+'</td><td>'+fmt(latest.rate)+'</td><td>'+fmt(latest.peak)+'</td></tr>';
+for(const [name,x] of Object.entries(rows)){
+ const btn=document.createElement('button');btn.textContent=names[name];btn.dataset.name=name;
+ btn.addEventListener('click',()=>chooseReader(name));$('chooser').appendChild(btn);
+ $('newTable').innerHTML+='<tr><td>'+names[name]+'</td><td>'+fmt(x.bytes/1e6)+'</td><td>'+fmt(x.rate)+'</td><td>'+fmt(x.peak)+'</td></tr>';
+}
+chooseReader(Object.keys(rows).filter(k=>rows[k].identical===49152*latest.positions).sort((a,b)=>rows[b].rate-rows[a].rate)[0]||'whole');
+}
+$('experiment').onchange=showExperiment;
+showExperiment();
 </script>
 </body></html>

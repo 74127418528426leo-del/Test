@@ -48,10 +48,14 @@ def storage(folder=E):
         check(sum(r['units'][i] for r in low['by_family'].values())==low['units'][i],'all code lengths')
     check([x//8192 for x in low['units']]==low['floor_bytes'],'rounded cost')
     check(low['units']==sorted(low['units'],reverse=True),'nested predictors')
+    bit=read(folder,'bitcheck.json')
+    check(bit['archive']==s['archive_sha256'] and 0<bit['archive_offset']<s['archive_bytes']
+          and bit['weight_bits_changed']==1 and bit['decodable'] and bit['rejected']
+          and bit['reason']=='original weight digest does not match','single-bit negative control')
     return s,trace,low
 
 
-def validate(doc,s,earlier):
+def validate(doc,s,earlier,followup=False):
     ref=doc['reference']
     cases=ref['samples']
     check(len(cases)==20 and doc['repeats']==2 and doc['maximum']==24,'test plan')
@@ -61,7 +65,10 @@ def validate(doc,s,earlier):
     check(doc['source']==EXPECTED and doc['source_bytes']==s['source_bytes'],'original files')
     check(doc['files']['conditional']==dict(bytes=s['archive_bytes'],sha256=s['archive_sha256']),'archive')
     check(ref['peak_kib']>0 and ref['threads']==4 and len(bytes.fromhex(ref['raw_sha256']))==32,'reference')
-    check(set(doc['readers']) in [{'whole','paged'},{'whole','stripe','paged'}],'reader list')
+    supported={'whole','stripe','paged'}
+    if followup:
+        supported.update(['parallel','refit'])
+    check(set(doc['readers']) in [{'whole','paged'},supported],'reader list')
     def duration(rows):
         for r in rows:
             check(len(r['seconds'])==2 and all(0<v<1e5 for v in r['seconds']),'timing')
@@ -74,8 +81,9 @@ def validate(doc,s,earlier):
     ref_s=duration(cases)
     stats=dict(positions=n,ref_s=ref_s,rate=n/ref_s,peak=ref['peak_kib']/1024,rows={},passed=[])
     for name,r in doc['readers'].items():
-        file='fast' if name=='paged' else 'conditional'
-        check(r['mode']==name and r['threads']==ref['threads'] and r['file']==file,'reader + archive')
+        file={'paged':'fast','refit':'refit'}.get(name,'conditional')
+        mode='parallel' if name=='refit' else name
+        check(r['mode']==mode and r['threads']==ref['threads'] and r['file']==file,'reader + archive')
         check(r['load_s']>0 and r['peak_kib']>0 and r['cache_bytes']>=0,'memory and load')
         check(r['cache_bytes']<=doc['files'][file]['bytes']+4095,'cached pages')
         count=raw=positions=0
@@ -102,23 +110,32 @@ def validate(doc,s,earlier):
         ram=ref['peak_kib']*1024
         if (exact and count==n and 10*size<=doc['source_bytes'] and
             10*seconds<=ref_s and 10*(rss+cache)<=ram):
-            stats['passed'].append('comparison/'+name)
+            stats['passed'].append(('parallel/' if followup else 'comparison/')+name)
         stats['rows'][name]=dict(rate=n/seconds,seconds=seconds,speedup=ref_s/seconds,bytes=size,
              peak=rss/2**20,cache=cache/2**20,ram_gain=ram/rss,budget_gain=ram/(rss+cache),
              choices=count,identical=raw,positions=positions,load_s=r['load_s'])
     return stats
 
 
-def audit(folder=E,verbose=True):
+def audit(folder=E,verbose=True,followup=False):
     s,trace,low=storage(folder)
-    doc=read(folder,'comparison.json')
+    doc=read(folder,'parallel.json' if followup else 'comparison.json')
+    if followup:
+        initial=read(folder,'comparison.json')
+        refit=read(folder,'refit-profile.json')
+        check(doc['files']['refit']==dict(bytes=refit['archive_bytes'],sha256=refit['archive_sha256'])
+              and refit['restored_bytewise'],'Refit archive')
+        check([x['input'] for x in doc['reference']['samples']]==
+              [x['input'] for x in initial['reference']['samples']],'all twenty common inputs')
+        check(doc['run']!=initial['run'] and doc['commit']!=initial['commit'],'separate follow-up')
     fast=read(folder,'direct.json')
     check(doc['files']['fast']==dict(bytes=fast['sizes']['fast'],sha256=fast['hashes']['fast'])
           and fast['verified']['fast'] and fast['restored']['fast']==EXPECTED,'Fast archive')
-    result=validate(doc,s,read(folder,'vector.json'))
+    result=validate(doc,s,read(folder,'vector.json'),followup)
     if verbose:print(json.dumps(result,indent=2))
     return result
 
 
 if __name__=='__main__':
     audit()
+    audit(followup=True)

@@ -7,6 +7,7 @@ sys.path.insert(0,str(here.parent))
 from strict_audit import read,E,strict
 from storage_audit import verify
 from generate_audit import audit as whole_audit
+from conditional_audit import audit as latest_audit
 
 strict()
 verify()
@@ -51,5 +52,28 @@ for measurement in ('generate','vector'):
             total=r['scores'],matches=r['matching_prompts'],choices=r['choices'],rows=r['equal_rows'])
     detail['record']=measurement
     report['whole'].append(detail)
+report['latest']=[]
+examples=read(E,'completions.json')
+if examples['tokenizer']!=read(E,'conditional-profile.json')['checkpoint_sha256']['tokenizer.json']:
+    raise ValueError('wrong tokenizer in examples')
+report['examples']=examples['samples']
+for record in ('comparison','parallel'):
+    recent=read(E,record+'.json')
+    viewdata=latest_audit(verbose=False,followup=(record=='parallel'))
+    viewdata.update(record=record,cpu=recent['cpu'],run=recent['run'],archives=recent['files'],
+                            host_s=recent['reference']['load_s'],digest=recent['reference']['raw_sha256'],
+                            original=recent['source_bytes'],samples=len(recent['reference']['samples']))
+    for name,entry in recent['readers'].items():
+        view=viewdata['rows'][name]
+        view.update(file=entry['file'],hash=entry['raw_sha256'],prompts=[])
+        for inp,out in zip(recent['reference']['samples'],entry['samples'],strict=True):
+            view['prompts'].append(dict(length=len(inp['input']),tokens=len(inp['ids']),scores=out['same_scores'],
+                                  reference=sum(inp['seconds'])/len(inp['seconds']),
+                                  measured=sum(out['seconds'])/len(out['seconds'])))
+    viewdata['same_examples']=all(r['ids']==eg['ids'] for r,eg in
+        zip(recent['reference']['samples'],report['examples'],strict=True))
+    if record=='comparison' and not viewdata['same_examples']:
+        raise ValueError('output decode mismatch')
+    report['latest'].append(viewdata)
 html=(here/'exact.html').read_text().replace('__DATA__',json.dumps(report,allow_nan=False).replace('<','\\u003c'))
 Path('Orchestra-Exact.html').write_text(html)

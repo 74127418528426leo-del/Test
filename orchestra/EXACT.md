@@ -1,5 +1,7 @@
 # Orchestra | Full-precision CPU tests
 
+The [20-prompt comparison](CONDITIONAL.md) extends these measurements with the smaller Conditional archive and the whole-prompt Paged reader.
+
 This experiment uses the public, pinned SmolLM2-135M checkpoint. Each candidate must restore the source file, tokenizer and config exactly. Disk size, generation speed, scoring speed, resident memory and raw score agreement are tested together on one configuration. No tested configuration reached all three 10× performance goals.
 
 [Run instructions](README.md) · [Local byte comparison](evidence/refit-profile.json) · [Storage measurements](STORAGE.md) · [First CPU run](https://github.com/74127418528426leo-del/Test/actions/runs/52043994939) · [Follow-up results](evidence/strict.json)
