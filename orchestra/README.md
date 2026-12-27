@@ -2,18 +2,22 @@
 
 Orchestra runs SmolLM2-135M from a standalone lossless archive on a Linux CPU. It verifies the original configuration, tokenizer and all 134,515,008 parameters before inference. The default uses the original PyTorch computation. The optional strict CPU reader measures the arithmetic used on the machine and verifies its projections before inference. All experiments use local computation without model agents, hosted inference, credentials for inference or scheduled jobs.
 
-[Exact CPU measurements](EXACT.md) · [Earlier direct readers](RESULTS.md) · [Experiment register](EXPERIMENTS.md) · [First CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52040716501) · [Second CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52041051874) · [Stored evidence](evidence/)
+[Exact CPU measurements](EXACT.md) · [Storage research](STORAGE.md) · [Earlier direct readers](RESULTS.md) · [Experiment register](EXPERIMENTS.md) · [First CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52040716501) · [Second CPU comparison](https://github.com/74127418528426leo-del/Test/actions/runs/52041051874) · [Stored evidence](evidence/)
 
 ## Which file should I use?
 
 | Package | On disk | Recommended use |
 |---|---:|---|
 | Original three files | 271.17 MB | Reference |
-| `SmolLM2-135M-adaptive.orc` | 175.94 MB | Smallest exact archive. Use the default for original generation or choose `strict` for incremental CPU inference. |
+| `SmolLM2-135M-refit.orc` | 175.54 MB | Smallest exact file. Reuses the same decoder as BPE. |
+| `SmolLM2-135M-bpe.orc` | 175.66 MB | Stores the tokenizer using pairs of prior token IDs. |
+| `SmolLM2-135M-adaptive.orc` | 175.94 MB | First row and column probability model. |
 | `SmolLM2-135M-compact.orc` | 178.58 MB | Previous format. Select `packed` to convert one tile at a time into the fast layout in memory. |
 | `SmolLM2-135M-fast.orc` | 202.48 MB | Shorter startup for the direct CPU path. Select `stream` to read one tile at a time. |
 
 These are alternative, independent files. Each one can restore all three original files. The extension is specific to this project. The earlier `.oq` format below changes the weights. Choose `.orc` for preservation.
+
+On a four-thread Intel Xeon 6975P-C, the latest prefix reader generated 103.65 tokens/s from the Refit archive, versus 29.35 for incremental PyTorch. Every raw score matched across the eight test prompts. On a different four-thread AMD EPYC 9V74, the BPE fused reader generated 106.71 versus 13.55 tokens/s. Peak worker memory was lower by factors of 3.41 and 3.37 respectively. These comparisons exclude file cache and the native reader’s launcher. Different CPU libraries can give different score bytes on the original checkpoint.
 
 **The 10× target remains open.** A successful configuration must meet all the size, speed, memory and equality requirements together. See [the measurements and limitations](EXACT.md). Build the new offline report with `python report/exact.py`. The earlier report remains available through `python report/build.py`.
 
@@ -28,11 +32,11 @@ python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.
 python -m pip install -r requirements.txt
 bash native/build.sh
 python strict/build.py
-python run.py SmolLM2-135M-adaptive.orc --verify-only
-python run.py SmolLM2-135M-adaptive.orc "The mountain path" --tokens 32
+python run.py SmolLM2-135M-refit.orc --verify-only
+python run.py SmolLM2-135M-refit.orc "The mountain path" --tokens 32
 ```
 
-The default `reference` mode temporarily restores the original files and runs PyTorch generation. Allow extra disk and memory for the restored model. To keep a permanent restored copy in a new directory, run `python weights.py restore SmolLM2-135M-adaptive.orc recovered`. After installation, inference from an archive works offline.
+The default `reference` mode temporarily restores the original files and runs PyTorch generation. Allow extra disk and memory for the restored model. To keep a permanent restored copy in a new directory, run `python weights.py restore SmolLM2-135M-refit.orc recovered`. After installation, inference from an archive works offline.
 
 ### Choose a reader
 
@@ -41,13 +45,18 @@ The default `reference` mode temporarily restores the original files and runs Py
 | `reference` | Runs the original generation code. Use this when preserving the original prediction takes priority. |
 | `checked` | Runs the strict candidate, compares visible token IDs and returns the original PyTorch answer. Falls back when the candidate fails. Pays the cost of both readers. |
 | `strict` | Verifies the CPU arithmetic and executes one token at a time using a packed, lossless layout. |
+| `strict-fused` | Shares CPU threads across projections with the same input and checks the host’s reduction order. |
+| `strict-prefix` | Reuses weights across blocks of up to eight known prompt positions and decodes one unknown token at a time. |
+| `strict-tiled` | Decodes small groups of rows to thread-local buffers. |
+| `strict-window` | Parallel tile decoding from the fast archive with a smaller worker memory footprint. |
 | `strict-bf16` | Expands to exact 16-bit weights in memory and uses the same CPU arithmetic checks. |
 | `strict-stream` | Reads one projection at a time. Requires the fast package. File caching and storage bandwidth strongly influence its performance. |
 
 ```sh
-python run.py SmolLM2-135M-adaptive.orc "The mountain path" --mode checked --tokens 32
-python run.py SmolLM2-135M-adaptive.orc "The mountain path" --mode strict --threads 1 --tokens 32
-python run.py SmolLM2-135M-adaptive.orc "The mountain path" --mode strict-bf16 --tokens 32
+python run.py SmolLM2-135M-refit.orc "The mountain path" --mode checked --tokens 32
+python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-fused --threads 4 --tokens 32
+python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-prefix --threads 4 --tokens 32
+python run.py SmolLM2-135M-refit.orc "The mountain path" --mode strict-bf16 --tokens 32
 python run.py SmolLM2-135M-fast.orc "The mountain path" --mode strict-stream --tokens 32
 ```
 
@@ -64,7 +73,9 @@ python reference.py
 python weights.py pack .cache/smol SmolLM2-135M-adaptive.orc --mode adaptive
 python weights.py pack .cache/smol SmolLM2-135M-compact.orc --mode compact
 python weights.py pack .cache/smol SmolLM2-135M-fast.orc --mode fast
-python profile_adaptive.py .cache/smol SmolLM2-135M-adaptive.orc
+python weights.py pack .cache/smol SmolLM2-135M-bpe.orc --mode bpe
+python storage/refit.py SmolLM2-135M-bpe.orc SmolLM2-135M-refit.orc
+python profile_adaptive.py .cache/smol SmolLM2-135M-refit.orc
 ```
 
 ## Independent checks
@@ -73,6 +84,7 @@ python profile_adaptive.py .cache/smol SmolLM2-135M-adaptive.orc
 * `python lab.py audit` checks stored evidence using NumPy, including paired uncertainty intervals, per-question predictions, score array fingerprints, timing ratios and package decisions.
 * `python lab.py targets` returns a nonzero status when no single configuration passes every target. An audit can succeed and this check can still reject the performance claim.
 * `python lab.py strict` builds and reruns the CPU arithmetic probes, recovery, scoring and actual generation benchmark. It writes `strict-out/strict.json` and leaves archived results untouched.
+* `python lab.py fusion`, `python lab.py bpe` and `python lab.py prefix` reproduce the four-thread follow-ups. Each tests fresh PyTorch scores against every reader in that run. The prefix experiment rebuilds the optimized archive and compares partial blocks against the single-position path.
 * `python lab.py lossless` runs the lossless benchmark, including two archive checks and same-host comparisons. See `direct-out/direct.json`. The committed evidence stays unchanged.
 * `python lab.py extended` reruns the longer training comparison with three initializations. A rebuilt short training control can differ numerically across hosts. The archived controls are identified by their hashes.
 

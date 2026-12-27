@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 def run(args):
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2",
                HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
-    if args in (["direct_bench.py"], ["resident_bench.py"], ["strict/bench.py"]):
+    if args[0] in {"direct_bench.py", "resident_bench.py", "strict/bench.py"}:
         env.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     if args == ["benchmark.py"] or args == ["rebuild.py"]:
         env.update(OMP_NUM_THREADS="3", MKL_NUM_THREADS="3")
@@ -28,7 +28,7 @@ def build():
 
 def main():
     p = argparse.ArgumentParser(description="Run bounded CPU experiments or audit archived evidence.")
-    p.add_argument("action", choices=["audit", "test", "compress", "protect", "train", "rebuild", "runtime", "all", "lossless", "targets", "extended", "strict"])
+    p.add_argument("action", choices=["audit", "test", "compress", "protect", "train", "rebuild", "runtime", "all", "lossless", "targets", "extended", "strict", "fusion", "bpe", "prefix"])
     args = p.parse_args()
     if args.action == "targets":
         from verify_evidence import direct
@@ -43,12 +43,13 @@ def main():
         run(["screen.py"])
         run(["verify_evidence.py"])
         run(["strict_audit.py"])
+        run(["storage_audit.py"])
         return
-    if args.action == "strict":
+    if args.action in {"strict","fusion","bpe","prefix"}:
         build()
         run(["strict/build.py"])
         run(["strict/probe.py"])
-        run(["strict/bench.py"])
+        run(["strict/bench.py"]+{"strict":[], "fusion":["--fusion"], "bpe":["--bpe"], "prefix":["--prefix"]}[args.action])
         return
     if args.action == "rebuild":
         run(["rebuild.py"])

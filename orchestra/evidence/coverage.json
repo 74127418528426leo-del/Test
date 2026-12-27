@@ -1,0 +1,87 @@
+{
+  "words": 134515008,
+  "windows": 268993431,
+  "duplicate_keys": 69722,
+  "free_windows": 150455,
+  "free_words": 555735,
+  "by_family": [
+    {
+      "mandatory_words": 28232217,
+      "contexts": 67070,
+      "integer_bits": 97307658,
+      "entropy_bits": 112208611.5344497,
+      "prefix_bits": 112547613
+    },
+    {
+      "mandatory_words": 9917369,
+      "contexts": 60170,
+      "integer_bits": 33833432,
+      "entropy_bits": 39056134.76094095,
+      "prefix_bits": 39286081
+    },
+    {
+      "mandatory_words": 3305717,
+      "contexts": 53041,
+      "integer_bits": 11026507,
+      "entropy_bits": 12698475.35543494,
+      "prefix_bits": 12808388
+    },
+    {
+      "mandatory_words": 3305279,
+      "contexts": 52507,
+      "integer_bits": 11026314,
+      "entropy_bits": 12696916.24711302,
+      "prefix_bits": 12806854
+    },
+    {
+      "mandatory_words": 9914439,
+      "contexts": 58971,
+      "integer_bits": 33832713,
+      "entropy_bits": 39060250.88964622,
+      "prefix_bits": 39284779
+    },
+    {
+      "mandatory_words": 26428046,
+      "contexts": 63586,
+      "integer_bits": 91090723,
+      "entropy_bits": 105037793.5214204,
+      "prefix_bits": 105354767
+    },
+    {
+      "mandatory_words": 26427326,
+      "contexts": 64505,
+      "integer_bits": 91089114,
+      "entropy_bits": 105020633.2027331,
+      "prefix_bits": 105341241
+    },
+    {
+      "mandatory_words": 26428880,
+      "contexts": 64326,
+      "integer_bits": 91056721,
+      "entropy_bits": 105033403.8333939,
+      "prefix_bits": 105352587
+    }
+  ],
+  "total": {
+    "mandatory_words": 133959273,
+    "contexts": 484176,
+    "integer_bits": 460263182,
+    "entropy_bits": 530812219.3451324,
+    "prefix_bits": 532782310
+  },
+  "source_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+  "mask_sha256": "a38145630b7ed53f3c0c4a85e3c5ae74af363e1987b37c1f31212fae8f9b8454",
+  "source_bytes": 271165812,
+  "categories": [
+    "embedding_and_norms",
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "up_proj",
+    "gate_proj",
+    "down_proj"
+  ],
+  "target_bytes": 27116581,
+  "minimum_integer_bytes": 57532898
+}

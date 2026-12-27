@@ -39,17 +39,26 @@ def storage(p):
     equivalent(low['marginal_bits'],-sum(v/n*math.log2(v/n) for v in low['counts'] if v))
 
 
-def validate(doc,p,verbose=False):
+def validate(doc,p,verbose=False,fusion=False,bpe=False,prefix=False):
+    label="refit" if prefix else "bpe" if bpe else "adaptive"
+    if prefix:
+        check(bpe and fusion,'prefix plan')
+        a=doc['ragged']
+        check(a['lengths']==[1,2,7,9,15,17,23,43] and a['tokens']==7,'uneven prefix lengths')
+        check(a['matched'] and len(bytes.fromhex(a['sha256']))==32,'boundary checks')
     storage(p)
     check(doc['original_bytes']==p['source_bytes'],'same reference size')
     check(doc['corruption_rejected'] and doc['cli']['checked_agrees'],'public launcher')
-    check(doc['archives']['adaptive']['size']==p['archive_bytes'],'archive size')
-    check(doc['archives']['adaptive']['sha256']==p['archive_sha256'],'local and runner file')
+    check(doc['archives'][label]['size']==p['archive_bytes'],'archive size')
+    check(doc['archives'][label]['sha256']==p['archive_sha256'],'local and runner file')
     for a in doc['archives'].values():
         check(a['restored']==EXPECTED and len(a['sha256'])==64,'all source files')
     n,m,k=doc['length'],doc['generated'],doc['samples']
     check((n,m,k,doc['repeats'])==(64,32,8,1),'test plan')
-    check(len(doc['runs'])>=1 and doc['runs'][0]['reference']['threads']==1,'single thread')
+    if fusion:
+        check(len(doc['runs'])==1 and doc['runs'][0]['reference']['threads']==4,'four-thread comparison')
+    else:
+        check(len(doc['runs'])>=1 and doc['runs'][0]['reference']['threads']==1,'single thread')
     passed=[]
     for group in doc['runs']:
         ref=group['reference']
@@ -59,10 +68,21 @@ def validate(doc,p,verbose=False):
         check(len(ref['sha256'])==len(ref['greedy_sha256'])==64,'reference fingerprints')
         equivalent(ref['tokens_s'],rate(ref,n,k),'reference timing')
         equivalent(ref['generated_s'],generated(ref,m,k),'generation timing')
-        check({'packed','bf16','control'}<=set(group['results']),'comparators')
+        if not prefix:check({'packed','bf16','control'}<=set(group['results']),'comparators')
+        if fusion:
+            expected={'control','packed','fused','bf16'}
+            if prefix:expected={'control','fused','prefix'}
+            elif not bpe:expected.update(['tiled','window'])
+            check(set(group['results'])==expected,'fusion sweep')
+            check(all(r['reduction'] in ('separate4','fused16') for k,r in group['results'].items() if k!='control'),'BLAS order')
+            if bpe:
+                for mode,r in group['results'].items():
+                    check(r['shared_groups']==(mode in ('fused','prefix') and not r['tiled']),'shared projections')
+            else:
+                check(group['results']['window']['tiled'] and group['results']['tiled']['tiled'],'tiled mode')
         for name,item in group['results'].items():
             check(threads==item['threads'] and name==item['mode'],'configuration identity')
-            check(item['archive']==('fast' if name=='stream' else 'adaptive'),'archive selection')
+            check(item['archive']==('fast' if name in ('stream','window') else label),'archive selection')
             equivalent(item['tokens_s'],rate(item,n,k),'token timing')
             equivalent(item['generated_s'],generated(item,m,k),'generated tokens')
             equivalent(item['speedup'],item['tokens_s']/ref['tokens_s'],'speed ratio')
@@ -82,6 +102,8 @@ def validate(doc,p,verbose=False):
                 if eq:check(s['max_delta']==0 and s['first'] is None,'zero drift')
                 same=same and eq
             check(same==item['exact_test'],'test identity')
+            if same:
+                check(hits==n*k and continuation==m*k,'identical scores require identical choices')
             archive=doc['archives'][item['archive']]
             goals=dict(exact_weights=archive['restored']==EXPECTED,
                        size=archive['size']*10<=p['source_bytes'],
@@ -122,9 +144,45 @@ def pilot(folder):
                 check(cmp['max_delta']==0 and cmp['sha256']==ref[key],'pilot score digest')
 
 
+def cross_cpu(a,b):
+    # Both are the original framework. Different vendor libraries can use
+    # different accumulation orders even for the same weights and token IDs.
+    check(a['threads']==b['threads']==4,'CPU comparison thread count')
+    check(a['inputs']==b['inputs'] and a['torch']==b['torch'] and
+          a['transformers']==b['transformers'],'CPU comparison conditions')
+    check(a['sha256']!=b['sha256'] and a['greedy_sha256']!=b['greedy_sha256'],'CPU score diagnostic')
+    check([v['ids'] for v in a['samples']]==[v['ids'] for v in b['samples']]
+          and a['greedy']==b['greedy'],'CPU choice diagnostic')
+
+
 def strict(folder=E,verbose=False):
     pilot(folder)
-    return validate(read(folder,'strict.json'),read(folder,'adaptive.json'),verbose)
+    p=read(folder,'adaptive.json')
+    first_doc=read(folder,'strict.json')
+    first=validate(first_doc,p,verbose)
+    sweep=validate(read(folder,'fusion.json'),p,verbose,fusion=True)
+    new=read(folder,'bpe-profile.json')
+    check(new['tile_bytes']==p['tile_bytes'] and new['low_four']['sha256']==p['low_four']['sha256'],'same weight streams')
+    check(p['archive_bytes']-new['archive_bytes']==435844-153656,'tokenizer savings')
+    second_doc=read(folder,'bpe.json')
+    cross_cpu(first_doc['runs'][-1]['reference'],second_doc['runs'][0]['reference'])
+    latest=validate(second_doc,new,verbose,fusion=True,bpe=True)
+    opt=read(folder,'refit-profile.json')
+    trace=read(folder,'refit.json')
+    result=read(folder,'prefix.json')
+    check(result['refit']==trace,'identical optimization on both machines')
+    check(trace['parent']==new['archive_sha256'] and trace['archive']==opt['archive_sha256'],'refit chain')
+    check(trace['parent_bytes']==new['archive_bytes'] and trace['archive_bytes']==opt['archive_bytes'],'refit sizes')
+    check(new['low_four']['sha256']==opt['low_four']['sha256'],'low bits preserved')
+    check(new['metadata_and_index_bytes']==opt['metadata_and_index_bytes'],'same overhead')
+    sizes=trace['sizes']
+    check(len(sizes)==319 and all(0<b<=a for a,b in sizes),'no increased packets')
+    check(sum(a for a,b in sizes)==sum(new['tile_bytes'].values()),'all parent blocks')
+    check(sum(b for a,b in sizes)==sum(opt['tile_bytes'].values()),'all refitted blocks')
+    check(sum(a>b for a,b in sizes)==trace['smaller'],'improved blocks')
+    check(trace['removed']==new['archive_bytes']-opt['archive_bytes'],'rate savings')
+    last=validate(result,opt,verbose,fusion=True,bpe=True,prefix=True)
+    return first+sweep+latest+last
 
 
 if __name__=='__main__':

@@ -2,14 +2,79 @@
 
 This experiment uses the public, pinned SmolLM2-135M checkpoint. Each candidate must restore the source file, tokenizer and config exactly. Disk size, generation speed, scoring speed, resident memory and raw score agreement are tested together on one configuration. No tested configuration reached all three 10× performance goals.
 
-[Run instructions](README.md) · [Local byte audit](evidence/adaptive.json) · [First CPU run](https://github.com/74127418528426leo-del/Test/actions/runs/52043994939) · [Follow-up results](evidence/strict.json)
+[Run instructions](README.md) · [Local byte comparison](evidence/refit-profile.json) · [Storage measurements](STORAGE.md) · [First CPU run](https://github.com/74127418528426leo-del/Test/actions/runs/52043994939) · [Follow-up results](evidence/strict.json)
 
 ## What changed
 
 * **File size.** The new file uses the shape of each matrix to predict which BF16 words are likely. Its size includes the row and column statistics, every escape value, the tokenizer, original model header, index, configuration, license and notice. The compressor needs no external weight file during recovery.
 * **Arithmetic.** Earlier kernels sometimes changed floating-point scores even when the winning token stayed the same. The new reader detects how the linked CPU library groups its multiplications and additions. It keeps each row's arithmetic order intact and checks trial outputs against that library. Unsupported arithmetic stops the strict worker.
 * **Generation.** The default reader runs the original PyTorch model. The optional `checked` path compares a strict draft with the original generation and only returns the authoritative result. It cannot release a draft if the original fails. It runs both models sequentially and offers no speed guarantee.
-* **Measurement.** The follow-up times 32 greedy output tokens from eight input tokens on each prompt, plus a separate 64-position scoring pass. Generation timing includes incremental prompt processing. The PyTorch and accelerated calculations process one token per step, with attention state carried between steps. Timing excludes setup, archive verification, tokenization and score dumps.
+* **Measurement.** The follow-up times 32 greedy output tokens from eight input tokens on each prompt, plus a separate 64-position scoring pass. Generation timing includes prompt processing. The incremental PyTorch baseline takes one token per step. The prefix experiment groups up to eight known positions and keeps the original causal attention boundaries. All generated tokens use one step per prediction. Timing excludes setup, archive verification, tokenization and score dumps.
+
+## Four-thread CPU experiments
+
+These runs use the same 512 fixed positions and 256 generated positions as the earlier adaptive benchmark below. Each configuration has a corresponding set of eight prompt timings and a new reference on the same machine. The figures are batch-one warm rates. Speedup uses the ratio of rates, with each rate computed from its median time. Tests used one timing pass after warm-up per prompt. Scoring and generation are separate workloads.
+
+### Cross-CPU reference check
+
+We compared the original four-thread PyTorch reference on the Xeon adaptive run and EPYC BPE run. Identical input IDs, versions and weights produced identical choices at all 768 positions but different full-score digests for both phases. Each accelerated reader must match the reference on its own machine. A universal, hardware-independent raw score promise would already fail for the original computation.
+
+The original incremental PyTorch call computes logits on each prefix step. The native generation path needs logits only at the last known position and each generated step. Both paths return scores for all 64 positions during the separate scoring comparison. Warm rates include the different programming runtimes and their handling of the prefix. Whole-prompt PyTorch generation is available separately and these rates do not measure its latency.
+
+### Refit package with shared prompt blocks
+
+[Measured run](https://github.com/74127418528426leo-del/Test/actions/runs/52075039411) · [Full records](evidence/prefix.json) · [Archive checks](evidence/refit-profile.json)
+
+Intel Xeon 6975P-C. Both local and GitHub encoders produced the same SHA-256 digest for the 175,540,615-byte package. After fitting each row and column, the encoder tries nearby scale and mean settings. It counts the compressed packet and keeps a candidate only after confirming lossless decoding. The earlier BPE reader can restore this file.
+
+| Reader | Generated tokens/s | Generation gain | Score tokens/s | Peak MiB | Cached file MiB |
+|---|---:|---:|---:|---:|---:|
+| PyTorch | 29.35 | 1.00× | 36.56 | 1,092.16 | — |
+| Native FP32 | 41.48 | 1.41× | 46.98 | 633.29 | 167.41 |
+| Fused | 98.22 | 3.35× | 113.98 | 320.27 | 167.41 |
+| Prefix | 103.65 | 3.53× | 169.20 | 320.33 | 167.41 |
+
+The prefix reader works one layer at a time over groups of up to eight known positions. Each row of attention sees only the current and earlier positions. Weight blocks are reused across projections for those positions. On this processor, the 16-lane kernel was selected. The four-lane implementation can also reuse unpacked weights for pairs of inputs on AVX-512. Synthetic tests exercise both that path and its AVX2 fallback.
+
+All three readers matched all 37,748,736 original raw scores, 512 next-token choices and 256 generated tokens in this paired comparison. The prefix reader also matched the fused reader’s tokens and raw score bytes on eight additional input lengths from 1 to 43, each followed by seven predictions. Those boundary checks compare two native paths. The equal four-thread budget applies to this entire table.
+
+Against fused on the same machine, prefix improved known-input scoring by 48.44% and generation by 5.53%. Against the incremental Python reference, the gains were 4.63× and 3.53×. The worker’s peak RSS was 3.41× lower. The file cache, launcher and tokenizer are separate, and the load time for the scoring worker was 2.18 s. This machine has a different baseline from the BPE benchmark below.
+
+### BPE package
+
+[Measured run](https://github.com/74127418528426leo-del/Test/actions/runs/52074080256) · [Full records](evidence/bpe.json) · [Local verification](evidence/bpe-profile.json)
+
+AMD EPYC 9V74. All four native readers used the 175,662,809-byte file. The grouped reader shares thread launches across the query, key and value projections, the gate and up projections, and the 48 output tiles. Parallelism is over rows. The floating-point order within each row stays fixed.
+
+| Reader | Generated tokens/s | Generation gain | Score tokens/s | Peak MiB | Additional cached file MiB |
+|---|---:|---:|---:|---:|---:|
+| PyTorch | 13.55 | 1.00× | 16.45 | 1,091.64 | — |
+| Native FP32 | 17.77 | 1.31× | 20.30 | 632.92 | 167.53 |
+| Packed | 103.23 | 7.62× | 119.42 | 323.82 | 167.53 |
+| Fused | 106.71 | 7.87× | 122.78 | 323.78 | 167.53 |
+| BF16 | 86.55 | 6.39× | 98.96 | 379.32 | 167.53 |
+
+The fused reader measured 6.01× native FP32 generation speed and 7.46× PyTorch scoring speed. Across the eight individual prompts, generation speedups over PyTorch ranged from 7.58× to 8.13×. Worker peak RSS was 3.37× lower than the reference. It excludes the launcher and file cache. The candidate load time alone was 1.92 seconds. Do not use warm rates as estimates of a cold invocation.
+
+Every tested reader matched all 37,748,736 raw FP32 scores bit for bit, all 512 choices and all 256 generated tokens in the paired test. The public launcher also exercised the check against whole-prompt generation on an additional short example.
+
+### Adaptive package with parallel tiles
+
+[Measured run](https://github.com/74127418528426leo-del/Test/actions/runs/52072864046) · [Full records](evidence/fusion.json)
+
+AMD EPYC 9V74. The first fused implementation shares the packed path on a CPU with four separate accumulation lanes. Its small timing difference from packed on this runner is consistent with variation between trials. The rotated SIMD layout handles a different CPU arithmetic order. Synthetic projection checks cover both orders on supported hardware.
+
+| Reader | File MB | Generated tokens/s | Generation gain | Score tokens/s | Peak MiB | Cached file MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| PyTorch | 271.17 | 14.25 | 1.00× | 17.51 | 1,091.66 | — |
+| Native FP32 | 175.94 | 18.20 | 1.28× | 21.10 | 632.89 | 167.80 |
+| Packed | 175.94 | 103.70 | 7.28× | 119.37 | 323.78 | 167.80 |
+| Fused | 175.94 | 104.33 | 7.32× | 119.91 | 323.77 | 167.80 |
+| Tiled | 175.94 | 66.23 | 4.65× | 77.65 | 322.96 | 167.80 |
+| BF16 | 175.94 | 84.91 | 5.96× | 102.63 | 379.31 | 167.80 |
+| Window | 202.48 | 26.59 | 1.87× | 31.30 | 121.15 | 193.11 |
+
+The window reader used 9.01× less peak worker memory, with the separately measured 193.11 MiB of cached file pages. It was slower than the resident packed reader. Each path reproduced every score and token on the paired sample.
 
 ## Follow-up on the adaptive archive
 
@@ -81,6 +146,9 @@ This archive uses 10.464 bits per weight including overhead. The target allows 1
 ```sh
 python lab.py test
 python lab.py strict
+python lab.py fusion
+python lab.py bpe
+python lab.py prefix
 python lab.py audit
 python lab.py targets
 python report/exact.py

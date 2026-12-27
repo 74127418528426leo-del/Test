@@ -1,0 +1,62 @@
+{
+  "archive_bytes": 175662809,
+  "source_bytes": 271165812,
+  "target_bytes": 27116581,
+  "remaining_to_remove_bytes": 148546228,
+  "parameters": 134515008,
+  "bits_per_parameter": 10.447179782348153,
+  "target_bits_per_parameter": 1.6127021900782996,
+  "checkpoint_sha256": {
+    "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+    "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "archive_sha256": "36aa1a509ab409cd90abfc15315e82e361a92f3b2d08bc3d9973c1d3027df677",
+  "restored_bytewise": true,
+  "formats": {
+    "adaptive": 258,
+    "exponent": 61
+  },
+  "tile_bytes": {
+    "embed_tokens": 36090140,
+    "norm": 625,
+    "input_layernorm": 20745,
+    "post_attention_layernorm": 20376,
+    "q_proj": 13083014,
+    "k_proj": 4366468,
+    "v_proj": 4367189,
+    "o_proj": 13072178,
+    "up_proj": 34829304,
+    "gate_proj": 34811042,
+    "down_proj": 34835393
+  },
+  "metadata_and_index_bytes": 166335,
+  "low_four": {
+    "raw_bytes": 67257504,
+    "deflate_bytes": 67275202,
+    "zlib": "1.4",
+    "sha256": "cbf96d8d0cf3900765ef6cc8b161be989a5dbe01ed31e171fd380c3819437b30",
+    "counts": [
+      8420293,
+      8743779,
+      8700082,
+      8646827,
+      8589887,
+      8552113,
+      8499374,
+      8448059,
+      8404554,
+      8355089,
+      8304943,
+      8260920,
+      8211271,
+      8175169,
+      8124030,
+      8078618
+    ],
+    "marginal_bits": 3.9995942672240163,
+    "given_previous_bits": 3.9995931092017813,
+    "given_high_bits": 3.9984677352275035
+  },
+  "limits": "Empirical marginal and conditional distributions. No lower bound on general compression."
+}

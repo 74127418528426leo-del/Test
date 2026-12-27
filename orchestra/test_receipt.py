@@ -33,3 +33,20 @@ class TestReceipts(unittest.TestCase):
         r['joint_on_sample']=not r['joint_on_sample']
         with self.assertRaises(ValueError):
             validate(self.doc,self.profile)
+
+    def test_identical_scores_inconsistent_argmax(self):
+        r=self.doc['runs'][0]['results']['packed']
+        r['samples'][0]['ids'][0]^=1
+        r['top_matches']-=1
+        r['tests']['all_choices']=False
+        with self.assertRaises(ValueError):
+            validate(self.doc,self.profile)
+
+    def test_cross_cpu_control_uses_identical_inputs(self):
+        from strict_audit import cross_cpu
+        intel=self.doc['runs'][-1]['reference']
+        amd=read(E,'bpe.json')['runs'][0]['reference']
+        cross_cpu(intel,amd)
+        amd['inputs'][0][1]+=1
+        with self.assertRaises(ValueError):
+            cross_cpu(intel,amd)
