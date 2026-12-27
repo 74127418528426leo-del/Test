@@ -18,3 +18,7 @@ extended-out/
 unpack.so
 resident.json
 resident.md
+
+native/engine
+native/codec.so
+direct-out/
