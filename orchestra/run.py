@@ -2,9 +2,11 @@
 import argparse
 import ctypes
 import hashlib
+import os
 import json
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 import weights
@@ -56,11 +58,57 @@ def native_tokens(path,ids,count,mode):
     return json.loads(out)["ids"]
 
 
+def aligned_tokens(path,ids,count,mode,threads=1):
+    kinds={"strict":"packed","strict-bf16":"bf16","strict-stream":"stream"}
+    engine=weights.HOME/"strict/engine"
+    if not engine.is_file():
+        raise RuntimeError("Build the exact-order reader with python strict/build.py")
+    if not 1<=threads<=16:
+        raise ValueError("choose 1 to 16 threads")
+    if mode=="strict-stream":
+        # Re-decoding entropy-coded weights for each token is prohibitively slow.
+        with path.open("rb") as f:
+            index,_=weights.directory(f)
+            for _,_,n,size,off in index:
+                f.seek(off+size-1)
+                if n>576 and f.read(1)!=b"\x02":
+                    raise ValueError("strict-stream requires the fast archive")
+    with TemporaryDirectory() as tmp:
+        inputs=Path(tmp)/"input.txt"
+        inputs.write_text(" ".join(map(str,ids))+"\n")
+        argv=[engine,kinds[mode],path,inputs,str(count),"0","-",str(threads)]
+        env=dict(os.environ,OMP_NUM_THREADS=str(threads),MKL_NUM_THREADS=str(threads))
+        out=json.loads(subprocess.check_output(argv,text=True,env=env))
+    result=out["samples"][0]["ids"]
+    if len(result)!=count or any(type(v) is not int or not 0<=v<49152 for v in result):
+        raise ValueError("invalid token stream")
+    return result
+
+
+def visible(tokens):
+    return tokens[:tokens.index(0)] if 0 in tokens else tokens
+
+
+def checked_tokens(path,ids,count,threads=1):
+    """A correctness check, charged for both evaluations. Never emit a draft."""
+    try:
+        attempt=visible(aligned_tokens(path,ids,count,"strict",threads))
+    except (OSError,RuntimeError,ValueError,subprocess.CalledProcessError):
+        attempt=None
+    source=visible(reference_tokens(path,ids,count))
+    if attempt!=source:
+        print("Using the original prediction. The candidate differed or was unavailable.",file=sys.stderr)
+    else:
+        print("All visible token IDs agree with the original generation.",file=sys.stderr)
+    return source
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive",type=Path)
     cli.add_argument("prompt",nargs="?")
-    cli.add_argument("--mode",choices=("reference","packed","stream","bf16","dense"),default="reference")
+    cli.add_argument("--mode",choices=("reference","checked","strict","strict-bf16","strict-stream","packed","stream","bf16","dense"),default="reference")
+    cli.add_argument("--threads",type=int,default=1,help="threads for the strict CPU reader")
     cli.add_argument("--tokens",type=int,default=32)
     cli.add_argument("--verify-only",action="store_true")
     args=cli.parse_args()
@@ -75,8 +123,14 @@ if __name__=="__main__":
     original=tok.encode(args.prompt,add_special_tokens=False).ids
     if not original or len(original)+args.tokens>8192:
         cli.error("use a nonempty input and stay within the 8,192-token context")
-    more=reference_tokens(args.archive,original,args.tokens) if args.mode=="reference" else \
-         native_tokens(args.archive,original,args.tokens,args.mode)
-    if 0 in more:
-        more=more[:more.index(0)]
-    print(tok.decode(original+more))
+    if not 1<=args.threads<=16:
+        cli.error("choose 1 to 16 threads")
+    if args.mode=="reference":
+        more=reference_tokens(args.archive,original,args.tokens)
+    elif args.mode=="checked":
+        more=checked_tokens(args.archive,original,args.tokens,args.threads)
+    elif args.mode.startswith("strict"):
+        more=aligned_tokens(args.archive,original,args.tokens,args.mode,args.threads)
+    else:
+        more=native_tokens(args.archive,original,args.tokens,args.mode)
+    print(tok.decode(original+visible(more)))

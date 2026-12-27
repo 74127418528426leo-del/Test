@@ -160,9 +160,17 @@ inline void decode_lanes(Reader& in, u16* w, size_t n) {
         w[idx]=lo[idx]|u16(in.read<u8>()<<8);
     }
 }
+#include "shape.hpp"
 inline Bytes encode(const u16* w, size_t n, int codec) {
     require(n && n%64==0 && n<=1048576);
-    Bytes b=codec==1?entropy(w,n):lanes(w,n);
+    Bytes b;
+    if(codec==3||codec==4){
+        auto predicted=shape::pack(w,n,codec==3?576:1536);
+        b=entropy(w,n);codec=1;
+        if(!predicted.empty()&&predicted.size()<b.size()){
+            b.swap(predicted);codec=3;
+        }
+    }else b=codec==1?entropy(w,n):lanes(w,n);
     if (b.size()>=n*2) {
         b.resize(n*2); std::memcpy(b.data(),w,n*2); codec=0;
     }
@@ -176,6 +184,7 @@ inline void decode(const u8* data, size_t len, u16* w, size_t n) {
         case 0: std::memcpy(w,in.take(2*n),2*n); break;
         case 1: decode_entropy(in,w,n); break;
         case 2: decode_lanes(in,w,n); break;
+        case 3: shape::unpack(in,w,n); break;
         default: require(false);
     }
     require(in.p==in.end);

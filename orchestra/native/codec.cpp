@@ -2,7 +2,7 @@
 
 extern "C" int compress_tile(const uint16_t* src, unsigned words, uint8_t* dst, int codec) {
     try {
-        tiles::require(codec==1 || codec==2);
+        tiles::require(codec>=1 && codec<=4);
         auto b=tiles::encode(src,words,codec);
         std::memcpy(dst,b.data(),b.size());
         return int(b.size());

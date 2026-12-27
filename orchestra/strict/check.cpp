@@ -1,4 +1,4 @@
-#include "panel.hpp"
+#include "stream.hpp"
 #include <iostream>
 #include <random>
 using namespace strict;
@@ -16,6 +16,13 @@ int main(){
             if(variant==1) for(size_t i=0;i<w.size();i+=3547)w[i]=0x8000;
             if(variant==2) for(size_t i=0;i<w.size();i+=3)w[i]=u16(0x4100+gen()%256);
             for(int r=0;r<m;r++)ref[r]=reference_row(w.data()+r*n,x.data(),n);
+            auto encoded=encode(w.data(),std::min<size_t>(w.size(),size_t(n)*192),2);
+            std::vector<u16> unpacked(size_t(n)*192);
+            materialize(encoded.data(),encoded.size(),unpacked.data(),unpacked.size());
+            if(!std::equal(unpacked.begin(),unpacked.end(),w.begin()))return 3;
+            for(int i=0;i<m;i+=8)stream_rows(w.data()+size_t(i)*n,x.data(),n,y.data()+i);
+            if(std::memcmp(y.data(),ref.data(),m*4))return 4;
+            checked+=m;
             for(bool packed:{true,false}){
                 Panel p;
                 p.build(w.data(),m,n,packed);

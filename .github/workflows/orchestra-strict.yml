@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: orchestra-strict-${{ github.ref }}
+  group: orchestra-adaptive-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   compare:

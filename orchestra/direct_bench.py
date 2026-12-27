@@ -138,7 +138,7 @@ def gates(doc,results):
 def benchmark(src,work):
     OUT.mkdir(exist_ok=True)
     from run import verify_file
-    packs={k:OUT/f"SmolLM2-135M-{k}.orc" for k in weights.MODES}
+    packs={k:OUT/f"SmolLM2-135M-{k}.orc" for k in ("compact","fast")}
     doc=dict(commit=os.getenv("GITHUB_SHA"),run=os.getenv("GITHUB_RUN_ID"),
              cpu=next((s.split(":",1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines()
                        if s.startswith("model name")),platform.processor()),

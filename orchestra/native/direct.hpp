@@ -162,7 +162,7 @@ struct Store {
                 } else b.bf.assign(temp.begin(),temp.begin()+n);
             } else if(how==Mode::packed) {
                 read_bytes(compressed.data(),len,off);
-                if(compressed[len-1]==1) {
+                if(compressed[len-1]==1 || compressed[len-1]==3) {
                     // Change only one entropy-coded tile at a time to vector lanes.
                     decode(compressed.data(),len,temp.data(),n);
                     auto lanes=encode(temp.data(),n,2);

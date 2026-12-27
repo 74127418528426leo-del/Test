@@ -1,5 +1,5 @@
 // Single-sequence incremental decoding. Run through the verified launcher.
-#include "panel.hpp"
+#include "stream.hpp"
 #include <ATen/ATen.h>
 #include <ATen/Parallel.h>
 #include <c10/core/InferenceMode.h>
@@ -62,6 +62,29 @@ struct Net {
             }
         }
     }
+    // A different BLAS implementation may use a different reduction.
+    // Refuse the fast path if any actual trial projection differs.
+    void check_order(){
+        alignas(64) float x[M],actual[M];
+        uint32_t seed=376627;
+        for(auto& v:x){
+            seed=1664525u*seed+1013904223u;
+            v=float(int(seed>>8)-8388608)*1.1920928955078125e-7f;
+        }
+        for(int k:{0,51,52,55,57}){
+            auto& block=store.blocks[k];
+            int cols=k==57?M:D;
+            int rows=int(block.info.n)/cols;
+            project(k,x,actual,cols);
+            decode(store.get(block),block.info.size,store.temp.data(),block.info.n);
+            auto w=at::empty({rows,cols},at::kFloat);
+            auto dst=w.data_ptr<float>();
+            for(unsigned j=0;j<block.info.n;++j)dst[j]=expand(store.temp[j]);
+            auto expected=at::linear(at::from_blob(x,{1,1,cols},at::kFloat),w);
+            if(std::memcmp(expected.data_ptr<float>(),actual,size_t(rows)*4))
+                throw std::runtime_error("CPU projection arithmetic differs. Use reference mode.");
+        }
+    }
     void embedding(int id,float* x){
         int slot=id/1024,row=id%1024;
         if(kind==Kind::control)std::copy_n(dense[slot].data_ptr<float>()+row*D,D,x);
@@ -76,10 +99,10 @@ struct Net {
             auto y=at::linear(a,dense[k]);
             std::copy_n(y.data_ptr<float>(),rows,out);
         }else if(kind==Kind::stream){
-            decode(store.get(b),b.info.size,store.temp.data(),b.info.n);
+            materialize(store.get(b),b.info.size,store.temp.data(),b.info.n);
             #pragma omp parallel for if(threads>1) num_threads(threads) schedule(static)
-            for(int r=0;r<rows;r++)
-                out[r]=reference_row(store.temp.data()+r*cols,x,cols);
+            for(int r=0;r<rows;r+=8)
+                stream_rows(store.temp.data()+r*cols,x,cols,out+r);
         }else{
             const auto &p=panel[k];
             if(threads==1) for(int g=0;g<rows/B;g++)p.group(g,x,out);
@@ -185,6 +208,7 @@ int execute(int argc,char** argv){
     if(dump){output.open(argv[6],std::ios::binary);require(bool(output));}
     auto start=Clock::now();
     Net net(argv[2],kind,threads,cap);
+    if(kind!=Kind::control)net.check_order();
     double load=elapsed(start);
     std::cout<<std::setprecision(12)<<"{\"mode\":\""<<mode<<"\",\"threads\":"<<threads
         <<",\"vector_bits\":"<<U*32<<",\"weights\":"<<net.bytes

@@ -22,3 +22,7 @@ resident.md
 native/engine
 native/codec.so
 direct-out/
+strict-out/
+strict/check
+strict/engine
+*.orc
