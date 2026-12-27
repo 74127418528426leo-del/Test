@@ -1,0 +1,27 @@
+'use strict';
+// Tiny deterministic bundler for an offline, dependency-free HTML studio.
+const fs=require('node:fs');
+const {compile}=require('../src/compiler'),{image,load}=require('./node-render');
+const fonts='../fonts/dm-sans/';
+const file=p=>fs.readFileSync(p,'utf8');
+function embed(name){return fs.readFileSync(fonts+name).toString('base64');}
+async function pack(){
+  const examples={},thumbs={};
+  for(const key of ['harbor','alpine','city','chapel','pilot']){
+    examples[key]=file('examples/'+key+'.fold');
+    const m=compile(examples[key]);
+    if(key!=='pilot'){
+      const t=await load(m);
+      const pic=await image(m,t,290,230,{pitch:25,yaw:-12,zoom:1.46});
+      thumbs[key]='data:image/webp;base64,'+(await pic.webp({quality:91}).toBuffer()).toString('base64');
+    }
+  }
+  let js='(function(){\n"use strict";\nconst lib=Object.create(null), require=name=>lib[name];\n';
+  for(const name of ['geometry','compiler','art','designer','print','render']){
+    js+='lib["./'+name+'"]=(module=>{\n'+file('src/'+name+'.js')+'\nreturn module.exports;})({});\n';
+  }
+  js+='const examples='+JSON.stringify(examples)+',thumbs='+JSON.stringify(thumbs)+';\n'+file('src/app.js')+'\n})();';
+  const css='/*'+file(fonts+'OFL.txt')+'*/\n'+[400,700].map((weight,i)=>'@font-face{font-family:DM;font-weight:'+weight+';font-display:swap;src:url(data:font/ttf;base64,'+embed('DMSans_'+(i?'700Bold':'400Regular')+'.ttf')+') format("truetype")}').join('\n')+file('src/style.css');
+  fs.writeFileSync('site/index.html',file('src/index.html').replace('/* STYLE */',()=>css).replace('/* APP */',()=>js.replace(/<\/script/gi,'<\\/script')));
+}
+pack().catch(e=>{console.error(e);process.exitCode=1;});

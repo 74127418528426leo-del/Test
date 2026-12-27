@@ -1,0 +1,10 @@
+foldscript 1
+card "First light" 114 74
+ink alpine dawn
+caption "Practice fold"
+wall A 40 70 8 60 sky
+wall B 40 70 25 34 ridge
+drive K A 24 5 67 16
+link L A B 12 17 4 65 20
+vfold V 4 right 26 38 23 62 5
+motion 8

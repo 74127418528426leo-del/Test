@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfcff">
+<meta name="description" content="Design a paper pop-up, test the moving joints and print the same pieces at actual size. A Fold & Story workshop.">
+<title>FoldScript Studio · Fold &amp; Story</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header id="head">
+  <a class="brand" href="../index.html" aria-label="Fold and Story gallery" title="Back to the gallery"><svg width="36" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M2 11 18 19 19 37 3 29Z" fill="#6154ed"/><path d="M38 11 21 19 20 37 37 29Z" fill="#9983fa"/><path d="M7 4 20 12 33 4 27 14 20 18 13 14Z" fill="#493ad1"/><path d="M20 20V37L26 25 30 15Z" fill="#4b3ace"/></svg>FoldScript</a>
+  <div class="studio">Studio</div>
+  <span class="spacer"></span>
+  <button class="ghost" id="undo" title="Undo design change" aria-label="Undo design change" disabled data-icon="undo"></button>
+  <button class="ghost" id="open" title="Open a .fold file" aria-label="Open a FoldScript file" data-icon="folder"></button>
+  <input hidden id="file" type="file" accept=".fold,.txt,text/plain">
+  <button id="export" aria-label="Export" data-icon="download">Export</button>
+  <button class="primary" id="print" data-icon="printer">Print &amp; build</button>
+</header>
+<main id="work">
+<section id="viewport" aria-label="Interactive 3D simulation">
+  <div class="tools">
+    <div class="float">
+      <span data-icon="cube"></span>
+      <select aria-label="Camera view" id="view"><option value="studio">Studio view</option><option value="front">Front</option><option value="side">Side</option><option value="rear">Back</option><option value="top">Overhead</option><option value="under">Underside</option><option value="free" hidden>Free orbit</option></select>
+    </div>
+    <span class="spacer"></span>
+    <div class="float">
+      <button id="inspect" class="ghost" aria-pressed="false" data-icon="link" title="Highlight links and tabs" aria-label="Highlight links and tabs"></button>
+      <button id="reset" class="ghost" data-icon="reset" title="Reset camera" aria-label="Reset camera"></button>
+      <button id="expand" class="ghost" data-icon="expand" aria-label="Expand viewer" aria-pressed="false" title="Expand viewer"></button>
+    </div>
+  </div>
+  <div id="stage"><canvas id="model" width="920" height="620" tabindex="0" aria-label="Drag to orbit the card. Use arrow keys to rotate."></canvas><span id="loading">Preparing the paper model…</span></div>
+  <div class="under">
+    <div class="float zoom">
+      <button id="minus" aria-label="Zoom out" class="ghost" data-icon="minus"></button>
+      <button id="percent" aria-label="Reset zoom" class="ghost">100%</button>
+      <button id="plus" aria-label="Zoom in" class="ghost" data-icon="plus"></button>
+    </div>
+    <span class="tip" id="hint" data-icon="orbit">Drag to orbit</span>
+  </div>
+  <div class="motion">
+    <button class="play primary" id="play" aria-label="Play opening and closing" data-icon="play" title="Play opening and closing"></button>
+    <div class="track">
+      <div class="spread"><strong>Opening angle</strong><output for="angle" id="deg">180°</output></div>
+      <input id="angle" type="range" aria-label="Opening angle in degrees" min="0" max="180" value="180" step=".5">
+      <div class="ticks"><span>0°</span><span>45°</span><span>90°</span><span>135°</span><span>180°</span></div>
+    </div>
+    <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</section>
+<aside>
+  <nav aria-label="Workshop">
+    <button data-tab="design" class="active" data-icon="layers">Design</button>
+    <button data-tab="source" data-icon="code">Source</button>
+    <button data-tab="checks" data-icon="check">Checks</button>
+  </nav>
+  <div class="scroll" id="right">
+    <div id="design">
+      <div class="spread"><h1 id="name">Moonlit Harbor</h1><button class="ghost" id="rename" aria-label="Edit title and caption" data-icon="edit"></button></div>
+      <div id="dimensions" class="muted"></div>
+      <div id="library">
+        <div class="spread"><h2>Scene</h2><button class="text" id="pilot">Practice kit</button></div>
+        <div id="scenes"></div>
+      </div>
+      <div class="spread"><h2>Palette</h2><small id="colorName"></small></div>
+      <div id="swatches"></div>
+      <hr>
+      <div class="spread"><h2>Mechanism</h2><button id="detail" class="text" data-icon="check">Checked</button></div>
+      <div class="summary" id="overview"></div>
+      <div class="assistant">
+        <h2 data-icon="spark">Design assistant</h2>
+        <textarea id="brief" rows="2" maxlength="300" aria-label="Describe a design" placeholder="Try a sunset mountain scene with two layers, 60 mm tall…"></textarea>
+        <button class="primary" id="generate" data-icon="spark">Generate design</button>
+        <p id="reason" class="muted" role="status">Local AI selects a scene and fits the folds.</p>
+      </div>
+      <details><summary>What can I describe?</summary><p>Try a harbor, mountains, a city or a chapel in English or Spanish. Choose a palette, one to three layers, a height in mm or “no wings”. Add a title in double quotes. The local classifier selects motifs from this collection. A solver compares 675 dimension choices.</p></details>
+    </div>
+    <div id="source" hidden>
+      <h1>FoldScript source</h1>
+      <p class="muted">Dimensions are in millimetres. Apply changes to update all outputs.</p>
+      <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="none" aria-label="FoldScript code"></textarea>
+      <div class="row"><button id="discard">Revert</button><button class="primary" id="apply" data-icon="check">Compile</button></div>
+      <p id="diagnostic" role="status"></p>
+      <details><summary>Language reference</summary><div id="manual"></div></details>
+      <button class="wide" id="save" data-icon="download">Save .fold file</button>
+    </div>
+    <div id="checks" hidden>
+      <h1>Mechanical checks</h1><p id="result" class="muted"></p>
+      <div id="metrics"></div>
+      <button id="sweep" class="wide" data-icon="check">Run 721 positions</button>
+      <h2>Connections</h2><div id="graph"></div>
+      <p class="note"><b>Paper trial pending</b><br>These tests assume rigid, zero-thickness paper with ideal hinges. Check bulk, friction, glue strength and actual closure by hand.</p>
+      <button id="report" class="wide" data-icon="download">Download report</button>
+    </div>
+  </div>
+  <div class="foot"><a href="../index.html">Fold &amp; Story</a><span>·</span><a href="https://github.com/74127418528426leo-del/Test/tree/pop-up-cards/paper-popups/foldscript" target="_blank" rel="noopener">Engineering notes ↗</a></div>
+</aside>
+</main>
+<dialog id="modal"><div class="spread dialogtop"><h1 id="heading"></h1><button class="ghost" aria-label="Close" id="close" data-icon="x"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="printing"></div>
+<script>/* APP */</script>
+</body></html>

@@ -1,0 +1,62 @@
+{
+  "harbor": {
+    "poses": 721,
+    "residual": 1.6930901125533637e-14,
+    "margin": 5,
+    "peak": 71.0129554641264,
+    "parts": 12,
+    "faces": 34,
+    "folds": 22,
+    "pads": 19,
+    "physicalTrial": "pending",
+    "patternSheets": 3
+  },
+  "pilot": {
+    "poses": 721,
+    "residual": 1.432144669219779e-14,
+    "margin": 6,
+    "peak": 56.568542494923804,
+    "parts": 6,
+    "faces": 16,
+    "folds": 10,
+    "pads": 8,
+    "physicalTrial": "pending",
+    "patternSheets": 1
+  },
+  "city": {
+    "poses": 721,
+    "residual": 1.6930901125533637e-14,
+    "margin": 5,
+    "peak": 71.0129554641264,
+    "parts": 12,
+    "faces": 34,
+    "folds": 22,
+    "pads": 19,
+    "physicalTrial": "pending",
+    "patternSheets": 3
+  },
+  "alpine": {
+    "poses": 721,
+    "residual": 1.6930901125533637e-14,
+    "margin": 5,
+    "peak": 71.0129554641264,
+    "parts": 12,
+    "faces": 34,
+    "folds": 22,
+    "pads": 19,
+    "physicalTrial": "pending",
+    "patternSheets": 3
+  },
+  "chapel": {
+    "poses": 721,
+    "residual": 1.6930901125533637e-14,
+    "margin": 5,
+    "peak": 71.0129554641264,
+    "parts": 12,
+    "faces": 34,
+    "folds": 22,
+    "pads": 19,
+    "physicalTrial": "pending",
+    "patternSheets": 3
+  }
+}

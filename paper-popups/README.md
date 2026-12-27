@@ -1,5 +1,13 @@
 # The paper pop-up workshop
 
+## FoldScript Studio
+
+[Open the interactive studio](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/) · [Source and language](foldscript/README.md) · [Practice kit](foldscript/site/Pilot.pdf) · [Moonlit Harbor patterns](foldscript/site/Harbor.pdf) · [Watch the 360° fold](foldscript/site/Harbor.mp4)
+
+A single editable program drives the printed shapes, the assembly guide and the moving 3D model. Try the one-sheet practice pattern before the three-layer harbor. Both await a physical trial.
+
+[![Moonlit Harbor, shown with all twelve cut pieces](foldscript/site/Preview.jpg)](foldscript/README.md)
+
 ## Current Crown of Life · driven tree
 
 [Open the current kit](crown-of-life-driven-tree/README.md) · [Watch opening, 360° and closing](crown-of-life-driven-tree/output/Crown_of_Life_360.mp4) · [Assembly guide](crown-of-life-driven-tree/output/Driven_Tree_Guide.pdf)
