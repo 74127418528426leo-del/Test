@@ -88,11 +88,51 @@ struct Context{
 // LDL^T rank-one updates on the shorter dimension. At coordinate i the
 // conditional mean only sees earlier coordinates. After the vector has been
 // decoded, replay its residuals to update the triangular regression matrix.
+// Sixteen padding elements per row let an unaligned tail run through
+// without a scalar epilogue. These extra lanes are never used as predictors.
+inline void advance(int32_t* dst,const int32_t* l,int ri,int i,int d){
+#if defined(__AVX512F__) && !defined(ORCHESTRA_SCALAR_LDL)
+    auto r=_mm512_set1_epi32(ri);
+    for(int j=i+1;j<d;j+=16){
+        auto t=_mm512_mullo_epi32(_mm512_loadu_si512(l+j),r);
+        t=_mm512_srai_epi32(_mm512_add_epi32(t,_mm512_set1_epi32(32768)),16);
+        _mm512_storeu_si512(dst+j,_mm512_add_epi32(_mm512_loadu_si512(dst+j),t));
+    }
+#else
+    for(int j=i+1;j<d;j++)dst[j]+=(l[j]*ri+32768)>>16;
+#endif
+}
+
+inline void update(int32_t* x,int32_t* l,int ri,int g,int i,int d){
+#if defined(__AVX512F__) && !defined(ORCHESTRA_SCALAR_LDL)
+    auto r=_mm512_set1_epi32(ri),gain=_mm512_set1_epi32(g);
+    auto clip=[](__m512i v,int limit){
+        return _mm512_max_epi32(_mm512_set1_epi32(-limit),_mm512_min_epi32(v,_mm512_set1_epi32(limit)));
+    };
+    for(int j=i+1;j<d;j+=16){
+        auto prev=_mm512_loadu_si512(l+j);
+        auto u=_mm512_mullo_epi32(prev,r);
+        u=_mm512_srai_epi32(_mm512_add_epi32(u,_mm512_set1_epi32(32768)),16);
+        auto tail=_mm512_sub_epi32(_mm512_loadu_si512(x+j),u);
+        _mm512_storeu_si512(x+j,tail);
+        auto change=_mm512_mullo_epi32(clip(tail,32767),gain);
+        change=_mm512_srai_epi32(_mm512_add_epi32(change,_mm512_set1_epi32(4096)),13);
+        _mm512_storeu_si512(l+j,clip(_mm512_add_epi32(prev,change),131071));
+    }
+#else
+    for(int j=i+1;j<d;j++){
+        x[j]-=(l[j]*ri+32768)>>16;
+        int tail=std::clamp(x[j],-32767,32767);
+        int change=(tail*g+4096)>>13;
+        l[j]=std::clamp(l[j]+change,-131071,131071);
+    }
+#endif
+}
 struct Online {
     int d,prior;
     std::vector<int32_t> coeff,diag,x,est,res,gain;
-    Online(int width,int lambda):d(width),prior(lambda),coeff(d*d),diag(d,lambda<<14),
-        x(d),est(d),res(d),gain(d){}
+    Online(int width,int lambda):d(width),prior(lambda),coeff(d*(d+16)),diag(d,lambda<<14),
+        x(d+16),est(d+16),res(d),gain(d){}
     template<class Visit> void walk(const Stats& s,Visit&& visit){
         bool tr=s.rows<s.cols;
         for(int t=0;t<std::max(s.rows,s.cols);++t){
@@ -116,18 +156,10 @@ struct Online {
                 diag[i]=int(std::min<int64_t>(1LL<<30,diag[i]+square/a));
                 gain[i]=int(std::clamp<int64_t>((int64_t(ri)*(1LL<<41))/(a*diag[i]),-32767,32767));
                 a=std::min<int64_t>(next,1LL<<30);
-                auto l=coeff.data()+i*d;
-                for(int j=i+1;j<d;j++)est[j]+=(l[j]*ri+32768)>>16;
+                advance(est.data(),coeff.data()+i*(d+16),ri,i,d);
             }
             for(int i=0;i<d;i++){
-                auto l=coeff.data()+i*d;
-                int ri=res[i],g=gain[i];
-                for(int j=i+1;j<d;j++){
-                    x[j]-=(l[j]*ri+32768)>>16;
-                    int tail=std::clamp(x[j],-32767,32767);
-                    int change=(tail*g+4096)>>13;
-                    l[j]=std::clamp(l[j]+change,-131071,131071);
-                }
+                update(x.data(),coeff.data()+i*(d+16),res[i],gain[i],i,d);
             }
         }
     }

@@ -1,0 +1,120 @@
+{
+  "sha256": {
+    "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+    "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "words": 134515008,
+  "blocks": 8407188,
+  "predictor_choices_per_block": 496,
+  "choices_evaluated": 4169965248,
+  "source_bytes": 271165812,
+  "target_bytes": 27116581,
+  "units_per_bit": 1024,
+  "models": [
+    "free histograms",
+    "left and above",
+    "either pair"
+  ],
+  "units": [
+    441919656101,
+    352711858173,
+    344287471472
+  ],
+  "floor_bytes": [
+    53945270,
+    43055646,
+    42027279
+  ],
+  "by_family": {
+    "embed_tokens": {
+      "words": 28311552,
+      "units": [
+        93008125663,
+        74225369769,
+        72456289642
+      ]
+    },
+    "input_layernorm": {
+      "words": 17280,
+      "units": [
+        56611373,
+        50205668,
+        45491665
+      ]
+    },
+    "down_proj": {
+      "words": 26542080,
+      "units": [
+        87203234082,
+        69595978047,
+        67938868702
+      ]
+    },
+    "gate_proj": {
+      "words": 26542080,
+      "units": [
+        87201370794,
+        69595427388,
+        67932816229
+      ]
+    },
+    "up_proj": {
+      "words": 26542080,
+      "units": [
+        87195795536,
+        69597897574,
+        67932982229
+      ]
+    },
+    "post_attention_layernorm": {
+      "words": 17280,
+      "units": [
+        56788294,
+        50198036,
+        45513414
+      ]
+    },
+    "k_proj": {
+      "words": 3317760,
+      "units": [
+        10898265131,
+        8698576229,
+        8491431546
+      ]
+    },
+    "o_proj": {
+      "words": 9953280,
+      "units": [
+        32698569526,
+        26100311031,
+        25476752934
+      ]
+    },
+    "q_proj": {
+      "words": 9953280,
+      "units": [
+        32698457252,
+        26096656462,
+        25474529197
+      ]
+    },
+    "v_proj": {
+      "words": 3317760,
+      "units": [
+        10900532502,
+        8699578254,
+        8491273082
+      ]
+    },
+    "norm": {
+      "words": 576,
+      "units": [
+        1905948,
+        1659715,
+        1522832
+      ]
+    }
+  },
+  "scope": "Independent residual tables and additive ideal log loss, no general lower bound."
+}

@@ -40,10 +40,10 @@ def files(src,tmp,n):
     bpe.unlink()
     print('Rebuilding conditional packets with the selected priors',flush=True)
     conditional.optimize(parent,small,jobs=n,replay=True)
-    verify_file(small)
+    verify_file(small,n)
     weights.pack(src,fast,'fast')
     verify_file(fast)
-    return dict(conditional=small,fast=fast)
+    return dict(conditional=small,fast=fast,refit=parent)
 
 def elapsed(rows):
     return sum(statistics.median(r['seconds']) for r in rows)
@@ -75,6 +75,8 @@ def run(tmp):
     if {'avx512bw','avx512dq'}<=set(flags):
         modes.append(('stripe','conditional'))
     modes.append(('paged','fast'))
+    if {'avx512bw','avx512dq'}<=set(flags):
+        modes.extend([('parallel','conditional'),('parallel','refit')])
     for mode,name in modes:
         raw=tmp/'scores.bin'
         arc=paths[name]
@@ -104,9 +106,9 @@ def run(tmp):
         row['raw_sha256']=h.hexdigest()
         row['effective_speedup']=base/elapsed(row['samples'])
         row['effective_tokens_s']=len(truth)/elapsed(row['samples'])
-        doc['readers'][mode]=row
+        doc['readers']['refit' if name=='refit' else mode]=row
         payload=json.dumps(doc,separators=(',',':'),allow_nan=False)
-        (OUT/'comparison.json').write_text(payload+'\n')
+        (OUT/'parallel.json').write_text(payload+'\n')
         print(plan['cpu'],mode,sum(s['same_ids'] for s in row['samples']),len(truth),
               sum(s['same_scores'] for s in row['samples']),truth.size,row['effective_speedup'],
               row['peak_kib'],flush=True)

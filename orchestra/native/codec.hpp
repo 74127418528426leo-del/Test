@@ -6,6 +6,9 @@
 #include <cstring>
 #include <stdexcept>
 #include <vector>
+#if defined(__AVX512F__)
+#include <immintrin.h>
+#endif
 
 // Little-endian lossless BF16 tiles. No floating-point conversion in the codec.
 namespace tiles {

@@ -11,6 +11,7 @@
 #include <chrono>
 #include <fstream>
 #include <iostream>
+#include <exception>
 #include <iomanip>
 #include <sstream>
 #include <omp.h>
@@ -56,7 +57,8 @@ struct Net {
     uint64_t bytes=0;
     Tensor inv;
     std::vector<float> kv,logits;
-    Net(const char* path,Kind how,int jobs,int limit):
+    #include "load.inc"
+    Net(const char* path,Kind how,int jobs,int limit,bool concurrent):
       store(Mode::stream,path),kind(how),threads(jobs),cap(limit),
       kv(size_t(L)*384*cap),logits(V) {
         auto f=at::arange(0,64,2,at::TensorOptions().dtype(at::kFloat))/64.f;
@@ -65,6 +67,12 @@ struct Net {
         if(kind==Kind::stripe)throw std::runtime_error("stripe requires AVX-512 BW and DQ");
 #endif
         if(kind!=Kind::control)wide=detect_order();
+#if defined(__AVX512BW__) && defined(__AVX512DQ__)
+        if(kind==Kind::stripe&&concurrent){
+            parallel_stripes();
+            return;
+        }
+#endif
         for(unsigned i=0;i<N;++i){
             auto &b=store.blocks[i];
             const auto count=b.info.n;
@@ -351,7 +359,7 @@ int execute(int argc,char** argv){
     else if(mode=="fused"||mode=="prefix"||mode=="whole"||mode=="scalar")kind=Kind::fused;
     else if(mode=="tiled")kind=Kind::tiled;
     else if(mode=="window"||mode=="paged")kind=Kind::window;
-    else if(mode=="stripe")kind=Kind::stripe;
+    else if(mode=="stripe"||mode=="parallel")kind=Kind::stripe;
     else throw std::runtime_error("unknown mode");
     int gen=std::stoi(argv[4]), reps=std::stoi(argv[5]),threads=std::stoi(argv[7]);
     require(threads>0 && threads<=16 && gen>=0 && gen<=512 && reps>=0 && reps<=32);
@@ -376,7 +384,7 @@ int execute(int argc,char** argv){
     bool dump=std::string(argv[6])!="-";
     if(dump){output.open(argv[6],std::ios::binary);require(bool(output));}
     auto start=Clock::now();
-    Net net(argv[2],kind,threads,cap);
+    Net net(argv[2],kind,threads,cap,mode=="parallel");
     net.vector_prompt=mode!="scalar";
     if(kind!=Kind::control)net.check_order();
     std::vector<float> batch(mode=="prefix"?Net::span*V:0);
@@ -404,7 +412,7 @@ int execute(int argc,char** argv){
             };
             start=Clock::now();
             int t=0;
-            if(mode=="whole"||mode=="scalar"||mode=="stripe"||mode=="paged"){
+            if(mode=="whole"||mode=="scalar"||mode=="stripe"||mode=="parallel"||mode=="paged"){
                 require(gen>0);
                 next=net.whole(input);
                 record(net.logits.data());
