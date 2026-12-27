@@ -258,6 +258,26 @@ dialog .preview{width:100%;background:#f3f4f9;border-radius:10px;padding:10px;ma
  #printing svg{display:block;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  #printing svg:last-child{break-after:auto}
 }
+@media(min-width:831px){
+ #work{grid-template-rows:minmax(0,1fr)}
+ aside{min-height:0}
+}
+#adjust{width:100%;font-size:13px;margin-top:13px;padding:7px 9px}
+#geometry{display:grid;gap:9px;margin:15px 0}
+.dimension{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);gap:8px;padding:8px 0}
+.dimension b{font-size:14px}
+.dimension .muted{display:block;font-size:12px}
+.dimension input{font-size:16px;border:1px solid #d8dce9;border-radius:7px;padding:6px 7px;width:75px}
+.dimension label{display:flex;flex-direction:column;gap:3px;font-weight:400;font-size:12px;margin:0;color:var(--muted)}
+.dimension .fields{display:flex;gap:9px}
+#fitmsg{font-size:13px;margin:8px 0 14px;color:var(--green)}
+#fitmsg.bad{color:#ac1836}
+@media(max-width:360px){
+ #open{display:flex}
+ #head button#print{font-size:0;gap:0}
+ #head button#print svg{display:block}
+ .dimension input{width:65px}
+}
 </style>
 </head>
 <body>
@@ -269,7 +289,7 @@ dialog .preview{width:100%;background:#f3f4f9;border-radius:10px;padding:10px;ma
   <button class="ghost" id="open" title="Open a .fold file" aria-label="Open a FoldScript file" data-icon="folder"></button>
   <input hidden id="file" type="file" accept=".fold,.txt,text/plain">
   <button id="export" aria-label="Export" data-icon="download">Export</button>
-  <button class="primary" id="print" data-icon="printer">Print &amp; build</button>
+  <button class="primary" id="print" aria-label="Print &amp; build" data-icon="printer">Print &amp; build</button>
 </header>
 <main id="work">
 <section id="viewport" aria-label="Interactive 3D simulation">
@@ -323,6 +343,7 @@ dialog .preview{width:100%;background:#f3f4f9;border-radius:10px;padding:10px;ma
       <hr>
       <div class="spread"><h2>Mechanism</h2><button id="detail" class="text" data-icon="check">Checked</button></div>
       <div class="summary" id="overview"></div>
+      <button id="adjust" data-icon="edit">Edit dimensions</button>
       <div class="assistant">
         <h2 data-icon="spark">Design assistant</h2>
         <textarea id="brief" rows="2" maxlength="300" aria-label="Describe a design" placeholder="Try a sunset mountain scene with two layers, 60 mm tall…"></textarea>
@@ -990,15 +1011,17 @@ function plan(theme,color,count,wings,h,gap,drive,seconds=10,title=titles[theme]
 // Inverse design in millimetres. Score the actual heights on the chosen
 // fold branch, then sweep the best constrained candidate before returning it.
 function design(prompt,base={}){
-  const q=words(prompt).join(' '),theme=classify(q,base.theme||'harbor');
+  const brief=prompt.replace(/"[^"\n]*"/g,' ');
+  const q=words(brief).join(' '),theme=classify(q,base.theme||'harbor');
   const color=/violet|purple|morado|violeta|lavender/.test(q)?'violet':
     /sunset|dawn|sunrise|gold|warm|red|orange|pink|amanecer|atardecer/.test(q)?'dawn':
     /green|jade|emerald|teal|verde/.test(q)?'jade':
     /night|blue|moon|noche|azul|midnight/.test(q)?'midnight':base.color||'midnight';
-  const count=/\b(one|single|una|uno|simple|easy|facil)\b/.test(q)||/\b1\s*(row|layer|capa)/i.test(prompt)?1:
-    /\b(two|double|dos)\b/.test(q)||/\b2\s*(row|layer|capa)/i.test(prompt)?2:3;
+  const requested=brief.toLowerCase().match(/\b(1|2|3|one|two|three|una|uno|dos|tres)\s*[- ]?\s*(?:row|layer|capa|fila)s?\b/);
+  const count=requested?({one:1,una:1,uno:1,two:2,dos:2,three:3,tres:3}[requested[1]]||Number(requested[1])):
+    /\b(one|single|simple|easy|facil)\b/.test(q)?1:/\b(two|double|dos)\b/.test(q)?2:3;
   const wings=!/no v|without v|sin v|no wings|sin alas|without wings|simple|easy|facil/.test(q);
-  const lift=+(prompt.match(/(\d+(?:\.\d+)?)\s*mm/i)?.[1]||(/tall|high|alto|grande/.test(q)?75:/low|small|bajo|pequeno/.test(q)?51:71));
+  const lift=+(brief.match(/(\d+(?:\.\d+)?)\s*mm/i)?.[1]||(/tall|high|alto|grande/.test(q)?75:/low|small|bajo|pequeno/.test(q)?51:71));
   const target=/deep|wide|profundo/.test(q)?22:/compact|shallow|estrecho/.test(q)?14:20;
   const title=prompt.match(/"([^"\n]{1,32})"/)?.[1]||titles[theme][0];
   const options=[];
@@ -1497,7 +1520,7 @@ $('play').onclick=()=>{
   if(!tex)return;
   if(playing){stop();return;}
   playing=true;
-  if(angle>=179.99)phase=0;
+  if(angle>=179.99)phase=.61;
   $('play').innerHTML=icon('pause');$('play').setAttribute('aria-label','Pause animation');
   let last=performance.now();
   function tick(time){
@@ -1641,6 +1664,63 @@ $('generate').onclick=async()=>{
     $('reason').textContent=candidates+' layouts ranked. Target '+lift+' mm, achieved '+m.report.peak.toFixed(1)+' mm at 180°.';
   }catch(e){$('reason').textContent=e.message;}finally{$('generate').disabled=false;}
 };
+// The visual editor changes the same program as Source. For moved wall
+// offsets, re-derive every intervening span, then validate the whole assembly.
+$('adjust').onclick=()=>{
+  if(!safeToChange())return;
+  stop();
+  const fields=[];
+  const row=(part,subtitle,props)=>{
+    let html='<div class="dimension"><div><b>'+part.id+'</b><span class="muted">'+subtitle+'</span></div><div class="fields">';
+    for(const [key,label] of props){
+      const index=fields.push({part,key})-1;
+      html+='<label>'+label+'<input id="dim'+index+'" aria-label="'+part.id+' '+label+'" type="number" inputmode="decimal" step=".1" min="1" max="253" value="'+part[key]+'"></label>';
+    }
+    return html+'</div></div>';
+  };
+  let rows=m.walls.map(w=>row(w,w.style+' panel',[['d','Offset'],['height','Height']])).join('');
+  if(m.drives.length)rows+=row(m.drives[0],'Rear drive'+(m.drives.length>1?'s · shared':'') ,[['rise','Free length']]);
+  rows+=m.links.map(l=>row(l,l.from+' → '+l.to,[['rise','Height'],['width','Width']])).join('');
+  rows+=m.wings.map(v=>row(v,'V-fold',[['ray','Ray'],['ridge','Ridge']])).join('');
+  dialog('Edit dimensions','<p class="muted">All measurements are in mm. Moving a panel updates its link spans. Check the new print patterns before cutting.</p><div id="geometry">'+rows+'</div><div id="fitmsg" role="status"></div><button id="commitGeometry" class="primary wide">Update model</button>');
+  let candidate;
+  function fit(){
+    const values=new Map();
+    for(const op of m.ops)if(op.id)values.set(op.id,{...op});
+    try{
+      fields.forEach(({part,key},i)=>{
+        const input=$('dim'+i),n=input.valueAsNumber;
+        if(!Number.isFinite(n)||n<=0)throw Error('Use a positive value for '+part.id+'.');
+        values.get(part.id)[key]=n;
+        if(part.type==='drive')for(const d of m.drives)values.get(d.id).rise=n;
+      });
+      const lines=m.src.split('\n');
+      for(const op of m.ops){
+        if(op.type==='outline'){
+          const wall=values.get(op.wall),ratio=wall.height/m.byId[op.wall].height;
+          lines[op.line-1]='outline '+op.wall+' '+op.points.map(([x,h])=>x+','+Number((h*ratio).toFixed(2))).join(' ');
+        }
+        if(!op.id)continue;
+        const next=values.get(op.id);
+        if(op.type==='link')next.span=Number((values.get(op.to).d-values.get(op.from).d).toFixed(2));
+        const comment=lines[op.line-1].match(/\s*#.*$/)?.[0]||'';
+        lines[op.line-1]=[next.type,...commands[next.type].map(k=>next[k])].join(' ')+comment;
+      }
+      candidate=compile(lines.join('\n'));
+      $('fitmsg').className='';
+      $('fitmsg').textContent='Checked · '+candidate.report.peak.toFixed(1)+' mm high · '+candidate.report.margin.toFixed(1)+' mm folded margin';
+      $('commitGeometry').disabled=false;
+    }catch(e){
+      candidate=null;$('commitGeometry').disabled=true;$('fitmsg').className='bad';$('fitmsg').textContent=e.message;
+    }
+  }
+  $('geometry').oninput=fit;fit();
+  $('commitGeometry').onclick=async()=>{
+    if(!candidate)return;
+    $('modal').close();
+    try{await install(candidate,true,true);}catch(e){toast(e.message);}
+  };
+};
 function sample(){
   return m.src.trim()===examples.harbor.trim()?'Harbor':m.src.trim()===examples.pilot.trim()?'Pilot':null;
 }
@@ -1725,7 +1805,7 @@ $('export').onclick=()=>{
   if(hasRecorder)$('record').onclick=record;
 };
 async function start(){
-  $('work').inert=true;
+  $('work').inert=true;$('head').inert=true;
   try{
     let first=examples.harbor;
     try{const key=location.hash.slice(1);first=Object.hasOwn(examples,key)?examples[key]:localStorage.getItem(storage)||first;}catch{}
@@ -1733,7 +1813,7 @@ async function start(){
     try{model=compile(first);}catch{model=compile(examples.harbor);}
     await install(model);tab('design');
   }catch(e){$('loading').textContent='Could not draw the card. '+e.message;}
-  finally{$('work').inert=false;}
+  finally{$('work').inert=false;$('head').inert=false;}
 }
 start();
 
