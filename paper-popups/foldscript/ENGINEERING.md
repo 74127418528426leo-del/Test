@@ -1,5 +1,9 @@
 # From paper coordinates to a moving book
 
+## Coupled hinge extension
+
+The [Motion Lab reference](mechanisms/README.md) covers ridge and plume geometry, contact conventions, sampled collisions and motion comparison. The wall-chain rules below describe the earlier scene mode.
+
 ## Shared geometry
 
 The [parser and compiler](src/compiler.js) accept data only. No program text is evaluated. A validated program produces a list of flat part polygons in [geometry.js](src/geometry.js). Each face carries a rigid map from the paper coordinates to a 3D point for any requested angle. Shared edges within a part become creases. The remaining perimeter segments become cuts.
@@ -61,7 +65,7 @@ The two older workshop references were rebuilt from branch revision 1affef5 befo
 
 - [Checks.json](Checks.json) contains a fresh quarter-degree sweep for each of the five programs. The interactive default uses one-degree increments. Closing traverses the same analytic solution in reverse.
 - [Core tests](tests/fold.test.js) examine paths, mask bounds, edge lengths, printed gluing sides, page placements, new outlines, multilingual briefs and deliberately broken geometry. Fault injections include a displaced hinge and a moved pad corner.
-- [Release checks](tests/check_release.py) read the finished vector PDFs through PyMuPDF, compare actual colored cut and crease endpoints to the compiled nets, verify dimensions and every calibration bar, then rasterize all 24 pages. The two paper sizes together contain 566 cut edges and 64 score segments. Passing an output folder to the script saves those page images for visual review. The film check decodes all 384 silent frames at 1280 × 720.
+- [Release checks](tests/check_release.py) read the finished vector PDFs through PyMuPDF, compare actual colored cut and crease endpoints to the compiled nets, verify dimensions and every calibration bar, then rasterize 116 pages across the original and Motion Lab releases. The two paper sizes together contain 2,746 cut edges and 390 score segments. Passing an output folder to the script saves those page images for visual review. The film check decodes all 384 Harbor frames and 1,344 Motion Lab frames at 1280 × 720.
 - The film uses the live renderer, two-times supersampling and a zero-to-180-to-zero cycle. Its extra six seconds hold full opening for a camera orbit. A prebuilt movie shows just its own sample. Recompile a custom movie or record a new cycle when the design changes.
 
 ## Physical evidence still needed

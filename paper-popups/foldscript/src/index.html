@@ -55,6 +55,7 @@
 <aside>
   <nav aria-label="Workshop">
     <button data-tab="design" class="active" data-icon="layers">Design</button>
+    <button data-tab="lab" data-icon="spark">Motion Lab</button>
     <button data-tab="source" data-icon="code">Source</button>
     <button data-tab="checks" data-icon="check">Checks</button>
   </nav>
@@ -64,7 +65,7 @@
       <div id="dimensions" class="muted"></div>
       <div id="library">
         <div class="spread"><h2>Scene</h2><button class="text" id="pilot">Practice kit</button></div>
-        <div id="scenes"></div>
+        <div id="scenes"></div><button class="wide" id="toLab" data-icon="spark">Explore Motion Lab</button>
       </div>
       <div class="spread"><h2>Palette</h2><small id="colorName"></small></div>
       <div id="swatches"></div>
@@ -79,6 +80,33 @@
         <p id="reason" class="muted" role="status">Local AI selects a scene and fits the folds.</p>
       </div>
       <details><summary>What can I describe?</summary><p>Try a harbor, mountains, a city or a chapel in English or Spanish. Choose a palette, one to three layers, a height in mm or “no wings”. Add a title in double quotes. The local classifier selects motifs from this collection. A solver compares 675 dimension choices.</p></details>
+    </div>
+    <div id="lab" hidden>
+      <div class="spread"><h1>Motion Lab</h1><a class="text" href="Motions.mp4" target="_blank" rel="noopener">Watch all · 56s ↗</a></div>
+      <p id="nowPlaying" class="muted"></p>
+      <div class="lab-switch"><button id="collection" aria-pressed="true">Collection</button><button id="newMotion" aria-pressed="false">Create motion</button></div>
+      <section id="motionCards"></section>
+      <div id="labCreator" hidden>
+        <section class="createBox">
+          <h2 data-icon="spark">Create a new motion</h2>
+          <label for="labTitle">Card title</label>
+          <input id="labTitle" maxlength="32" type="text" placeholder="Leave blank for a suggestion">
+          <div class="row"><select id="family" aria-label="Motion family"><option value="any">Surprise me</option><option value="fan">Wing fan</option><option value="cascade">Cascade</option><option value="weave">Weave</option><option value="lantern">Lanterns</option><option value="duet">Duet</option></select>
+          <button id="invent" class="primary">Generate</button></div>
+          <p id="motionResult" role="status"></p>
+          <div class="row"><button id="admit">Check motion</button><button id="keep" class="primary" disabled>Save draft</button></div>
+          <div class="spread"><button id="getFold" class="text" data-icon="download">Download .fold</button><button class="text" id="editMotion">Edit source</button></div>
+        </section>
+        <section class="luna">
+          <h2>Design with Luna</h2>
+          <p>Copy a brief that directs Luna to the GitHub proposal folder and the same checks used here.</p>
+          <div class="spread"><button id="copyBrief">Copy brief</button><a class="text" href="https://github.com/74127418528426leo-del/Test/blob/pop-up-cards/paper-popups/foldscript/mechanisms/START_HERE.md" target="_blank" rel="noopener">Read guide ↗</a></div>
+          <textarea id="briefCopy" readonly hidden aria-label="Luna instructions"></textarea>
+        </section>
+        <details><summary>How a motion qualifies</summary><p>A carried tip needs at least 6 mm of movement relative to the rotating centre plane. We compare its position and orientation at 13 angles with the collection, proposals included in this build and saved drafts. Changing the color, scale, speed or orientation alone cannot qualify. New motions must pass 721 simulated positions and print checks. Only a paper trial can confirm the real build.</p></details>
+      </div>
+      <h2>Saved motions</h2>
+      <div id="shelf"></div><p class="muted" id="memory"></p>
     </div>
     <div id="source" hidden>
       <h1>FoldScript source</h1>

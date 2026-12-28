@@ -175,3 +175,40 @@ dialog .preview{width:100%;background:#f3f4f9;border-radius:10px;padding:10px;ma
  #head button#print svg{display:block}
  .dimension input{width:65px}
 }
+nav{padding:0 12px;gap:4px}
+nav button{font-size:13px;gap:4px;flex:auto}
+nav button .i{display:none}
+nav [data-tab=lab] .i{display:block;width:16px;height:16px}
+#lab h1{font-size:24px}
+#lab a.text{color:var(--accent);font-size:13px;font-weight:700}
+#nowPlaying{margin:6px 0 13px;line-height:1.5;font-size:13px;min-height:39px}
+.lab-switch{display:flex;gap:2px;padding:4px;border-radius:12px;background:#eeeefa;margin:0 0 15px}
+.lab-switch button{flex:1;font-size:13px;padding:6px 3px;border:0;background:none;color:var(--muted)}
+.lab-switch button[aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 1px 4px #15204724}
+#motionCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#motionCards button{display:block;min-width:0;text-align:left;padding:0;white-space:normal;overflow:hidden;border-radius:12px;transition:transform .14s}
+#motionCards button:hover{transform:translateY(-2px)}
+#motionCards button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent)}
+#motionCards img{display:block;width:100%;aspect-ratio:1.8;object-fit:cover;background:#eef0f7}
+#motionCards b,#motionCards small{display:block;padding:0 9px;line-height:1.3}
+#motionCards b{margin-top:7px;font-size:13px}
+#motionCards small{font-size:11.7px;font-weight:400;color:var(--muted);margin:2px 0 9px}
+#motionCards button:last-child{grid-column:1/-1;display:grid;align-items:end;grid-template-columns:42% 1fr}
+#motionCards button:last-child img{grid-row:span 2}
+#motionCards button:last-child small{align-self:start}
+.createBox,.luna{background:#f2f1ff;padding:15px;border-radius:16px;margin:13px 0}
+.createBox h2,.luna h2{margin:0 0 11px;font-size:16px}
+.createBox .row{margin:8px 0;gap:7px}
+.createBox .row button,.createBox select{flex:1;min-width:0;padding:9px 7px;font-size:13px}
+.createBox label{font-size:12px}
+.createBox input{padding:10px;width:100%;margin:4px 0 1px;background:white;border:1px solid #d9dbe8;border-radius:9px}
+#motionResult,#memory,.luna p{font-size:13px;line-height:1.5}
+#motionResult.error{color:#a02d30}
+#motionResult.ok{color:#006346}
+.luna{background:#f5f6fa}
+#shelf button{display:flex;width:100%;justify-content:space-between;white-space:normal;text-align:left;margin-bottom:6px;overflow-wrap:anywhere}
+#shelf small{flex-shrink:0}
+#briefCopy{height:180px;margin-top:10px}
+#toLab{margin-top:10px}
+@media(max-width:375px){nav{padding:0 7px;gap:1px}nav button{font-size:12.5px}nav [data-tab=lab] .i{display:none}.createBox{padding:12px}.createBox .row button{font-size:12px}}
+@media(max-width:450px){.dimension{flex-wrap:wrap}.dimension .fields{flex-wrap:wrap}.dimension input{width:68px}}

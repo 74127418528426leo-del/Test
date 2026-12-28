@@ -6,6 +6,14 @@
 
 FoldScript 1 turns a short text program into a hinged paper model. Change a wall, recompile, and the cut edge, fold positions, moving faces, glue map and assembly instructions all change together. The book has one opening angle from 0° to 180°.
 
+## Motion Lab · new paper mechanisms
+
+[Explore seven cards](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#lab) · [Create a motion](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#create) · [Instructions for Luna](mechanisms/START_HERE.md) · [Programs and printable kits](mechanisms/README.md) · [Watch all seven](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/Motions.mp4)
+
+One crease can carry another hinge. Start with the three-piece First Flight, then watch ten petals move together in Celestial Bloom. The proposal writer checks the saved movements before adding a separate trial.
+
+[![Celestial Bloom](site/Bloom.jpg)](mechanisms/README.md)
+
 ## Make a paper trial
 
 | Kit | US Letter | A4 | Print first |
@@ -77,6 +85,8 @@ npm install
 python3 -m pip install PyMuPDF==1.26.6
 npm run build
 npm run movie
+npm run patterns
+npm run reel
 python3 tests/check_release.py
 ```
 

@@ -142,21 +142,22 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoomTo(zoom*Math.exp(-e.delta
 function updateReport(){
   const r=m.report;
   $('result').textContent=r.poses+' positions checked from 0° to 180°. Closing follows the same path in reverse.';
-  const metrics=[['Hinge and pad alignment','Passed'],['Connected mechanisms','Passed'],['Swept regions','Passed'],['Worst joint error',r.residual.toExponential(1)+' mm'],['Folded edge margin',r.margin.toFixed(1)+' mm'],['Peak height at 180°',r.peak.toFixed(1)+' mm'],['Glue contacts',r.pads],['Pattern sheets',layout(m).length]];
+  const metrics=[['Hinge and pad alignment','Passed'],['Connected mechanisms','Passed'],[m.nodes.length?'Sampled collisions':'Swept regions','Passed'],['Worst joint error',r.residual.toExponential(1)+' mm'],['Folded edge margin',r.margin.toFixed(1)+' mm'],['Peak height at 180°',r.peak.toFixed(1)+' mm'],['Glue contacts',r.pads],['Pattern sheets',layout(m).length]];
   const show=rows=>rows.map(([k,v])=>'<div class="metric spread"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('');
   $('metrics').innerHTML=show(metrics);
-  $('graph').innerHTML=show([...m.drives.map(l=>[l.id+' · rear → '+l.from,l.rise+' mm']),...m.links.map(l=>[l.id+' · '+l.from+' → '+l.to,l.span+' mm']),...m.wings.map(v=>[v.id+' · V-fold ridge',v.ridge+' mm'])]);
+  $('graph').innerHTML=show([...m.nodes.map(n=>[n.id+' · '+n.type+' on '+n.mount,(n.reach||n.ridge)+' mm']),...m.drives.map(l=>[l.id+' · rear → '+l.from,l.rise+' mm']),...m.links.map(l=>[l.id+' · '+l.from+' → '+l.to,l.span+' mm']),...m.wings.map(v=>[v.id+' · V-fold ridge',v.ridge+' mm'])]);
 }
 $('sweep').onclick=()=>{
   try{m.report=inspect(m,720);updateReport();toast('721 positions checked.');}catch(e){$('result').textContent=e.message;}
 };
 $('report').onclick=()=>saveText(JSON.stringify({source:m.src,report:m.report,pads:m.pads,parts:m.parts.map(p=>({id:p.id,cuts:p.cuts,folds:p.folds}))},null,2),'-checks.json','application/json');
 function updateUI(){
+  refreshLab();
   $('name').textContent=m.title;$('dimensions').textContent=m.width+' × '+m.depth*2+' mm open  ·  '+layout(m).length+' pattern sheet'+(layout(m).length===1?'':'s');
   $('editor').value=m.src;dirty=false;$('diagnostic').className='';$('diagnostic').textContent='Compiled and checked.';
   $('undo').disabled=!undo.length;
-  $('overview').innerHTML=[[m.report.parts,'Pieces'],[m.report.folds,'Folds'],[m.links.length+m.drives.length,'Links'],[m.wings.length,'V-folds']].map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('');
-  for(const b of all('[data-example]'))b.setAttribute('aria-pressed',m.theme===b.dataset.example&&m.src!==examples.pilot);
+  $('overview').innerHTML=[[m.report.parts,'Pieces'],[m.report.folds,'Folds'],m.nodes.length?[m.nodes.filter(n=>n.type==='ridge').length,'Ridges']:[m.links.length+m.drives.length,'Links'],m.nodes.length?[m.nodes.filter(n=>n.type==='plume').length,'Plumes']:[m.wings.length,'V-folds']].map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('');
+  for(const b of all('[data-example]'))b.setAttribute('aria-pressed',!m.nodes.length&&m.theme===b.dataset.example&&m.src!==examples.pilot);
   for(const b of all('[data-color]'))b.setAttribute('aria-pressed',m.color===b.dataset.color);
   $('colorName').textContent=titleCase(m.color);updateReport();
   $('reason').textContent='Local AI selects a scene and fits the folds.';
@@ -190,7 +191,7 @@ $('apply').onclick=async()=>{
 };
 $('discard').onclick=()=>{$('editor').value=m.src;$('editor').oninput();};
 $('manual').innerHTML=Object.entries(commands).map(([k,v])=>'<code>'+k+' '+v.join(' ')+'</code>').join('')+
-  '<p>Use quoted text for the title and caption. Width and depth describe one leaf. The x origin is at the left. d is the distance from the spine. Override a cut edge with outline A 0,38 90,74 180,38 on a 180 × 74 panel. A drive attaches to the first wall. Link only adjacent walls. Its span equals their foot gap.</p><p>Profiles include '+styles.join(', ')+'. V-fold angles are in degrees. Motion is a full cycle in seconds.</p>';
+  '<p>Use quoted text for the title and caption. Width and depth describe one leaf. The x origin is at the left. d is the distance from the spine. Override a cut edge with outline A 0,38 90,74 180,38 on a 180 × 74 panel. A drive attaches to the first wall. Link only adjacent walls. Its span equals their foot gap.</p><p>Profiles include '+styles.join(', ')+'. V-fold angles are in degrees. Motion is a full cycle in seconds.</p><p>A ridge takes two foot offsets and a closed reach. A plume takes two anchor angles, a closed angle, ray length and tip length. Mount on book or an earlier ridge such as A.fore, A.aft or A.inside.</p>';
 $('undo').onclick=async()=>{
   if(!safeToChange()||!undo.length)return;
   const src=undo.pop();try{await install(compile(src),false,true);}catch(e){undo.push(src);toast(e.message);}
@@ -249,6 +250,7 @@ $('adjust').onclick=()=>{
     return html+'</div></div>';
   };
   let rows=m.walls.map(w=>row(w,w.style+' panel',[['d','Offset'],['height','Height']])).join('');
+  rows+=m.nodes.map(n=>row(n,n.type+' · '+n.mount,n.type==='ridge'?[['a','Foot a'],['b','Foot b'],['reach','Reach']]:[['ray','Ray'],['ridge','Tip']])).join('');
   if(m.drives.length)rows+=row(m.drives[0],'Rear drive'+(m.drives.length>1?'s · shared':'') ,[['rise','Free length']]);
   rows+=m.links.map(l=>row(l,l.from+' → '+l.to,[['rise','Height'],['width','Width']])).join('');
   rows+=m.wings.map(v=>row(v,'V-fold',[['ray','Ray'],['ridge','Ridge']])).join('');
@@ -292,6 +294,7 @@ $('adjust').onclick=()=>{
   };
 };
 function sample(){
+  if(m.nodes.length)return keyFor(m.src)||null;
   return m.src.trim()===examples.harbor.trim()?'Harbor':m.src.trim()===examples.pilot.trim()?'Pilot':null;
 }
 $('print').onclick=()=>{
@@ -374,14 +377,132 @@ $('export').onclick=()=>{
   };
   if(hasRecorder)$('record').onclick=record;
 };
+const {admit,index:motionIndex}=require('./motions'),{invent}=require('./invent');
+const labels={
+  bloom:['Twin wing fans','Two banks of feathers turn away from a shared ridge.'],
+  firebird:['Reversing wings','A second ridge carries wings back across the first fold.'],
+  tide:['Four-stage cascade','The folds rise one behind another like waves. Try the side view.'],
+  iris:['Inverted petals','Each arch carries an angled wing on its underside.'],
+  chime:['Hanging ridges','Five arches swing their inner folds through the open sides.'],
+  waltz:['Alternating hinges','The next ridge switches sides at every joint. Try the side view.'],
+  seed:['Start here · 3 pieces','One off-centre ridge carries a wing through a sideways sweep.']
+};
+const keyFor=src=>Object.keys(motions).find(key=>motions[key].src.trim()===src.trim());
+const known=motionIndex([...Object.values(motions).map(r=>r.src),...pending]);
+const draftsKey='foldscript.motion.drafts.1';
+let accepted=null,attempt=0;
+function readDrafts(){
+  let value;
+  try{value=localStorage.getItem(draftsKey);}catch{return [];}
+  const drafts=JSON.parse(value||'[]');
+  if(!Array.isArray(drafts)||drafts.length>64||drafts.some(s=>typeof s!=='string'||s.length>2400))throw Error('The draft list is unreadable. Download your source.');
+  return drafts;
+}
+function refreshShelf(){
+  let drafts=[];
+  const shelf=$('shelf');shelf.replaceChildren();
+  try{
+    drafts=readDrafts();
+    $('memory').textContent=drafts.length+' on this device. Downloads and GitHub proposals are separate copies.';
+  }catch(e){$('memory').textContent='Storage unavailable. Download your source.';}
+  for(const [i,src] of [...pending,...drafts].entries()){
+    const b=document.createElement('button'),small=document.createElement('small');
+    small.textContent=i<pending.length?'GitHub proposal':'On device';
+    b.append(src.match(/^card "([^"]+)"/m)?.[1]||'Open .fold',small);b.onclick=()=>showMotion(src);shelf.appendChild(b);
+  }
+}
+function result(text,kind=''){
+  $('motionResult').className=kind;$('motionResult').textContent=text;
+}
+function refreshLab(){
+  const key=keyFor(m.src);
+  for(const b of all('[data-motion]'))b.setAttribute('aria-pressed',b.dataset.motion===key);
+  $('nowPlaying').textContent=key?m.title+' · '+labels[key][1]:m.title+' · '+(pending.includes(m.src)?'GitHub proposal. Paper trial pending.':'Choose a motion or create your own.');
+  $('keep').disabled=true;accepted=null;
+  result('Generate a candidate or check the current design against '+known.length+' recorded motions and your drafts.');
+  refreshShelf();
+}
+function labMode(create){
+  $('labCreator').hidden=!create;$('motionCards').hidden=create;
+  $('collection').setAttribute('aria-pressed',!create);$('newMotion').setAttribute('aria-pressed',create);
+}
+$('collection').onclick=()=>labMode(false);$('newMotion').onclick=()=>labMode(true);
+function focusModel(){
+  if(matchMedia('(max-width:830px)').matches)$('viewport').scrollIntoView({block:'start'});
+}
+function labView(){
+  if(['iris','chime'].includes(keyFor(m.src))){yaw=41;pitch=19;$('view').value='free';}
+  if(m.nodes.filter(n=>n.mount==='book').length===2){yaw=-20;pitch=58;$('view').value='free';}
+  draw();
+}
+async function showMotion(src){
+  if(!safeToChange())return;
+  await change(src,true);
+  if(m.src!==src)return;
+  labView();focusModel();
+}
+for(const [key,item] of Object.entries(motions)){
+  const b=document.createElement('button');b.dataset.motion=key;
+  b.innerHTML='<img alt="" src="'+item.thumb+'"><b>'+esc(item.title)+'</b><small>'+labels[key][0]+'</small>';
+  b.onclick=()=>showMotion(item.src);$('motionCards').appendChild(b);
+}
+$('toLab').onclick=()=>tab('lab');
+$('editMotion').onclick=()=>tab('source');
+$('getFold').onclick=()=>{if(safeToChange())saveText(m.src,'.fold');};
+function autoTitle(arc){
+  const names=['Vesper','Amber','Moonrise','Saffron','Lapis','Sundial','Scarlet','Ivory'];
+  let i=arc.length-known.length+attempt;
+  const next=()=>names[i%names.length]+' '+['Garden','Tide','Flight','Echo'][Math.floor(i/8)%4]+' '+(Math.floor(i/32)+1);
+  while(arc.some(r=>r.title===next()))i++;
+  return next();
+}
+async function proposal(action){
+  if(!safeToChange())return;
+  const generating=action==='invent',active=m.src;
+  stop();accepted=null;
+  for(const id of ['keep','admit','invent'])$(id).disabled=true;
+  result(generating?'Searching hinge arrangements…':'Checking joints, sheets and motion history…');
+  await new Promise(ok=>setTimeout(ok,45));
+  try{
+    const drafts=readDrafts(),arc=[...known,...motionIndex(drafts)];
+    const entry=generating?invent($('family').value,$('labTitle').value.trim()||autoTitle(arc),arc,String(++attempt)):admit(active,arc);
+    if(m.src!==active||dirty)return;
+    if(generating)await install(entry.model,true,true);
+    if(m.src!==entry.model.src||dirty)return;
+    m.report=entry.model.report;updateReport();
+    if(action==='keep'){
+      if(drafts.length>=64)throw Error('This device has 64 drafts. Download the .fold to keep it.');
+      try{localStorage.setItem(draftsKey,JSON.stringify([...drafts,m.src]));}
+      catch{throw Error('Storage unavailable. Download the .fold to keep this design.');}
+      refreshShelf();result('Saved '+m.title+' on this device. Download the .fold to share with Luna.','ok');
+      $('labTitle').value='';return;
+    }
+    accepted=m.src;$('keep').disabled=false;
+    const b=entry.best;
+    result((generating?entry.tested+' candidates tested. ':'')+'Part '+b.part+' moves '+b.swing.toFixed(1)+' mm. Motion distance '+b.distance.toFixed(3)+' against a 0.105 minimum. 721 poses checked. Paper trial pending.','ok');
+    if(generating){labView();focusModel();toast(m.title+' · Ready to play');}
+  }catch(e){result(e.message,'error');}
+  finally{$('admit').disabled=false;$('invent').disabled=false;}
+}
+for(const id of ['admit','invent','keep'])$(id).onclick=()=>{
+  if(id==='keep'&&accepted!==m.src){result('Check this design again first.','error');return;}
+  proposal(id);
+};
+$('copyBrief').onclick=async()=>{
+  const brief='Create one original paper mechanism in 74127418528426leo-del/Test, branch pop-up-cards. Read paper-popups/foldscript/mechanisms/START_HERE.md first. Follow the checked proposal procedure. Choose a beautiful new motion. Use the attached .fold if supplied. Save only the new numbered proposal on GitHub and verify its bytes. Never edit past records or weaken a check. Report the link, nearest match and untested paper limits. If blocked, identify the failed step.';
+  try{await navigator.clipboard.writeText(brief);toast('Brief copied. Paste it into a Luna chat.');}
+  catch{$('briefCopy').hidden=false;$('briefCopy').value=brief;$('briefCopy').select();}
+};
 async function start(){
   $('work').inert=true;$('head').inert=true;
   try{
+    const hash=location.hash.slice(1),lab=['lab','create','proposal','northern'].includes(hash)||Object.hasOwn(motions,hash);
     let first=examples.harbor;
     try{const key=location.hash.slice(1);first=Object.hasOwn(examples,key)?examples[key]:localStorage.getItem(storage)||first;}catch{}
+    if(lab)first=hash==='proposal'?pending.at(-1):hash==='northern'?pending[0]:(motions[hash]||motions.bloom).src;
     let model;
     try{model=compile(first);}catch{model=compile(examples.harbor);}
-    await install(model);tab('design');
+    await install(model);tab(lab?'lab':'design');if(lab){labMode(hash==='create');labView();}
   }catch(e){$('loading').textContent='Could not draw the card. '+e.message;}
   finally{$('work').inert=false;$('head').inert=false;}
 }

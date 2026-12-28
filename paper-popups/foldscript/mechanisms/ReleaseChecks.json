@@ -1,7 +1,7 @@
 {
   "referenceCount": 7,
-  "proposals": 1,
-  "head": "f4b1b7950cb9a11edc705ac55931dc45530e89f1286d5d6ebc4ff058cb5436bf",
+  "proposals": 2,
+  "head": "3f1b9da74044ca46aae4a6361e7e3b04b71a478c7fa13bf39abcbfbae44c3aa0",
   "records": [
     {
       "key": "bloom",
@@ -121,6 +121,21 @@
       "nearest": "Celestial Bloom / B",
       "distance": 0.15688,
       "travelMm": 64.1,
+      "physicalTrial": "pending"
+    },
+    {
+      "key": "0002-twilight-duet-3f1b9da74044ca46.fold",
+      "title": "Twilight Duet",
+      "poses": 721,
+      "parts": 9,
+      "peakMm": 49.79,
+      "marginMm": 11.83,
+      "worstJointMm": 3.1776437161565096e-14,
+      "sheets": 3,
+      "driver": "F",
+      "nearest": "The Firebird / B",
+      "distance": 0.13288,
+      "travelMm": 61.8,
       "physicalTrial": "pending"
     }
   ]

@@ -1,5 +1,13 @@
 # The paper pop-up workshop
 
+## Motion Lab · new paper mechanisms
+
+[Explore seven cards](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#lab) · [Create a motion](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#create) · [Instructions for Luna](foldscript/mechanisms/START_HERE.md) · [Programs and printable kits](foldscript/mechanisms/README.md) · [Watch all seven](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/Motions.mp4)
+
+One crease can carry another hinge. Start with the three-piece First Flight, then watch ten petals move together in Celestial Bloom. The proposal writer checks the saved movements before adding a separate trial.
+
+[![Celestial Bloom](foldscript/site/Bloom.jpg)](foldscript/mechanisms/README.md)
+
 ## FoldScript Studio
 
 [Open the interactive studio](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/) · [Source and language](foldscript/README.md) · [Practice kit](foldscript/site/Pilot.pdf) · [Moonlit Harbor patterns](foldscript/site/Harbor.pdf) · [Watch the 360° fold](foldscript/site/Harbor.mp4)
