@@ -1,0 +1,10 @@
+foldscript 1
+card "Pearl Vault" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 14 26 50
+ridge B A.aft 158 48 12 7 23
+ridge C A.aft 212 19 8 40 52
+ridge D A.fore 28 184 24 7 52
+plume E D.fore 119 right 23 31 79 41 22
