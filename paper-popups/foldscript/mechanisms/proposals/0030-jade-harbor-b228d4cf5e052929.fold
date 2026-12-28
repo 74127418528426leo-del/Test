@@ -1,0 +1,9 @@
+foldscript 1
+card "Jade Harbor" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 21 18 49
+ridge B A.aft 108 61 14 10 62
+plume C A.fore 109 left 28 37 84 25 46
+ridge D B.fore 112 55 9 33 49
