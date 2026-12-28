@@ -1,0 +1,10 @@
+foldscript 1
+card "Opal Arcade" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 32 12 71
+ridge B book 127 111 20 26 52
+ridge C A.aft 30 54 19 35 59
+plume D C.inside 82 left 15 35 58 43 27
+plume E A.fore 47 right 33 24 88 40 37
