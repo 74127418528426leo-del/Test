@@ -1,0 +1,9 @@
+foldscript 1
+card "Amber Crown" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 110 30 9 57
+ridge B book 127 111 16 8 72
+ridge C A.inside 71 30 8 7 24
+ridge D B.inside 196 28 21 12 38
