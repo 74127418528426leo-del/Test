@@ -1,0 +1,8 @@
+foldscript 1
+card "Ivory Petal" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 17 9 64
+ridge B A.inside 35 20 11 11 43
+plume C A.inside 162 right 18 29 74 34 32
