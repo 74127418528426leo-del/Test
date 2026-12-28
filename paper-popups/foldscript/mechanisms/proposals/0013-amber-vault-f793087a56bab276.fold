@@ -1,0 +1,10 @@
+foldscript 1
+card "Amber Vault" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 10 20 77
+plume B A.aft 112 right 33 21 69 38 43
+ridge C A.fore 35 187 24 21 57
+ridge D A.fore 12 18 24 39 74
+ridge E A.inside 198 24 8 27 50
