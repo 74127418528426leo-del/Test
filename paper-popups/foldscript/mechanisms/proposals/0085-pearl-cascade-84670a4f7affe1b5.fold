@@ -1,0 +1,10 @@
+foldscript 1
+card "Pearl Cascade" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 28 14 70
+ridge B A.aft 75 111 26 23 71
+plume C A.fore 89 left 28 19 81 31 56
+ridge D B.inside 132 49 11 24 41
+plume E A.inside 178 left 23 13 86 34 33
