@@ -1,0 +1,10 @@
+foldscript 1
+card "Violet Halo" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 17 27 49
+ridge B A.fore 122 19 35 22 61
+ridge C A.fore 40 33 9 8 67
+plume D A.aft 108 left 25 32 80 24 38
+plume E A.fore 144 left 22 18 52 37 32
