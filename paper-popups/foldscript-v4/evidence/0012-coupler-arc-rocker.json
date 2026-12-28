@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "index": 12,
+  "id": "coupler-arc-rocker",
+  "source": "experiments/coupler-arc-rocker.json",
+  "sourceSHA256": "43c71575c29687982b1bab297f89fa13a1cb32797c1aadbbcdeda01689a3ddd3",
+  "parent": "c70fa46ad4c18380538dece85c243026e148145c0194487af6dab9adc8f5b842",
+  "result": {
+    "status": "experimental model",
+    "graph": "adbeae221d7628c97cdeea40571050b23d64e6ad06c311b3dbacfb04e3384f93",
+    "trace": "81ca18eb7014aa8d8852010e4def7a9a1a643d3faaa61c0c320ad0d4382733ba",
+    "replay": "8fdd8ba3638f0a41d29e113145bed1697648d2875dbf2f083bc191c5b166e31b",
+    "sameGraph": [],
+    "sameMotion": [],
+    "nearest": [
+      {
+        "label": "Second rocker",
+        "unit": "°",
+        "span": 49.8215028,
+        "closest": {
+          "id": "differential-return-rocker",
+          "label": "Second bridge arm",
+          "unit": "°",
+          "rms": 0.1525062
+        }
+      },
+      {
+        "label": "First petal",
+        "unit": "°",
+        "span": 116.5891043,
+        "closest": {
+          "id": "cover-coupler-counterfold",
+          "label": "First panel",
+          "unit": "°",
+          "rms": 0.0097964
+        }
+      },
+      {
+        "label": "Moving tie",
+        "unit": "°",
+        "span": 18.6960132,
+        "closest": {
+          "id": "return-shuttle",
+          "label": "Rocker",
+          "unit": "°",
+          "rms": 0.0715576
+        }
+      },
+      {
+        "label": "Drive slide",
+        "unit": "mm",
+        "span": 22.7820194,
+        "closest": {
+          "id": "differential-return-rocker",
+          "label": "Second carriage",
+          "unit": "mm",
+          "rms": 0.0110366
+        }
+      }
+    ],
+    "solver": "FoldScript Research 4.0",
+    "experiment": "coupler-arc-rocker",
+    "grade": "experimental only",
+    "physicalTrial": "unverified",
+    "countsPerModel": {
+      "opening": 721,
+      "closing": 721,
+      "offGrid": 36
+    },
+    "unit": "°",
+    "nominal": {
+      "event": {
+        "angle": 51.3204,
+        "value": 116.6413181,
+        "end": 166.4214966,
+        "amount": 49.7801785,
+        "lead": 10.5228089,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 4.4397891,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.8999395,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 36.7781892,
+          "max": 59.5602109
+        }
+      }
+    },
+    "control": {
+      "event": {
+        "angle": 48.7941,
+        "value": 109.3415787,
+        "end": 156.1634009,
+        "amount": 46.8218221,
+        "lead": 9.2372652,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 4.4397891,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.8999395,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 36.7781892,
+          "max": 59.5602109
+        }
+      }
+    },
+    "maxControlDifference": 10.2659069,
+    "predictionSupportedInModel": false,
+    "variations": [
+      {
+        "key": "r",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.8970812
+      },
+      {
+        "key": "r",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.9265017
+      },
+      {
+        "key": "drive",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.9265029
+      },
+      {
+        "key": "drive",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.8970826
+      },
+      {
+        "key": "h",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.6762342
+      },
+      {
+        "key": "h",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.6549301
+      },
+      {
+        "key": "a",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.7381045
+      },
+      {
+        "key": "a",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.7205006
+      },
+      {
+        "key": "b",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.9816762
+      },
+      {
+        "key": "b",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 1.0133817
+      },
+      {
+        "key": "k",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.5205447
+      },
+      {
+        "key": "k",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.5371654
+      },
+      {
+        "key": "e",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.4848713
+      },
+      {
+        "key": "e",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.4645499
+      },
+      {
+        "key": "f",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.5628798
+      },
+      {
+        "key": "f",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.5473803
+      }
+    ],
+    "flags": [
+      "A raised spine requires an open centre for the driver. Supports and pin clearances need a bench trial.",
+      "Coupler offset brackets have no modeled material.",
+      "The prediction is not distinguished from the control."
+    ],
+    "limits": [
+      "Prescribed assembly branch. No guarantee of passive motion or reverse travel.",
+      "Contact screen covers finite rectangular strips, leaves and 1 mm shaft envelopes. Bearings, carriage, guides, adhesives, flex and relief regions remain unresolved.",
+      "No physical or originality certification. No V3 publication."
+    ]
+  }
+}

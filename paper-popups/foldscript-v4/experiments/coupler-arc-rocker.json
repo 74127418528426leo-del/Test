@@ -1,0 +1,146 @@
+{
+  "format": "foldlab/1",
+  "id": "coupler-arc-rocker",
+  "title": "Coupler Arc Rocker",
+  "hypothesis": "A point on the moving petal tie drives a second grounded rocker. Test a 30° near-dwell around its trough and later lift. The 10% longer tie also retains the near-dwell and lift, so this control does not isolate the cause. This is a known linkage family.",
+  "book": {
+    "width": 180,
+    "depth": 65,
+    "spine": 7.9506,
+    "deck": 6.7488,
+    "window": [
+      80.394,
+      60,
+      59
+    ]
+  },
+  "stock": {
+    "paper": 0.3,
+    "guide": 0.5,
+    "friction": 0.25,
+    "jointRelief": 1.5
+  },
+  "parameters": {
+    "r": 11.3887,
+    "drive": 48.1865,
+    "h": 22.775,
+    "a": 13.0273,
+    "b": 25.4607,
+    "k": 44.7882,
+    "e": 19.9092,
+    "f": 22.7752
+  },
+  "nodes": [
+    {
+      "id": "B",
+      "op": "page",
+      "at": "r"
+    },
+    {
+      "id": "S",
+      "op": "slide",
+      "from": "B",
+      "length": "drive",
+      "branch": 1,
+      "track": [
+        0,
+        6.7488,
+        1,
+        0,
+        0.5,
+        64
+      ],
+      "lane": 100.686,
+      "width": 5
+    },
+    {
+      "id": "H",
+      "op": "anchor",
+      "at": "h"
+    },
+    {
+      "id": "P",
+      "op": "pin",
+      "a": "H",
+      "b": "S",
+      "length": "a",
+      "tie": "b",
+      "branch": 1,
+      "lanes": [
+        91.427,
+        81.758
+      ],
+      "widths": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "C",
+      "op": "point",
+      "a": "P",
+      "b": "S",
+      "fraction": -0.199,
+      "offset": -12.8462
+    },
+    {
+      "id": "K",
+      "op": "anchor",
+      "at": "k"
+    },
+    {
+      "id": "Q",
+      "op": "pin",
+      "a": "K",
+      "b": "C",
+      "length": "e",
+      "tie": "f",
+      "branch": -1,
+      "lanes": [
+        73.201,
+        74.824
+      ],
+      "widths": [
+        12,
+        3
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Second rocker",
+      "mode": "angle",
+      "from": "K",
+      "to": "Q"
+    },
+    {
+      "label": "First petal",
+      "mode": "angle",
+      "from": "H",
+      "to": "P"
+    },
+    {
+      "label": "Moving tie",
+      "mode": "angle",
+      "from": "P",
+      "to": "S"
+    },
+    {
+      "label": "Drive slide",
+      "mode": "position",
+      "to": "S"
+    }
+  ],
+  "prediction": {
+    "channel": 0,
+    "event": "trough",
+    "window": [
+      45,
+      90
+    ],
+    "returnMin": 30
+  },
+  "control": {
+    "f": 25.0527
+  }
+}
