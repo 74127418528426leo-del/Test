@@ -1,22 +1,25 @@
 'use strict';
 const {profile,minHeight,build,pose,sub,dot,length,rad,state}=require('./geometry');
+const coupled=require('./coupled');
 const styles=['sky','coast','fleet','ridge','grove','town','chapel','arch'];
 const themes=['harbor','alpine','city','chapel'];
 const colors=['midnight','dawn','jade','violet'];
 const commands={
   foldscript:['version'],card:['title','width','depth'],ink:['theme','color'],caption:['text'],
+  ridge:['id','mount','x','width','a','b','reach'],
+  plume:['id','mount','x','direction','alpha','beta','lambda','ray','ridge'],
   wall:['id','x','width','d','height','style'],drive:['id','from','rise','tab','x','width'],
   link:['id','from','to','rise','span','tab','x','width'],
   outline:['wall','x,height …'],vfold:['id','x','direction','ray','ridge','alpha','gamma','tab'],motion:['seconds']
 };
 const ranges={version:[1,1],width:[8,253],depth:[50,89],height:[16,79],d:[5,70],x:[0,253],
-  tab:[4,8],span:[7,72],rise:[7,75],ray:[16,60],ridge:[19,78],alpha:[12,40],gamma:[40,77],seconds:[4,40]};
+  a:[7,52],b:[7,52],reach:[23,86],beta:[12,40],lambda:[50,89],tab:[4,8],span:[7,72],rise:[7,75],ray:[16,60],ridge:[19,78],alpha:[12,40],gamma:[40,77],seconds:[4,40]};
 function need(ok,msg,o={}){
   if(!ok)throw Error((o.line?'Line '+o.line+' · ':'')+(o.id?o.id+' · ':'')+msg);
 }
 function parse(src){
   need(typeof src==='string'&&src.length<12000,'Supply a .fold file smaller than 12,000 characters.');
-  const m={walls:[],drives:[],links:[],wings:[],byId:Object.create(null),src,ops:[]};
+  const m={nodes:[],walls:[],drives:[],links:[],wings:[],byId:Object.create(null),src,ops:[]};
   const fields=new Set();
   src.split(/\r?\n/).forEach((raw,i)=>{
     const o={line:i+1},tokens=[];
@@ -54,7 +57,9 @@ function parse(src){
       need(/^[A-Z][A-Z0-9]{0,2}$/.test(o.id),'Use 1–3 uppercase letters or digits starting with a letter.',o);
       need(!m.byId[o.id],'Duplicate part ID.',o);
       m.byId[o.id]=o;
-      if(type==='wall'){
+      if(type==='ridge'||type==='plume'){
+        m.nodes.push(o);
+      }else if(type==='wall'){
         need(styles.includes(o.style),'Choose '+styles.join(', ')+'.',o);
         o.foot=6;
         o.top=profile(o.style).map(([t,h])=>[o.x+t*o.width,o.height*h]);
@@ -73,7 +78,8 @@ function parse(src){
   need(m.width>=95,'Base must be at least 95 mm wide.');
   need(m.title.trim()&&m.title.length<=32&&m.text.length<=52,'Use 1–32 title characters and up to 52 for the caption.');
   need(themes.includes(m.theme)&&colors.includes(m.color),'Use ink {'+themes.join('|')+'} {'+colors.join('|')+'}.');
-  need(m.walls.length+m.wings.length>0,'Add a wall with a drive or a V-fold.');
+  need(m.nodes.length+m.walls.length+m.wings.length>0,'Add a driven wall, a V-fold or a mounted ridge.');
+  if(m.nodes.length)need(!m.walls.length&&!m.wings.length&&!m.links.length&&!m.drives.length,'Use ridge and plume together on their own card.');
   need(m.ops.length<=40,'Limit the program to 40 statements.');
   for(const op of m.ops.filter(o=>o.type==='outline')){
     const w=m.byId[op.wall];
@@ -148,11 +154,13 @@ function inspect(m,steps=180){
   for(let i=0;i<=steps;i++){
     const deg=180*i/steps,solved=pose(m,deg),by=Object.fromEntries(solved.map(f=>[f.id,f]));
     const t=deg*rad,s=Math.sin(t),c=Math.cos(t);poses++;
+    if(m.nodes.length&&i)coupled.intersections(m,solved,deg);
     for(const f of solved){
       observe(length(f.u)-1);observe(length(f.v)-1);observe(dot(f.u,f.v));
       for(const [x,y,z] of f.xyz){
         need(x>=-1e-7&&x<=m.width+1e-7&&z>=-1e-7&&y*s-z*c>=-1e-7,'Surface crosses a leaf at '+deg+'°.',f);
         if(f.part!=='BASE'){
+          if(!i&&m.nodes.length)need(y>=-1e-7,'Closes beyond spine.',f);
           if(!i)margin=Math.min(margin,m.depth-y);
           if(i===steps)peak=Math.max(peak,z);
         }
@@ -185,6 +193,7 @@ function inspect(m,steps=180){
 }
 function compile(source,steps=180){
   const m=parse(source);m.zones=constraints(m);build(m);
+  if(m.nodes.length)coupled.attach(m);
   need(new Set(m.faces.map(f=>f.id)).size===m.faces.length,'Conflicting face names.');
   m.report=inspect(m,steps);
   return m;

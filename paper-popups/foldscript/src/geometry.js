@@ -164,4 +164,4 @@ function pose(m,angle){
     return {id:f.id,kind:f.kind,part:f.part,poly:f.poly,box:f.box,xyz:f.poly.map(pt=>at(...pt)),o,u,v,at};
   });
 }
-module.exports={rad,X,F,add,sub,mul,dot,cross,length,unit,rect,bounds,offset,plane,profile,minHeight,state,vframe,build,pose};
+module.exports={finish,rad,X,F,add,sub,mul,dot,cross,length,unit,rect,bounds,offset,plane,profile,minHeight,state,vframe,build,pose};
