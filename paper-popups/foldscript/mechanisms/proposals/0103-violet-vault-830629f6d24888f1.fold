@@ -1,0 +1,9 @@
+foldscript 1
+card "Violet Vault" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 27 24 57
+ridge B A.fore 16 200 28 13 53
+plume C B.aft 149 left 37 30 78 25 24
+ridge D B.aft 78 31 7 9 39
