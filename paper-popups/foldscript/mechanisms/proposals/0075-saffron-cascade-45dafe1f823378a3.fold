@@ -1,0 +1,9 @@
+foldscript 1
+card "Saffron Cascade" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 110 15 8 80
+ridge B book 128 110 9 12 70
+ridge C B.aft 148 36 25 13 63
+ridge D C.inside 160 20 8 12 27
