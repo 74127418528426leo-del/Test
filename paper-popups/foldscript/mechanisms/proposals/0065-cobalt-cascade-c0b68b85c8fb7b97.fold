@@ -1,0 +1,9 @@
+foldscript 1
+card "Cobalt Cascade" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 12 25 52
+ridge B A.aft 35 164 7 10 54
+plume C A.fore 81 left 21 34 65 31 22
+plume D B.inside 38 right 24 13 83 23 43
