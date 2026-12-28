@@ -1,0 +1,9 @@
+foldscript 1
+card "Violet Harbor" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 29 21 68
+ridge B A.fore 29 193 14 32 53
+ridge C A.inside 29 133 10 20 33
+plume D B.fore 164 right 20 29 57 30 24
