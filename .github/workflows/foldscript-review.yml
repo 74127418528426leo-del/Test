@@ -1,0 +1,53 @@
+name: FoldScript independent review
+
+on:
+  push:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript/mechanisms/proposals/**'
+      - 'paper-popups/foldscript/TRUSTED_RELEASE'
+      - '.github/workflows/foldscript-review.yml'
+  pull_request:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript/mechanisms/proposals/**'
+      - 'paper-popups/foldscript/TRUSTED_RELEASE'
+      - '.github/workflows/foldscript-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Verify FoldScript evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TRUSTED: 92dd54194471a47989d3f7815b05c37bfa0978b2
+      BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Retrieve the trusted verifier and candidate objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BEFORE" =~ ^[a-f0-9]{40}$ && "$CANDIDATE" =~ ^[a-f0-9]{40}$ ]]
+          git init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --no-tags --filter=blob:none --depth=1500 origin "$TRUSTED" "$BEFORE" "$CANDIDATE"
+          mkdir -p "$RUNNER_TEMP/checked"
+          git archive "$TRUSTED" paper-popups/foldscript/{src,tests,examples,mechanisms} | tar -x -C "$RUNNER_TEMP/checked"
+          node --version
+      - name: Reconstruct evidence without executing any submitted code
+        shell: bash
+        run: |
+          set -euo pipefail
+          safe="$RUNNER_TEMP/checked/paper-popups/foldscript"
+          test "$(git show "$CANDIDATE:paper-popups/foldscript/TRUSTED_RELEASE")" = "$TRUSTED"
+          if [[ "$BEFORE" == "$TRUSTED" ]] && [[ "$(git diff --name-only "$BEFORE" "$CANDIDATE")" == $'.github/workflows/foldscript-review.yml\npaper-popups/foldscript/TRUSTED_RELEASE' ]]; then
+            cd "$safe"
+            node --test tests/*.test.js
+            node mechanisms/luna.js claims
+          else
+            node "$safe/mechanisms/verify-commit.js" "$TRUSTED" "$BEFORE" "$CANDIDATE"
+          fi
