@@ -1,0 +1,171 @@
+{
+  "format": "foldlab/1",
+  "id": "dual-anchor-bridge",
+  "title": "Dual Anchor Bridge",
+  "hypothesis": "Two points carried by different moving links constrain a floating bridge whose end drives a reversing slide.",
+  "book": {
+    "width": 180,
+    "depth": 55,
+    "spine": 12,
+    "deck": 8.7,
+    "window": [
+      56,
+      20,
+      20
+    ]
+  },
+  "stock": {
+    "paper": 0.3,
+    "guide": 0.5,
+    "friction": 0.25,
+    "jointRelief": 1.5
+  },
+  "parameters": {
+    "r": 19,
+    "L": 26,
+    "h1": 3,
+    "arm1": 22.5,
+    "tie1": 19.5,
+    "bridgeA": 20,
+    "bridgeB": 12,
+    "shuttle": 20
+  },
+  "nodes": [
+    {
+      "id": "B",
+      "op": "page",
+      "at": "r"
+    },
+    {
+      "id": "S",
+      "op": "slide",
+      "from": "B",
+      "length": "L",
+      "branch": 1,
+      "track": [
+        0,
+        8.7,
+        1,
+        0,
+        5,
+        46
+      ],
+      "lane": 48.5,
+      "width": 5
+    },
+    {
+      "id": "H",
+      "op": "anchor",
+      "at": "h1"
+    },
+    {
+      "id": "P",
+      "op": "pin",
+      "a": "H",
+      "b": "S",
+      "length": "arm1",
+      "tie": "tie1",
+      "branch": 1,
+      "lanes": [
+        35,
+        43.5
+      ],
+      "widths": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "E",
+      "op": "point",
+      "a": "B",
+      "b": "S",
+      "fraction": 0.25,
+      "offset": 0
+    },
+    {
+      "id": "F",
+      "op": "point",
+      "a": "H",
+      "b": "P",
+      "fraction": 0.25,
+      "offset": 4
+    },
+    {
+      "id": "Q",
+      "op": "pin",
+      "a": "E",
+      "b": "F",
+      "length": "bridgeA",
+      "tie": "bridgeB",
+      "branch": 1,
+      "lanes": [
+        55.5,
+        61.5
+      ],
+      "widths": [
+        7,
+        3
+      ]
+    },
+    {
+      "id": "T",
+      "op": "slide",
+      "from": "Q",
+      "length": "shuttle",
+      "branch": 1,
+      "track": [
+        0,
+        8.7,
+        1,
+        0,
+        0.5,
+        54
+      ],
+      "lane": 65.5,
+      "width": 3
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Inner petal",
+      "mode": "angle",
+      "from": "H",
+      "to": "P"
+    },
+    {
+      "label": "Bridge angle",
+      "mode": "angle",
+      "from": "E",
+      "to": "Q"
+    },
+    {
+      "label": "Other bridge arm",
+      "mode": "angle",
+      "from": "F",
+      "to": "Q"
+    },
+    {
+      "label": "Shuttle",
+      "mode": "position",
+      "to": "T"
+    },
+    {
+      "label": "Drive slide",
+      "mode": "position",
+      "to": "S"
+    }
+  ],
+  "prediction": {
+    "channel": 3,
+    "event": "peak",
+    "window": [
+      85,
+      125
+    ],
+    "returnMin": 6
+  },
+  "control": {
+    "bridgeA": 14
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "index": 7,
+  "id": "dual-anchor-bridge",
+  "source": "experiments/dual-anchor-bridge.json",
+  "sourceSHA256": "f044c64822105d7e88e3925ff626d6ee07c50f1ed3da60a6bd07701ed9897964",
+  "parent": "662f431cfaa9f4dd2dd077b9d0761730e50097cb2bc12b6b991084bfbc6a43eb",
+  "result": {
+    "status": "experimental model",
+    "graph": "b573aaa12074bbb903eadd9acc537a53821313d5fca444e3e1ec18f3fbd03dbd",
+    "trace": "f96c68ba81943937974e1bc88a9cb8e5e3c0c0f2dddf7b4a517d42ffa32f49ce",
+    "replay": "7fe3e53076fa09e065d72f5045da36ff2b794685990d9bdbb91167e166b80a8e",
+    "sameGraph": [],
+    "sameMotion": [],
+    "nearest": [
+      {
+        "label": "Inner petal",
+        "unit": "°",
+        "span": 54.731209,
+        "closest": {
+          "id": "raised-spine",
+          "label": "Petal 1",
+          "unit": "°",
+          "rms": 0
+        }
+      },
+      {
+        "label": "Bridge angle",
+        "unit": "°",
+        "span": 198.87326,
+        "closest": {
+          "id": "coupler-shuttle-vane",
+          "label": "Shuttle",
+          "unit": "mm",
+          "rms": 0.1399349
+        }
+      },
+      {
+        "label": "Other bridge arm",
+        "unit": "°",
+        "span": 203.7776061,
+        "closest": {
+          "id": "coupler-shuttle-vane",
+          "label": "Shuttle",
+          "unit": "mm",
+          "rms": 0.1651278
+        }
+      },
+      {
+        "label": "Shuttle",
+        "unit": "mm",
+        "span": 23.997136,
+        "closest": {
+          "id": "coupler-shuttle-vane",
+          "label": "Shuttle",
+          "unit": "mm",
+          "rms": 0.498525
+        }
+      },
+      {
+        "label": "Drive slide",
+        "unit": "mm",
+        "span": 38.6163827,
+        "closest": {
+          "id": "raised-spine",
+          "label": "Carriage",
+          "unit": "mm",
+          "rms": 0
+        }
+      }
+    ],
+    "solver": "FoldScript Research 4.0",
+    "experiment": "dual-anchor-bridge",
+    "grade": "experimental only",
+    "physicalTrial": "unverified",
+    "countsPerModel": {
+      "opening": 721,
+      "closing": 721,
+      "offGrid": 36
+    },
+    "unit": "mm",
+    "nominal": {
+      "event": {
+        "angle": 106.6082,
+        "value": 34.2837579,
+        "end": 10.2826372,
+        "amount": 24.0011207,
+        "lead": 7.6318718,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1.1733431,
+        "angle": 151.75
+      },
+      "reserve": {
+        "id": "T",
+        "value": 0.2460733,
+        "angle": 169.75
+      },
+      "ranges": {
+        "S": {
+          "min": 6.1733431,
+          "max": 44.7897266
+        },
+        "T": {
+          "min": 10.2826372,
+          "max": 34.2834564
+        }
+      }
+    },
+    "control": {
+      "event": {
+        "angle": 23.3844,
+        "value": 34.5369065,
+        "end": 10.3343216,
+        "amount": 24.2025849,
+        "lead": 1.2024657,
+        "matched": false
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1.1733431,
+        "angle": 151.75
+      },
+      "reserve": {
+        "id": "T",
+        "value": 0.1511705,
+        "angle": 126.75
+      },
+      "ranges": {
+        "S": {
+          "min": 6.1733431,
+          "max": 44.7897266
+        },
+        "T": {
+          "min": 10.3343216,
+          "max": 34.5368865
+        }
+      }
+    },
+    "maxControlDifference": 12.9858226,
+    "predictionSupportedInModel": true,
+    "variations": [
+      {
+        "key": "r",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.6886872
+      },
+      {
+        "key": "r",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 1.1293269
+      },
+      {
+        "key": "L",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 1.1767196
+      },
+      {
+        "key": "L",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.7354415
+      },
+      {
+        "key": "h1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.7089601
+      },
+      {
+        "key": "h1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 1.0424655
+      },
+      {
+        "key": "arm1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.7449599
+      },
+      {
+        "key": "arm1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 1.0601498
+      },
+      {
+        "key": "tie1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 1.0679732
+      },
+      {
+        "key": "tie1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.7676184
+      },
+      {
+        "key": "bridgeA",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.2263398
+      },
+      {
+        "key": "bridgeA",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.2305239
+      },
+      {
+        "key": "bridgeB",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.2651969
+      },
+      {
+        "key": "bridgeB",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.258879
+      },
+      {
+        "key": "shuttle",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.2160353
+      },
+      {
+        "key": "shuttle",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.2121981
+      }
+    ],
+    "flags": [
+      "A raised spine requires an open centre for the driver. Supports and pin clearances need a bench trial.",
+      "Coupler offset brackets have no modeled material."
+    ],
+    "limits": [
+      "Prescribed assembly branch. No guarantee of passive motion or reverse travel.",
+      "Contact screen covers finite rectangular strips, leaves and 1 mm shaft envelopes. Bearings, carriage, guides, adhesives, flex and relief regions remain unresolved.",
+      "No physical or originality certification. No V3 publication."
+    ]
+  }
+}
