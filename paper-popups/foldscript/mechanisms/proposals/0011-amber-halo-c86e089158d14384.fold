@@ -1,0 +1,10 @@
+foldscript 1
+card "Amber Halo" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 72 24 10 57
+ridge B book 87 72 9 23 61
+ridge C book 164 74 10 15 65
+ridge D A.fore 14 62 18 20 50
+plume E D.inside 61 left 36 29 89 27 32
