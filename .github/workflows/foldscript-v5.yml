@@ -1,0 +1,74 @@
+name: FoldScript V5 closure and research review
+
+on:
+  push:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-v4/**'
+      - 'paper-popups/foldscript-v5/**'
+      - '.github/workflows/foldscript-v5.yml'
+  pull_request:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-v4/**'
+      - 'paper-popups/foldscript-v5/**'
+      - '.github/workflows/foldscript-v5.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      TRUSTED: dbcf8f995d207a0f2e1aae35fef202631bd074c5
+      BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Fetch the pinned laboratory without checking out the submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BEFORE" =~ ^[a-f0-9]{40}$ && "$CANDIDATE" =~ ^[a-f0-9]{40}$ ]]
+          git init -q
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --no-tags --filter=blob:none --depth=1500 origin "$TRUSTED" "$BEFORE" "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE:paper-popups/foldscript")" = "f62842a5e657fc12d4b0db5a0bc33d18d7068a21"
+          test "$(git rev-parse "$CANDIDATE:paper-popups/foldscript-v4")" = "03c6ec9fc99230155814f6c10c68fcb80e09d042"
+          mkdir -p "$RUNNER_TEMP/frozen"
+          git archive "$TRUSTED" paper-popups/foldscript-v4 paper-popups/foldscript-v5 paper-popups/fonts/dm-sans | tar -x -C "$RUNNER_TEMP/frozen"
+          node --version
+      - name: Replay V4 and verify the archived experiments
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/frozen/paper-popups/foldscript-v4"
+          node --test tests/*.test.js
+          node lab.js audit
+      - name: Reconstruct nominal closure, tolerance cases, practice gate and negative controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/frozen/paper-popups/foldscript-v5"
+          node --test tests/*.test.js
+          node lab.js audit
+      - name: Verify candidate against the pinned rules and all earlier V5 studies
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$RUNNER_TEMP/frozen/paper-popups/foldscript-v5/tools/verify.js" "$TRUSTED" "$BEFORE" "$CANDIDATE"
+      - name: Check every published print page and every movie frame on the release
+        if: env.BEFORE == env.TRUSTED
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/frozen/paper-popups/foldscript-v5"
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install --no-install-recommends -y ffmpeg
+          fi
+          python3 -m venv "$RUNNER_TEMP/preflight"
+          "$RUNNER_TEMP/preflight/bin/pip" -q install --only-binary=:all: PyMuPDF==1.26.6
+          "$RUNNER_TEMP/preflight/bin/python" tools/preflight.py
+          node tools/check-film.js
