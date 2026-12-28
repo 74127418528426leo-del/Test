@@ -1,0 +1,10 @@
+foldscript 1
+card "Cobalt Crown" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 9 13 80
+ridge B A.inside 71 140 16 16 55
+ridge C A.fore 47 170 7 16 56
+ridge D C.fore 69 121 16 38 60
+ridge E A.aft 143 73 7 38 61
