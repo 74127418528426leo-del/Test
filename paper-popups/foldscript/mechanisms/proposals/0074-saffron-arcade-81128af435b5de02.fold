@@ -1,0 +1,11 @@
+foldscript 1
+card "Saffron Arcade" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 13 13 74
+ridge B book 127 111 17 9 70
+plume C A.inside 33 right 24 32 77 26 22
+ridge D A.fore 17 101 8 30 63
+ridge E A.aft 22 97 13 9 68
+ridge F E.inside 28 76 24 21 50
