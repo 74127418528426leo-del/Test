@@ -1,0 +1,9 @@
+foldscript 1
+card "Opal Petal" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 32 23 81
+ridge B A.aft 17 181 21 27 58
+plume C A.inside 229 left 22 12 73 34 39
+ridge D B.inside 30 74 15 9 29
