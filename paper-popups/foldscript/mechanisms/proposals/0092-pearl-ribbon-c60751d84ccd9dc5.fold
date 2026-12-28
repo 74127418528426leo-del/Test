@@ -1,0 +1,11 @@
+foldscript 1
+card "Pearl Ribbon" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 110 13 26 67
+ridge B book 128 110 14 18 64
+plume C B.aft 208 left 29 26 81 31 28
+ridge D A.fore 15 80 26 15 63
+ridge E D.fore 44 44 10 10 37
+ridge F E.fore 55 25 18 7 29
