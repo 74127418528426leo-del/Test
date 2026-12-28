@@ -1,0 +1,10 @@
+foldscript 1
+card "Pearl Arcade" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 109 27 8 78
+ridge B book 128 110 10 27 56
+plume C B.aft 148 right 28 20 81 40 31
+ridge D A.aft 18 34 37 15 64
+ridge E D.inside 22 20 14 8 25
