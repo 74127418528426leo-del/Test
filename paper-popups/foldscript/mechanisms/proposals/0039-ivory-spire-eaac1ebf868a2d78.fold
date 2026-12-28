@@ -1,0 +1,10 @@
+foldscript 1
+card "Ivory Spire" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 9 24 81
+plume B A.inside 151 right 32 35 74 21 46
+ridge C A.inside 38 69 7 37 53
+ridge D A.aft 35 182 11 35 57
+plume E A.inside 235 left 29 38 74 30 62
