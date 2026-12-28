@@ -1,0 +1,8 @@
+foldscript 1
+card "Silver Ribbon" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 13 8 54
+ridge B A.aft 71 84 24 27 55
+ridge C A.fore 36 180 32 18 71
