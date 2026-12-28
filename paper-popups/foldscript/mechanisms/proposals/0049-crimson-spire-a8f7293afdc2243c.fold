@@ -1,0 +1,10 @@
+foldscript 1
+card "Crimson Spire" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 32 18 58
+plume B A.fore 142 left 35 37 82 32 36
+ridge C A.aft 67 36 13 22 44
+plume D C.fore 74 right 33 37 85 31 24
+ridge E C.aft 74 23 10 11 37
