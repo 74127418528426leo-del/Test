@@ -1,0 +1,10 @@
+foldscript 1
+card "Silver Solstice" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 72 13 17 69
+ridge B book 88 72 27 28 69
+ridge C book 166 72 12 15 80
+ridge D B.aft 95 53 9 7 39
+plume E C.inside 201 right 14 18 88 39 42
