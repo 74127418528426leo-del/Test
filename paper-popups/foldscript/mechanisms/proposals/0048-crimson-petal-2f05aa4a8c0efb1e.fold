@@ -1,0 +1,10 @@
+foldscript 1
+card "Crimson Petal" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 9 12 69
+ridge B A.fore 61 39 11 34 55
+ridge C A.aft 32 195 19 21 73
+ridge D C.inside 108 115 14 25 50
+ridge E C.inside 51 48 10 11 43
