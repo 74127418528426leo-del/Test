@@ -1,0 +1,10 @@
+foldscript 1
+card "Silver Arcade" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 11 18 76
+ridge B book 126 112 31 26 80
+ridge C A.inside 18 89 33 15 56
+plume D B.fore 198 left 37 29 87 25 45
+ridge E A.fore 13 52 26 29 66
