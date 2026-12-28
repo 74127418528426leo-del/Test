@@ -1,0 +1,10 @@
+foldscript 1
+card "Pearl Petal" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 23 26 60
+ridge B A.fore 21 149 26 16 61
+plume C B.inside 111 right 20 26 78 23 23
+ridge D A.aft 157 71 8 12 59
+ridge E D.inside 182 29 12 7 36
