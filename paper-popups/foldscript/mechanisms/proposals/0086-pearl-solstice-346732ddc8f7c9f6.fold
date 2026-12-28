@@ -1,0 +1,10 @@
+foldscript 1
+card "Pearl Solstice" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 17 8 56
+ridge B A.aft 54 101 13 30 57
+plume C B.inside 126 left 14 32 86 36 38
+ridge D A.fore 98 78 32 16 57
+ridge E A.inside 47 126 17 13 34
