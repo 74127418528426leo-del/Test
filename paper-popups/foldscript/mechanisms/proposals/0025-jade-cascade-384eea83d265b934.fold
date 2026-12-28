@@ -1,0 +1,9 @@
+foldscript 1
+card "Jade Cascade" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 31 27 74
+plume B A.inside 50 right 14 31 68 36 31
+ridge C A.inside 17 28 10 19 37
+ridge D A.aft 187 43 8 29 52
