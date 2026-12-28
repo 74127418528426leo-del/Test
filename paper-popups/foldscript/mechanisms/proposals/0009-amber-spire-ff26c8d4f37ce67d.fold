@@ -1,0 +1,10 @@
+foldscript 1
+card "Amber Spire" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 30 31 72
+ridge B book 126 112 32 29 67
+plume C B.inside 195 left 37 19 68 29 25
+plume D A.fore 40 right 20 25 79 32 40
+plume E B.fore 201 right 28 32 72 35 50
