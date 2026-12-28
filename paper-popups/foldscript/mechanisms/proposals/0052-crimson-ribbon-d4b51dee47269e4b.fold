@@ -1,0 +1,9 @@
+foldscript 1
+card "Crimson Ribbon" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 11 26 78
+ridge B A.aft 75 44 24 25 54
+ridge C B.inside 86 21 7 10 25
+ridge D A.fore 145 38 16 27 64
