@@ -1,0 +1,8 @@
+foldscript 1
+card "Opal Spire" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 32 32 70
+ridge B A.fore 36 150 7 18 37
+ridge C B.aft 72 66 7 10 31
