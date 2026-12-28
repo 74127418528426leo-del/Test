@@ -1,0 +1,10 @@
+foldscript 1
+card "Pearl Halo" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 30 16 53
+plume B A.aft 88 right 22 24 60 42 33
+ridge C A.fore 88 86 16 16 55
+plume D C.inside 147 left 31 20 87 30 30
+plume E A.aft 64 left 38 17 74 39 23
