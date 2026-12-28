@@ -1,0 +1,163 @@
+{
+  "format": "foldlab/1",
+  "id": "floating-canopy",
+  "title": "Floating Canopy Linkage",
+  "hypothesis": "Two grounded panels share a cover-driven carriage; their tips constrain a folding roof. Pre-search: peak 35–125°, return ≥15°, both panels rise ≥15° in the next 30°, apex span ≥25°, triangle margin ≥0.6 mm. The planned 10% shorter roof-link control retained the event. The drive-length control was selected after exploration; the encoded peak window was narrowed to 95–125°.",
+  "book": {
+    "width": 180,
+    "depth": 65,
+    "spine": 12.306,
+    "deck": 2.893,
+    "window": [
+      121,
+      50,
+      55
+    ]
+  },
+  "stock": {
+    "paper": 0.3,
+    "guide": 0.5,
+    "friction": 0.25,
+    "jointRelief": 1.5
+  },
+  "parameters": {
+    "r": 15.171,
+    "drive": 44.772,
+    "h": 24.189,
+    "k": 12.957,
+    "a": 19.211,
+    "b": 22.772,
+    "e": 21.407,
+    "f": 34.989,
+    "roofA": 8.15,
+    "roofB": 17.368
+  },
+  "nodes": [
+    {
+      "id": "B",
+      "op": "page",
+      "at": "r"
+    },
+    {
+      "id": "S",
+      "op": "slide",
+      "from": "B",
+      "length": "drive",
+      "branch": 1,
+      "track": [
+        0,
+        2.893,
+        1,
+        0,
+        0.5,
+        64
+      ],
+      "lane": 143.5,
+      "width": 5
+    },
+    {
+      "id": "H",
+      "op": "anchor",
+      "at": "h"
+    },
+    {
+      "id": "P",
+      "op": "pin",
+      "a": "H",
+      "b": "S",
+      "length": "a",
+      "tie": "b",
+      "branch": 1,
+      "lanes": [
+        107.5,
+        125.5
+      ],
+      "widths": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "K",
+      "op": "anchor",
+      "at": "k"
+    },
+    {
+      "id": "R",
+      "op": "pin",
+      "a": "K",
+      "b": "S",
+      "length": "e",
+      "tie": "f",
+      "branch": 1,
+      "lanes": [
+        130,
+        135.5
+      ],
+      "widths": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "Q",
+      "op": "pin",
+      "a": "P",
+      "b": "R",
+      "length": "roofA",
+      "tie": "roofB",
+      "branch": -1,
+      "lanes": [
+        123.5,
+        119.5
+      ],
+      "widths": [
+        5,
+        5
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Canopy arm",
+      "mode": "angle",
+      "from": "P",
+      "to": "Q"
+    },
+    {
+      "label": "First panel",
+      "mode": "angle",
+      "from": "H",
+      "to": "P"
+    },
+    {
+      "label": "Second panel",
+      "mode": "angle",
+      "from": "K",
+      "to": "R"
+    },
+    {
+      "label": "Other canopy arm",
+      "mode": "angle",
+      "from": "R",
+      "to": "Q"
+    },
+    {
+      "label": "Carriage",
+      "mode": "position",
+      "to": "S"
+    }
+  ],
+  "prediction": {
+    "channel": 0,
+    "event": "peak",
+    "window": [
+      95,
+      125
+    ],
+    "returnMin": 15
+  },
+  "control": {
+    "drive": 49.249
+  }
+}

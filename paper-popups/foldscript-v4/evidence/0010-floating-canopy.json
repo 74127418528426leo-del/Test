@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "index": 10,
+  "id": "floating-canopy",
+  "source": "experiments/floating-canopy.json",
+  "sourceSHA256": "34219e47d03dc0fc5c7dca7b0244885b9a3cad678145496bcfa0e714f53d90ca",
+  "parent": "46e76ae8a13c616350758b50a79981c627fe5ec7dd603ef1b585877b7c01eeec",
+  "result": {
+    "status": "experimental model",
+    "graph": "7304f6d30050d8759be9db1c3b964c74e7c92ad343769f4a79aaf316b1efeb04",
+    "trace": "992756a7498a5be4ccc8a599e373d77ef44ad7c8e8378e89af074a773a52edea",
+    "replay": "f9822926f63158d0b6b2f679e7440efd7026a89c17b564515ee0dc68c98319e9",
+    "sameGraph": [],
+    "sameMotion": [],
+    "nearest": [
+      {
+        "label": "Canopy arm",
+        "unit": "°",
+        "span": 47.4955562,
+        "closest": {
+          "id": "cover-coupler-counterfold",
+          "label": "Second panel",
+          "unit": "°",
+          "rms": 0.1124088
+        }
+      },
+      {
+        "label": "First panel",
+        "unit": "°",
+        "span": 116.9872787,
+        "closest": {
+          "id": "dual-anchor-bridge",
+          "label": "Bridge angle",
+          "unit": "°",
+          "rms": 0.0466532
+        }
+      },
+      {
+        "label": "Second panel",
+        "unit": "°",
+        "span": 99.4726086,
+        "closest": {
+          "id": "differential-return-rocker",
+          "label": "Second carriage",
+          "unit": "mm",
+          "rms": 0.0355159
+        }
+      },
+      {
+        "label": "Other canopy arm",
+        "unit": "°",
+        "span": 21.4720106,
+        "closest": {
+          "id": "cover-coupler-counterfold",
+          "label": "Second panel",
+          "unit": "°",
+          "rms": 0.161113
+        }
+      },
+      {
+        "label": "Carriage",
+        "unit": "mm",
+        "span": 30.8774967,
+        "closest": {
+          "id": "cover-coupler-counterfold",
+          "label": "Second carriage",
+          "unit": "mm",
+          "rms": 0.011201
+        }
+      }
+    ],
+    "solver": "FoldScript Research 4.0",
+    "experiment": "floating-canopy",
+    "grade": "experimental only",
+    "physicalTrial": "unverified",
+    "countsPerModel": {
+      "opening": 721,
+      "closing": 721,
+      "offGrid": 36
+    },
+    "unit": "°",
+    "nominal": {
+      "event": {
+        "angle": 114.7278,
+        "value": 94.7700723,
+        "end": 68.6708043,
+        "amount": 26.099268,
+        "lead": 46.6016451,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 5.0576919,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.6984878,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 28.0644756,
+          "max": 58.9423081
+        }
+      }
+    },
+    "control": {
+      "event": {
+        "angle": 163.9653,
+        "value": 94.3671735,
+        "end": 93.9109098,
+        "amount": 0.4562637,
+        "lead": 52.4221736,
+        "matched": false
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 0.487926,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.7417053,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 32.7521854,
+          "max": 63.512074
+        }
+      }
+    },
+    "maxControlDifference": 47.1011503,
+    "predictionSupportedInModel": true,
+    "variations": [
+      {
+        "key": "r",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 5.0316333
+      },
+      {
+        "key": "r",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 5.1296034
+      },
+      {
+        "key": "drive",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 5.1395118
+      },
+      {
+        "key": "drive",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 5.0323949
+      },
+      {
+        "key": "h",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 6.7438407
+      },
+      {
+        "key": "h",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 6.4737786
+      },
+      {
+        "key": "k",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 1.912112
+      },
+      {
+        "key": "k",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 2.0209496
+      },
+      {
+        "key": "a",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 7.2138549
+      },
+      {
+        "key": "a",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 7.748781
+      },
+      {
+        "key": "b",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 8.5428176
+      },
+      {
+        "key": "b",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 8.14912
+      },
+      {
+        "key": "e",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 2.4941376
+      },
+      {
+        "key": "e",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 2.4083224
+      },
+      {
+        "key": "f",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 3.1660404
+      },
+      {
+        "key": "f",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 3.2218073
+      },
+      {
+        "key": "roofA",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.8624757
+      },
+      {
+        "key": "roofA",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.8419067
+      },
+      {
+        "key": "roofB",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 1.096503
+      },
+      {
+        "key": "roofB",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 1.1129759
+      }
+    ],
+    "flags": [
+      "A raised spine requires an open centre for the driver. Supports and pin clearances need a bench trial."
+    ],
+    "limits": [
+      "Prescribed assembly branch. No guarantee of passive motion or reverse travel.",
+      "Contact screen covers finite rectangular strips, leaves and 1 mm shaft envelopes. Bearings, carriage, guides, adhesives, flex and relief regions remain unresolved.",
+      "No physical or originality certification. No V3 publication."
+    ]
+  }
+}
