@@ -1,0 +1,10 @@
+foldscript 1
+card "Violet Arcade" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 32 28 71
+ridge B book 127 111 13 19 75
+ridge C B.aft 130 63 17 20 66
+ridge D A.fore 52 46 22 9 38
+plume E C.inside 169 left 37 25 87 36 52
