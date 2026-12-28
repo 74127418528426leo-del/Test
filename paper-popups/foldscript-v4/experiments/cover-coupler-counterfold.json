@@ -1,0 +1,169 @@
+{
+  "format": "foldlab/1",
+  "id": "cover-coupler-counterfold",
+  "title": "Cover Coupler Counterfold",
+  "hypothesis": "An offset on the cover driver moves a second carriage so its grounded panel folds back while the first grounded panel continues rising.",
+  "book": {
+    "width": 180,
+    "depth": 55,
+    "spine": 6,
+    "deck": 2.2,
+    "window": [
+      69,
+      60,
+      43
+    ]
+  },
+  "stock": {
+    "paper": 0.3,
+    "guide": 0.5,
+    "friction": 0.25,
+    "jointRelief": 1.5
+  },
+  "parameters": {
+    "r": 13.5,
+    "drive": 35,
+    "link": 21,
+    "inner": 15,
+    "innerTie": 21.5,
+    "hinge": 14,
+    "outer": 16.6209,
+    "outerTie": 16,
+    "outerHinge": 18.748
+  },
+  "nodes": [
+    {
+      "id": "B",
+      "op": "page",
+      "at": "r"
+    },
+    {
+      "id": "S",
+      "op": "slide",
+      "from": "B",
+      "length": "drive",
+      "branch": 1,
+      "track": [
+        0,
+        2.2,
+        1,
+        0,
+        0.5,
+        54
+      ],
+      "lane": 43.5,
+      "width": 5
+    },
+    {
+      "id": "C",
+      "op": "point",
+      "a": "B",
+      "b": "S",
+      "fraction": 0.4,
+      "offset": 8
+    },
+    {
+      "id": "T",
+      "op": "slide",
+      "from": "C",
+      "length": "link",
+      "branch": 1,
+      "track": [
+        0,
+        2.2,
+        1,
+        0,
+        0.5,
+        54
+      ],
+      "lane": 72.5,
+      "width": 5
+    },
+    {
+      "id": "H",
+      "op": "anchor",
+      "at": "hinge"
+    },
+    {
+      "id": "P",
+      "op": "pin",
+      "a": "H",
+      "b": "S",
+      "length": "inner",
+      "tie": "innerTie",
+      "branch": 1,
+      "lanes": [
+        53,
+        63.5
+      ],
+      "widths": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "K",
+      "op": "anchor",
+      "at": "outerHinge"
+    },
+    {
+      "id": "Q",
+      "op": "pin",
+      "a": "K",
+      "b": "T",
+      "length": "outer",
+      "tie": "outerTie",
+      "branch": 1,
+      "lanes": [
+        92,
+        82.5
+      ],
+      "widths": [
+        10,
+        3
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "First panel",
+      "mode": "angle",
+      "from": "H",
+      "to": "P"
+    },
+    {
+      "label": "Second panel",
+      "mode": "angle",
+      "from": "K",
+      "to": "Q"
+    },
+    {
+      "label": "Second carriage",
+      "mode": "position",
+      "to": "T"
+    },
+    {
+      "label": "Drive carriage",
+      "mode": "position",
+      "to": "S"
+    },
+    {
+      "label": "Driver angle",
+      "mode": "angle",
+      "from": "B",
+      "to": "S"
+    }
+  ],
+  "prediction": {
+    "channel": 1,
+    "event": "peak",
+    "window": [
+      106,
+      122
+    ],
+    "returnMin": 12
+  },
+  "control": {
+    "link": 23
+  }
+}

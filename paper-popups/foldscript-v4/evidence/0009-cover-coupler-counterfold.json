@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "index": 9,
+  "id": "cover-coupler-counterfold",
+  "source": "experiments/cover-coupler-counterfold.json",
+  "sourceSHA256": "1c075e42869c91b4259a7409e094941ff8802d8728f05cba63cb1920516f69ad",
+  "parent": "e3dce304a50223ad3e1490f95e52448bafc75bbdaec64800b4b86044994324df",
+  "result": {
+    "status": "experimental model",
+    "graph": "a78fcfc4a855d75e4628b0a1cdb8c8abf5fe7903a023f53eb29652b54f2e7031",
+    "trace": "db3e40cb8827033a53b2dd1cf6dce18acaaf810e6a804d66b90c418bc3e1ec4a",
+    "replay": "d4855b263ce139eec362a7c91d8889125a77aa8d343a22af6a6dbc8adaa8a811",
+    "sameGraph": [],
+    "sameMotion": [],
+    "nearest": [
+      {
+        "label": "First panel",
+        "unit": "°",
+        "span": 125.7984746,
+        "closest": {
+          "id": "dual-anchor-bridge",
+          "label": "Bridge angle",
+          "unit": "°",
+          "rms": 0.0535905
+        }
+      },
+      {
+        "label": "Second panel",
+        "unit": "°",
+        "span": 54.6710274,
+        "closest": {
+          "id": "return-shuttle",
+          "label": "Return slide",
+          "unit": "mm",
+          "rms": 0.1861303
+        }
+      },
+      {
+        "label": "Second carriage",
+        "unit": "mm",
+        "span": 27.21527,
+        "closest": {
+          "id": "return-shuttle",
+          "label": "Drive slide",
+          "unit": "mm",
+          "rms": 0.0139721
+        }
+      },
+      {
+        "label": "Drive carriage",
+        "unit": "mm",
+        "span": 27.1315394,
+        "closest": {
+          "id": "return-shuttle",
+          "label": "Drive slide",
+          "unit": "mm",
+          "rms": 0.0274951
+        }
+      },
+      {
+        "label": "Driver angle",
+        "unit": "°",
+        "span": 23.3896893,
+        "closest": {
+          "id": "return-shuttle",
+          "label": "Rocker",
+          "unit": "°",
+          "rms": 0.1430064
+        }
+      }
+    ],
+    "solver": "FoldScript Research 4.0",
+    "experiment": "cover-coupler-counterfold",
+    "grade": "experimental only",
+    "physicalTrial": "unverified",
+    "countsPerModel": {
+      "opening": 721,
+      "closing": 721,
+      "offGrid": 36
+    },
+    "unit": "°",
+    "nominal": {
+      "event": {
+        "angle": 113.9991,
+        "value": 74.2897706,
+        "end": 43.7925372,
+        "amount": 30.4972333,
+        "lead": 43.6560609,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 5.7068972,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "T",
+        "value": 0.3581171,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 21.1615279,
+          "max": 48.2931028
+        },
+        "T": {
+          "min": 19.4086556,
+          "max": 46.6240693
+        }
+      }
+    },
+    "control": {
+      "event": {
+        "angle": 137.8813,
+        "value": 74.2897706,
+        "end": 73.2242202,
+        "amount": 1.0655503,
+        "lead": 52.2299742,
+        "matched": false
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "T",
+        "value": 5.1158462,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "T",
+        "value": 0.4688364,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 21.1615279,
+          "max": 48.2931028
+        },
+        "T": {
+          "min": 21.773838,
+          "max": 48.8841538
+        }
+      }
+    },
+    "maxControlDifference": 53.4620541,
+    "predictionSupportedInModel": true,
+    "variations": [
+      {
+        "key": "r",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 15.1691313
+      },
+      {
+        "key": "r",
+        "delta": 0.1,
+        "reachable": false,
+        "reason": "Q unreachable at 160°"
+      },
+      {
+        "key": "drive",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 12.8042002
+      },
+      {
+        "key": "drive",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 6.7290329
+      },
+      {
+        "key": "link",
+        "delta": -0.1,
+        "reachable": false,
+        "reason": "Q unreachable at 160°"
+      },
+      {
+        "key": "link",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 17.0274238
+      },
+      {
+        "key": "inner",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "inner",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "innerTie",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "innerTie",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "hinge",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "hinge",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "outer",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 17.601822
+      },
+      {
+        "key": "outer",
+        "delta": 0.1,
+        "reachable": false,
+        "reason": "Q unreachable at 160°"
+      },
+      {
+        "key": "outerTie",
+        "delta": -0.1,
+        "reachable": false,
+        "reason": "Q unreachable at 160°"
+      },
+      {
+        "key": "outerTie",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 17.6061386
+      },
+      {
+        "key": "outerHinge",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 14.8738066
+      },
+      {
+        "key": "outerHinge",
+        "delta": 0.1,
+        "reachable": false,
+        "reason": "Q unreachable at 160°"
+      }
+    ],
+    "flags": [
+      "5 of 18 dimension changes make a pose unreachable.",
+      "A raised spine requires an open centre for the driver. Supports and pin clearances need a bench trial.",
+      "Coupler offset brackets have no modeled material."
+    ],
+    "limits": [
+      "Prescribed assembly branch. No guarantee of passive motion or reverse travel.",
+      "Contact screen covers finite rectangular strips, leaves and 1 mm shaft envelopes. Bearings, carriage, guides, adhesives, flex and relief regions remain unresolved.",
+      "No physical or originality certification. No V3 publication."
+    ]
+  }
+}
