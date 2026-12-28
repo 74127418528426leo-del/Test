@@ -1,0 +1,10 @@
+foldscript 1
+card "Ivory Arcade" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 11 17 75
+ridge B book 126 112 16 22 58
+ridge C A.inside 24 93 21 25 50
+ridge D A.aft 19 44 18 13 36
+plume E A.fore 43 left 21 38 70 42 40
