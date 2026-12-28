@@ -1,0 +1,9 @@
+foldscript 1
+card "Amber Ribbon" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 13 16 78
+plume B A.fore 179 left 32 34 75 41 26
+ridge C A.inside 108 60 13 20 45
+ridge D A.aft 13 185 15 37 67
