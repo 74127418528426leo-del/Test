@@ -1,0 +1,8 @@
+foldscript 1
+card "Saffron Ribbon" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 29 20 60
+ridge B A.aft 52 161 27 9 43
+ridge C B.fore 104 84 7 7 34
