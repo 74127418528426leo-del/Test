@@ -1,0 +1,10 @@
+foldscript 1
+card "Jade Arcade" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 14 32 55
+ridge B book 127 111 21 29 82
+ridge C B.inside 133 38 14 20 44
+plume D A.fore 95 left 27 38 79 30 34
+ridge E B.fore 140 62 24 22 62
