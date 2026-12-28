@@ -1,0 +1,10 @@
+foldscript 1
+card "Opal Solstice" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 110 25 24 57
+ridge B book 128 110 30 31 68
+ridge C B.fore 170 46 10 13 50
+plume D C.inside 187 right 34 38 87 27 23
+plume E B.aft 184 right 29 38 84 41 28
