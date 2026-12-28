@@ -1,0 +1,9 @@
+foldscript 1
+card "Ivory Halo" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 24 23 72
+plume B A.fore 152 right 25 33 66 43 24
+plume C A.aft 155 left 37 35 81 43 44
+plume D A.fore 182 right 28 37 88 24 25
