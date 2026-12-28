@@ -1,0 +1,10 @@
+foldscript 1
+card "Cobalt Harbor" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 29 31 76
+plume B A.aft 96 left 27 38 86 42 47
+plume C A.fore 123 left 24 32 65 34 59
+ridge D A.inside 177 22 8 17 32
+plume E A.aft 79 left 15 32 73 42 27
