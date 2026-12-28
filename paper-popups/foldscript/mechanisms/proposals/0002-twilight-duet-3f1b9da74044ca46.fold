@@ -1,0 +1,13 @@
+foldscript 1
+card "Twilight Duet" 248 89
+ink chapel midnight
+caption "Two wings turn in opposite directions"
+motion 8
+ridge A book 9 110 24 14 74
+ridge B A.fore 15 98 10 13 39
+plume C B.aft 62 left 28 18 76 34 39
+plume D B.aft 66 right 28 18 76 34 39
+ridge E book 129 110 14 24 74
+ridge F E.aft 135 98 15 17 39
+plume G F.fore 182 left 18 28 76 34 37
+plume H F.fore 186 right 18 28 76 34 39
