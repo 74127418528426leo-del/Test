@@ -1,0 +1,11 @@
+foldscript 1
+card "Saffron Spire" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 108 11 26 52
+ridge B book 129 109 21 8 80
+ridge C B.aft 150 84 13 33 72
+plume D B.fore 166 left 25 30 88 34 27
+plume E C.fore 160 right 18 15 59 33 26
+ridge F C.inside 164 38 23 10 37
