@@ -1,0 +1,163 @@
+{
+  "format": "foldlab/1",
+  "id": "eccentric-petal-return",
+  "title": "Eccentric Petal Return",
+  "hypothesis": "A grounded petal carries an eccentric pin that drives a shuttle and a second grounded petal. Predict a second-petal trough at 55–125° with ≥18° return, ≥20° first-petal rise over the next 30°, and ≥4 mm shuttle return. Test a same-radius on-centreline attachment separately. The encoded short-input control was chosen after exploration.",
+  "book": {
+    "width": 180,
+    "depth": 65,
+    "spine": 15,
+    "deck": 7.303,
+    "window": [
+      76.452,
+      43.446,
+      59
+    ]
+  },
+  "stock": {
+    "paper": 0.3,
+    "guide": 0.5,
+    "friction": 0.25,
+    "jointRelief": 1.5
+  },
+  "parameters": {
+    "r": 13.87,
+    "drive": 46.387,
+    "h": 14.726,
+    "a": 16.013,
+    "b": 30.879,
+    "rod": 14.341,
+    "k": 24.471,
+    "e": 10.016,
+    "f": 14.739
+  },
+  "nodes": [
+    {
+      "id": "B",
+      "op": "page",
+      "at": "r"
+    },
+    {
+      "id": "S",
+      "op": "slide",
+      "from": "B",
+      "length": "drive",
+      "branch": 1,
+      "track": [
+        0,
+        7.303,
+        1,
+        0,
+        0.5,
+        64
+      ],
+      "lane": 91.686,
+      "width": 5
+    },
+    {
+      "id": "H",
+      "op": "anchor",
+      "at": "h"
+    },
+    {
+      "id": "P",
+      "op": "pin",
+      "a": "H",
+      "b": "S",
+      "length": "a",
+      "tie": "b",
+      "branch": 1,
+      "lanes": [
+        79.742,
+        83.237
+      ],
+      "widths": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "C",
+      "op": "point",
+      "a": "H",
+      "b": "P",
+      "fraction": 0.37535,
+      "offset": -9.939
+    },
+    {
+      "id": "T",
+      "op": "slide",
+      "from": "C",
+      "length": "rod",
+      "branch": 1,
+      "track": [
+        0,
+        12.899,
+        1,
+        0,
+        0.5,
+        64
+      ],
+      "lane": 79.492,
+      "width": 3
+    },
+    {
+      "id": "K",
+      "op": "anchor",
+      "at": "k"
+    },
+    {
+      "id": "Q",
+      "op": "pin",
+      "a": "K",
+      "b": "T",
+      "length": "e",
+      "tie": "f",
+      "branch": 1,
+      "lanes": [
+        62.598,
+        63.414
+      ],
+      "widths": [
+        12,
+        3
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Second petal",
+      "mode": "angle",
+      "from": "K",
+      "to": "Q"
+    },
+    {
+      "label": "First petal",
+      "mode": "angle",
+      "from": "H",
+      "to": "P"
+    },
+    {
+      "label": "Shuttle",
+      "mode": "position",
+      "to": "T"
+    },
+    {
+      "label": "Drive slide",
+      "mode": "position",
+      "to": "S"
+    }
+  ],
+  "prediction": {
+    "channel": 0,
+    "event": "trough",
+    "window": [
+      55,
+      100
+    ],
+    "returnMin": 18
+  },
+  "control": {
+    "r": 5
+  }
+}
