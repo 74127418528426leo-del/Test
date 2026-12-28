@@ -1,0 +1,133 @@
+{
+  "format": "foldlab/1",
+  "id": "shared-slider",
+  "title": "Shared-Slider Return Petals",
+  "hypothesis": "A common carriage can turn the first petal back while the second continues rotating.",
+  "book": {
+    "window": [
+      0,
+      0,
+      0
+    ],
+    "spine": 0,
+    "deck": 0,
+    "depth": 55,
+    "width": 102
+  },
+  "stock": {
+    "paper": 0.3,
+    "guide": 0.5,
+    "friction": 0.25,
+    "jointRelief": 1.5
+  },
+  "parameters": {
+    "r": 19,
+    "L": 26,
+    "h1": 3,
+    "arm1": 22.5,
+    "tie1": 19.5,
+    "h2": 1,
+    "arm2": 21.5,
+    "tie2": 22.5
+  },
+  "nodes": [
+    {
+      "id": "B",
+      "op": "page",
+      "at": "r"
+    },
+    {
+      "id": "S",
+      "op": "slide",
+      "from": "B",
+      "length": "L",
+      "branch": 1,
+      "track": [
+        0,
+        0,
+        1,
+        0,
+        6,
+        46
+      ],
+      "lane": 51,
+      "width": 5
+    },
+    {
+      "id": "H",
+      "op": "anchor",
+      "at": "h1"
+    },
+    {
+      "id": "P",
+      "op": "pin",
+      "a": "H",
+      "b": "S",
+      "length": "arm1",
+      "tie": "tie1",
+      "branch": 1,
+      "lanes": [
+        22,
+        40
+      ],
+      "widths": [
+        28,
+        3.5
+      ]
+    },
+    {
+      "id": "K",
+      "op": "anchor",
+      "at": "h2"
+    },
+    {
+      "id": "Q",
+      "op": "pin",
+      "a": "K",
+      "b": "S",
+      "length": "arm2",
+      "tie": "tie2",
+      "branch": 1,
+      "lanes": [
+        80,
+        62
+      ],
+      "widths": [
+        28,
+        3.5
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Petal 1",
+      "mode": "angle",
+      "from": "H",
+      "to": "P"
+    },
+    {
+      "label": "Petal 2",
+      "mode": "angle",
+      "from": "K",
+      "to": "Q"
+    },
+    {
+      "label": "Carriage",
+      "mode": "position",
+      "to": "S"
+    }
+  ],
+  "prediction": {
+    "channel": 0,
+    "event": "peak",
+    "window": [
+      95,
+      109
+    ],
+    "returnMin": 15
+  },
+  "control": {
+    "arm1": 21,
+    "tie1": 21
+  }
+}

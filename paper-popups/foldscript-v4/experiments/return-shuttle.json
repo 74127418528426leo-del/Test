@@ -1,0 +1,125 @@
+{
+  "format": "foldlab/1",
+  "id": "return-shuttle",
+  "title": "Return Shuttle",
+  "hypothesis": "A second slide tied to a rising elbow will change direction before the book finishes opening.",
+  "book": {
+    "window": [
+      0,
+      0,
+      0
+    ],
+    "spine": 0,
+    "deck": 0,
+    "depth": 55,
+    "width": 96
+  },
+  "stock": {
+    "paper": 0.3,
+    "guide": 0.5,
+    "friction": 0.25,
+    "jointRelief": 1.5
+  },
+  "parameters": {
+    "crank": 18,
+    "drive": 25,
+    "hinge": 3,
+    "rocker": 21.75,
+    "tension": 18.25,
+    "returnLink": 23
+  },
+  "nodes": [
+    {
+      "id": "B",
+      "op": "page",
+      "at": "crank"
+    },
+    {
+      "id": "S",
+      "op": "slide",
+      "from": "B",
+      "length": "drive",
+      "branch": 1,
+      "track": [
+        0,
+        0,
+        1,
+        0,
+        6,
+        46
+      ],
+      "lane": 15,
+      "width": 5
+    },
+    {
+      "id": "H",
+      "op": "anchor",
+      "at": "hinge"
+    },
+    {
+      "id": "P",
+      "op": "pin",
+      "a": "H",
+      "b": "S",
+      "length": "rocker",
+      "tie": "tension",
+      "branch": 1,
+      "lanes": [
+        45,
+        27
+      ],
+      "widths": [
+        28,
+        4
+      ]
+    },
+    {
+      "id": "T",
+      "op": "slide",
+      "from": "P",
+      "length": "returnLink",
+      "branch": 1,
+      "track": [
+        0,
+        0,
+        1,
+        0,
+        16,
+        50
+      ],
+      "lane": 77,
+      "width": 6
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Return slide",
+      "mode": "position",
+      "to": "T"
+    },
+    {
+      "label": "Drive slide",
+      "mode": "position",
+      "to": "S"
+    },
+    {
+      "label": "Rocker",
+      "mode": "angle",
+      "from": "H",
+      "to": "P"
+    }
+  ],
+  "prediction": {
+    "channel": 0,
+    "event": "trough",
+    "window": [
+      95,
+      119
+    ],
+    "returnMin": 8
+  },
+  "control": {
+    "rocker": 20,
+    "tension": 20
+  }
+}

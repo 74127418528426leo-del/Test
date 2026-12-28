@@ -1,5 +1,11 @@
 # The paper pop-up workshop
 
+## FoldScript V4 · Mechanical Research Laboratory
+
+[Open the research studio](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript-v4/) · [Start a new experiment](foldscript-v4/LUNA.md) · [Inspect evidence](foldscript-v4/evidence/) · [Bench protocol](foldscript-v4/BENCH.md)
+
+Turn a virtual cover, compare a return motion against its control, check stock clearance and print a side-view test jig. V4 keeps research separate from the V3 collection below. Its numerical results carry no physical or originality certification.
+
 ## Motion Lab · new paper mechanisms
 
 [Explore seven cards](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#lab) · [Create a motion](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#create) · [Instructions for Luna](foldscript/mechanisms/START_HERE.md) · [Programs and printable kits](foldscript/mechanisms/README.md) · [Watch all seven](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/Motions.mp4)

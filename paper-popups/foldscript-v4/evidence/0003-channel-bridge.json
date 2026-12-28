@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "index": 3,
+  "id": "channel-bridge",
+  "source": "experiments/channel-bridge.json",
+  "sourceSHA256": "88edec31de4550ce51688017b490cc9925e6e24b2c35342f90e48b2751c7df0b",
+  "parent": "5d6838cf5fef35d289e9f23c9344866df183c713791ef7c9ef430edd0db1fdba",
+  "result": {
+    "status": "related experiment",
+    "graph": "32d0508dac926c1b62baaef4b5918fa5d0bd194a44e15a7126dec7caa5b0eb2a",
+    "trace": "3d30a8d86f1f077689b988730b04e920b32af3250f8efb8ef66079ba0fe53178",
+    "replay": "ba27faf71dd8d4a5c4dcda2d05cf1ded116fa311ce29770ccd2f4f6df8dabb64",
+    "sameGraph": [
+      "shared-slider",
+      "raised-spine"
+    ],
+    "sameMotion": [
+      "raised-spine"
+    ],
+    "nearest": [
+      {
+        "label": "Petal 1",
+        "unit": "°",
+        "span": 54.731209,
+        "closest": {
+          "id": "raised-spine",
+          "label": "Petal 1",
+          "unit": "°",
+          "rms": 0
+        }
+      },
+      {
+        "label": "Petal 2",
+        "unit": "°",
+        "span": 88.7109635,
+        "closest": {
+          "id": "raised-spine",
+          "label": "Petal 2",
+          "unit": "°",
+          "rms": 0
+        }
+      },
+      {
+        "label": "Carriage",
+        "unit": "mm",
+        "span": 38.6163827,
+        "closest": {
+          "id": "raised-spine",
+          "label": "Carriage",
+          "unit": "mm",
+          "rms": 0
+        }
+      }
+    ],
+    "solver": "FoldScript Research 4.0",
+    "experiment": "channel-bridge",
+    "grade": "experimental only",
+    "physicalTrial": "unverified",
+    "countsPerModel": {
+      "opening": 721,
+      "closing": 721,
+      "offGrid": 36
+    },
+    "unit": "°",
+    "nominal": {
+      "event": {
+        "angle": 87.5061,
+        "value": 60.0735651,
+        "end": 34.6081369,
+        "amount": 25.4654283,
+        "lead": 54.7352502,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1.1733431,
+        "angle": 151.75
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.2997402,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 6.1733431,
+          "max": 44.7897266
+        }
+      }
+    },
+    "control": {
+      "event": {
+        "angle": 151.8729,
+        "value": 85.6668611,
+        "end": 84.8230698,
+        "amount": 0.8437913,
+        "lead": 79.9311605,
+        "matched": false
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [],
+      "flaggedSamples": 0,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1.1733431,
+        "angle": 151.75
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.2997402,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 6.1733431,
+          "max": 44.7897266
+        }
+      }
+    },
+    "maxControlDifference": 68.005985,
+    "predictionSupportedInModel": true,
+    "variations": [
+      {
+        "key": "r",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 4.6899046
+      },
+      {
+        "key": "r",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 7.1114315
+      },
+      {
+        "key": "L",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 7.1116493
+      },
+      {
+        "key": "L",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 4.6901523
+      },
+      {
+        "key": "h1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 4.1931094
+      },
+      {
+        "key": "h1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 5.9986721
+      },
+      {
+        "key": "arm1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 4.5892098
+      },
+      {
+        "key": "arm1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 6.2100262
+      },
+      {
+        "key": "tie1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 6.2141415
+      },
+      {
+        "key": "tie1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 4.5970616
+      },
+      {
+        "key": "h2",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "h2",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "arm2",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "arm2",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "tie2",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "tie2",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      }
+    ],
+    "flags": [
+      "A raised spine requires an open centre for the driver. Supports and pin clearances need a bench trial."
+    ],
+    "limits": [
+      "Prescribed assembly branch. No guarantee of passive motion or reverse travel.",
+      "Contact screen covers finite rectangular strips, leaves and 1 mm shaft envelopes. Bearings, carriage, guides, adhesives, flex and relief regions remain unresolved.",
+      "No physical or originality certification. No V3 publication."
+    ]
+  }
+}

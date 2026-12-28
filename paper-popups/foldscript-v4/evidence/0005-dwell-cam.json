@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "index": 5,
+  "id": "dwell-cam",
+  "source": "hypotheses/dwell-cam.json",
+  "sourceSHA256": "c52e507f13532db299f018018702dff9d0b63f7a4f6e6b78a0ddc844338e0042",
+  "parent": "b7e2477c2f61f5dd27629e753a8be512d8465073100d3f9f0ca1cf0d0643d291",
+  "result": {
+    "status": "hypothesis only",
+    "supported": false,
+    "simulations": 0
+  }
+}

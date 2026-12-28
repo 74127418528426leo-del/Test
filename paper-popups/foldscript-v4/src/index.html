@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103e40">
+<meta name="description" content="Explore experimental paper linkages. Turn the cover, compare motion with a control, screen collisions and run a new study.">
+<title>FoldScript V4 · Mechanical Research Laboratory</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#studio" aria-label="FoldScript research">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 6L19 14V36L2 28Z" fill="#edbf79"/><path d="M21 14L38 6V28L21 36Z" fill="#faf4de"/><path d="M10 2L19 10L19 2L30 10L20 25Z" fill="#73c7b5"/><path d="M10 2L19 10L20 25Z" fill="#f9e9b6"/></svg>
+<span>FoldScript <b>V4</b></span></a>
+<nav aria-label="Laboratory"><a href="#studio">Studio</a><a href="#evidence">Evidence</a><a href="#create">New study</a><a href="#bench">Bench</a></nav>
+<a class="repo" href="__REPO__" target="_blank" rel="noopener">GitHub ↗</a>
+</div></header>
+<main class="wrap">
+<div id="studio" class="intro">
+<div><div class="kicker">Mechanical Research Laboratory</div><h1 id="title">Channel Bridge</h1><p id="hypothesis"></p></div>
+<label class="choose"><span class="kicker">Choose a study</span><select id="selector"></select></label>
+</div>
+<noscript>This interactive laboratory needs JavaScript. The numerical reports are available on <a href="__REPO__/evidence">GitHub</a>.</noscript>
+<div class="work">
+<section class="panel rig" aria-label="Interactive linkage">
+<div class="scene">
+<div class="row"><span class="badge" id="tag">Experimental</span><div class="toggle"><button id="nominal" aria-pressed="true">Design</button><button id="control" aria-pressed="false">Control</button></div></div>
+<canvas id="view" tabindex="0" aria-label="3D linkage. Drag to orbit or use arrow keys."></canvas>
+<div class="row controls"><div class="toggle" id="perspective"><button data-view="orbit" aria-pressed="true">Orbit</button><button data-view="side" aria-pressed="false">Side</button><button data-view="top" aria-pressed="false">Top</button></div>
+<button class="pill" id="ghost" aria-pressed="false">Outline cover</button></div>
+</div>
+<div class="transport"><div class="player">
+<button class="action" id="play" aria-label="Play opening and closing">▶ Play</button>
+<input id="angle" type="range" min="0" max="180" step=".01" value="110" aria-label="Book opening in degrees">
+<output for="angle" id="readout">110.0°</output></div>
+<div class="row micro"><span id="hit"></span><button class="text" id="turn">Find reversal ↗</button></div></div>
+</section>
+<section class="panel data">
+<div class="row"><h2>Motion</h2><span id="mode" class="kicker"></span></div>
+<div id="values"></div>
+<svg role="img" aria-label="Angle or displacement against book opening, with dashed control. Tap to seek." id="plot" viewBox="0 0 400 204"></svg>
+<div class="legend" id="legend"></div><p id="finding"></p>
+</section>
+</div>
+<div class="footnote"><span>Drag the model to rotate it. Tap the chart to move the book.</span><a href="#limits">Unverified research · See limits ↓</a></div>
+<section class="block" id="evidence">
+<div class="kicker">01 / Numerical evidence</div>
+<h2>What the geometry predicts</h2>
+<p id="test"></p>
+<div class="metrics" id="metrics"></div>
+<div class="grid">
+<div class="panel detail"><h3>Mechanical checks</h3><ul id="flags"></ul>
+<details><summary>Contact pairs &amp; tolerances</summary><div id="pairs"></div></details>
+<details><summary>Closest earlier motions</summary><div id="similar"></div></details>
+</div>
+<div class="panel detail"><h3>From flat to slotted</h3>
+<p>The three petal designs share one linkage. Raising the hinge changes the motion. Cutting the slot changes the clearance.</p>
+<div id="evolution"></div><p class="micro">Positions with overlaps out of 757 checked. Select a row to open that study. These are sampled results for the modeled parts.</p>
+</div></div>
+<div id="limits" class="notice"><strong>Scope of this test</strong><p>Rigid links follow a chosen assembly branch. The screen includes finite paper strips, the leaves and 1 mm pin envelopes. It omits joint relief regions, bearings, guide walls, brackets, glue and paper flex. A clear sample cannot rule out a collision between samples. Friction is a screening estimate. No passive opening, physical build or originality is certified.</p></div>
+</section>
+<section class="block" id="create">
+<div class="kicker">02 / Experiment design</div>
+<h2>Ask a new mechanical question</h2>
+<p>Change a constraint, predict a result and test it against a control. Drafts run locally in your browser. Download your work before leaving.</p>
+<div class="grid">
+<div class="panel detail editor">
+<div class="row"><h3>Study editor</h3><button class="text" id="load">Import JSON ↑</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+<details class="sliders" id="dimensions"><summary>Adjust dimensions &amp; stock</summary>
+<div class="dims" id="dims"></div>
+<p class="micro">These fields update the JSON below. Select Run study to recalculate the motion and clearance.</p></details>
+<textarea id="source" aria-label="Experimental JSON document" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="100000"></textarea>
+<div class="buttons"><button id="run" class="action">Run study</button><button id="saveDraft">Save draft ↓</button><button id="reset">Reset</button></div>
+<p role="status" id="status" class="micro"></p>
+</div>
+<div class="panel detail">
+<div class="row"><h3>Model a linkage</h3><a class="text" href="__REPO__#language">Syntax ↗</a></div>
+<p>Pick a starting study above. Give it a new ID, title and hypothesis. Connect the cover to slides, pivoted links and points on rigid bars. Set a prediction window and a control that changes a dimension.</p>
+<p>Try changing <code>book.window</code> to <code>[0, 0, 0]</code> in Channel Bridge. Does the same petal motion still clear the cover?</p>
+<h3>Outside the solver</h3>
+<p>Propose an unsupported joint with a measurable prediction and a way to disprove it. Keep the idea separate until a solver can test its physics.</p>
+<details><summary id="ideaTitle"></summary><div id="idea"></div></details>
+<div class="buttons"><button id="ideaDraft">Open hypothesis template</button><a class="text" href="__BLOB__/LUNA.md">Luna guide ↗</a></div>
+</div></div>
+</section>
+<section class="block" id="bench">
+<div class="kicker">03 / Bench notebook</div>
+<h2>Take it to the workbench</h2>
+<p id="exportTitle"></p>
+<div class="grid">
+<div class="panel detail"><h3>Reproduce the experiment</h3>
+<p>Save the last successful design, its control trajectory and numerical checks. Review the saved records before adding an experiment on GitHub.</p>
+<div class="buttons"><button id="saveSource">Design JSON ↓</button><button id="saveReport">Report ↓</button><button id="saveCSV">Motion CSV ↓</button></div>
+<p class="micro" id="stamp"></p>
+<div id="measure"><button id="worksheet">Blank trial form ↓</button><p class="micro" id="order"></p></div>
+<a class="text" href="__REPO__/evidence">Review the evidence ledger ↗</a>
+</div>
+<div class="panel detail"><h3>Print a test jig</h3>
+<p>Print landscape at 100%. Verify the 25.4 mm line. Use the strips to check distances between pivots. Build supports and guides separately. Stop at the first sign of binding.</p>
+<div class="buttons"><select id="paper" aria-label="Page size"><option>Letter</option><option>A4</option></select><div class="buttons" id="sheets"></div></div>
+<p class="micro">Side-view gauges and leaf layouts only. A finished card needs a tested assembly and hardware.</p>
+<a class="text" href="__BLOB__/BENCH.md">Physical test protocol ↗</a>
+</div></div>
+</section>
+</main>
+<footer><div class="wrap row"><span>FoldScript V4 · Research edition</span><a href="__REPO__">Source &amp; methods ↗</a></div></footer>
+<script>/*LAB*/</script></body></html>

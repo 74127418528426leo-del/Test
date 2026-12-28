@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "index": 1,
+  "id": "shared-slider",
+  "source": "experiments/shared-slider.json",
+  "sourceSHA256": "28dca30da26c3cd20fdf49e189aa3fcdb62b2dfa23b2ce5b4f09e9c3f77f08e0",
+  "parent": "FoldScript V4 research",
+  "result": {
+    "status": "experimental model",
+    "graph": "32d0508dac926c1b62baaef4b5918fa5d0bd194a44e15a7126dec7caa5b0eb2a",
+    "trace": "d947c4eb66a0878ac2846ccce1d796d005714d418a4d4da74ecb977e7f76800a",
+    "replay": "b30286cb7ebce0f9333af018944d1d8b7ba0520e97427e614f593d11623a799b",
+    "sameGraph": [],
+    "sameMotion": [],
+    "nearest": [
+      {
+        "label": "Petal 1",
+        "unit": "°",
+        "span": 60.0735583,
+        "closest": null
+      },
+      {
+        "label": "Petal 2",
+        "unit": "°",
+        "span": 91.7768981,
+        "closest": null
+      },
+      {
+        "label": "Carriage",
+        "unit": "mm",
+        "span": 38,
+        "closest": null
+      }
+    ],
+    "solver": "FoldScript Research 4.0",
+    "experiment": "shared-slider",
+    "grade": "experimental only",
+    "physicalTrial": "unverified",
+    "countsPerModel": {
+      "opening": 721,
+      "closing": 721,
+      "offGrid": 36
+    },
+    "unit": "°",
+    "nominal": {
+      "event": {
+        "angle": 102.0286,
+        "value": 60.0735651,
+        "end": 37.9182027,
+        "amount": 22.1553625,
+        "lead": 60.0735651,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [
+        {
+          "angle": 0,
+          "points": [
+            "P",
+            "Q"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "pair": "B–S / base",
+          "min": 0,
+          "max": 180,
+          "samples": 68
+        },
+        {
+          "pair": "B–S / cover",
+          "min": 0,
+          "max": 180,
+          "samples": 102
+        },
+        {
+          "pair": "H–P / base",
+          "min": 0,
+          "max": 6.75,
+          "samples": 29
+        },
+        {
+          "pair": "H–P / cover",
+          "min": 0,
+          "max": 2.625,
+          "samples": 12
+        },
+        {
+          "pair": "P–S / base",
+          "min": 0,
+          "max": 6,
+          "samples": 26
+        },
+        {
+          "pair": "P–S / cover",
+          "min": 0,
+          "max": 0.75,
+          "samples": 4
+        },
+        {
+          "pair": "K–Q / base",
+          "min": 0,
+          "max": 6.25,
+          "samples": 27
+        },
+        {
+          "pair": "K–Q / cover",
+          "min": 0,
+          "max": 7.25,
+          "samples": 31
+        },
+        {
+          "pair": "Q–S / base",
+          "min": 0,
+          "max": 6.75,
+          "samples": 29
+        },
+        {
+          "pair": "Q–S / cover",
+          "min": 0,
+          "max": 1.25,
+          "samples": 6
+        },
+        {
+          "pair": "pin B / base",
+          "min": 0,
+          "max": 1.5,
+          "samples": 7
+        },
+        {
+          "pair": "pin S / base",
+          "min": 0,
+          "max": 180,
+          "samples": 757
+        },
+        {
+          "pair": "pin S / cover",
+          "min": 0,
+          "max": 0.5,
+          "samples": 3
+        },
+        {
+          "pair": "pin H / cover",
+          "min": 0,
+          "max": 11.25,
+          "samples": 48
+        },
+        {
+          "pair": "pin P / base",
+          "min": 0,
+          "max": 1.5,
+          "samples": 7
+        },
+        {
+          "pair": "pin P / cover",
+          "min": 0,
+          "max": 4.25,
+          "samples": 19
+        },
+        {
+          "pair": "pin K / cover",
+          "min": 0,
+          "max": 44.75,
+          "samples": 189
+        },
+        {
+          "pair": "pin Q / base",
+          "min": 0,
+          "max": 1.5,
+          "samples": 7
+        },
+        {
+          "pair": "pin Q / cover",
+          "min": 0,
+          "max": 9.25,
+          "samples": 40
+        }
+      ],
+      "flaggedSamples": 757,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.4999323,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 7,
+          "max": 45
+        }
+      }
+    },
+    "control": {
+      "event": {
+        "angle": 180,
+        "value": 84.5349762,
+        "end": 84.5349762,
+        "amount": 0,
+        "lead": 84.5349762,
+        "matched": false
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [
+        {
+          "angle": 0,
+          "points": [
+            "P",
+            "Q"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "pair": "B–S / base",
+          "min": 0,
+          "max": 180,
+          "samples": 68
+        },
+        {
+          "pair": "B–S / cover",
+          "min": 0,
+          "max": 180,
+          "samples": 102
+        },
+        {
+          "pair": "H–P / base",
+          "min": 0,
+          "max": 6.25,
+          "samples": 27
+        },
+        {
+          "pair": "H–P / cover",
+          "min": 0,
+          "max": 2.625,
+          "samples": 12
+        },
+        {
+          "pair": "P–S / base",
+          "min": 0,
+          "max": 6.25,
+          "samples": 27
+        },
+        {
+          "pair": "P–S / cover",
+          "min": 0,
+          "max": 1,
+          "samples": 5
+        },
+        {
+          "pair": "K–Q / base",
+          "min": 0,
+          "max": 6.25,
+          "samples": 27
+        },
+        {
+          "pair": "K–Q / cover",
+          "min": 0,
+          "max": 7.25,
+          "samples": 31
+        },
+        {
+          "pair": "Q–S / base",
+          "min": 0,
+          "max": 6.75,
+          "samples": 29
+        },
+        {
+          "pair": "Q–S / cover",
+          "min": 0,
+          "max": 1.25,
+          "samples": 6
+        },
+        {
+          "pair": "pin B / base",
+          "min": 0,
+          "max": 1.5,
+          "samples": 7
+        },
+        {
+          "pair": "pin S / base",
+          "min": 0,
+          "max": 180,
+          "samples": 757
+        },
+        {
+          "pair": "pin S / cover",
+          "min": 0,
+          "max": 0.5,
+          "samples": 3
+        },
+        {
+          "pair": "pin H / cover",
+          "min": 0,
+          "max": 11.25,
+          "samples": 48
+        },
+        {
+          "pair": "pin P / base",
+          "min": 0,
+          "max": 1.5,
+          "samples": 7
+        },
+        {
+          "pair": "pin P / cover",
+          "min": 0,
+          "max": 5.75,
+          "samples": 25
+        },
+        {
+          "pair": "pin K / cover",
+          "min": 0,
+          "max": 44.75,
+          "samples": 189
+        },
+        {
+          "pair": "pin Q / base",
+          "min": 0,
+          "max": 1.5,
+          "samples": 7
+        },
+        {
+          "pair": "pin Q / cover",
+          "min": 0,
+          "max": 9.25,
+          "samples": 40
+        }
+      ],
+      "flaggedSamples": 757,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.4999323,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 7,
+          "max": 45
+        }
+      }
+    },
+    "maxControlDifference": 46.6167735,
+    "predictionSupportedInModel": true,
+    "variations": [
+      {
+        "key": "r",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 3.6810681
+      },
+      {
+        "key": "r",
+        "delta": 0.1,
+        "reachable": false,
+        "reason": "P unreachable at 0°"
+      },
+      {
+        "key": "L",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 3.6810681
+      },
+      {
+        "key": "L",
+        "delta": 0.1,
+        "reachable": false,
+        "reason": "P unreachable at 0°"
+      },
+      {
+        "key": "h1",
+        "delta": -0.1,
+        "reachable": false,
+        "reason": "P unreachable at 0°"
+      },
+      {
+        "key": "h1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 3.6810681
+      },
+      {
+        "key": "arm1",
+        "delta": -0.1,
+        "reachable": false,
+        "reason": "P unreachable at 0°"
+      },
+      {
+        "key": "arm1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 3.6685357
+      },
+      {
+        "key": "tie1",
+        "delta": -0.1,
+        "reachable": false,
+        "reason": "P unreachable at 0°"
+      },
+      {
+        "key": "tie1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 3.6861246
+      },
+      {
+        "key": "h2",
+        "delta": -0.1,
+        "reachable": false,
+        "reason": "Q unreachable at 0°"
+      },
+      {
+        "key": "h2",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "arm2",
+        "delta": -0.1,
+        "reachable": false,
+        "reason": "Q unreachable at 0°"
+      },
+      {
+        "key": "arm2",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "tie2",
+        "delta": -0.1,
+        "reachable": false,
+        "reason": "Q unreachable at 0°"
+      },
+      {
+        "key": "tie2",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      }
+    ],
+    "flags": [
+      "Dead centre at 0°. The opening branch is mechanically ambiguous.",
+      "Stock overlap at 757 of 757 sampled positions.",
+      "8 of 16 dimension changes make a pose unreachable."
+    ],
+    "limits": [
+      "Prescribed assembly branch. No guarantee of passive motion or reverse travel.",
+      "Contact screen covers finite rectangular strips, leaves and 1 mm shaft envelopes. Bearings, carriage, guides, adhesives, flex and relief regions remain unresolved.",
+      "No physical or originality certification. No V3 publication."
+    ]
+  }
+}

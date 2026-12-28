@@ -1,0 +1,13 @@
+{
+  "format": "hypothesis/1",
+  "id": "dwell-cam",
+  "title": "A pause before the last petal opens",
+  "question": "Could a paper follower stay nearly still through the middle of the book opening and then lift again?",
+  "missingConstraint": "One-sided contact between a profiled cam and a preloaded follower, including loss of contact and re-engagement.",
+  "nearest": "Shared-Slider Return Petals has a brief stationary output at the crest. A finite interval of dwell is a different prediction.",
+  "prediction": "From 70 to 110 degrees of opening, restrict follower travel to 0.5 mm, then require at least 6 mm of lift by 170 degrees.",
+  "control": "Replace the dwell region by a uniform ramp while keeping the same follower, hinge position and input stroke.",
+  "disproof": "Reject if contact is lost in the dwell interval or if the measured drift exceeds 0.5 mm with the stated resolution.",
+  "risks": "Paper grain, insufficient preload, cam edge wear, sliding friction and hysteresis could overwhelm the intended dwell.",
+  "priorArt": "No novelty claim. Cam dwell is a known principle. A scoped comparison in paper engineering remains necessary."
+}
