@@ -1,0 +1,8 @@
+foldscript 1
+card "Silver Harbor" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 32 24 66
+plume B A.aft 113 left 38 29 82 36 29
+plume C A.inside 36 left 25 34 88 21 24
