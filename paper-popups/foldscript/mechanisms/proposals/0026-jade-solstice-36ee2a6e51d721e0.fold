@@ -1,0 +1,10 @@
+foldscript 1
+card "Jade Solstice" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 8 26 58
+plume B A.fore 229 left 36 36 89 36 56
+ridge C A.fore 16 124 37 25 66
+ridge D A.fore 148 44 34 7 44
+ridge E A.inside 60 125 11 10 25
