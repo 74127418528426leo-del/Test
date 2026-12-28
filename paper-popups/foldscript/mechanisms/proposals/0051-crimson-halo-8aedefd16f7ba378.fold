@@ -1,0 +1,10 @@
+foldscript 1
+card "Crimson Halo" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 20 20 80
+ridge B book 126 112 31 10 57
+plume C B.fore 167 right 38 20 87 39 43
+ridge D B.aft 129 43 33 32 73
+plume E D.inside 149 right 35 17 59 23 45
