@@ -1,0 +1,10 @@
+foldscript 1
+card "Saffron Halo" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 22 32 77
+plume B A.inside 136 left 15 15 78 34 36
+plume C A.aft 182 left 35 13 57 42 26
+ridge D A.fore 17 206 10 10 31
+plume E A.aft 211 left 28 25 80 36 26
