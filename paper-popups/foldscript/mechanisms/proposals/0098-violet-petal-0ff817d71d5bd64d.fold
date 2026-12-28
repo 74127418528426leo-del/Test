@@ -1,0 +1,9 @@
+foldscript 1
+card "Violet Petal" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 24 29 63
+plume B A.aft 60 right 37 24 86 42 49
+ridge C A.fore 49 176 29 18 52
+plume D C.aft 59 right 16 27 53 29 43
