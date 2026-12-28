@@ -1,0 +1,9 @@
+foldscript 1
+card "Silver Spire" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 19 15 73
+ridge B A.inside 19 171 7 23 51
+plume C A.inside 193 right 24 27 84 24 25
+ridge D A.fore 131 22 16 10 30
