@@ -1,0 +1,9 @@
+foldscript 1
+card "Cobalt Vault" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 20 25 50
+plume B A.aft 175 right 35 20 65 30 27
+ridge C A.fore 15 195 23 7 63
+ridge D C.aft 72 75 8 11 41
