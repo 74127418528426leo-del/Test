@@ -1,0 +1,13 @@
+foldscript 1
+card "Sapphire Rosette" 248 89
+ink harbor violet
+caption "A hidden garden turns inside the lanterns"
+motion 8
+ridge A book 9 53 27 11 74
+plume B A.inside 57 left 24 27 88 32 44
+ridge C book 68 53 27 11 74
+plume D C.inside 116 left 24 27 88 32 44
+ridge E book 127 53 27 11 74
+plume F E.inside 132 right 24 27 88 32 44
+ridge G book 186 53 27 11 74
+plume H G.inside 191 right 24 27 88 32 44
