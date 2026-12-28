@@ -1,0 +1,9 @@
+foldscript 1
+card "Amber Harbor" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 109 32 23 69
+ridge B book 128 110 16 23 49
+ridge C B.fore 184 50 8 15 39
+ridge D A.inside 55 62 20 12 35
