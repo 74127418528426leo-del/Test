@@ -1,0 +1,8 @@
+foldscript 1
+card "Jade Spire" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 32 30 67
+plume B A.fore 69 left 27 35 86 31 28
+ridge C A.fore 91 62 7 19 38
