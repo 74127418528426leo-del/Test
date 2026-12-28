@@ -1,0 +1,11 @@
+foldscript 1
+card "Saffron Solstice" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 71 12 14 58
+ridge B book 88 71 32 11 62
+ridge C book 166 72 12 17 67
+ridge D A.fore 21 49 26 9 67
+ridge E C.inside 180 41 38 7 48
+ridge F C.fore 177 54 27 13 51
