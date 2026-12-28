@@ -34,7 +34,7 @@ function receipt(entry){
   return {title:m.title,poses:m.report.poses,parts:m.report.parts,peakMm:+m.report.peak.toFixed(2),
     marginMm:+m.report.margin.toFixed(2),worstJointMm:m.report.residual,sheets,
     driver:best.part,nearest:best.match,distance:+best.distance.toFixed(5),travelMm:+best.swing.toFixed(1),physicalTrial:'pending',
-    ...(entry.evidence?{policy:'v2',originality:summary(entry.evidence)}:{policy:'historical v1',principle:'unproven'})};
+    ...(entry.evidence?{policy:'v3',originality:summary(entry.evidence)}:{policy:'historical v1',principle:'unproven'})};
 }
 // The verified first record also pins all seven issued designs. Later
 // records include the entire previous chain in their file-name receipts.
@@ -72,17 +72,32 @@ function deposit(db,slug,entry){
   fs.writeFileSync(path.join(db.drafts,name),src,{flag:'wx',mode:0o644});
   return name;
 }
+function claims(entries){
+  const primitives=rows=>[...new Set(rows.flatMap(e=>e.model.nodes.map(n=>n.type)))].sort();
+  const referenceTypes=primitives(entries.slice(0,catalogue.length));
+  const observed=primitives(entries);
+  const unreviewedTypes=observed.filter(t=>!referenceTypes.includes(t));
+  const pending=entries.filter(e=>e.model.report.physicalTrial==='pending').length;
+  ensure(!unreviewedTypes.length&&pending===entries.length,'Unrecognized evidence. A separate independent engineering review is required.');
+  return {referenceTypes,observed,newPrimitiveTypes:unreviewedTypes,documentedPhysicalTrials:entries.length-pending,
+    certifiedBreakthroughs:[],automaticGradeCeiling:'motion candidate',
+    restriction:'The proposal system cannot certify a new primitive, prior-art priority or a physical prototype.'};
+}
 function run(args,root=__dirname){
   const [op,slug,arg]=args;
-  ensure(['verify','list','create','check','save','explain'].includes(op),'Use verify, list, create <slug> [family], explain <file>, check <file> or save <slug> <file>.');
+  ensure(['verify','list','create','check','save','explain','claims'].includes(op),'Use verify, list, create <slug> [family], explain <file>, check <file> or save <slug> <file>.');
   const write=op==='save'||op==='create',lock=path.join(root,'.writer-lock');
   if(write)fs.mkdirSync(lock);
   try{
     const db=audit(root);
+    if(op==='claims'){
+      ensure(args.length===1,'Claims are computed from source. No override is accepted.');
+      return {head:db.head,records:db.entries.length,proposals:db.count,...claims(db.entries)};
+    }
     if(['list','verify'].includes(op)){
       ensure(args.length===1,'No other options allowed.');
       return {referenceCount:catalogue.length,proposals:db.count,head:db.head,baseline,standard,
-        newCandidates:db.count-baseline.count,breakthroughsCertified:0,
+        newCandidates:db.count-baseline.count,claims:claims(db.entries),
         records:db.entries.map(e=>({key:e.key,...(op==='list'?{title:e.model.title}:receipt(e))}))};
     }
     ensure(write?slugOK(slug)&&!db.used.has(slug)&&args.length<=3:args.length===2,'Check the command or choose a new project name.');
@@ -103,11 +118,11 @@ function run(args,root=__dirname){
     }
     const name=write?deposit(db,slug,entry):null;
     return {...receipt(entry),style:entry.style,searchAttempts:entry.tested,
-      ...(name?{saved:'mechanisms/proposals/'+name,status:'proposal only'}:{status:'checked without writing'})};
+      ...(name?{saved:'mechanisms/proposals/'+name,status:'local candidate only · unreviewed · no invention or paper claim'}:{status:'checked without writing'})};
   }finally{if(write)fs.rmdirSync(lock);}
 }
 if(require.main===module){
   try{console.log(JSON.stringify(run(process.argv.slice(2)),null,2));}
   catch(e){console.error('STOP · '+e.message);if(e.evidence)console.error(JSON.stringify(summary(e.evidence),null,2));process.exitCode=1;}
 }
-module.exports={audit,catalogue,receipt,run,baseline,summary};
+module.exports={audit,catalogue,receipt,run,baseline,summary,claims};

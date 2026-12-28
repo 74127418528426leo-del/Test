@@ -412,7 +412,7 @@ function refreshShelf(){
     const title=src.match(/^card "([^"]+)"/m)?.[1]||'Open .fold',no=String(i+1).padStart(4,'0');
     if(query&&!title.toLowerCase().includes(query)&&!(i<pending.length&&no.includes(query)))continue;
     const b=document.createElement('button'),small=document.createElement('small');
-    small.textContent=i<pending.length?no+' · '+(i<legacyCount?'v1 archive':'v2 trial'):'On device';
+    small.textContent=i<pending.length?no+' · '+(i<legacyCount?'v1 archive':'v3 trial'):'On device';
     b.append(title,small);b.onclick=()=>showMotion(src);shelf.appendChild(b);
   }
   $('shelfTotal').textContent=shelf.childElementCount+' of '+records.length;
@@ -507,7 +507,7 @@ for(const id of ['admit','invent','keep'])$(id).onclick=()=>{
   proposal(id);
 };
 $('copyBrief').onclick=async()=>{
-  const brief='Work in 74127418528426leo-del/Test on pop-up-cards. Read paper-popups/foldscript/mechanisms/START_HERE.md and ORIGINALITY.md at the current head. Use Originality v2. Propose one striking, physically linked motion, or use my attached .fold. State the intended reveal and nearest earlier design. Use the unmodified writer against the complete archive. Show the new pair, per-part matches, coverage and simultaneous visibility. Inspect all 13 angles in seven views, closing and both print layouts. If you cannot complete review, say so and keep it local. Follow the single-file handoff. Verify the exact GitHub blob and new commit. Never change an old design, lower a test, count a duplicate or invent a receipt. Stop if nothing qualifies. Call a pass a motion candidate only. New physical principles, beauty and paper testing need separate evidence.';
+  const brief='Work in 74127418528426leo-del/Test on pop-up-cards. Read paper-popups/foldscript/mechanisms/START_HERE.md and ORIGINALITY.md at the current head. Use Originality v3. Run the claims command before counting inventions. Propose one striking, physically linked motion, or use my attached .fold. State the intended reveal and nearest earlier design. Use the unmodified writer against the complete archive. Show a new route, the strong linked pair, closest earlier motions on both angle grids, area shares and three observed moments. Inspect all 13 angles in seven views, closing and both print layouts. If you cannot complete review, say so and keep it local. Follow the single-file handoff. Write only public design observations in the review. Use its exact commit message. Verify the Git replay before calling it reviewed. Verify the exact GitHub blob and new commit. Never change an old design, lower a test, count a duplicate or invent a receipt. Stop if nothing qualifies. Call a pass a motion candidate only. For a breakthrough-only request, stop without a proposal if a new principle cannot be demonstrated. New physical principles, beauty and paper testing need separate evidence.';
   try{await navigator.clipboard.writeText(brief);toast('Brief copied. Paste it into a Luna chat.');}
   catch{$('briefCopy').hidden=false;$('briefCopy').value=brief;$('briefCopy').select();}
 };
@@ -520,8 +520,8 @@ function scoreStrip(r){
   return '<div class="scoreStrip">'+[[r.credited+'/'+r.carried,'Paths credited'],[pct(r.carriedShare),'Carried paper'],[r.mean.toFixed(3),'Mean distance']].map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')+'</div>';
 }
 function detailsHtml(r){
-  const pairs=r.witnesses.map(w=>'<p><strong>'+w.pair.join(' + ')+'</strong> appear together at '+w.shared.angles+' opening angles in '+w.shared.views+' views.</p>').join('');
-  const parts=r.parts.map(p=>'<article><div class="spread"><strong>Part '+esc(p.part)+' · '+esc(p.role)+'</strong><span class="seal'+(p.credited?' pass':'')+'">'+(p.credited?'Credited':!p.distinct?'Motion too close or short':!p.substantial?'Too little paper':p.visible.angles<4||p.visible.views<2?'Hidden':'Repeated role')+'</span></div><p>'+esc(p.match||'No matching type')+' · '+(p.distance??0).toFixed(4)+' nearest distance</p><small>'+p.travelMm.toFixed(1)+' mm travel · '+p.frames+'/36 separated positions · visible at '+p.visible.angles+' angles from '+p.visible.views+' views</small></article>').join('');
+  const pairs=r.witnesses.map(w=>'<p class="witness"><strong>'+w.pair.join(' + ')+'</strong> · New linked paths<br>'+w.shared.angles+' angles in view together. Both paths visibly diverge from older designs in '+w.moments.length+' projections.</p>').join('');
+  const parts=r.parts.map(p=>'<article><div class="spread"><strong>Part '+esc(p.part)+' · '+esc(p.role)+'</strong><span class="seal'+(p.credited?' pass':'')+'">'+(p.credited?'Credited':!p.distinct?'Too close or short':p.midpointDistance<standard.midFloor?'Between angles':!p.substantial?'Too little paper':p.visible.angles<4||p.visible.views<2?'Hidden':'Repeated role')+'</span></div><p>'+esc(p.match||'No matching type')+' · '+(p.distance??0).toFixed(4)+' nearest distance'+(p.midpointDistance==null?'':' · '+p.midpointDistance.toFixed(4)+' between angles')+(p.newRoute?' · new route':'')+'</p><small>'+p.travelMm.toFixed(1)+' mm travel · '+p.frames+'/36 separated positions · visible at '+p.visible.angles+' angles from '+p.visible.views+' views</small></article>').join('');
   return '<p>'+r.comparedWith+' prior designs compared. '+pct(r.movingShare)+' of all moving paper qualifies.</p>'+scoreStrip(r)+pairs+
     (r.reasons.length?'<ul>'+r.reasons.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')+
     '<h2>Nearest earlier movements</h2><p class="muted">The first letter indicates a ridge or plume. The following letters trace aft, fore and inside hinges, with mirror images combined.</p>'+parts+
@@ -529,16 +529,18 @@ function detailsHtml(r){
 }
 function showEvidence(r){
   const box=$('verdict');box.hidden=false;
-  box.innerHTML=scoreStrip(r)+'<button id="compareParts" class="text">'+(r.failures.length?'See why it missed v2':r.editorial.length?'Review writing requirements':'Review closest movements')+' →</button>';
+  box.innerHTML=scoreStrip(r)+'<button id="compareParts" class="text">'+(r.failures.length?'See why it missed v3':r.editorial.length?'Review writing requirements':'Review closest movements')+' →</button>';
   $('compareParts').onclick=()=>{
-    dialog('Originality v2 · '+m.title,'<div class="reviewCopy">'+detailsHtml(r)+'</div><button class="wide" id="getEvidence">Download comparison · JSON</button>');
+    dialog('Originality v3 · '+m.title,'<div class="reviewCopy">'+detailsHtml(r)+'</div><button class="wide" id="getEvidence">Download comparison · JSON</button>');
     $('getEvidence').onclick=()=>saveText(JSON.stringify({source:m.src,standard,originality:r},null,2),'-originality.json','application/json');
   };
 }
 function reviewHistory(){
   stop();
   const options=pending.slice(3,legacyCount).map((src,i)=>'<option value="'+(i+3)+'">'+String(i+4).padStart(4,'0')+' · '+esc(known[i+3+Object.keys(motions).length].title)+'</option>').join('');
-  dialog('The 100-card audit','<div class="reviewCopy"><div class="auditLead"><b>'+stats.mechanicalPass+' / '+stats.records+'</b><p>passed the new mechanical checks. All '+stats.records+' passed the earlier rule.</p></div>'+
+  const metrics=[['Reused captions',stats.reusedCaptions+' / 100'],['Only one part cleared v1',stats.oneCarried+' / 100'],['Old score from 0.105 to below 0.120',stats.nearOldCutoff+' / 100'],['New mechanical primitives',stats.newPrimitiveTypes],['Documented paper trials',stats.documentedPhysicalTrials]];
+  const summary='<dl class="auditNumbers">'+metrics.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+  dialog('The 100-card audit','<div class="reviewCopy"><div class="auditLead"><b>'+stats.mechanicalPass+' / '+stats.records+'</b><p>passed the new mechanical checks. All '+stats.records+' passed the earlier rule.</p></div>'+summary+
     '<p>'+stats.distinct+' of '+stats.carried+' carried parts clear the individual motion test. Each proposal is compared with earlier records only. Captions are scored separately.</p>'+
     '<label for="historySelect">Review a proposal</label><select class="wide" id="historySelect">'+options+'</select><div id="historyDetail"></div></div>'+
     '<button class="wide primary" id="loadHistorical">Open this card in 3D</button>');

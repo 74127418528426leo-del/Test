@@ -16,7 +16,7 @@ function candidate(family,title,r,round){
   const ink=pick(['midnight','violet','jade','dawn'],r);
   const themes={fan:'harbor',lantern:'harbor',weave:'city',cascade:'alpine',duet:'chapel'};
   const words={fan:['A pair of sails','Two wings','Twin petals'],lantern:['A light beneath the roof','A suspended bell','An inner arch'],
-    weave:['A returning wave','An inward turn','A winding stair'],cascade:['A crest','The falling tide','A flight of steps'],
+    weave:['A returning wave','A silver current','A winding stair'],cascade:['A crest','The falling tide','A flight of steps'],
     duet:['Two distant shores','The outer banks','Two rising voices']};
   const end={fan:['open above the last turn','follow a folded current'],lantern:['swings below the crossing','waits inside the fold'],
     weave:['climbs a second ridge','turns back on itself'],cascade:['turns at the summit','returns toward the spine'],
@@ -26,10 +26,10 @@ function candidate(family,title,r,round){
   let inset=(family==='fan'?68:8)+r(7);
   function ridge(id,mount,a,b,h){
     lines.push(['ridge',id,mount,inset,248-2*inset,a,b,h].join(' '));
-    inset+=3+r(5);
+    inset+=family==='cascade'?8+r(8):3+r(5);
   }
   const wide=round%5===4;
-  if(family==='cascade'){
+  if(family==='cascade'&&round%4===0){
     const b=wide?35+r(13):42+r(3),a=wide?28+r(10):33+r(3);
     ridge('A','book',a,b,a+b+3+r(2));
     const u=wide?18+r(11):26+r(3);
@@ -39,10 +39,11 @@ function candidate(family,title,r,round){
   }else{
     // Narrow intervening folds reverse the tip trajectory. A long third
     // fold or a second reversal makes the end motion observable.
-    const high=family==='lantern'||r(2)===0;
-    const a=wide?32+r(18):high?41+r(3):34+r(3),b=wide?23+r(20):high?38+r(3):43+r(3);
+    const high=round%7===6;
+    const inner=family==='lantern'&&!wide&&!high;
+    const a=inner?35+r(2):wide?32+r(18):high?41+r(3):33+r(4),b=inner?45:wide?23+r(20):high?38+r(3):44+r(3);
     ridge('A','book',a,b,a+b+3+(high&&!wide?1:0));
-    ridge('B','A.aft',wide?7+r(5):8,wide?7+r(4):7,(high?27:26)+r(3)-1);
+    ridge('B','A.aft',wide?7+r(5):8,wide?7+r(4):7,inner?25:(high?27:26)+r(2)-1);
     if(high)ridge('C','B.fore',14+r(3),11+r(3),32+r(3));
     else ridge('C','B.fore',7+r(3),7+r(2),30+r(4));
     if(family==='fan'){
@@ -54,7 +55,10 @@ function candidate(family,title,r,round){
       const u=high?11+r(4):7+r(4),v=high?7+r(3):9+r(5);
       ridge('D','C.fore',u,v,Math.max(23,u+v+3)+r(2));
       if(family==='duet')ridge('E','A.fore',8+r(7),8+r(7),30+r(7));
-      if(family==='lantern')ridge('E','A.inside',10+r(6),9+r(7),25+r(7));
+      if(family==='lantern'){
+        const x=7+r(8),y=7+r(5);
+        ridge('E','A.inside',x,y,Math.max(x+y+3,23+r(3)));
+      }
     }
   }
   return lines.join('\n')+'\n';
@@ -73,7 +77,8 @@ function invent(family,title,archive,seed='0'){
       // at full resolution, including material visibility and both print nets.
       const q=report(model,sig,archive,{screen:false});
       if(q.editorial.length||q.failures.some(k=>k!=='visibilityChecked'))continue;
-      choices.push({src,style,rank:q.mean+q.carriedShare*.06+q.movingShare*.1});
+      const weakest=Math.max(...q.witnesses.map(w=>Math.min(...w.pair.map(id=>q.parts.find(p=>p.part===id).distance))));
+      choices.push({src,style,rank:q.mean+q.carriedShare*.06+q.movingShare*.1+weakest});
     }catch{/* Impossible folded geometry. */}
   }
   for(const c of choices.sort((a,b)=>b.rank-a.rank)){

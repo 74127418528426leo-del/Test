@@ -5,7 +5,7 @@
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const {audit,receipt}=require('./luna');
 const {cameras}=require('../src/visibility');
-const {normalize}=require('../src/originality');
+const {normalize,related}=require('../src/editorial');
 const repo='74127418528426leo-del/Test',branch='pop-up-cards';
 function check(ok,why){if(!ok)throw Error(why);}
 function snapshot(root){
@@ -36,27 +36,42 @@ function form(entry,sha,head){
 function inspectReview(pathname,entry,binding){
   const stat=fs.lstatSync(pathname);
   check(stat.isFile()&&stat.size<32768,'Use the original small review file.');
-  const input=fs.readFileSync(pathname,'utf8'),review=JSON.parse(input);
+  const review=JSON.parse(fs.readFileSync(pathname,'utf8'));
+  return validateReview(review,entry,binding);
+}
+function validateReview(review,entry,binding){
+  const fields=(a,b)=>a&&typeof a==='object'&&Object.keys(a).sort().join('|')===Object.keys(b).sort().join('|');
+  check(fields(review,binding)&&fields(review.cameraNotes,cameras),'Unexpected review fields.');
+
   for(const k of ['head','gitBlob','pair','nearest'])
     check(JSON.stringify(review[k])===JSON.stringify(binding[k]),'Review must match this branch, file, pair and closest designs.');
   check(['AI','human'].includes(review.reviewer),'Identify the reviewer as AI or human.');
-  const seen=new Set();
+  const seen=[];
   for(const key of ['mechanicalDifference','reveal','closing','print','risks',...Object.keys(cameras)]){
     const value=Object.hasOwn(cameras,key)?review.cameraNotes?.[key]:review[key];
-    check(typeof value==='string'&&value.length<=1200&&normalize(value).length>=20&&!seen.has(normalize(value)),
+    check(typeof value==='string'&&value.length<=1200&&normalize(value).length>=20&&!/[\p{C}]/u.test(value)&&
+      !seen.some(other=>related(value,other)),
       'Missing or repeated review observation for '+key+'.');
-    seen.add(normalize(value));
+    if(Object.hasOwn(cameras,key)){
+      const angles=[...value.matchAll(/\b(\d{1,3})\s*(?:°|deg(?:rees?)?\b)/gi)].map(m=>+m[1]);
+      check(angles.length&&angles.every(a=>a<=180&&a%15===0),'Cite a sampled angle in the '+key+' observation.');
+    }
+    seen.push(value);
   }
   for(const [i,id] of binding.pair.entries()){
     check(review.mechanicalDifference.includes(binding.nearest[i])&&
       new RegExp('\\b'+id+'\\b').test(review.mechanicalDifference),'Compare both part IDs to their exact nearest matches.');
   }
+  check(/\bA4\b/i.test(review.print)&&/\bLetter\b/i.test(review.print),'Discuss both A4 and Letter print previews.');
   const frames=review.sharedAt;
   check(Array.isArray(frames)&&frames.length===3&&new Set(frames.map(q=>q.angle)).size===3&&
     new Set(frames.map(q=>q.view)).size>=2,'Record three different opening angles across at least two cameras.');
-  for(const q of frames)check(entry.evidence.views.some(v=>v.angle===q.angle&&v.view===q.view&&
-    binding.pair.every(id=>v.ids.includes(id))),'The proposed pair is not sufficiently visible together at '+q.angle+'° in '+q.view+'.');
-  return {reviewer:review.reviewer,sharedAt:frames,reviewSHA256:createHash('sha256').update(input).digest('hex'),
+  for(const q of frames)check(fields(q,{angle:0,view:''})&&entry.evidence.witnesses[0].moments.some(v=>v.angle===q.angle&&v.view===q.view),'The proposed pair is not sufficiently visible together at '+q.angle+'° in '+q.view+'.');
+  check(frames.some(f=>f.angle>=45&&f.angle<=135),'Include a mid-opening observation.');
+  const body=JSON.stringify(review);
+  check(Buffer.byteLength(body)<=20000,'Keep public review evidence below 20 KB.');
+  const commitMessage='FoldScript v3 motion candidate '+entry.key+'\n\n'+body;
+  return {reviewer:review.reviewer,sharedAt:frames,commitMessage,reviewSHA256:createHash('sha256').update(body).digest('hex'),
     declaration:'Reviewer supplied observations. Physical testing and principle novelty remain unverified.'};
 }
 function handoff(args,root=path.resolve(__dirname,'..')){
@@ -78,13 +93,13 @@ function handoff(args,root=path.resolve(__dirname,'..')){
   check(added.length===1&&/^mechanisms\/proposals\/\d{4}-[a-z0-9-]+-[0-9a-f]{16}\.fold$/.test(added[0]),'Expected exactly one new numbered proposal.');
   const db=audit(path.join(root,'mechanisms')),entry=db.entries.at(-1);
   check(db.count===before.count+1&&entry.key===path.basename(added[0]),'Proposal order changed.');
-  check(entry.evidence?.status==='motion candidate'&&entry.evidence.witnesses.length,'A v2 motion candidate is required.');
+  check(entry.evidence?.status==='motion candidate'&&entry.evidence.witnesses.length,'A v3 motion candidate is required.');
   const bytes=Buffer.from(entry.src);
   const sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
   const pathname=out+'.review.json',binding=form(entry,sha,head);
   if(action==='review'){
     fs.writeFileSync(pathname,JSON.stringify(binding,null,2)+'\n',{flag:'wx',mode:0o600});
-    return {pathname,pair:binding.pair,nearest:binding.nearest,status:'Inspect 13 angles in seven views, reverse the sequence and review both paper sizes. Complete the external review.'};
+    return {pathname,pair:binding.pair,nearest:binding.nearest,status:'Inspect 13 angles in seven views, reverse the sequence and review both paper sizes. Complete the external review using only public design observations. The review will be in the commit message.'};
   }
   check(fs.existsSync(pathname),'Missing review. Run the review step before ready.');
   const review=inspectReview(pathname,entry,binding);
@@ -95,4 +110,4 @@ if(require.main===module){
   try{console.log(JSON.stringify(handoff(process.argv.slice(2)),null,2));}
   catch(e){console.error('STOP · '+e.message);process.exitCode=1;}
 }
-module.exports={handoff};
+module.exports={handoff,form,validateReview};

@@ -7,7 +7,10 @@
     "head": "830629f6d24888f189e9881c49f545fdabd521420fdfb5e694c58c2857acf899"
   },
   "standard": {
-    "version": 2,
+    "version": 3,
+    "pairFloor": 0.2,
+    "standout": 0.22,
+    "midFloor": 0.18,
     "minArea": 360,
     "minShare": 0.03,
     "distance": 0.18,
@@ -19,14 +22,28 @@
     "count": 0.6666666666666666,
     "carriedArea": 0.6666666666666666,
     "allArea": 0.3,
-    "mean": 0.15,
+    "mean": 0.17,
     "cap": 0.25,
     "visibleAngles": 4,
     "sharedAngles": 3,
     "views": 2
   },
   "newCandidates": 0,
-  "breakthroughsCertified": 0,
+  "claims": {
+    "referenceTypes": [
+      "plume",
+      "ridge"
+    ],
+    "observed": [
+      "plume",
+      "ridge"
+    ],
+    "newPrimitiveTypes": [],
+    "documentedPhysicalTrials": 0,
+    "certifiedBreakthroughs": [],
+    "automaticGradeCeiling": "motion candidate",
+    "restriction": "The proposal system cannot certify a new primitive, prior-art priority or a physical prototype."
+  },
   "records": [
     {
       "key": "bloom",

@@ -55,7 +55,7 @@ function admit(src,archive){
   check(archive?.length,'A comparison archive is required.');
   const entry=legacy(src,archive),evidence=report(entry.model,entry.signature,archive);
   if(evidence.status!=='motion candidate'){
-    const err=Error('Originality v2 · '+evidence.reasons.join('. ')+'.');
+    const err=Error('Originality v3 · '+evidence.reasons.join('. ')+'.');
     err.evidence=evidence;throw err;
   }
   return {...entry,evidence};

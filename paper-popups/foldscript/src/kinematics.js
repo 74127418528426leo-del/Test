@@ -75,10 +75,10 @@ function shape(nodes){
   return [forest(undefined,false),forest(undefined,true)].sort()[0];
 }
 function trace(m){
-  const tracks=sample(m,12),dense=sample(m,36);
+  const tracks=sample(m,12),dense=sample(m,72);
   for(const [i,t] of tracks.entries()){
     const n=m.nodes[i],code=n.type[0]+route(n);
-    Object.assign(t,{dense:dense[i].series,code,role:normalized(code),path:chain(n),root:root(n),
+    Object.assign(t,{dense:dense[i].series.filter((v,k)=>k%2===0),midpoints:dense[i].series.filter((v,k)=>!k||k%2===1),code,role:normalized(code),path:chain(n),root:root(n),
       area:m.faces.filter(f=>f.part===n.id&&['slope','feather'].includes(f.kind)).reduce((a,f)=>a+area(f.poly),0)});
   }
   const pairs=new Set();

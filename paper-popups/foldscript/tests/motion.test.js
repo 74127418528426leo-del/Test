@@ -105,6 +105,15 @@ for(const type of families)test('generate '+type+' and reject its replay',()=>{
   assert.equal(r.evidence.principle,'unproven');
   assert(r.evidence.credited>=2&&r.evidence.witnesses.length>0);
   assert(r.evidence.witnesses.every(w=>w.shared.angles>=3&&w.shared.views>=2));
+  assert.equal(r.evidence.version,3);
+  for(const w of r.evidence.witnesses){
+    const tracks=r.evidence.parts.filter(p=>w.pair.includes(p.part));
+    assert.equal(tracks.length,2);
+    assert(tracks.every(t=>Math.min(t.distance,t.midpointDistance)>=.20));
+    assert(tracks.some(t=>t.distance>=.22)&&tracks.some(t=>t.newRoute));
+    assert(w.moments.some(m=>m.angle>=45&&m.angle<=135));
+    assert(new Set(w.moments.map(m=>m.view)).size>=2);
+  }
   assert.equal(r.evidence.views.length,91);
   assert(!r.evidence.views.some(v=>!v.angle&&v.ids.length));
   assert(r.evidence.carriedShare>=2/3&&r.evidence.movingShare>=.3);
@@ -152,15 +161,8 @@ test('GitHub handoff checks the head, freezes earlier files and identifies one e
   const {pathname}=handoff(['review',head,tmp],root);
   assert.throws(()=>handoff(['ready',head,tmp],root),/reviewer/);
   const form=JSON.parse(fs.readFileSync(pathname,'utf8')),r=audit(store).entries.at(-1).evidence;
-  form.reviewer='AI';
-  form.mechanicalDifference=form.pair.map((id,i)=>id+' compared with '+form.nearest[i]+' in unit test fixture').join(' ');
-  for(const k of ['closing','print','risks','reveal'])form[k]='Synthetic unit test observation for '+k;
-  for(const k of Object.keys(form.cameraNotes))form.cameraNotes[k]='Synthetic projection check for '+k;
+  populate(form,r);
   const write=()=>fs.writeFileSync(pathname,JSON.stringify(form));
-  const frames=r.views.filter(v=>form.pair.every(id=>v.ids.includes(id)));
-  const a=frames[0],b=frames.find(v=>v.view!==a.view&&v.angle!==a.angle);
-  const c=frames.find(v=>v.angle!==a.angle&&v.angle!==b.angle);
-  form.sharedAt=[a,b,c].map(({angle,view})=>({angle,view}));
   const first=form.sharedAt[0];form.sharedAt[0]={view:'back',angle:0};write();
   assert.throws(()=>handoff(['ready',head,tmp],root),/sufficiently visible/);
   form.sharedAt[0]=first;
@@ -169,7 +171,7 @@ test('GitHub handoff checks the head, freezes earlier files and identifies one e
   form.gitBlob=blob;
   form.cameraNotes.back=form.cameraNotes.front;write();
   assert.throws(()=>handoff(['ready',head,tmp],root),/repeated review/);
-  form.cameraNotes.back='Synthetic test of the rear camera.';write();
+  form.cameraNotes.back='At 120° the rear surface hides the inner hinge in this fixture.';write();
   const checked=handoff(['ready',head,tmp],root);
   assert.equal(checked.review.reviewer,'AI');
   assert.equal(checked.review.sharedAt.length,3);
@@ -198,7 +200,7 @@ function evaluate(src,archive=historyV1){
   const model=compile(src,12);
   return report(model,trace(model),archive);
 }
-test('v2 excludes a single exceptional tip even with twice the old threshold nearly reached',()=>{
+test('v3 excludes a single exceptional tip even with twice the old threshold nearly reached',()=>{
   assert(legacy(base,historyV1).best.distance>.20);
   assert.throws(()=>admit(base,historyV1),e=>e.evidence.failures.includes('twoIndependent'));
   assert.throws(()=>admit(strong),/archive/);
@@ -264,7 +266,7 @@ test('the complete original chain is pinned and a plausible v1-only record 0104 
   const link=(prior,key,src)=>require('node:crypto').createHash('sha256').update(prior+'\n'+key+'\n'+src).digest('hex').slice(0,16);
   const next=path.join(dst,'0104-turning-glass-'+link(old.head,'turning-glass',base)+'.fold');
   fs.writeFileSync(next,base);
-  assert.throws(()=>audit(dir),/Originality v2/);
+  assert.throws(()=>audit(dir),/Originality v3/);
   fs.unlinkSync(next);
   const last=old.entries.at(-1);
   fs.unlinkSync(path.join(dst,last.key));
@@ -280,6 +282,90 @@ test('all 100 retrospective results can be reproduced in chronological order',()
   const r=require('../mechanisms/retrospective').retrospective(current);
   assert.equal(r.rows.length,100);assert.equal(r.rows[0].comparedWith,10);assert.equal(r.rows.at(-1).comparedWith,109);
   assert.equal(r.totals.simulatedPoses,72100);assert.equal(r.totals.projections,9100);
+  assert.deepEqual(['reusedCaptions','oneCarried','nearOldCutoff','newPrimitiveTypes','documentedPhysicalTrials'].map(k=>r.totals[k]),[100,82,23,0,0]);
   assert.equal(r.totals.historicalPass,100);assert.equal(r.totals.mechanicalPass,0);
   assert.deepEqual(JSON.parse(JSON.stringify(r)),JSON.parse(fs.readFileSync('mechanisms/OriginalityAudit.json','utf8')));
+});
+
+// Synthetic test data only. This is never part of a submission.
+function populate(form,r){
+  form.reviewer='AI';
+  form.mechanicalDifference=form.pair.map((id,i)=>id+' compared with '+form.nearest[i]+' in the synthetic test fixture').join(' ');
+  Object.assign(form,{closing:'The outer panels stack on the way down.',
+    print:'Letter and A4 pages show distinct crease lines.',
+    risks:'Excess glue near a pad could jam the hinge.',
+    reveal:'The central peak rises between two valleys.'});
+  form.cameraNotes={
+    front:'At 60° the two leading panels are visible.',
+    back:'Rear surface covers a narrow strip at 120°.',
+    left:'A silhouette opens out at 105° near the edge.',
+    right:'The valley is almost level from 165° onward.',
+    top:'Looking down at 90° separates the spine and feet.',
+    bottom:'The closed book at 0° conceals every internal face.',
+    oblique:'Crossing slopes create a narrow shadow around 75°.'};
+  const frames=r.witnesses[0].moments;
+  const a=frames.find(v=>v.angle>=45&&v.angle<=135),b=frames.find(v=>v.view!==a.view&&v.angle!==a.angle);
+  const c=frames.find(v=>v.angle!==a.angle&&v.angle!==b.angle);
+  form.sharedAt=[a,b,c].map(({angle,view})=>({angle,view}));
+}
+test('caption recycling does not survive punctuation, digits, reordering or one-word substitutions',()=>{
+  const {editorial}=require('../src/editorial');
+  const past=[{title:'Azure Peaks',caption:'A sculpture unfolds within the fold'}];
+  for(const caption of ['A sculpture unfolds within the fold 007','A SCULPTURE unfolds, within the fold!',
+    'Fold within the sculpture unfolds','A sculpture unfolds within the creases',
+    'The sculPtúre unfolds within the fold','A sculpture unfolds within the fold of dawn',
+    'A scul\u200bpture unfolds within the fold','A scul\u0440ture unfolds within the fold']){
+    assert.equal(editorial({caption,title:'Flying Crane'},past).checks.freshCaption,false,caption);
+  }
+  assert.equal(editorial({title:'Azure Peaks 218',caption:'Gold feathers rise past the moon'},past).checks.freshTitle,false);
+  assert(!editorial({title:'World First',caption:'A certified breakthrough in paper'},past).checks.supportedLabel);
+  assert(editorial({title:'Brisa',caption:'Las velas azules cruzan el río'},past).checks.freshCaption);
+});
+test('no new primitive or real build can be certified from simulation metadata',()=>{
+  const {claims}=require('../mechanisms/luna'),summary=claims(current.entries);
+  assert.deepEqual(summary.observed,['plume','ridge']);assert.equal(summary.documentedPhysicalTrials,0);
+  assert.deepEqual(summary.certifiedBreakthroughs,[]);
+  const fake={model:{nodes:[{type:'ridge'}],report:{physicalTrial:'passed'}}};
+  assert.throws(()=>claims([...current.entries,fake]),/independent/);
+  fake.model.nodes[0].type='magic-hinge';fake.model.report.physicalTrial='pending';
+  assert.throws(()=>claims([...current.entries,fake]),/independent/);
+});
+test('a proposal that only just clears v2 is rejected without the stronger pair',()=>{
+  const weak=strong.replace('36 45 84','35 44 82').replace('8 7 27','8 7 26').replace('7 8 30','8 7 31').replace('7 12 23','8 12 23');
+  const r=evaluate(weak);
+  assert(r.parts.every(t=>t.distance>=.18)&&r.checks.twoIndependent);
+  assert(!r.checks.twoStrong&&!r.checks.newCoupling);
+});
+test('a fabricated grid-only difference fails at the intervening angles',()=>{
+  const m=compile(strong),t=trace(m);
+  const old=structuredClone(t);old.title='Midpoint template';old.caption='A quiet boat';old.pairs=[];old.shape='other';
+  for(const track of old.tracks)for(const frame of track.dense.slice(1))frame[1]+=2;
+  const q=report(m,t,[...historyV1,old]);assert(q.parts.every(p=>p.midpointDistance===0));
+  assert.equal(q.credited,0);assert.equal(q.status,'rejected');
+});
+test('independent Git replay accepts exactly one reviewed file and refuses a missing review, unsupported claim, or bypass',t=>{
+  const {form,validateReview}=require('../mechanisms/handoff');
+  const {verifyCommit}=require('../mechanisms/verify-commit');
+  const repo=fs.mkdtempSync(path.join(os.tmpdir(),'foldscript-public-check-'));t.after(()=>fs.rmSync(repo,{recursive:true,force:true}));
+  const store=path.join(repo,'paper-popups/foldscript/mechanisms');
+  fs.mkdirSync(store,{recursive:true});
+  for(const dir of ['proposals','library'])baselineCopy(path.resolve('mechanisms',dir),path.join(store,dir));
+  const git=(...args)=>require('node:child_process').execFileSync('git',args,{cwd:repo,encoding:'utf8'}).trim();
+  git('init','--quiet');git('config','user.name','Simulation fixture');git('config','user.email','example@example.invalid');
+  git('add','.');git('commit','-qm','Historical sources');
+  const head=git('rev-parse','HEAD');
+  const draft=run(['create','silver-moon','weave'],store),e=audit(store).entries.at(-1);
+  const file='paper-popups/foldscript/'+draft.saved;
+  const sha=git('hash-object',file),review=form(e,sha,head);populate(review,e.evidence);
+  const msg=validateReview(review,e,form(e,sha,head)).commitMessage;
+  git('add',file);const tree=git('write-tree');
+  const commit=(body,treeId=tree)=>git('commit-tree',treeId,'-p',head,'-m',body);
+  const verify=tip=>verifyCommit(repo,head,head,tip);
+  assert.throws(()=>verify(commit('My 100% original mechanism')),/review receipt/);
+  assert.throws(()=>verify(commit(msg.replace(sha,'f'.repeat(40)))),/parent and uploaded blob/);
+  const verdict=verify(commit(msg));assert.equal(verdict.blob,sha);assert.equal(verdict.grade,'motion candidate');
+  const spoof=JSON.parse(msg.split('\n\n')[1]);spoof.physicalTested=true;
+  assert.throws(()=>verify(commit(msg.split('\n\n')[0]+'\n\n'+JSON.stringify(spoof))),/Unexpected review/);
+  fs.writeFileSync(path.join(store,'luna.js'),'throw Error("must never run submitted code")');
+  git('add','.');assert.throws(()=>verify(commit(msg,git('write-tree'))),/exactly one file/);
 });

@@ -17,6 +17,11 @@ async function pack(){
     }
   }
   const db=require('../mechanisms/luna').audit(),motions={},pending=[];
+  if(db.count>require('../mechanisms/luna').baseline.count){
+    // Never publish a candidate that exists only on disk, or whose Git
+    // review does not reproduce from the trusted validator and exact blobs.
+    require('../mechanisms/verify-commit').verifyRelease(db);
+  }
   for(const {model:m,key,src} of db.entries){
     if(key.endsWith('.fold')){pending.push(src);continue;}
     const t=await load(m),side=['iris','chime'].includes(key);
@@ -24,7 +29,7 @@ async function pack(){
     motions[key]={title:m.title,src,thumb:'data:image/webp;base64,'+(await pic.webp({quality:90}).toBuffer()).toString('base64')};
   }
   let js='(function(){\n"use strict";\nconst lib=Object.create(null), require=name=>lib[name];\n';
-  for(const name of ['geometry','coupled','compiler','art','designer','print','kinematics','visibility','originality','motions','invent','render']){
+  for(const name of ['geometry','coupled','compiler','art','designer','print','kinematics','visibility','editorial','originality','motions','invent','render']){
     js+='lib["./'+name+'"]=(module=>{\n'+file('src/'+name+'.js')+'\nreturn module.exports;})({});\n';
   }
   const retrospective=JSON.parse(file('mechanisms/OriginalityAudit.json'));

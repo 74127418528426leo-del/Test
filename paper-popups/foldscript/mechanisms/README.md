@@ -16,11 +16,13 @@ One moving crease can act as the spine of another small book. A second mechanism
 | [Cathedral Chimes](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#chime) | Five smaller inverted tents swing from peak folds at different heights. | [chime.fold](library/chime.fold) | [PDF](../site/chime.pdf) | [PDF](../site/chime-A4.pdf) |
 | [Ribbon Waltz](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#waltz) | Each carrier switches sides for the next hinge. | [waltz.fold](library/waltz.fold) | [PDF](../site/waltz.pdf) | [PDF](../site/waltz-A4.pdf) |
 
-## Originality v2
+## Originality v3
 
 [Review the 100-card audit](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#audit) · [Full requirements](ORIGINALITY.md) · [Evidence for every card](OriginalityAudit.json)
 
 The first 103 proposals are preserved under their historical standard. All 100 entries in the batch numbered 0004–0103 met the earlier rule. None met all the new mechanical requirements. This is a stricter test of movement, separate from paper feasibility.
+
+Review the [independent Git check](verify-commit.js) and [research standard](RESEARCH.md) before claiming a breakthrough. A design needs an unseen hinge route and two linked paths that each clear 0.200 on two angle grids. One must reach 0.220 on the main grid. Repeated or lightly edited captions can fail independently.
 
 ## Create and remember
 
@@ -46,6 +48,6 @@ plume B A.fore 95 right 23 33 65 36 52
 
 The [admission checks](../src/motions.js) cover 721 angles from 0° to 180°. Closing follows the same path in reverse. They measure rigidity, fold and pad alignment, support bounds, connectivity, leaf crossings and sampled surface penetration. Intentional glue contact and flat closure are permitted. A conservative convex hull covers side notches. Each printable net must have a single closed perimeter and adequate spacing in both formats.
 
-The [v2 screen](../src/originality.js) requires a new hinge tree and a new pair of jointly visible, linked paths. At least two thirds of passengers and two thirds of their moving paper must qualify. The writer retains the earlier physical and print checks. View all 91 projections in Motion Lab and use the [reviewed GitHub handoff](START_HERE.md). The [generator](../src/invent.js) searches up to 360 layouts. It can exhaust a family and return no result.
+The [v3 screen](../src/originality.js) requires a new hinge tree and a new pair of jointly visible, linked paths. At least two thirds of passengers and two thirds of their moving paper must qualify. The writer retains the earlier physical and print checks. View all 91 projections in Motion Lab and use the [reviewed GitHub handoff](START_HERE.md). The [generator](../src/invent.js) searches up to 360 layouts. It can exhaust a family and return no result.
 
 **Physical trial pending.** These models assume rigid zero-thickness paper. Sampling can miss interference between positions. Print the three-piece pilot at 100%, measure the 25.4 mm bar and test thin paper. Record glue, paper thickness, first catch angle and three slow opening cycles. Stop at resistance. Check friction, layer buildup and fatigue before relying on the pattern.
