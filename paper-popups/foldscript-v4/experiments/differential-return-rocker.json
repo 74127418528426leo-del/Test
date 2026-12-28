@@ -1,0 +1,161 @@
+{
+  "format": "foldlab/1",
+  "id": "differential-return-rocker",
+  "title": "Differential Return Rocker",
+  "hypothesis": "Two independently guided carriages locate a floating joint that pulls a fixed-axis rocker through a return while both carriages continue translating.",
+  "book": {
+    "width": 180,
+    "depth": 55,
+    "spine": 8,
+    "deck": 4.7,
+    "window": [
+      94,
+      55,
+      49
+    ]
+  },
+  "stock": {
+    "paper": 0.3,
+    "guide": 0.5,
+    "friction": 0.25,
+    "jointRelief": 1.5
+  },
+  "parameters": {
+    "r1": 19.5,
+    "r2": 9.5,
+    "driveS": 33,
+    "driveT": 22.5,
+    "anchor": 16,
+    "bridgeS": 13.5,
+    "bridgeT": 13,
+    "rocker": 26,
+    "tie": 16.5
+  },
+  "nodes": [
+    {
+      "id": "B",
+      "op": "page",
+      "at": "r1"
+    },
+    {
+      "id": "D",
+      "op": "page",
+      "at": "r2"
+    },
+    {
+      "id": "S",
+      "op": "slide",
+      "from": "B",
+      "length": "driveS",
+      "branch": 1,
+      "track": [
+        0,
+        4.7,
+        1,
+        0,
+        0.5,
+        54
+      ],
+      "lane": 58.5,
+      "width": 5
+    },
+    {
+      "id": "T",
+      "op": "slide",
+      "from": "D",
+      "length": "driveT",
+      "branch": 1,
+      "track": [
+        0,
+        8.7,
+        1,
+        0,
+        0.5,
+        54
+      ],
+      "lane": 74,
+      "width": 5
+    },
+    {
+      "id": "Q",
+      "op": "pin",
+      "a": "S",
+      "b": "T",
+      "length": "bridgeS",
+      "tie": "bridgeT",
+      "branch": -1,
+      "lanes": [
+        101,
+        95.5
+      ],
+      "widths": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "H",
+      "op": "anchor",
+      "at": "anchor"
+    },
+    {
+      "id": "R",
+      "op": "pin",
+      "a": "H",
+      "b": "Q",
+      "length": "rocker",
+      "tie": "tie",
+      "branch": 1,
+      "lanes": [
+        112.5,
+        81
+      ],
+      "widths": [
+        10,
+        3
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Rocker",
+      "mode": "angle",
+      "from": "H",
+      "to": "R"
+    },
+    {
+      "label": "First bridge arm",
+      "mode": "angle",
+      "from": "S",
+      "to": "Q"
+    },
+    {
+      "label": "Second bridge arm",
+      "mode": "angle",
+      "from": "T",
+      "to": "Q"
+    },
+    {
+      "label": "First carriage",
+      "mode": "position",
+      "to": "S"
+    },
+    {
+      "label": "Second carriage",
+      "mode": "position",
+      "to": "T"
+    }
+  ],
+  "prediction": {
+    "channel": 0,
+    "event": "peak",
+    "window": [
+      67,
+      83
+    ],
+    "returnMin": 12
+  },
+  "control": {
+    "driveT": 18.5
+  }
+}

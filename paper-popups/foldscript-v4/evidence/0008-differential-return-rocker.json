@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "index": 8,
+  "id": "differential-return-rocker",
+  "source": "experiments/differential-return-rocker.json",
+  "sourceSHA256": "028806606ed4fcb3479598eddcd8e73f1717c74002cf296a15be15ccd0cf055d",
+  "parent": "ffa8034770a1d4461b65ca3cbb9f41c480ece74d9e3048d6f569e19b03072a62",
+  "result": {
+    "status": "experimental model",
+    "graph": "c360dc79fe1dba5a92fe8a94724df299e0cf43125938307726b8ad17a88854e5",
+    "trace": "60eaf8f6c425d5b73b953e155d52a8fd751831d5b0392ca9f50414847650a5b7",
+    "replay": "8abed6cc2cb81b7b2a4eef3e57940fe4d403ba243ff852e8a5edce0e6bafd3fa",
+    "sameGraph": [],
+    "sameMotion": [],
+    "nearest": [
+      {
+        "label": "Rocker",
+        "unit": "°",
+        "span": 43.7947745,
+        "closest": {
+          "id": "dual-anchor-bridge",
+          "label": "Shuttle",
+          "unit": "mm",
+          "rms": 0.2682449
+        }
+      },
+      {
+        "label": "First bridge arm",
+        "unit": "°",
+        "span": 123.2944408,
+        "closest": {
+          "id": "return-shuttle",
+          "label": "Drive slide",
+          "unit": "mm",
+          "rms": 0.0635132
+        }
+      },
+      {
+        "label": "Second bridge arm",
+        "unit": "°",
+        "span": 56.4241299,
+        "closest": {
+          "id": "dual-anchor-bridge",
+          "label": "Other bridge arm",
+          "unit": "°",
+          "rms": 0.2886586
+        }
+      },
+      {
+        "label": "First carriage",
+        "unit": "mm",
+        "span": 39.2441031,
+        "closest": {
+          "id": "shared-slider",
+          "label": "Carriage",
+          "unit": "mm",
+          "rms": 0.0119845
+        }
+      },
+      {
+        "label": "Second carriage",
+        "unit": "mm",
+        "span": 19.0031021,
+        "closest": {
+          "id": "return-shuttle",
+          "label": "Drive slide",
+          "unit": "mm",
+          "rms": 0.0702464
+        }
+      }
+    ],
+    "solver": "FoldScript Research 4.0",
+    "experiment": "differential-return-rocker",
+    "grade": "experimental only",
+    "physicalTrial": "unverified",
+    "countsPerModel": {
+      "opening": 721,
+      "closing": 721,
+      "offGrid": 36
+    },
+    "unit": "°",
+    "nominal": {
+      "event": {
+        "angle": 76.8985,
+        "value": 77.9033835,
+        "end": 49.284916,
+        "amount": 28.6184674,
+        "lead": 23.4917205,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [
+        {
+          "pair": "S–Q / cover",
+          "min": 0,
+          "max": 0.75,
+          "samples": 4
+        },
+        {
+          "pair": "B–S / cover",
+          "min": 152.5,
+          "max": 180,
+          "samples": 117
+        }
+      ],
+      "flaggedSamples": 121,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1.6654146,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.5502144,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 13.0904673,
+          "max": 52.3345854
+        },
+        "T": {
+          "min": 12.9891085,
+          "max": 31.9923428
+        }
+      }
+    },
+    "control": {
+      "event": {
+        "angle": 180,
+        "value": 106.8660699,
+        "end": 106.8660699,
+        "amount": 0,
+        "lead": 54.1498264,
+        "matched": false
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [
+        {
+          "pair": "B–S / cover",
+          "min": 152.5,
+          "max": 180,
+          "samples": 117
+        }
+      ],
+      "flaggedSamples": 117,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1.6654146,
+        "angle": 0
+      },
+      "reserve": {
+        "id": "S",
+        "value": 0.5502144,
+        "angle": 90
+      },
+      "ranges": {
+        "S": {
+          "min": 13.0904673,
+          "max": 52.3345854
+        },
+        "T": {
+          "min": 8.986752,
+          "max": 27.9912387
+        }
+      }
+    },
+    "maxControlDifference": 65.771588,
+    "predictionSupportedInModel": true,
+    "variations": [
+      {
+        "key": "r1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 2.6067764
+      },
+      {
+        "key": "r1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 2.6956947
+      },
+      {
+        "key": "r2",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 1.9570576
+      },
+      {
+        "key": "r2",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 1.9646193
+      },
+      {
+        "key": "driveS",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 2.6980167
+      },
+      {
+        "key": "driveS",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 2.6091694
+      },
+      {
+        "key": "driveT",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 1.982616
+      },
+      {
+        "key": "driveT",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 1.971807
+      },
+      {
+        "key": "anchor",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.5832146
+      },
+      {
+        "key": "anchor",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.6232168
+      },
+      {
+        "key": "bridgeS",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 2.6453128
+      },
+      {
+        "key": "bridgeS",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 2.5825288
+      },
+      {
+        "key": "bridgeT",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 1.9800935
+      },
+      {
+        "key": "bridgeT",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 1.9729826
+      },
+      {
+        "key": "rocker",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.8947251
+      },
+      {
+        "key": "rocker",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.9307903
+      },
+      {
+        "key": "tie",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.9559231
+      },
+      {
+        "key": "tie",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.9220385
+      }
+    ],
+    "flags": [
+      "Stock overlap at 121 of 757 sampled positions.",
+      "A raised spine requires an open centre for the driver. Supports and pin clearances need a bench trial."
+    ],
+    "limits": [
+      "Prescribed assembly branch. No guarantee of passive motion or reverse travel.",
+      "Contact screen covers finite rectangular strips, leaves and 1 mm shaft envelopes. Bearings, carriage, guides, adhesives, flex and relief regions remain unresolved.",
+      "No physical or originality certification. No V3 publication."
+    ]
+  }
+}
