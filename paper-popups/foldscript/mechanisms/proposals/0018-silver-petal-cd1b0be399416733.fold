@@ -1,0 +1,11 @@
+foldscript 1
+card "Silver Petal" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 108 24 32 67
+ridge B book 129 109 20 12 65
+plume C B.inside 181 left 35 25 70 25 45
+plume D B.inside 225 left 28 18 62 20 51
+plume E B.fore 198 left 32 22 66 31 43
+plume F B.aft 150 right 26 15 82 39 24
