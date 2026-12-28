@@ -1,0 +1,9 @@
+foldscript 1
+card "Cobalt Solstice" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 25 21 55
+ridge B A.aft 51 158 27 17 48
+plume C A.fore 204 right 32 36 75 37 29
+ridge D A.inside 12 160 17 7 27
