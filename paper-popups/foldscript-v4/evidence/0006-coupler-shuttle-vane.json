@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "index": 6,
+  "id": "coupler-shuttle-vane",
+  "source": "experiments/coupler-shuttle-vane.json",
+  "sourceSHA256": "99822aa13d10417857b389b5c2bd166ed0c73505f11776031282e448c13504fa",
+  "parent": "a046e3fe6db4a20e33d6858f290f32cfe3a10549ade43be7875fa53afbdfcdba",
+  "result": {
+    "status": "experimental model",
+    "graph": "42fab7cdafc2b918069b7051d788d64f9702e9d22b0c6cd56fb91d8962a5baf1",
+    "trace": "eee2c64e20d2b0130053ffd2ebd223ab31eefa07d3e5c1e1b343ca0966423996",
+    "replay": "b03381d8fbde8fa8f609d440412cd816cebfea4c0fbc4ea18de5b3605dcb16fd",
+    "sameGraph": [],
+    "sameMotion": [],
+    "nearest": [
+      {
+        "label": "Inner petal",
+        "unit": "°",
+        "span": 54.731209,
+        "closest": {
+          "id": "raised-spine",
+          "label": "Petal 1",
+          "unit": "°",
+          "rms": 0
+        }
+      },
+      {
+        "label": "Shuttle",
+        "unit": "mm",
+        "span": 9.4807071,
+        "closest": {
+          "id": "return-shuttle",
+          "label": "Drive slide",
+          "unit": "mm",
+          "rms": 0.2337516
+        }
+      },
+      {
+        "label": "Outer vane",
+        "unit": "°",
+        "span": 86.6698637,
+        "closest": {
+          "id": "raised-spine",
+          "label": "Petal 1",
+          "unit": "°",
+          "rms": 0.0838465
+        }
+      },
+      {
+        "label": "Drive slide",
+        "unit": "mm",
+        "span": 38.6163827,
+        "closest": {
+          "id": "raised-spine",
+          "label": "Carriage",
+          "unit": "mm",
+          "rms": 0
+        }
+      }
+    ],
+    "solver": "FoldScript Research 4.0",
+    "experiment": "coupler-shuttle-vane",
+    "grade": "experimental only",
+    "physicalTrial": "unverified",
+    "countsPerModel": {
+      "opening": 721,
+      "closing": 721,
+      "offGrid": 36
+    },
+    "unit": "mm",
+    "nominal": {
+      "event": {
+        "angle": 32.4645,
+        "value": 13.5137518,
+        "end": 4.3933293,
+        "amount": 9.1204225,
+        "lead": 1.2988748,
+        "matched": true
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [
+        {
+          "pair": "pin B / Q–T",
+          "min": 101.25,
+          "max": 103.75,
+          "samples": 12
+        }
+      ],
+      "flaggedSamples": 12,
+      "clearance": 0.2,
+      "margin": {
+        "id": "S",
+        "value": 1.1733431,
+        "angle": 151.75
+      },
+      "reserve": {
+        "id": "T",
+        "value": 0.2495898,
+        "angle": 76.75
+      },
+      "ranges": {
+        "S": {
+          "min": 6.1733431,
+          "max": 44.7897266
+        },
+        "T": {
+          "min": 4.0327202,
+          "max": 13.5137499
+        }
+      }
+    },
+    "control": {
+      "event": {
+        "angle": 0,
+        "value": 13.5111626,
+        "end": 8.0396485,
+        "amount": 5.4715141,
+        "lead": 0,
+        "matched": false
+      },
+      "residual": 0,
+      "reverseError": 0,
+      "dead": [],
+      "conflicts": [
+        {
+          "pair": "H–P / cover",
+          "min": 0,
+          "max": 24.5,
+          "samples": 104
+        },
+        {
+          "pair": "pin B / Q–T",
+          "min": 4,
+          "max": 102,
+          "samples": 204
+        },
+        {
+          "pair": "pin B / H–P",
+          "min": 6.25,
+          "max": 16.5,
+          "samples": 44
+        },
+        {
+          "pair": "pin P / cover",
+          "min": 22.25,
+          "max": 27.5,
+          "samples": 23
+        }
+      ],
+      "flaggedSamples": 221,
+      "clearance": 0.2,
+      "margin": {
+        "id": "T",
+        "value": 7.4515806,
+        "angle": 166.25
+      },
+      "reserve": {
+        "id": "T",
+        "value": 0.2495879,
+        "angle": 103.25
+      },
+      "ranges": {
+        "S": {
+          "min": 13.6055273,
+          "max": 37.7897266
+        },
+        "T": {
+          "min": 7.9515806,
+          "max": 13.5111626
+        }
+      }
+    },
+    "maxControlDifference": 4.357583,
+    "predictionSupportedInModel": true,
+    "variations": [
+      {
+        "key": "r",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.1093889
+      },
+      {
+        "key": "r",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.1466086
+      },
+      {
+        "key": "L",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.1101888
+      },
+      {
+        "key": "L",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.1480618
+      },
+      {
+        "key": "h1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.2466086
+      },
+      {
+        "key": "h1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.2093889
+      },
+      {
+        "key": "arm1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.2472455
+      },
+      {
+        "key": "arm1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.2106593
+      },
+      {
+        "key": "tie1",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.1660352
+      },
+      {
+        "key": "tie1",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.1284776
+      },
+      {
+        "key": "shuttleTie",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0.214717
+      },
+      {
+        "key": "shuttleTie",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0.2105576
+      },
+      {
+        "key": "vane",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "vane",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "vaneTie",
+        "delta": -0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      },
+      {
+        "key": "vaneTie",
+        "delta": 0.1,
+        "reachable": true,
+        "maxDeviation": 0
+      }
+    ],
+    "flags": [
+      "Stock overlap at 12 of 757 sampled positions.",
+      "A raised spine requires an open centre for the driver. Supports and pin clearances need a bench trial.",
+      "Coupler offset brackets have no modeled material."
+    ],
+    "limits": [
+      "Prescribed assembly branch. No guarantee of passive motion or reverse travel.",
+      "Contact screen covers finite rectangular strips, leaves and 1 mm shaft envelopes. Bearings, carriage, guides, adhesives, flex and relief regions remain unresolved.",
+      "No physical or originality certification. No V3 publication."
+    ]
+  }
+}
