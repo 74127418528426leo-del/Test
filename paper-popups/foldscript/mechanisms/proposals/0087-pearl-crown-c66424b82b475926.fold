@@ -1,0 +1,10 @@
+foldscript 1
+card "Pearl Crown" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 9 25 61
+ridge B book 126 112 25 12 82
+plume C B.inside 163 left 35 30 89 22 48
+ridge D A.fore 21 94 33 38 77
+ridge E D.inside 32 39 12 10 25
