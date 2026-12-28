@@ -1,0 +1,10 @@
+foldscript 1
+card "Opal Crown" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 10 13 76
+plume B A.aft 99 left 33 28 68 25 63
+ridge C A.fore 106 25 19 33 61
+ridge D C.aft 108 21 11 11 33
+plume E A.inside 79 left 27 14 89 27 41
