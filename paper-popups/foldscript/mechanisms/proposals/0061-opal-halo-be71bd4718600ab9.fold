@@ -1,0 +1,11 @@
+foldscript 1
+card "Opal Halo" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 72 31 22 63
+ridge B book 88 72 18 30 75
+ridge C book 166 72 17 19 78
+plume D A.inside 69 left 28 32 72 22 26
+plume E A.fore 39 right 35 16 57 35 24
+plume F B.inside 147 left 19 24 51 30 34
