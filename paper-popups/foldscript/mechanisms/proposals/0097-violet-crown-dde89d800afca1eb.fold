@@ -1,0 +1,10 @@
+foldscript 1
+card "Violet Crown" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 109 15 8 66
+ridge B book 129 109 12 15 78
+plume C A.aft 58 right 22 34 88 37 55
+ridge D B.inside 136 95 27 8 56
+plume E B.aft 186 left 35 33 79 36 52
