@@ -4,7 +4,7 @@
 
 [Explore seven cards](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#lab) · [Create a motion](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#create) · [Instructions for Luna](foldscript/mechanisms/START_HERE.md) · [Programs and printable kits](foldscript/mechanisms/README.md) · [Watch all seven](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/Motions.mp4)
 
-One crease can carry another hinge. Start with the three-piece First Flight, then watch ten petals move together in Celestial Bloom. The proposal writer checks the saved movements before adding a separate trial.
+One crease can carry another hinge. Start with the three-piece First Flight, then watch ten petals move together in Celestial Bloom. The [Originality v2 standard](foldscript/mechanisms/ORIGINALITY.md) requires two distinct, visible movements in a new hinge relationship. [Review the 100 earlier proposals](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#audit) to see which checks each passed.
 
 [![Celestial Bloom](foldscript/site/Bloom.jpg)](foldscript/mechanisms/README.md)
 

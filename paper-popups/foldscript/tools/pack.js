@@ -24,9 +24,12 @@ async function pack(){
     motions[key]={title:m.title,src,thumb:'data:image/webp;base64,'+(await pic.webp({quality:90}).toBuffer()).toString('base64')};
   }
   let js='(function(){\n"use strict";\nconst lib=Object.create(null), require=name=>lib[name];\n';
-  for(const name of ['geometry','coupled','compiler','art','designer','print','motions','invent','render']){
+  for(const name of ['geometry','coupled','compiler','art','designer','print','kinematics','visibility','originality','motions','invent','render']){
     js+='lib["./'+name+'"]=(module=>{\n'+file('src/'+name+'.js')+'\nreturn module.exports;})({});\n';
   }
+  const retrospective=JSON.parse(file('mechanisms/OriginalityAudit.json'));
+  if(retrospective.through.head!==require('../mechanisms/luna').baseline.head)throw Error('Wrong historical snapshot.');
+  js+='const stats='+JSON.stringify(retrospective.totals)+',legacyCount='+retrospective.through.count+';\n';
   js+='const motions='+JSON.stringify(motions)+',pending='+JSON.stringify(pending)+',examples='+JSON.stringify(examples)+',thumbs='+JSON.stringify(thumbs)+';\n'+file('src/app.js')+'\n})();';
   const css='/*'+file(fonts+'OFL.txt')+'*/\n'+[400,700].map((weight,i)=>'@font-face{font-family:DM;font-weight:'+weight+';font-display:swap;src:url(data:font/ttf;base64,'+embed('DMSans_'+(i?'700Bold':'400Regular')+'.ttf')+') format("truetype")}').join('\n')+file('src/style.css');
   fs.writeFileSync('site/index.html',file('src/index.html').replace('/* STYLE */',()=>css).replace('/* APP */',()=>js.replace(/<\/script/gi,'<\\/script')));

@@ -16,6 +16,12 @@ One moving crease can act as the spine of another small book. A second mechanism
 | [Cathedral Chimes](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#chime) | Five smaller inverted tents swing from peak folds at different heights. | [chime.fold](library/chime.fold) | [PDF](../site/chime.pdf) | [PDF](../site/chime-A4.pdf) |
 | [Ribbon Waltz](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#waltz) | Each carrier switches sides for the next hinge. | [waltz.fold](library/waltz.fold) | [PDF](../site/waltz.pdf) | [PDF](../site/waltz-A4.pdf) |
 
+## Originality v2
+
+[Review the 100-card audit](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#audit) · [Full requirements](ORIGINALITY.md) · [Evidence for every card](OriginalityAudit.json)
+
+The first 103 proposals are preserved under their historical standard. All 100 entries in the batch numbered 0004–0103 met the earlier rule. None met all the new mechanical requirements. This is a stricter test of movement, separate from paper feasibility.
+
 ## Create and remember
 
 Choose a family in **Motion Lab**, select **Generate**, then press **Play**. **Save draft** keeps an editable copy in this browser. **Download .fold** keeps a portable file. For a custom program, edit **Source**, compile, then use **Check motion**. **Copy brief** tells Luna how to save to the [separate GitHub history](proposals/). [Preview the latest included proposal](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/#proposal).
@@ -40,8 +46,6 @@ plume B A.fore 95 right 23 33 65 36 52
 
 The [admission checks](../src/motions.js) cover 721 angles from 0° to 180°. Closing follows the same path in reverse. They measure rigidity, fold and pad alignment, support bounds, connectivity, leaf crossings and sampled surface penetration. Intentional glue contact and flat closure are permitted. A conservative convex hull covers side notches. Each printable net must have a single closed perimeter and adequate spacing in both formats.
 
-A proposal needs 3 mm of folded outer-edge clearance, 17 mm of open height and a carried tip moving at least 6 mm relative to the book bisector. At 13 angles, the signature records changes in orientation and tip displacement divided by closed reach from the spine. It ignores translation along the spine and compares the full track under left/right and leaf reflection. The distance is the root mean square of the combined displacement differences and half-weighted squared bearing differences. At least one moving child must be 0.105 or farther from every recorded track of the same type. These criteria apply to this archive. They cannot establish global originality or judge beauty.
-
-The [generator](../src/invent.js) tries up to 96 hinge layouts and ranks feasible results. The best candidates then face the full checks. Run `node mechanisms/luna.js verify` from FoldScript for a fresh record and `npm test` for negative cases. The [proposal procedure](START_HERE.md) preserves prior work. Public release requires a separate review.
+The [v2 screen](../src/originality.js) requires a new hinge tree and a new pair of jointly visible, linked paths. At least two thirds of passengers and two thirds of their moving paper must qualify. The writer retains the earlier physical and print checks. View all 91 projections in Motion Lab and use the [reviewed GitHub handoff](START_HERE.md). The [generator](../src/invent.js) searches up to 360 layouts. It can exhaust a family and return no result.
 
 **Physical trial pending.** These models assume rigid zero-thickness paper. Sampling can miss interference between positions. Print the three-piece pilot at 100%, measure the 25.4 mm bar and test thin paper. Record glue, paper thickness, first catch angle and three slow opening cycles. Stop at resistance. Check friction, layer buildup and fatigue before relying on the pattern.

@@ -377,7 +377,8 @@ $('export').onclick=()=>{
   };
   if(hasRecorder)$('record').onclick=record;
 };
-const {admit,index:motionIndex}=require('./motions'),{invent}=require('./invent');
+const {admit,index:motionIndex,trace,standard}=require('./motions'),{invent}=require('./invent');
+const {report:motionProof}=require('./originality'),{cameras}=require('./visibility');
 const labels={
   bloom:['Twin wing fans','Two banks of feathers turn away from a shared ridge.'],
   firebird:['Reversing wings','A second ridge carries wings back across the first fold.'],
@@ -405,12 +406,20 @@ function refreshShelf(){
     drafts=readDrafts();
     $('memory').textContent=drafts.length+' on this device. Downloads and GitHub proposals are separate copies.';
   }catch(e){$('memory').textContent='Storage unavailable. Download your source.';}
-  for(const [i,src] of [...pending,...drafts].entries()){
+  const query=$('shelfFilter').value.trim().toLowerCase();
+  const records=[...pending,...drafts].map((src,i)=>({src,i})).reverse();
+  for(const {i,src} of records){
+    const title=src.match(/^card "([^"]+)"/m)?.[1]||'Open .fold',no=String(i+1).padStart(4,'0');
+    if(query&&!title.toLowerCase().includes(query)&&!(i<pending.length&&no.includes(query)))continue;
     const b=document.createElement('button'),small=document.createElement('small');
-    small.textContent=i<pending.length?'GitHub proposal':'On device';
-    b.append(src.match(/^card "([^"]+)"/m)?.[1]||'Open .fold',small);b.onclick=()=>showMotion(src);shelf.appendChild(b);
+    small.textContent=i<pending.length?no+' · '+(i<legacyCount?'v1 archive':'v2 trial'):'On device';
+    b.append(title,small);b.onclick=()=>showMotion(src);shelf.appendChild(b);
   }
+  $('shelfTotal').textContent=shelf.childElementCount+' of '+records.length;
+  if(!shelf.childElementCount)shelf.textContent='No matching motions.';
 }
+  // Device drafts are never treated as verified GitHub records.
+$('shelfFilter').oninput=refreshShelf;
 function result(text,kind=''){
   $('motionResult').className=kind;$('motionResult').textContent=text;
 }
@@ -419,7 +428,13 @@ function refreshLab(){
   for(const b of all('[data-motion]'))b.setAttribute('aria-pressed',b.dataset.motion===key);
   $('nowPlaying').textContent=key?m.title+' · '+labels[key][1]:m.title+' · '+(pending.includes(m.src)?'GitHub proposal. Paper trial pending.':'Choose a motion or create your own.');
   $('keep').disabled=true;accepted=null;
-  result('Generate a candidate or check the current design against '+known.length+' recorded motions and your drafts.');
+  $('verdict').hidden=true;
+  result('Compare with '+known.length+' recorded designs and your drafts. A pass qualifies a candidate for review.');
+  const index=pending.indexOf(m.src);
+  if(index>=0&&index<legacyCount){
+    result('Archive '+String(index+1).padStart(4,'0')+' · Passed the earlier standard. This review uses only the designs available at that point.');
+    showEvidence(historical(index));
+  }
   refreshShelf();
 }
 function labMode(create){
@@ -459,7 +474,7 @@ function autoTitle(arc){
 async function proposal(action){
   if(!safeToChange())return;
   const generating=action==='invent',active=m.src;
-  stop();accepted=null;
+  stop();accepted=null;$('verdict').hidden=true;
   for(const id of ['keep','admit','invent'])$(id).disabled=true;
   result(generating?'Searching hinge arrangements…':'Checking joints, sheets and motion history…');
   await new Promise(ok=>setTimeout(ok,45));
@@ -470,6 +485,7 @@ async function proposal(action){
     if(generating)await install(entry.model,true,true);
     if(m.src!==entry.model.src||dirty)return;
     m.report=entry.model.report;updateReport();
+    showEvidence(entry.evidence);
     if(action==='keep'){
       if(drafts.length>=64)throw Error('This device has 64 drafts. Download the .fold to keep it.');
       try{localStorage.setItem(draftsKey,JSON.stringify([...drafts,m.src]));}
@@ -478,10 +494,12 @@ async function proposal(action){
       $('labTitle').value='';return;
     }
     accepted=m.src;$('keep').disabled=false;
-    const b=entry.best;
-    result((generating?entry.tested+' candidates tested. ':'')+'Part '+b.part+' moves '+b.swing.toFixed(1)+' mm. Motion distance '+b.distance.toFixed(3)+' against a 0.105 minimum. 721 poses checked. Paper trial pending.','ok');
+    result((generating?entry.tested+' layouts searched. ':'')+'Candidate passed 721 poses, 91 projections and print checks. Visual review and paper trial pending.','ok');
     if(generating){labView();focusModel();toast(m.title+' · Ready to play');}
-  }catch(e){result(e.message,'error');}
+  }catch(e){
+    result(e.evidence?'The design needs another pass. Open the comparison for the reasons.':e.message,'error');
+    if(e.evidence)showEvidence(e.evidence);
+  }
   finally{$('admit').disabled=false;$('invent').disabled=false;}
 }
 for(const id of ['admit','invent','keep'])$(id).onclick=()=>{
@@ -489,20 +507,89 @@ for(const id of ['admit','invent','keep'])$(id).onclick=()=>{
   proposal(id);
 };
 $('copyBrief').onclick=async()=>{
-  const brief='Create one original paper mechanism in 74127418528426leo-del/Test, branch pop-up-cards. Read paper-popups/foldscript/mechanisms/START_HERE.md first. Follow the checked proposal procedure. Choose a beautiful new motion. Use the attached .fold if supplied. Save only the new numbered proposal on GitHub and verify its bytes. Never edit past records or weaken a check. Report the link, nearest match and untested paper limits. If blocked, identify the failed step.';
+  const brief='Work in 74127418528426leo-del/Test on pop-up-cards. Read paper-popups/foldscript/mechanisms/START_HERE.md and ORIGINALITY.md at the current head. Use Originality v2. Propose one striking, physically linked motion, or use my attached .fold. State the intended reveal and nearest earlier design. Use the unmodified writer against the complete archive. Show the new pair, per-part matches, coverage and simultaneous visibility. Inspect all 13 angles in seven views, closing and both print layouts. If you cannot complete review, say so and keep it local. Follow the single-file handoff. Verify the exact GitHub blob and new commit. Never change an old design, lower a test, count a duplicate or invent a receipt. Stop if nothing qualifies. Call a pass a motion candidate only. New physical principles, beauty and paper testing need separate evidence.';
   try{await navigator.clipboard.writeText(brief);toast('Brief copied. Paste it into a Luna chat.');}
   catch{$('briefCopy').hidden=false;$('briefCopy').value=brief;$('briefCopy').select();}
 };
+function historical(i){
+  const count=Object.keys(motions).length+i;
+  return motionProof(compile(pending[i],12),known[count],known.slice(0,count));
+}
+const pct=v=>(v*100).toFixed(1)+'%';
+function scoreStrip(r){
+  return '<div class="scoreStrip">'+[[r.credited+'/'+r.carried,'Paths credited'],[pct(r.carriedShare),'Carried paper'],[r.mean.toFixed(3),'Mean distance']].map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')+'</div>';
+}
+function detailsHtml(r){
+  const pairs=r.witnesses.map(w=>'<p><strong>'+w.pair.join(' + ')+'</strong> appear together at '+w.shared.angles+' opening angles in '+w.shared.views+' views.</p>').join('');
+  const parts=r.parts.map(p=>'<article><div class="spread"><strong>Part '+esc(p.part)+' · '+esc(p.role)+'</strong><span class="seal'+(p.credited?' pass':'')+'">'+(p.credited?'Credited':!p.distinct?'Motion too close or short':!p.substantial?'Too little paper':p.visible.angles<4||p.visible.views<2?'Hidden':'Repeated role')+'</span></div><p>'+esc(p.match||'No matching type')+' · '+(p.distance??0).toFixed(4)+' nearest distance</p><small>'+p.travelMm.toFixed(1)+' mm travel · '+p.frames+'/36 separated positions · visible at '+p.visible.angles+' angles from '+p.visible.views+' views</small></article>').join('');
+  return '<p>'+r.comparedWith+' prior designs compared. '+pct(r.movingShare)+' of all moving paper qualifies.</p>'+scoreStrip(r)+pairs+
+    (r.reasons.length?'<ul>'+r.reasons.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')+
+    '<h2>Nearest earlier movements</h2><p class="muted">The first letter indicates a ridge or plume. The following letters trace aft, fore and inside hinges, with mirror images combined.</p>'+parts+
+    '<p class="muted">A simulated result only. Visual review, physical testing and any claim to a new principle need separate evidence.</p>';
+}
+function showEvidence(r){
+  const box=$('verdict');box.hidden=false;
+  box.innerHTML=scoreStrip(r)+'<button id="compareParts" class="text">'+(r.failures.length?'See why it missed v2':r.editorial.length?'Review writing requirements':'Review closest movements')+' →</button>';
+  $('compareParts').onclick=()=>{
+    dialog('Originality v2 · '+m.title,'<div class="reviewCopy">'+detailsHtml(r)+'</div><button class="wide" id="getEvidence">Download comparison · JSON</button>');
+    $('getEvidence').onclick=()=>saveText(JSON.stringify({source:m.src,standard,originality:r},null,2),'-originality.json','application/json');
+  };
+}
+function reviewHistory(){
+  stop();
+  const options=pending.slice(3,legacyCount).map((src,i)=>'<option value="'+(i+3)+'">'+String(i+4).padStart(4,'0')+' · '+esc(known[i+3+Object.keys(motions).length].title)+'</option>').join('');
+  dialog('The 100-card audit','<div class="reviewCopy"><div class="auditLead"><b>'+stats.mechanicalPass+' / '+stats.records+'</b><p>passed the new mechanical checks. All '+stats.records+' passed the earlier rule.</p></div>'+
+    '<p>'+stats.distinct+' of '+stats.carried+' carried parts clear the individual motion test. Each proposal is compared with earlier records only. Captions are scored separately.</p>'+
+    '<label for="historySelect">Review a proposal</label><select class="wide" id="historySelect">'+options+'</select><div id="historyDetail"></div></div>'+
+    '<button class="wide primary" id="loadHistorical">Open this card in 3D</button>');
+  const pick=$('historySelect');
+  pick.onchange=()=>$('historyDetail').innerHTML=detailsHtml(historical(+pick.value));
+  pick.value=String(Math.max(3,Math.min(legacyCount-1,pending.indexOf(m.src))));pick.onchange();
+  $('loadHistorical').onclick=()=>{$('modal').close();labMode(true);showMotion(pending[+pick.value]);};
+}
+$('history').onclick=reviewHistory;
+$('proof').onclick=async()=>{
+  if(!safeToChange())return;
+  stop();
+  const model=m,t=tex,angles=Array.from({length:13},(_,i)=>i*15);
+  dialog('Opening study · '+model.title,'<p class="muted">Select any view to inspect the full model. Read from 0° to 180° for opening, then reverse for closing. Edge-on views can show only a crease.</p><div class="spread"><b id="drawCount" role="status">Preparing views…</b><button class="text" id="reverseStudy">Show closing ↓</button></div><div id="study"></div>','studyDialog');
+  const grid=$('study'),count=$('drawCount');
+  let n=0;
+  $('reverseStudy').onclick=()=>{
+    const reverse=grid.classList.toggle('reverse');
+    $('reverseStudy').textContent=reverse?'Show opening ↓':'Show closing ↓';
+  };
+  for(const a of angles){
+    await new Promise(ok=>requestAnimationFrame(ok));
+    if(!grid.isConnected||!$('modal').open||model!==m)return;
+    const row=document.createElement('section');row.className='viewRow';
+    row.innerHTML='<b>'+a+'°</b>';grid.appendChild(row);
+    for(const [name,[x,y,z]] of Object.entries(cameras)){
+      const b=document.createElement('button'),c=document.createElement('canvas');
+      const az=Math.atan2(x,y)*180/Math.PI,el=Math.atan2(z,Math.hypot(x,y))*180/Math.PI;
+      c.width=232;c.height=144;
+      panelFrame(c,model,t,{angle:a,yaw:az,pitch:el,quality:false});
+      b.append(c,name);b.setAttribute('aria-label',name+' at '+a+' degrees');
+      b.onclick=()=>{
+        $('modal').close();$('view').value='free';yaw=az;pitch=el;angle=a;zoom=1;
+        phase=.39*Math.acos(1-a/90)/Math.PI;draw();focusModel();
+      };
+      row.appendChild(b);n++;
+    }
+    count.textContent=n+' / 91 views rendered';
+  }
+};
+
 async function start(){
   $('work').inert=true;$('head').inert=true;
   try{
-    const hash=location.hash.slice(1),lab=['lab','create','proposal','northern'].includes(hash)||Object.hasOwn(motions,hash);
+    const hash=location.hash.slice(1),lab=['lab','create','proposal','northern','audit'].includes(hash)||Object.hasOwn(motions,hash);
     let first=examples.harbor;
     try{const key=location.hash.slice(1);first=Object.hasOwn(examples,key)?examples[key]:localStorage.getItem(storage)||first;}catch{}
     if(lab)first=hash==='proposal'?pending.at(-1):hash==='northern'?pending[0]:(motions[hash]||motions.bloom).src;
     let model;
     try{model=compile(first);}catch{model=compile(examples.harbor);}
-    await install(model);tab(lab?'lab':'design');if(lab){labMode(hash==='create');labView();}
+    await install(model);tab(lab?'lab':'design');if(lab){labMode(hash==='create'||hash==='audit');labView();if(hash==='audit')reviewHistory();}
   }catch(e){$('loading').textContent='Could not draw the card. '+e.message;}
   finally{$('work').inert=false;$('head').inert=false;}
 }

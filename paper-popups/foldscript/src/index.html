@@ -88,24 +88,33 @@
       <section id="motionCards"></section>
       <div id="labCreator" hidden>
         <section class="createBox">
-          <h2 data-icon="spark">Create a new motion</h2>
+          <div class="spread"><h2 data-icon="spark">Create a motion</h2><span class="seal">Originality v2</span></div>
+          <p class="criterion">Find two distinct paths that work together and move at least two thirds of the carried paper.</p>
           <label for="labTitle">Card title</label>
           <input id="labTitle" maxlength="32" type="text" placeholder="Leave blank for a suggestion">
           <div class="row"><select id="family" aria-label="Motion family"><option value="any">Surprise me</option><option value="fan">Wing fan</option><option value="cascade">Cascade</option><option value="weave">Weave</option><option value="lantern">Lanterns</option><option value="duet">Duet</option></select>
           <button id="invent" class="primary">Generate</button></div>
           <p id="motionResult" role="status"></p>
+          <div id="verdict" hidden></div>
           <div class="row"><button id="admit">Check motion</button><button id="keep" class="primary" disabled>Save draft</button></div>
           <div class="spread"><button id="getFold" class="text" data-icon="download">Download .fold</button><button class="text" id="editMotion">Edit source</button></div>
         </section>
+        <div class="row reviewTools"><button id="proof">Inspect 91 views</button><button id="history">100-card audit</button></div>
+        <details><summary>How a motion qualifies</summary>
+          <p>We compare a design with every recorded motion and your drafts. A new hinge arrangement needs two substantial paths on one carrier, visible together. Each must travel at least 12 mm and score at least 0.180 from its closest match over 37 positions.</p>
+          <p>At least two thirds of the carried pieces and carried paper must qualify. Their area must reach 30% of all moving paper. A whole-card distance check limits the influence of one standout part.</p>
+          <p>We check 721 opening positions, 91 projections and two paper sizes. Beauty, build quality and invention of a new mechanical principle need separate evidence.</p>
+          <a class="text" target="_blank" rel="noopener" href="https://github.com/74127418528426leo-del/Test/blob/pop-up-cards/paper-popups/foldscript/mechanisms/ORIGINALITY.md">Read the full standard ↗</a>
+        </details>
         <section class="luna">
           <h2>Design with Luna</h2>
-          <p>Copy a brief that directs Luna to the GitHub proposal folder and the same checks used here.</p>
+          <p>Give Luna the comparison rules, visual review steps and GitHub saving instructions.</p>
           <div class="spread"><button id="copyBrief">Copy brief</button><a class="text" href="https://github.com/74127418528426leo-del/Test/blob/pop-up-cards/paper-popups/foldscript/mechanisms/START_HERE.md" target="_blank" rel="noopener">Read guide ↗</a></div>
           <textarea id="briefCopy" readonly hidden aria-label="Luna instructions"></textarea>
         </section>
-        <details><summary>How a motion qualifies</summary><p>A carried tip needs at least 6 mm of movement relative to the rotating centre plane. We compare its position and orientation at 13 angles with the collection, proposals included in this build and saved drafts. Changing the color, scale, speed or orientation alone cannot qualify. New motions must pass 721 simulated positions and print checks. Only a paper trial can confirm the real build.</p></details>
       </div>
-      <h2>Saved motions</h2>
+      <div class="spread"><h2>Saved motions</h2><span id="shelfTotal"></span></div>
+      <input type="search" id="shelfFilter" aria-label="Find a motion" placeholder="Find a title or proposal number">
       <div id="shelf"></div><p class="muted" id="memory"></p>
     </div>
     <div id="source" hidden>

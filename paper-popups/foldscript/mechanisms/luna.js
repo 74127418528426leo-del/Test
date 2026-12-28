@@ -1,7 +1,13 @@
 #!/usr/bin/env node
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
-const {admit,qualify}=require('../src/motions'),{invent}=require('../src/invent');
+const {admit,qualify,legacy,standard,trace,sheets}=require('../src/motions'),{invent}=require('../src/invent');
+const {report}=require('../src/originality');
+const {compile}=require('../src/compiler');
+const baseline=Object.freeze({count:103,head:'830629f6d24888f189e9881c49f545fdabd521420fdfb5e694c58c2857acf899'});
+// Only reused in one running process. Each read still verifies the exact
+// source, sequence and chained digest. Separate CLI invocations start empty.
+const cache=new Map();
 const catalogue=['bloom','firebird','tide','iris','chime','waltz','seed'];
 const digest=(a,b)=>createHash('sha256').update(a+'\n'+b).digest('hex');
 const slugOK=s=>/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(s||'')&&s.length<=32;
@@ -18,11 +24,17 @@ function source(file){
   ensure(!s.includes('\ufffd')&&!s.includes('\r'),'Use UTF-8 text with LF line endings.');
   return s;
 }
+function summary(e){
+  const {views,parts,...metrics}=e;
+  return {...metrics,projections:views.length,parts:parts.map(p=>({...p,distance:p.distance===null?null:+p.distance.toFixed(6),
+    areaMm2:+p.areaMm2.toFixed(2),travelMm:+p.travelMm.toFixed(2)}))};
+}
 function receipt(entry){
   const {model:m,sheets,best}=entry;
   return {title:m.title,poses:m.report.poses,parts:m.report.parts,peakMm:+m.report.peak.toFixed(2),
     marginMm:+m.report.margin.toFixed(2),worstJointMm:m.report.residual,sheets,
-    driver:best.part,nearest:best.match,distance:+best.distance.toFixed(5),travelMm:+best.swing.toFixed(1),physicalTrial:'pending'};
+    driver:best.part,nearest:best.match,distance:+best.distance.toFixed(5),travelMm:+best.swing.toFixed(1),physicalTrial:'pending',
+    ...(entry.evidence?{policy:'v2',originality:summary(entry.evidence)}:{policy:'historical v1',principle:'unproven'})};
 }
 // The verified first record also pins all seven issued designs. Later
 // records include the entire previous chain in their file-name receipts.
@@ -31,7 +43,8 @@ function audit(root=__dirname){
   let head='FoldScript 1 / Motion Lab',count=0;
   ensure(fs.readdirSync(lib).sort().join()===catalogue.map(k=>k+'.fold').sort().join(),'Restore the seven reference motions.');
   for(const key of catalogue){
-    const src=source(path.join(lib,key+'.fold')),entry=admit(src);
+    const src=source(path.join(lib,key+'.fold')),hash=digest(head,key+'\n'+src);
+    const entry=cache.get(hash)||legacy(src);cache.set(hash,entry);
     entries.push({...entry,key,src});archive.push(entry.signature);
     head=digest(head,key+'\n'+src);
   }
@@ -40,13 +53,16 @@ function audit(root=__dirname){
     if(name==='README.md')continue;
     const match=/^(\d{4})-([a-z0-9-]+)-([a-f0-9]{16})\.fold$/.exec(name);
     ensure(match&&+match[1]===++count&&slugOK(match[2])&&!used.has(match[2]),'Unexpected file or gap in proposal sequence at '+name);
-    const src=source(path.join(drafts,name)),entry=admit(src,archive);
+    const src=source(path.join(drafts,name));
     head=digest(head,match[2]+'\n'+src);
     ensure(head.startsWith(match[3]),'Receipt mismatch for '+name+'. Restore the original source.');
     if(count===1)ensure(head==='f4b1b7950cb9a11edc705ac55931dc45530e89f1286d5d6ebc4ff058cb5436bf','Original archive changed.');
+    if(count===baseline.count)ensure(head===baseline.head,'Historical archive changed. Restore records 0001–0103.');
+    const entry=count<=baseline.count?(cache.get(head)||legacy(src,archive)):admit(src,archive);
+    if(count<=baseline.count)cache.set(head,entry);
     entries.push({...entry,key:name,src});archive.push(entry.signature);used.add(match[2]);
   }
-  ensure(count>=1,'Restore the initial proposal.');
+  ensure(count>=baseline.count,'Restore all 103 historical proposals.');
   return {head,count,archive,entries,drafts,used};
 }
 function deposit(db,slug,entry){
@@ -58,14 +74,15 @@ function deposit(db,slug,entry){
 }
 function run(args,root=__dirname){
   const [op,slug,arg]=args;
-  ensure(['verify','list','create','check','save'].includes(op),'Use verify, list, create <slug> [family], check <file> or save <slug> <file>.');
+  ensure(['verify','list','create','check','save','explain'].includes(op),'Use verify, list, create <slug> [family], explain <file>, check <file> or save <slug> <file>.');
   const write=op==='save'||op==='create',lock=path.join(root,'.writer-lock');
   if(write)fs.mkdirSync(lock);
   try{
     const db=audit(root);
     if(['list','verify'].includes(op)){
       ensure(args.length===1,'No other options allowed.');
-      return {referenceCount:catalogue.length,proposals:db.count,head:db.head,
+      return {referenceCount:catalogue.length,proposals:db.count,head:db.head,baseline,standard,
+        newCandidates:db.count-baseline.count,breakthroughsCertified:0,
         records:db.entries.map(e=>({key:e.key,...(op==='list'?{title:e.model.title}:receipt(e))}))};
     }
     ensure(write?slugOK(slug)&&!db.used.has(slug)&&args.length<=3:args.length===2,'Check the command or choose a new project name.');
@@ -76,6 +93,12 @@ function run(args,root=__dirname){
     }else{
       const file=write?arg:slug;
       ensure(file&&file.endsWith('.fold'),'Supply a .fold source file.');
+      if(op==='explain'){
+        const m=compile(source(file),720);
+        ensure(m.nodes.some(n=>n.parent),'A carried motion is required.');
+        const evidence=report(m,trace(m),db.archive);
+        return {mode:'diagnostics only · cannot authorize saving',title:m.title,sheets:sheets(m),poses:m.report.poses,standard,evidence};
+      }
       entry=admit(source(file),db.archive);
     }
     const name=write?deposit(db,slug,entry):null;
@@ -85,6 +108,6 @@ function run(args,root=__dirname){
 }
 if(require.main===module){
   try{console.log(JSON.stringify(run(process.argv.slice(2)),null,2));}
-  catch(e){console.error('STOP · '+e.message);process.exitCode=1;}
+  catch(e){console.error('STOP · '+e.message);if(e.evidence)console.error(JSON.stringify(summary(e.evidence),null,2));process.exitCode=1;}
 }
-module.exports={audit,catalogue,receipt,run};
+module.exports={audit,catalogue,receipt,run,baseline,summary};

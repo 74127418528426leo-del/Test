@@ -5,13 +5,20 @@ const {pose,sub,length,dot,cross}=require('../src/geometry');
 const {compile,inspect}=require('../src/compiler');
 const {admit,index,trace,score,limit}=require('../src/motions');
 const {invent,families}=require('../src/invent');
-const {audit,run,catalogue}=require('../mechanisms/luna');
+const {audit,run,catalogue,baseline}=require('../mechanisms/luna');
 const read=key=>fs.readFileSync('mechanisms/library/'+key+'.fold','utf8');
 const seed=read('seed'),ref=index(catalogue.map(read)),current=audit();
+const historyV1=current.archive.slice(0,catalogue.length+baseline.count);
+function baselineCopy(from,to){
+  fs.cpSync(from,to,{recursive:true,filter:file=>{
+    const m=/^(\d{4})-.*\.fold$/.exec(path.basename(file));
+    return !m||+m[1]<=baseline.count;
+  }});
+}
 function fixture(t){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'luna-check-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
-  for(const key of ['library','proposals'])fs.cpSync(path.resolve('mechanisms',key),path.join(dir,key),{recursive:true});
+  for(const key of ['library','proposals'])baselineCopy(path.resolve('mechanisms',key),path.join(dir,key));
   return dir;
 }
 test('recorded motions have a distinct carried path and 721 verified states',()=>{
@@ -91,9 +98,19 @@ test('a tab with a false destination fails the assembly check',()=>{
   assert.throws(()=>inspect(m),/pad moved/);
 });
 for(const type of families)test('generate '+type+' and reject its replay',()=>{
-  const history=current.archive.slice();
+  const history=historyV1.slice();
   const r=invent(type,'Spring '+type,history,'42');
-  assert.equal(r.model.report.poses,721);history.push(r.signature);
+  assert.equal(r.model.report.poses,721);
+  assert.equal(r.evidence.status,'motion candidate');
+  assert.equal(r.evidence.principle,'unproven');
+  assert(r.evidence.credited>=2&&r.evidence.witnesses.length>0);
+  assert(r.evidence.witnesses.every(w=>w.shared.angles>=3&&w.shared.views>=2));
+  assert.equal(r.evidence.views.length,91);
+  assert(!r.evidence.views.some(v=>!v.angle&&v.ids.length));
+  assert(r.evidence.carriedShare>=2/3&&r.evidence.movingShare>=.3);
+  assert(r.evidence.parts.filter(p=>p.credited).every(p=>p.frames>=18&&p.distance>=.18&&p.travelMm>=12));
+  if(type==='fan')assert.equal(r.evidence.parts.filter(p=>p.role==='paff'&&p.credited).length,1);
+  history.push(r.signature);
   assert.throws(()=>admit(r.model.src,history),/Repeated/);
 });
 test('writer prevents traversal, duplicate names and stale receipts',t=>{
@@ -110,7 +127,7 @@ test('writer prevents traversal, duplicate names and stale receipts',t=>{
   assert.throws(()=>audit(root),/Receipt mismatch/);
 });
 test('writer fails on a gap, untrusted file, symlink or concurrent lock',t=>{
-  const dir=fixture(t),dst=path.join(dir,'proposals','0099-missing-0000000000000000.fold');
+  const dir=fixture(t),dst=path.join(dir,'proposals','0105-missing-0000000000000000.fold');
   fs.writeFileSync(dst,seed);
   assert.throws(()=>audit(dir),/gap/);
   fs.unlinkSync(dst);fs.writeFileSync(dst+'.js','throw Error()');
@@ -126,12 +143,36 @@ test('GitHub handoff checks the head, freezes earlier files and identifies one e
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'luna-copy-')),root=path.join(dir,'foldscript');
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const tmp=path.join(dir,'frozen.json'),store=path.join(root,'mechanisms'),head='a'.repeat(40);
-  fs.cpSync(path.resolve('mechanisms'),store,{recursive:true});
+  baselineCopy(path.resolve('mechanisms'),store);
   handoff(['start',head,tmp],root);
   assert.throws(()=>handoff(['ready','b'.repeat(40),tmp],root),/Branch changed/);
   assert.throws(()=>handoff(['ready',head,tmp],root),/one new/);
   const entry=run(['create','silver-moon','weave'],store);
+  assert.throws(()=>handoff(['ready',head,tmp],root),/Missing review/);
+  const {pathname}=handoff(['review',head,tmp],root);
+  assert.throws(()=>handoff(['ready',head,tmp],root),/reviewer/);
+  const form=JSON.parse(fs.readFileSync(pathname,'utf8')),r=audit(store).entries.at(-1).evidence;
+  form.reviewer='AI';
+  form.mechanicalDifference=form.pair.map((id,i)=>id+' compared with '+form.nearest[i]+' in unit test fixture').join(' ');
+  for(const k of ['closing','print','risks','reveal'])form[k]='Synthetic unit test observation for '+k;
+  for(const k of Object.keys(form.cameraNotes))form.cameraNotes[k]='Synthetic projection check for '+k;
+  const write=()=>fs.writeFileSync(pathname,JSON.stringify(form));
+  const frames=r.views.filter(v=>form.pair.every(id=>v.ids.includes(id)));
+  const a=frames[0],b=frames.find(v=>v.view!==a.view&&v.angle!==a.angle);
+  const c=frames.find(v=>v.angle!==a.angle&&v.angle!==b.angle);
+  form.sharedAt=[a,b,c].map(({angle,view})=>({angle,view}));
+  const first=form.sharedAt[0];form.sharedAt[0]={view:'back',angle:0};write();
+  assert.throws(()=>handoff(['ready',head,tmp],root),/sufficiently visible/);
+  form.sharedAt[0]=first;
+  const blob=form.gitBlob;form.gitBlob='d'.repeat(40);write();
+  assert.throws(()=>handoff(['ready',head,tmp],root),/Review must match/);
+  form.gitBlob=blob;
+  form.cameraNotes.back=form.cameraNotes.front;write();
+  assert.throws(()=>handoff(['ready',head,tmp],root),/repeated review/);
+  form.cameraNotes.back='Synthetic test of the rear camera.';write();
   const checked=handoff(['ready',head,tmp],root);
+  assert.equal(checked.review.reviewer,'AI');
+  assert.equal(checked.review.sharedAt.length,3);
   assert.equal(checked.expected_sha,head);
   assert(checked.path.endsWith(entry.saved));
   const result=require('node:child_process').execFileSync('git',['hash-object',path.join(root,entry.saved)],{encoding:'utf8'}).trim();
@@ -140,4 +181,105 @@ test('GitHub handoff checks the head, freezes earlier files and identifies one e
   assert.throws(()=>handoff(['ready',head,tmp],root),/one new/);
   fs.appendFileSync(path.join(store,'luna.js'),'\n');
   assert.throws(()=>handoff(['ready',head,tmp],root),/Unexpected edit/);
+});
+const {report,gap}=require('../src/originality');
+const {legacy}=require('../src/motions');
+const {coverage}=require('../src/visibility');
+const base=`foldscript 1
+card "Turning Glass" 248 89
+ink city midnight
+caption "A ripple climbs the bright ridge"
+motion 9
+ridge A book 8 232 36 45 84
+ridge B A.aft 14 220 8 7 27
+`;
+const strong=base+'ridge C B.fore 17 214 7 8 30\nridge D C.fore 23 202 7 12 23\n';
+function evaluate(src,archive=historyV1){
+  const model=compile(src,12);
+  return report(model,trace(model),archive);
+}
+test('v2 excludes a single exceptional tip even with twice the old threshold nearly reached',()=>{
+  assert(legacy(base,historyV1).best.distance>.20);
+  assert.throws(()=>admit(base,historyV1),e=>e.evidence.failures.includes('twoIndependent'));
+  assert.throws(()=>admit(strong),/archive/);
+});
+test('unseen joint relationship must come from a credited pair, even for a new tree',()=>{
+  const oldSource=strong.replace('36 45 84','22 22 68').replace('8 7 27','11 10 34')+'ridge E A.fore 26 194 10 10 28\n';
+  const old=trace(compile(oldSource));
+  const result=evaluate(strong,[...historyV1,old]);
+  assert(result.checks.newStructure);
+  assert(result.checks.twoIndependent);
+  assert(!result.checks.newCoupling);
+});
+test('legacy comparison uses the same mirror convention in the 37-sample sweep',()=>{
+  const old=ref.at(-1).tracks[1];
+  for(const edit of ['exchange leaves','reflect the mechanism','scale down','translate along spine']){
+    const variant=trace(compile(duplicate[edit]));
+    assert(gap(old,variant.tracks[1]).distance<1e-7,edit);
+    assert.equal(variant.shape,ref.at(-1).shape);
+  }
+});
+test('a name, caption, altered width or repeated branch cannot buy originality',()=>{
+  const t=trace(compile(strong));
+  const variant=strong.replace('B A.aft 14 220','B A.aft 15 218').replace('Turning Glass','Turning...Glass!');
+  assert.equal(trace(compile(variant)).shape,t.shape);
+  assert.equal(evaluate(variant,[...historyV1,t]).editing.freshTitle,false);
+  const caption=strong.replace('A ripple climbs the bright ridge','A sculpture unfolds within the fold!!');
+  assert.throws(()=>admit(caption,historyV1),e=>e.evidence.editorial.includes('freshCaption')&&!e.evidence.failures.length);
+  assert.equal(trace(compile(duplicate['repeat a wing'])).shape,ref.at(-1).shape);
+});
+test('small end fold cannot claim a new route on behalf of a familiar pair',()=>{
+  const small=strong.replace('23 202 7 12','108 18 7 12'),r=evaluate(small);
+  assert(r.parts.at(-1).distinct&&!r.parts.at(-1).substantial);
+  assert(!r.checks.newCoupling);
+});
+test('adding an idle root blocks admission and copied passengers dilute the area score',()=>{
+  const narrow=strong.replace(/(ridge . .*? )(\d+) (\d+) /g,(_,a,x,w)=>a+(+x+55)+' '+(w-110)+' ');
+  const r=evaluate(narrow+'ridge E book 6 50 11 11 44\n');
+  assert(!r.checks.allCarriers);
+  const many=evaluate(narrow+'ridge E book 4 56 15 16 81\nridge F E.aft 8 48 10 10 63\nridge G book 188 56 15 16 81\nridge H G.aft 192 48 10 10 63\n');
+  assert(!many.checks.majority&&!many.checks.carriedPaper);
+});
+test('a closed or masked part does not receive visibility credit',()=>{
+  const face=(part,depth,kind)=>({part,kind,xyz:[[0,0,depth],[20,0,depth],[20,10,depth],[0,10,depth]]});
+  for(const fs of [[face('A',0,'slope'),face('BASE',1,'front')],[face('BASE',1,'front'),face('A',0,'slope')]]){
+    assert.equal(coverage(fs,[0,0,1]).A,0);
+    assert.equal(coverage(fs,[0,0,-1]).A,200);
+  }
+  const m=compile(strong),sig=trace(m);
+  const q=report(m,sig,historyV1,{screen:false});
+  assert.equal(q.status,'rejected');assert.deepEqual(q.failures,['visibilityChecked']);
+});
+test('a single endpoint spike or an old movement split between different designs fails',()=>{
+  const m=compile(strong),t=trace(m);
+  const spike=structuredClone(t.tracks[1]);spike.dense.at(-1)[1]+=2;
+  const g=gap(spike,t.tracks[1]);assert(g.distance>.18&&g.frames===1);
+  const mosaic=t.tracks.slice(1).map((x,i)=>({title:'Example '+i,caption:'Prior '+i,tracks:[x],shape:'unrelated',pairs:[]}));
+  const r=report(m,t,[...historyV1,...mosaic]);
+  assert(!r.checks.twoIndependent&&r.parts.every(p=>!p.distinct));
+});
+test('the complete original chain is pinned and a plausible v1-only record 0104 is refused',t=>{
+  const dir=fixture(t),dst=path.join(dir,'proposals'),old=audit(dir);
+  assert.equal(old.head,baseline.head);
+  const link=(prior,key,src)=>require('node:crypto').createHash('sha256').update(prior+'\n'+key+'\n'+src).digest('hex').slice(0,16);
+  const next=path.join(dst,'0104-turning-glass-'+link(old.head,'turning-glass',base)+'.fold');
+  fs.writeFileSync(next,base);
+  assert.throws(()=>audit(dir),/Originality v2/);
+  fs.unlinkSync(next);
+  const last=old.entries.at(-1);
+  fs.unlinkSync(path.join(dst,last.key));
+  assert.throws(()=>audit(dir),/Restore all 103/);
+  const alt=last.src.replace(last.model.title,'Changed Ending');
+  const digest=(a,b)=>require('node:crypto').createHash('sha256').update(a+'\n'+b).digest('hex');
+  let prior='FoldScript 1 / Motion Lab';
+  for(const e of old.entries.slice(0,-1))prior=digest(prior,e.key.replace(/^\d{4}-/,'').replace(/-[a-f0-9]{16}\.fold$/,'')+'\n'+e.src);
+  fs.writeFileSync(path.join(dst,'0103-alternate-'+link(prior,'alternate',alt)+'.fold'),alt);
+  assert.throws(()=>audit(dir),/Historical archive changed/);
+});
+test('all 100 retrospective results can be reproduced in chronological order',()=>{
+  const r=require('../mechanisms/retrospective').retrospective(current);
+  assert.equal(r.rows.length,100);assert.equal(r.rows[0].comparedWith,10);assert.equal(r.rows.at(-1).comparedWith,109);
+  assert.equal(r.totals.simulatedPoses,72100);assert.equal(r.totals.projections,9100);
+  assert.equal(r.totals.historicalPass,100);assert.equal(r.totals.mechanicalPass,0);
+  assert.deepEqual(JSON.parse(JSON.stringify(r)),JSON.parse(fs.readFileSync('mechanisms/OriginalityAudit.json','utf8')));
 });
