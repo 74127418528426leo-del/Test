@@ -1,0 +1,10 @@
+foldscript 1
+card "Northern Lights" 248 89
+ink city violet
+caption "A ribbon turns and finds its way home"
+motion 8
+ridge A book 10 228 11 27 64
+ridge B A.aft 20 208 10 9 54
+ridge C B.fore 31 186 7 8 44
+plume D C.aft 120 left 28 21 72 33 35
+plume E C.aft 128 right 28 21 72 33 35

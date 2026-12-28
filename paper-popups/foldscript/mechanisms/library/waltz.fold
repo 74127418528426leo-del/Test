@@ -1,0 +1,12 @@
+foldscript 1
+card "Ribbon Waltz" 248 89
+ink city violet
+caption "Every turn carries the next"
+motion 8
+ridge A book 8 232 14 20 74
+ridge B A.fore 18 212 22 16 61
+ridge C B.aft 28 192 12 14 41
+ridge D C.fore 43 162 9 10 27
+ridge E A.aft 24 200 13 14 60
+ridge F E.fore 34 180 12 14 38
+ridge G F.aft 48 152 8 8 25

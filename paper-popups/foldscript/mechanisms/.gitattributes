@@ -1,0 +1,2 @@
+library/*.fold text eol=lf
+proposals/*.fold text eol=lf

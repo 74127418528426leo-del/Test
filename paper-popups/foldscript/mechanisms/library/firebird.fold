@@ -1,0 +1,14 @@
+foldscript 1
+card "The Firebird" 248 89
+ink chapel dawn
+caption "The wings remember the light"
+motion 8
+ridge A book 16 216 14 17 82
+ridge B A.fore 23 202 24 21 55
+plume C B.aft 70 left 31 24 84 40 46
+plume D B.aft 122 left 36 29 80 45 50
+plume E B.aft 126 right 36 29 80 45 50
+plume F B.aft 178 right 31 24 84 40 46
+ridge G A.aft 34 180 14 12 57
+plume H G.aft 119 left 25 34 82 49 48
+plume I G.aft 129 right 25 34 82 49 48

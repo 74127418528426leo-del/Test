@@ -1,0 +1,12 @@
+foldscript 1
+card "Gilded Tide" 248 89
+ink alpine jade
+caption "Four tides return to a single shore"
+motion 8
+ridge A book 10 228 17 11 78
+ridge B A.fore 23 202 13 19 60
+ridge C B.fore 39 170 14 11 48
+ridge D C.fore 62 124 9 15 35
+ridge E A.aft 24 200 21 15 64
+ridge F E.aft 45 158 18 16 51
+ridge G F.aft 71 106 11 9 35

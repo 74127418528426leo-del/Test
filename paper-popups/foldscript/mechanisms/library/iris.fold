@@ -1,0 +1,11 @@
+foldscript 1
+card "Inverted Iris" 248 89
+ink harbor violet
+caption "Look through the arches to find the hidden petals"
+motion 8
+ridge A book 20 33 25 26 81
+plume B A.inside 23 right 19 21 56 29 51
+ridge C book 96 33 20 21 84
+plume D C.inside 98 right 21 21 59 30 59
+ridge E book 174 33 25 26 81
+plume F E.inside 177 right 19 21 56 29 51

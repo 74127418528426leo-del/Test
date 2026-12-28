@@ -1,0 +1,15 @@
+foldscript 1
+card "Cathedral Chimes" 248 89
+ink harbor midnight
+caption "The bells swing beneath five golden arches"
+motion 8
+ridge A book 8 38 18 23 64
+ridge B A.inside 13 28 12 9 35
+ridge C book 56 38 27 22 74
+ridge D C.inside 61 28 11 15 42
+ridge E book 105 38 22 22 84
+ridge F E.inside 110 28 18 18 55
+ridge G book 154 38 22 27 74
+ridge H G.inside 159 28 15 11 42
+ridge I book 202 38 23 18 64
+ridge J I.inside 207 28 9 12 35

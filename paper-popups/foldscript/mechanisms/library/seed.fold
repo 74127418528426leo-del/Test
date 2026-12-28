@@ -1,0 +1,7 @@
+foldscript 1
+card "First Flight" 248 89
+ink harbor jade
+caption "A single hinge carries a wing"
+motion 8
+ridge A book 59 130 11 30 48
+plume B A.fore 95 right 23 33 65 36 52
