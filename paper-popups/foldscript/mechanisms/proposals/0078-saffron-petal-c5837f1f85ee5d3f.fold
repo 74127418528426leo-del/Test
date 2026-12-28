@@ -1,0 +1,9 @@
+foldscript 1
+card "Saffron Petal" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 8 18 81
+ridge B A.fore 58 114 33 31 72
+ridge C B.inside 86 56 10 23 36
+plume D B.fore 169 left 28 12 52 26 52
