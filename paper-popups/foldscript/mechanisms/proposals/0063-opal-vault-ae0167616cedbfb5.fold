@@ -1,0 +1,10 @@
+foldscript 1
+card "Opal Vault" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 9 27 70
+ridge B A.inside 99 103 29 9 41
+ridge C A.fore 82 138 8 37 72
+plume D C.fore 207 left 29 38 74 36 41
+ridge E C.inside 108 65 21 9 33
