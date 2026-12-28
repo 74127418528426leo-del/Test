@@ -1,0 +1,10 @@
+foldscript 1
+card "Cobalt Arcade" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 9 8 79
+plume B A.inside 143 right 28 22 72 25 64
+ridge C A.fore 30 146 24 7 60
+plume D C.inside 121 right 34 16 67 39 47
+plume E C.fore 107 right 30 13 81 30 34
