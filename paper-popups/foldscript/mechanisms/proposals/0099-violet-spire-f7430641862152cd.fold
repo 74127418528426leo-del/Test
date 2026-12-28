@@ -1,0 +1,9 @@
+foldscript 1
+card "Violet Spire" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 8 9 67
+ridge B A.inside 14 159 11 29 51
+ridge C A.aft 40 128 22 18 75
+plume D C.fore 163 left 37 32 76 28 54
