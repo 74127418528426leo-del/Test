@@ -1,0 +1,12 @@
+foldscript 1
+card "Crimson Arcade" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 70 18 19 77
+ridge B book 89 70 16 17 78
+ridge C book 168 70 12 13 79
+ridge D C.inside 185 43 9 7 35
+ridge E C.aft 175 40 15 39 70
+ridge F C.fore 185 32 29 39 72
+ridge G F.inside 187 28 18 10 31
