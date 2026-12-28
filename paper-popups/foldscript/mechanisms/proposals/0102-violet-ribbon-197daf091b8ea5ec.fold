@@ -1,0 +1,9 @@
+foldscript 1
+card "Violet Ribbon" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 21 26 57
+ridge B A.aft 98 78 22 34 59
+plume C A.fore 78 right 18 37 86 42 25
+plume D B.inside 144 right 23 38 74 34 32
