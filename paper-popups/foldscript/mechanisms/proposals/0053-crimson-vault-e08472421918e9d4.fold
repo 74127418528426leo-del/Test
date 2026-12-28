@@ -1,0 +1,8 @@
+foldscript 1
+card "Crimson Vault" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 22 29 58
+plume B A.fore 187 right 29 26 86 37 41
+ridge C A.inside 69 32 16 8 27
