@@ -1,0 +1,8 @@
+foldscript 1
+card "Amber Solstice" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 16 29 60
+ridge B A.fore 153 36 23 7 54
+ridge C B.inside 158 26 7 7 25
