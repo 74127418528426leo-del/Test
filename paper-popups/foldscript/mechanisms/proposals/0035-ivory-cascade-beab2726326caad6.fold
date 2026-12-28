@@ -1,0 +1,11 @@
+foldscript 1
+card "Ivory Cascade" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 71 29 24 75
+ridge B book 88 71 28 19 62
+ridge C book 166 72 31 32 73
+ridge D A.fore 27 27 11 31 51
+plume E C.inside 196 left 23 17 87 22 27
+ridge F B.inside 97 40 7 12 28
