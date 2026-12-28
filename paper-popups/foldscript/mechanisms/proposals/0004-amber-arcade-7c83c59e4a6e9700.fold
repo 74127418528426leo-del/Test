@@ -1,0 +1,12 @@
+foldscript 1
+card "Amber Arcade" 248 89
+ink harbor midnight
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 110 8 15 70
+ridge B book 127 111 8 18 64
+ridge C A.fore 37 75 26 22 74
+plume D A.aft 66 left 24 34 69 25 36
+ridge E A.aft 81 31 8 16 34
+plume F B.inside 138 right 23 16 63 43 25
+plume G B.aft 207 left 26 16 87 38 64
