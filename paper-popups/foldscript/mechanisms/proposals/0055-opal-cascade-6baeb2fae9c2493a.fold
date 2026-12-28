@@ -1,0 +1,10 @@
+foldscript 1
+card "Opal Cascade" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 26 11 81
+ridge B A.inside 42 52 23 7 53
+ridge C A.inside 104 64 7 40 53
+ridge D A.aft 17 91 14 23 53
+plume E D.aft 29 right 17 38 87 28 26
