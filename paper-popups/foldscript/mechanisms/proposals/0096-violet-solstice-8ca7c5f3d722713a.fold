@@ -1,0 +1,9 @@
+foldscript 1
+card "Violet Solstice" 248 89
+ink chapel dawn
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 228 30 25 74
+plume B A.inside 209 left 36 14 57 23 37
+plume C A.aft 194 left 33 26 87 25 34
+plume D A.inside 53 left 25 37 78 40 26
