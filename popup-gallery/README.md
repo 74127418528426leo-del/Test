@@ -20,3 +20,7 @@ The gallery lives in `popup-gallery/` on `main` so it can coexist with the exist
 The hero links to [FoldScript Studio](foldscript/index.html). It is an interactive design tool with its own source and verification on the [pop-up-cards branch](https://github.com/74127418528426leo-del/Test/tree/pop-up-cards/paper-popups/foldscript). Copy the entire generated `site/` directory there to `popup-gallery/foldscript/` here when releasing a new edition. The gallery build leaves it intact. The original featured Nativity kit remains linked from its preview.
 
 [Motion Lab](foldscript/index.html#lab) opens the collection and [Create motion](foldscript/index.html#create) opens the generator. Keep unreviewed proposals separate from the issued collection.
+
+## FoldScript V4 · Mechanical Research Laboratory
+
+[Open the lab](foldscript-v4/index.html) to explore unverified mechanical studies independently of the V3 gallery. The single offline HTML file is built from the [V4 source and evidence](https://github.com/74127418528426leo-del/Test/tree/pop-up-cards/paper-popups/foldscript-v4). Copy the generated site/index.html to popup-gallery/foldscript-v4/index.html for a reviewed snapshot. New submissions stay in the research ledger until the next release.
