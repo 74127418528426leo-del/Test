@@ -1,0 +1,1062 @@
+{
+  "design": "orchard-of-light",
+  "nominal": {
+    "status": "numerical screen only",
+    "physicalTrial": false,
+    "certified": false,
+    "foldedStrips": 76,
+    "panels": 152,
+    "roots": 11,
+    "stages": 4,
+    "plates": 180,
+    "screenedPairsPerPose": 1444,
+    "angles": 765,
+    "reversePoses": 721,
+    "overlaps": 0,
+    "spineMargin": 0.5,
+    "closure": {
+      "outsideThickness": 4.9,
+      "minEdgeMargin": 8.50527573,
+      "minZ": 0,
+      "maxZ": 4,
+      "maxTilt": 2.16657625
+    },
+    "minHingeSeparation": 1.30754974,
+    "minCircleAltitude": 30.79580476,
+    "worstResidual": 0,
+    "reverseMismatch": 0,
+    "peakRidgeHeight": 139.231309,
+    "minimumRidgeTravel": 39.44999431,
+    "maxJump": 0.34906822
+  },
+  "practice": {
+    "status": "numerical screen only",
+    "physicalTrial": false,
+    "certified": false,
+    "foldedStrips": 3,
+    "panels": 6,
+    "roots": 1,
+    "stages": 2,
+    "plates": 14,
+    "screenedPairsPerPose": 61,
+    "angles": 765,
+    "reversePoses": 721,
+    "overlaps": 0,
+    "spineMargin": 0.5,
+    "closure": {
+      "outsideThickness": 4.9,
+      "minEdgeMargin": 12,
+      "minZ": 0,
+      "maxZ": 4,
+      "maxTilt": 1.93098418
+    },
+    "minHingeSeparation": 2.15194677,
+    "minCircleAltitude": 33.6209192,
+    "worstResidual": 0,
+    "reverseMismatch": 0,
+    "peakRidgeHeight": 64.06209696,
+    "minimumRidgeTravel": 44.44999203,
+    "maxJump": 0.19854122
+  },
+  "corners": [
+    {
+      "paper": 0.18,
+      "gap": 3.9,
+      "mount": 0.42,
+      "maxTilt": 2.13860735,
+      "edge": 8.50589593,
+      "spine": 0.55,
+      "angles": 765,
+      "overlaps": 0
+    },
+    {
+      "paper": 0.18,
+      "gap": 3.9,
+      "mount": 0.48,
+      "maxTilt": 2.05470369,
+      "edge": 8.50515101,
+      "spine": 0.55,
+      "angles": 765,
+      "overlaps": 0
+    },
+    {
+      "paper": 0.18,
+      "gap": 4.1,
+      "mount": 0.42,
+      "maxTilt": 2.27845707,
+      "edge": 8.50722183,
+      "spine": 0.45,
+      "angles": 765,
+      "overlaps": 0
+    },
+    {
+      "paper": 0.18,
+      "gap": 4.1,
+      "mount": 0.48,
+      "maxTilt": 2.19454566,
+      "edge": 8.50641364,
+      "spine": 0.45,
+      "angles": 765,
+      "overlaps": 0
+    },
+    {
+      "paper": 0.22,
+      "gap": 3.9,
+      "mount": 0.42,
+      "maxTilt": 2.13860735,
+      "edge": 8.5041264,
+      "spine": 0.55,
+      "angles": 765,
+      "overlaps": 0
+    },
+    {
+      "paper": 0.22,
+      "gap": 3.9,
+      "mount": 0.48,
+      "maxTilt": 2.05470369,
+      "edge": 8.50342676,
+      "spine": 0.55,
+      "angles": 765,
+      "overlaps": 0
+    },
+    {
+      "paper": 0.22,
+      "gap": 4.1,
+      "mount": 0.42,
+      "maxTilt": 2.27845707,
+      "edge": 8.50537681,
+      "spine": 0.45,
+      "angles": 765,
+      "overlaps": 0
+    },
+    {
+      "paper": 0.22,
+      "gap": 4.1,
+      "mount": 0.48,
+      "maxTilt": 2.19454566,
+      "edge": 8.50461391,
+      "spine": 0.45,
+      "angles": 765,
+      "overlaps": 0
+    }
+  ],
+  "legacy": [
+    {
+      "id": "channel-bridge",
+      "title": "Channel Bridge",
+      "status": "REJECT",
+      "reasons": [
+        "Opening cut into the outside cover",
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 3.1372549,
+      "innerGapMm": 4,
+      "topFaceMm": 4.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 4.6,
+      "closedBoundsMm": {
+        "right": 94.5,
+        "left": 7.5,
+        "fore": 45.28972664,
+        "rear": 0.5,
+        "top": 4.5,
+        "bottom": 0.2
+      },
+      "partsOutside": [
+        "pin B"
+      ],
+      "highestMovingPin": "Q",
+      "movingPinTopMm": 3.34768563,
+      "movingPinAboveExteriorMm": 0,
+      "movingPinsProjectedIntoWindow": [],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 7.29182464
+        },
+        {
+          "part": "H–P",
+          "degrees": 5.33831498
+        },
+        {
+          "part": "P–S",
+          "degrees": 6.16256137
+        },
+        {
+          "part": "K–Q",
+          "degrees": 5.73297183
+        },
+        {
+          "part": "Q–S",
+          "degrees": 5.47737571
+        }
+      ],
+      "largestTiltDegrees": 7.29182464,
+      "originalAnyOverlapSamples": 0,
+      "solidCoverOnlyOverlapSamples": 199,
+      "solidCoverFirstOverlapDeg": 132.75,
+      "solidCoverClosedContacts": [],
+      "solidCoverHitCounts": {
+        "B–S": 199
+      },
+      "offsetBracketsNotScreened": [],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "88edec31de4550ce51688017b490cc9925e6e24b2c35342f90e48b2751c7df0b"
+    },
+    {
+      "id": "coupler-arc-rocker",
+      "title": "Coupler Arc Rocker",
+      "status": "REJECT",
+      "reasons": [
+        "Opening cut into the outside cover",
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 30.25641026,
+      "innerGapMm": 7.9506,
+      "topFaceMm": 8.2506,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 8.5506,
+      "closedBoundsMm": {
+        "right": 112.894,
+        "left": 47.894,
+        "fore": 60.06021086,
+        "rear": 10.8887,
+        "top": 23.11460678,
+        "bottom": 0.07471133
+      },
+      "partsOutside": [
+        "H–P",
+        "P–S",
+        "K–Q",
+        "Q–C",
+        "pin B",
+        "pin P",
+        "pin Q"
+      ],
+      "highestMovingPin": "Q",
+      "movingPinTopMm": 23.11460678,
+      "movingPinAboveExteriorMm": 14.86400678,
+      "movingPinsProjectedIntoWindow": [
+        "P",
+        "C",
+        "Q"
+      ],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 1.42913904
+        },
+        {
+          "part": "H–P",
+          "degrees": 24.13907522
+        },
+        {
+          "part": "P–S",
+          "degrees": 12.07817561
+        },
+        {
+          "part": "K–Q",
+          "degrees": 52.83587303
+        },
+        {
+          "part": "Q–C",
+          "degrees": 75.40125308
+        }
+      ],
+      "largestTiltDegrees": 75.40125308,
+      "originalAnyOverlapSamples": 0,
+      "solidCoverOnlyOverlapSamples": 148,
+      "solidCoverFirstOverlapDeg": 0,
+      "solidCoverClosedContacts": [
+        "B–S",
+        "H–P",
+        "P–S",
+        "K–Q",
+        "Q–C"
+      ],
+      "solidCoverHitCounts": {
+        "B–S": 55,
+        "H–P": 28,
+        "P–S": 28,
+        "K–Q": 94,
+        "Q–C": 98,
+        "pin P": 11,
+        "pin Q": 10
+      },
+      "offsetBracketsNotScreened": [
+        "C"
+      ],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "43c71575c29687982b1bab297f89fa13a1cb32797c1aadbbcdeda01689a3ddd3"
+    },
+    {
+      "id": "coupler-shuttle-vane",
+      "title": "Coupler Shuttle Vane",
+      "status": "REJECT",
+      "reasons": [
+        "Opening cut into the outside cover",
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Original configuration has contact warnings",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 12.36363636,
+      "innerGapMm": 4,
+      "topFaceMm": 4.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 4.6,
+      "closedBoundsMm": {
+        "right": 68.5,
+        "left": 17.5,
+        "fore": 45.28972664,
+        "rear": 2.5,
+        "top": 31.80225325,
+        "bottom": 0.2
+      },
+      "partsOutside": [
+        "C–T",
+        "P–Q",
+        "Q–T",
+        "pin B",
+        "pin C",
+        "pin Q"
+      ],
+      "highestMovingPin": "Q",
+      "movingPinTopMm": 31.80225325,
+      "movingPinAboveExteriorMm": 27.50225325,
+      "movingPinsProjectedIntoWindow": [
+        "P",
+        "C",
+        "T"
+      ],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 7.29182464
+        },
+        {
+          "part": "H–P",
+          "degrees": 5.33831498
+        },
+        {
+          "part": "P–S",
+          "degrees": 6.16256137
+        },
+        {
+          "part": "C–T",
+          "degrees": 14.99531038
+        },
+        {
+          "part": "P–Q",
+          "degrees": 71.85984885
+        },
+        {
+          "part": "Q–T",
+          "degrees": 53.64140795
+        }
+      ],
+      "largestTiltDegrees": 71.85984885,
+      "originalAnyOverlapSamples": 12,
+      "solidCoverOnlyOverlapSamples": 645,
+      "solidCoverFirstOverlapDeg": 0,
+      "solidCoverClosedContacts": [
+        "C–T",
+        "P–Q",
+        "Q–T"
+      ],
+      "solidCoverHitCounts": {
+        "C–T": 16,
+        "P–Q": 440,
+        "Q–T": 443,
+        "pin C": 19,
+        "pin Q": 6,
+        "B–S": 199
+      },
+      "offsetBracketsNotScreened": [
+        "C"
+      ],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "99822aa13d10417857b389b5c2bd166ed0c73505f11776031282e448c13504fa"
+    },
+    {
+      "id": "cover-coupler-counterfold",
+      "title": "Cover Coupler Counterfold",
+      "status": "REJECT",
+      "reasons": [
+        "Opening cut into the outside cover",
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 26.06060606,
+      "innerGapMm": 6,
+      "topFaceMm": 6.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 6.6,
+      "closedBoundsMm": {
+        "right": 101.5,
+        "left": 36.5,
+        "fore": 48.79310276,
+        "rear": 13,
+        "top": 12.9327092,
+        "bottom": 1.7
+      },
+      "partsOutside": [
+        "C–T",
+        "H–P",
+        "P–S",
+        "K–Q",
+        "Q–T",
+        "pin B",
+        "pin C",
+        "pin P",
+        "pin Q"
+      ],
+      "highestMovingPin": "C",
+      "movingPinTopMm": 12.9327092,
+      "movingPinAboveExteriorMm": 6.6327092,
+      "movingPinsProjectedIntoWindow": [
+        "C",
+        "P",
+        "Q"
+      ],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 6.23297124
+        },
+        {
+          "part": "C–T",
+          "degrees": 29.16142647
+        },
+        {
+          "part": "H–P",
+          "degrees": 24.14777251
+        },
+        {
+          "part": "P–S",
+          "degrees": 16.5835147
+        },
+        {
+          "part": "K–Q",
+          "degrees": 30.63370965
+        },
+        {
+          "part": "Q–T",
+          "degrees": 31.95961449
+        }
+      ],
+      "largestTiltDegrees": 31.95961449,
+      "originalAnyOverlapSamples": 0,
+      "solidCoverOnlyOverlapSamples": 160,
+      "solidCoverFirstOverlapDeg": 0,
+      "solidCoverClosedContacts": [
+        "C–T",
+        "H–P",
+        "P–S",
+        "K–Q",
+        "Q–T"
+      ],
+      "solidCoverHitCounts": {
+        "C–T": 61,
+        "H–P": 20,
+        "P–S": 19,
+        "K–Q": 34,
+        "Q–T": 30,
+        "pin P": 14,
+        "pin Q": 12,
+        "pin C": 17,
+        "B–S": 82
+      },
+      "offsetBracketsNotScreened": [
+        "C"
+      ],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "1c075e42869c91b4259a7409e094941ff8802d8728f05cba63cb1920516f69ad"
+    },
+    {
+      "id": "differential-return-rocker",
+      "title": "Differential Return Rocker",
+      "status": "REJECT",
+      "reasons": [
+        "Opening cut into the outside cover",
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Original configuration has contact warnings",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 27.22222222,
+      "innerGapMm": 8,
+      "topFaceMm": 8.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 8.6,
+      "closedBoundsMm": {
+        "right": 124,
+        "left": 55.5,
+        "fore": 52.83458542,
+        "rear": 9,
+        "top": 26.34370023,
+        "bottom": 4.2
+      },
+      "partsOutside": [
+        "D–T",
+        "S–Q",
+        "Q–T",
+        "H–R",
+        "R–Q",
+        "pin B",
+        "pin D",
+        "pin T",
+        "pin Q",
+        "pin R"
+      ],
+      "highestMovingPin": "R",
+      "movingPinTopMm": 26.34370023,
+      "movingPinAboveExteriorMm": 18.04370023,
+      "movingPinsProjectedIntoWindow": [
+        "T",
+        "Q",
+        "R"
+      ],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 5.73917048
+        },
+        {
+          "part": "D–T",
+          "degrees": 1.78282304
+        },
+        {
+          "part": "S–Q",
+          "degrees": 48.78473692
+        },
+        {
+          "part": "Q–T",
+          "degrees": 28.26038941
+        },
+        {
+          "part": "H–R",
+          "degrees": 54.41166298
+        },
+        {
+          "part": "R–Q",
+          "degrees": 41.75661271
+        }
+      ],
+      "largestTiltDegrees": 54.41166298,
+      "originalAnyOverlapSamples": 121,
+      "solidCoverOnlyOverlapSamples": 277,
+      "solidCoverFirstOverlapDeg": 0,
+      "solidCoverClosedContacts": [
+        "D–T",
+        "S–Q",
+        "H–R",
+        "pin T"
+      ],
+      "solidCoverHitCounts": {
+        "D–T": 52,
+        "S–Q": 34,
+        "H–R": 147,
+        "pin T": 9,
+        "Q–T": 31,
+        "pin Q": 8,
+        "R–Q": 94,
+        "pin R": 17,
+        "B–S": 117
+      },
+      "offsetBracketsNotScreened": [],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "028806606ed4fcb3479598eddcd8e73f1717c74002cf296a15be15ccd0cf055d"
+    },
+    {
+      "id": "dual-anchor-bridge",
+      "title": "Dual Anchor Bridge",
+      "status": "REJECT",
+      "reasons": [
+        "Opening cut into the outside cover",
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 4.04040404,
+      "innerGapMm": 12,
+      "topFaceMm": 12.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 12.6,
+      "closedBoundsMm": {
+        "right": 68.5,
+        "left": 28.5,
+        "fore": 45.28972664,
+        "rear": 2.5,
+        "top": 13.70598074,
+        "bottom": 0.70657803
+      },
+      "partsOutside": [
+        "Q–F",
+        "pin B",
+        "pin F"
+      ],
+      "highestMovingPin": "F",
+      "movingPinTopMm": 13.70598074,
+      "movingPinAboveExteriorMm": 1.40598074,
+      "movingPinsProjectedIntoWindow": [
+        "F",
+        "Q"
+      ],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 7.29182464
+        },
+        {
+          "part": "H–P",
+          "degrees": 5.33831498
+        },
+        {
+          "part": "P–S",
+          "degrees": 6.16256137
+        },
+        {
+          "part": "E–Q",
+          "degrees": 29.89559559
+        },
+        {
+          "part": "Q–F",
+          "degrees": 89.42833785
+        },
+        {
+          "part": "Q–T",
+          "degrees": 22.00398619
+        }
+      ],
+      "largestTiltDegrees": 89.42833785,
+      "originalAnyOverlapSamples": 0,
+      "solidCoverOnlyOverlapSamples": 336,
+      "solidCoverFirstOverlapDeg": 4.5,
+      "solidCoverClosedContacts": [],
+      "solidCoverHitCounts": {
+        "pin F": 130,
+        "pin E": 203,
+        "B–S": 199
+      },
+      "offsetBracketsNotScreened": [
+        "F"
+      ],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "f044c64822105d7e88e3925ff626d6ee07c50f1ed3da60a6bd07701ed9897964"
+    },
+    {
+      "id": "eccentric-petal-return",
+      "title": "Eccentric Petal Return",
+      "status": "REJECT",
+      "reasons": [
+        "Opening cut into the outside cover",
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 21.90866667,
+      "innerGapMm": 15,
+      "topFaceMm": 15.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 15.6,
+      "closedBoundsMm": {
+        "right": 100.675,
+        "left": 52.229,
+        "fore": 60.11396091,
+        "rear": 13.37,
+        "top": 15.5,
+        "bottom": 0.0935417
+      },
+      "partsOutside": [
+        "pin B"
+      ],
+      "highestMovingPin": "Q",
+      "movingPinTopMm": 14.31573348,
+      "movingPinAboveExteriorMm": 0,
+      "movingPinsProjectedIntoWindow": [
+        "P",
+        "C",
+        "T",
+        "Q"
+      ],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 9.55127069
+        },
+        {
+          "part": "H–P",
+          "degrees": 23.55155602
+        },
+        {
+          "part": "P–S",
+          "degrees": 11.95879187
+        },
+        {
+          "part": "C–T",
+          "degrees": 59.099607
+        },
+        {
+          "part": "K–Q",
+          "degrees": 40.55916953
+        },
+        {
+          "part": "Q–T",
+          "degrees": 3.56597358
+        }
+      ],
+      "largestTiltDegrees": 59.099607,
+      "originalAnyOverlapSamples": 0,
+      "solidCoverOnlyOverlapSamples": 92,
+      "solidCoverFirstOverlapDeg": 158.25,
+      "solidCoverClosedContacts": [],
+      "solidCoverHitCounts": {
+        "B–S": 92
+      },
+      "offsetBracketsNotScreened": [
+        "C"
+      ],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "a4d615113ce883ada48d9ec70a4d55329d57e8d1d44fa2568318876a45ad08f3"
+    },
+    {
+      "id": "floating-canopy",
+      "title": "Floating Canopy Linkage",
+      "status": "REJECT",
+      "reasons": [
+        "Opening cut into the outside cover",
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 23.5042735,
+      "innerGapMm": 12.306,
+      "topFaceMm": 12.606,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 12.906,
+      "closedBoundsMm": {
+        "right": 148.5,
+        "left": 93.5,
+        "fore": 59.44230813,
+        "rear": 12.457,
+        "top": 21.18053132,
+        "bottom": 2.393
+      },
+      "partsOutside": [
+        "H–P",
+        "P–S",
+        "K–R",
+        "R–S",
+        "P–Q",
+        "Q–R",
+        "pin B",
+        "pin P",
+        "pin R",
+        "pin Q"
+      ],
+      "highestMovingPin": "Q",
+      "movingPinTopMm": 21.18053132,
+      "movingPinAboveExteriorMm": 8.57453132,
+      "movingPinsProjectedIntoWindow": [
+        "P",
+        "R",
+        "Q"
+      ],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 12.13659357
+        },
+        {
+          "part": "H–P",
+          "degrees": 37.57515026
+        },
+        {
+          "part": "P–S",
+          "degrees": 30.96023244
+        },
+        {
+          "part": "K–R",
+          "degrees": 46.76280187
+        },
+        {
+          "part": "R–S",
+          "degrees": 26.46981062
+        },
+        {
+          "part": "P–Q",
+          "degrees": 48.16842714
+        },
+        {
+          "part": "Q–R",
+          "degrees": 7.2506431
+        }
+      ],
+      "largestTiltDegrees": 48.16842714,
+      "originalAnyOverlapSamples": 0,
+      "solidCoverOnlyOverlapSamples": 208,
+      "solidCoverFirstOverlapDeg": 0,
+      "solidCoverClosedContacts": [
+        "H–P",
+        "P–S",
+        "K–R",
+        "R–S"
+      ],
+      "solidCoverHitCounts": {
+        "H–P": 10,
+        "P–S": 10,
+        "K–R": 164,
+        "R–S": 54,
+        "pin P": 9,
+        "P–Q": 25,
+        "pin Q": 10,
+        "Q–R": 15,
+        "pin R": 67,
+        "B–S": 114
+      },
+      "offsetBracketsNotScreened": [],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "34219e47d03dc0fc5c7dca7b0244885b9a3cad678145496bcfa0e714f53d90ca"
+    },
+    {
+      "id": "raised-spine",
+      "title": "Raised-Spine Petals",
+      "status": "REJECT",
+      "reasons": [
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Original configuration has contact warnings",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 0,
+      "innerGapMm": 4,
+      "topFaceMm": 4.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 4.6,
+      "closedBoundsMm": {
+        "right": 94.5,
+        "left": 7.5,
+        "fore": 45.28972664,
+        "rear": 0.5,
+        "top": 4.5,
+        "bottom": 0.2
+      },
+      "partsOutside": [
+        "pin B"
+      ],
+      "highestMovingPin": "Q",
+      "movingPinTopMm": 3.34768563,
+      "movingPinAboveExteriorMm": 0,
+      "movingPinsProjectedIntoWindow": [],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 7.29182464
+        },
+        {
+          "part": "H–P",
+          "degrees": 5.33831498
+        },
+        {
+          "part": "P–S",
+          "degrees": 6.16256137
+        },
+        {
+          "part": "K–Q",
+          "degrees": 5.73297183
+        },
+        {
+          "part": "Q–S",
+          "degrees": 5.47737571
+        }
+      ],
+      "largestTiltDegrees": 7.29182464,
+      "originalAnyOverlapSamples": 199,
+      "solidCoverOnlyOverlapSamples": 199,
+      "solidCoverFirstOverlapDeg": 132.75,
+      "solidCoverClosedContacts": [],
+      "solidCoverHitCounts": {
+        "B–S": 199
+      },
+      "offsetBracketsNotScreened": [],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "dd9691dc82e38ab8b7dd206127a946c5ef090a0566d308100fa94b90c299dfcf"
+    },
+    {
+      "id": "return-shuttle",
+      "title": "Return Shuttle",
+      "status": "REJECT",
+      "reasons": [
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Original configuration has contact warnings",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 0,
+      "innerGapMm": 0,
+      "topFaceMm": 0.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 0.6,
+      "closedBoundsMm": {
+        "right": 80.5,
+        "left": 12,
+        "fore": 48.25,
+        "rear": 2.5,
+        "top": 0.5,
+        "bottom": -0.5
+      },
+      "partsOutside": [
+        "pin B",
+        "pin S",
+        "pin H",
+        "pin P",
+        "pin T"
+      ],
+      "highestMovingPin": "S",
+      "movingPinTopMm": 0.5,
+      "movingPinAboveExteriorMm": 0.2,
+      "movingPinsProjectedIntoWindow": [],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 0
+        },
+        {
+          "part": "H–P",
+          "degrees": 0
+        },
+        {
+          "part": "P–S",
+          "degrees": 0
+        },
+        {
+          "part": "P–T",
+          "degrees": 0
+        }
+      ],
+      "largestTiltDegrees": 0,
+      "originalAnyOverlapSamples": 757,
+      "solidCoverOnlyOverlapSamples": 132,
+      "solidCoverFirstOverlapDeg": 0,
+      "solidCoverClosedContacts": [
+        "B–S",
+        "H–P",
+        "P–S",
+        "P–T",
+        "pin S",
+        "pin H",
+        "pin P",
+        "pin T"
+      ],
+      "solidCoverHitCounts": {
+        "B–S": 99,
+        "H–P": 11,
+        "P–S": 4,
+        "P–T": 4,
+        "pin S": 3,
+        "pin H": 48,
+        "pin P": 18,
+        "pin T": 3
+      },
+      "offsetBracketsNotScreened": [],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "8cfae923320d066b893c28e1ca5687ede5bfa0c2c54abaceb901472688636adf"
+    },
+    {
+      "id": "shared-slider",
+      "title": "Shared-Slider Return Petals",
+      "status": "REJECT",
+      "reasons": [
+        "Modeled material exceeds the closed outside faces or perimeter",
+        "Original configuration has contact warnings",
+        "Contact with the intact cover during the sweep"
+      ],
+      "sampleCount": 757,
+      "coverCutPercent": 0,
+      "innerGapMm": 0,
+      "topFaceMm": 0.3,
+      "lowerFaceMm": -0.3,
+      "closedThicknessWithCoversMm": 0.6,
+      "closedBoundsMm": {
+        "right": 94.5,
+        "left": 7.5,
+        "fore": 45.5,
+        "rear": 0.5,
+        "top": 0.5,
+        "bottom": -0.5
+      },
+      "partsOutside": [
+        "pin B",
+        "pin S",
+        "pin H",
+        "pin P",
+        "pin K",
+        "pin Q"
+      ],
+      "highestMovingPin": "S",
+      "movingPinTopMm": 0.5,
+      "movingPinAboveExteriorMm": 0.2,
+      "movingPinsProjectedIntoWindow": [],
+      "tiltFromFlatDegrees": [
+        {
+          "part": "B–S",
+          "degrees": 0
+        },
+        {
+          "part": "H–P",
+          "degrees": 0
+        },
+        {
+          "part": "P–S",
+          "degrees": 0
+        },
+        {
+          "part": "K–Q",
+          "degrees": 0
+        },
+        {
+          "part": "Q–S",
+          "degrees": 0
+        }
+      ],
+      "largestTiltDegrees": 0,
+      "originalAnyOverlapSamples": 757,
+      "solidCoverOnlyOverlapSamples": 276,
+      "solidCoverFirstOverlapDeg": 0,
+      "solidCoverClosedContacts": [
+        "B–S",
+        "H–P",
+        "P–S",
+        "K–Q",
+        "Q–S",
+        "pin S",
+        "pin H",
+        "pin P",
+        "pin K",
+        "pin Q"
+      ],
+      "solidCoverHitCounts": {
+        "B–S": 102,
+        "H–P": 12,
+        "P–S": 4,
+        "K–Q": 31,
+        "Q–S": 6,
+        "pin S": 3,
+        "pin H": 48,
+        "pin P": 19,
+        "pin K": 189,
+        "pin Q": 40
+      },
+      "offsetBracketsNotScreened": [],
+      "scope": "No certification. The moving-pin metric excludes page and ground mounts. Exterior bounds include all pins. A cutout fails the intact-cover target even if no pin projects above the outside face. Ensure separate clearance for hardware and all artwork.",
+      "sourceSHA256": "28dca30da26c3cd20fdf49e189aa3fcdb62b2dfa23b2ce5b4f09e9c3f77f08e0"
+    }
+  ],
+  "status": "Model screen only. No physical prototypes or new primitives certified."
+}

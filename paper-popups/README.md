@@ -1,8 +1,14 @@
 # The paper pop-up workshop
 
-## FoldScript V4 · Mechanical Research Laboratory
+## FoldScript V5 · The Orchard of Light
 
-[Open the research studio](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript-v4/) · [Start a new experiment](foldscript-v4/LUNA.md) · [Inspect evidence](foldscript-v4/evidence/) · [Bench protocol](foldscript-v4/BENCH.md)
+[Open the 3D book](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript-v5/) · [Watch the film](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript-v5/Orchard.mp4) · [Make one gate](foldscript-v5/site/Orchard-Practice.pdf) · [Full kit and engineering](foldscript-v5/README.md) · [Current instructions for Luna](foldscript-v5/LUNA.md)
+
+Ten gates and a four-stage tree move from the book hinge. Inspect the cover, edges and underside. The nominal 4.90 mm book passes sampled digital checks. Full paper assembly remains untested. The bulk invention campaign is paused.
+
+## FoldScript V4 · Research archive
+
+[Open the research studio](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript-v4/) · [Historical instructions](foldscript-v4/LUNA.md) · [Inspect evidence](foldscript-v4/evidence/) · [Bench protocol](foldscript-v4/BENCH.md)
 
 Turn a virtual cover, compare a return motion against its control, check stock clearance and print a side-view test jig. V4 keeps research separate from the V3 collection below. Its numerical results carry no physical or originality certification.
 
