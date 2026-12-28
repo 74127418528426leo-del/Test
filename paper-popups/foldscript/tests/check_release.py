@@ -9,7 +9,7 @@ def run(*args):
     return subprocess.check_output(args,cwd=root,text=True)
 def layout(key):
     code="""
-    const s=require('fs').readFileSync('examples/'+process.argv[1]+'.fold','utf8');
+    const s=require('fs').readFileSync((process.argv[1].includes('/')?'':'examples/')+process.argv[1]+'.fold','utf8');
     const m=require('./src/compiler').compile(s,720);
     console.log(JSON.stringify({sheets:require('./src/print').layout(m),report:m.report}));
     """
@@ -35,13 +35,15 @@ def compare(sheet,typ,actual,w,h):
 def main():
     total=cuts=folds=0
     checks=json.loads((root/'Checks.json').read_text())
-    for stem in ['Harbor','Pilot']:
-        data=layout(stem.lower())
-        assert all(v==checks[stem.lower()][k] for k,v in data['report'].items())
+    for stem in ['Harbor','Pilot','bloom','iris','tide','firebird','seed','waltz','chime']:
+        original=stem in ['Harbor','Pilot']
+        if original and '--motions' in sys.argv: continue
+        data=layout(stem.lower() if original else 'mechanisms/library/'+stem)
+        if original: assert all(v==checks[stem.lower()][k] for k,v in data['report'].items())
         for suffix,w,h in [('',279.4,215.9),('-A4',297,210)]:
             name=stem+suffix
             pdf=fitz.open(site/(name+'.pdf'))
-            assert len(pdf)==len(data['sheets'])+4
+            assert len(pdf)==len(data['sheets'])+(4 if original or stem=='bloom' else 3)
             for i,page in enumerate(pdf):
                 assert abs(page.rect.width-w*MM)<.01 and abs(page.rect.height-h*MM)<.01
                 assert any(abs(a[0]-b[0]+72)<.015 and abs(a[1]-b[1])<.01 for a,b in lines(page,(24,41,67),.45))
@@ -52,17 +54,19 @@ def main():
                 for block in page.get_text('blocks'):
                     assert page.rect.contains(fitz.Rect(block[:4])),(name,i,block)
                 pix=page.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False)
-                if len(sys.argv)>1:
+                if len(sys.argv)>1 and not sys.argv[1].startswith('-'):
                     out=Path(sys.argv[1])
                     out.mkdir(exist_ok=True,parents=True)
                     pix.save(out/f'{name}-{i+1}.png')
                 total+=1
     print(f'Checked {total} pages, {cuts} cut edges, {folds} folds and {total} physical scale bars.')
-    f=str(site/'Harbor.mp4')
-    stream=json.loads(run('ffprobe','-v','error','-show_streams','-of','json',f))['streams']
-    assert len(stream)==1
-    a=stream[0]
-    assert a['width']==1280 and a['height']==720 and int(a['nb_frames'])==384 and float(a['duration'])==16
-    run('ffmpeg','-v','error','-xerror','-i',f,'-f','null','-')
-    print('Decoded 384 frames at 1280 × 720. No audio track.')
+    for stem,n in [('Motions',1344),('Harbor',384)]:
+        if stem=='Harbor' and '--motions' in sys.argv: continue
+        movie=str(site/(stem+'.mp4'))
+        stream=json.loads(run('ffprobe','-v','error','-show_streams','-of','json',movie))['streams']
+        assert len(stream)==1
+        a=stream[0]
+        assert a['width']==1280 and a['height']==720 and int(a['nb_frames'])==n and float(a['duration'])==n/24
+        run('ffmpeg','-v','error','-xerror','-i',movie,'-f','null','-')
+        print(f'Decoded all {n} frames of {stem}.')
 if __name__=='__main__':main()
