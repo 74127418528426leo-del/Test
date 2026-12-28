@@ -1,0 +1,59 @@
+name: FoldScript V4 research replay
+
+on:
+  push:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-v4/**'
+      - '.github/workflows/foldscript-v4.yml'
+  pull_request:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-v4/**'
+      - '.github/workflows/foldscript-v4.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Recompute the V4 laboratory evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TRUSTED: 0ac291e4e5b406c5204e90d3befd619fb66f71ba
+      BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Fetch commit objects without checking out the submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BEFORE" =~ ^[a-f0-9]{40}$ && "$CANDIDATE" =~ ^[a-f0-9]{40}$ ]]
+          git init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --no-tags --filter=blob:none --depth=1500 origin "$TRUSTED" "$BEFORE" "$CANDIDATE"
+          mkdir -p "$RUNNER_TEMP/checked"
+          git archive "$TRUSTED" paper-popups/foldscript-v4 paper-popups/fonts/dm-sans | tar -x -C "$RUNNER_TEMP/checked"
+          node --version
+      - name: Run numerical, interface and tamper tests from the pinned release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/checked/paper-popups/foldscript-v4"
+          node --test tests/*.test.js
+          node lab.js audit
+          cp site/index.html "$RUNNER_TEMP/released.html"
+          node tools/build.js
+          cmp "$RUNNER_TEMP/released.html" site/index.html
+      - name: Verify append-only data and recompute the candidate receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          safe="$RUNNER_TEMP/checked/paper-popups/foldscript-v4"
+          if [[ "$BEFORE" == "$TRUSTED" && "$(git diff --name-only "$BEFORE" "$CANDIDATE")" == ".github/workflows/foldscript-v4.yml" ]]; then
+            test "$(git rev-parse "$CANDIDATE:paper-popups/foldscript")" = "f62842a5e657fc12d4b0db5a0bc33d18d7068a21"
+            echo "Research verifier installed. V3 tree unchanged. No new candidate or certificate."
+          else
+            node "$safe/tools/verify-change.js" "$TRUSTED" "$BEFORE" "$CANDIDATE"
+          fi
