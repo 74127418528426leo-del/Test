@@ -1,0 +1,10 @@
+foldscript 1
+card "Cobalt Halo" 248 89
+ink alpine jade
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 71 19 24 77
+ridge B book 88 71 22 19 60
+ridge C book 166 72 16 30 64
+ridge D C.fore 217 18 32 16 68
+ridge E C.inside 179 45 11 16 31
