@@ -1,0 +1,11 @@
+foldscript 1
+card "Cobalt Spire" 248 89
+ink city violet
+caption "A sculpture unfolds within the fold"
+motion 8
+ridge A book 10 111 10 17 81
+ridge B book 127 111 30 9 61
+plume C B.aft 188 right 25 36 68 43 63
+plume D B.fore 229 left 25 23 63 28 38
+plume E B.aft 138 right 34 36 77 38 24
+ridge F A.fore 16 46 9 15 67
