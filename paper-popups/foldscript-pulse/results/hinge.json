@@ -1,0 +1,46 @@
+{
+  "cases": 64,
+  "contactsBefore": 40,
+  "contactsAfter": 0,
+  "missedEndpointsBefore": 64,
+  "missedEndpointsAfter": 0,
+  "unsolvedAfter": 0,
+  "railContacts": 64,
+  "spineContacts": 64,
+  "railBrackets": {
+    "cases": 64,
+    "earliest": 0.0000050961971282958984,
+    "latest": 0.00000537186861038208,
+    "example": {
+      "firstGridHit": 0.125,
+      "clear": 0.000005245208740234375,
+      "detected": 0.000005252659320831299,
+      "issue": {
+        "hit": [
+          "stop-rail0",
+          "cover1",
+          1.0006170914067525e-7
+        ]
+      }
+    }
+  },
+  "spineBrackets": {
+    "cases": 64,
+    "earliest": 8.032482139766216,
+    "latest": 14.005759164690971,
+    "example": {
+      "firstGridHit": 12.25,
+      "clear": 12.186460934579372,
+      "detected": 12.186460942029953,
+      "issue": {
+        "hit": [
+          "bind-L0b",
+          "stop-spine",
+          1.0006183376320976e-7
+        ]
+      }
+    }
+  },
+  "sideOpeningMm": 0.5,
+  "spineBreakMm": 4.3
+}

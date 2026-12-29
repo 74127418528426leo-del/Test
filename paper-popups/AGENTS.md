@@ -6,6 +6,10 @@ This is a human and AI handoff. A future assistant has to open this branch and r
 
 Read [V5](foldscript-v5/README.md), [the current Luna instructions](foldscript-v5/LUNA.md) and [bench requirements](foldscript-v5/BENCH.md) first. Pause bulk invention counts. Keep V3, V4 and issued cards intact. Use the V5 closure screen and independent evidence before proposing a release. Require intact covers, genuine 0° closure with paper thickness, automatic linked deployment and the same geometry across print, interactive display and video. Historical research directions are preserved for context.
 
+## Comparing multiple designs
+
+After the required V5 checks, start with [Pulse](foldscript-pulse/README.md) and its [instructions for Luna](foldscript-pulse/LUNA.md). Use `screen` for composed numerical reports, `review` for direct rechecking of the first choice and `fresh` for independent recomputation from the released code. Use `relay` and `pair` only for experimental unequal-arm data. Keep single-part errors separate from paired shifts. An already cut arm cannot be lengthened by trimming. Save the input hashes and the first actual failure, distinguish component results from whole-card replays and preserve all prior review requirements.
+
 ## Repeated AI searches and binding diagnosis
 
 Start with [FoldScript Batch](foldscript-batch/README.md) and [the current research handoff](foldscript-batch/LUNA.md) after reading the V5 requirements. Run `node run.cjs` in that directory. Use `rank` to compare target sets, `batch` to recheck the first choice, `fresh` to repeat with no precomputed entries and `probe` on the actual draft. Keep source hashes and failures. Use `audit` for contact counts. The fast endpoint screen leaves skipped contacts unknown. A search-space size earns zero design credit. All V5 checks and physical evidence rules still apply.

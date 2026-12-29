@@ -1,5 +1,11 @@
 # The paper pop-up workshop
 
+## FoldScript Pulse · Compare the shortlist
+
+[Research instructions for Luna](foldscript-pulse/LUNA.md) · [Commands and evidence](foldscript-pulse/README.md) · [Timing measurements](foldscript-pulse/results/benchmark.json)
+
+Run `node run.cjs` in `paper-popups/foldscript-pulse` to compare geometry and material limits across a plan and recheck the first choice on the complete V5 card. A separate experiment compares unequal arms with ordinary folds, measures the effect of paired cutting errors and preserves failed trials. No physical approval is issued.
+
 ## FoldScript Batch · Search and review
 
 [Start a Luna session](foldscript-batch/LUNA.md) · [Use the tools](foldscript-batch/README.md) · [Check the measurements](foldscript-batch/results/)

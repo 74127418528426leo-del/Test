@@ -1,0 +1,53 @@
+{
+  "node": "v24.24.0",
+  "baseline": "FoldScript Batch c7ec48ea1aba0aacba1b94eed9fcddd11469a815",
+  "scope": "In-process numerical review of distinct Orchard targets, all nine reports per winner. Composition reuses local solves. Only the final selected winner gets a new unpartitioned replay in Pulse.",
+  "excluded": "Process startup, checkout, source module import, model inference, file output, media, physical work. Table generation is listed separately.",
+  "distinctTargets": 24,
+  "distinctWinners": 24,
+  "matchingCompleteReports": 216,
+  "targetsSHA256": "d1086daa7f63a5ddc1b4a56a0a20764321649c0718d73a488162f231192b5ea3",
+  "numericReportsSHA256": "f19b8e9093a34e965d5e6f96cab47bcaf2338068f30bab4c5347039622f4ba31",
+  "reusedNominal": 66,
+  "reusedStock": 496,
+  "rawMs": [
+    {
+      "batchSetup": 13.903778000000003,
+      "rankOnly": 6.8169559999999905,
+      "allDirect": 34958.683149,
+      "pulseSetup": 9.531594000000013,
+      "firstComposition": 7.226392000004125,
+      "fullRecheckOne": 1274.8299219999972
+    },
+    {
+      "batchSetup": 3.4228319999965606,
+      "rankOnly": 0.21927199999481672,
+      "allDirect": 32935.930236,
+      "pulseSetup": 3.8640599999998813,
+      "firstComposition": 3.9707869999983814,
+      "fullRecheckOne": 1293.7855680000066
+    },
+    {
+      "batchSetup": 2.4830130000045756,
+      "rankOnly": 0.036082999999052845,
+      "allDirect": 31368.019555000006,
+      "pulseSetup": 3.6422380000003614,
+      "firstComposition": 4.17608599999221,
+      "fullRecheckOne": 1238.4034189999948
+    }
+  ],
+  "warmSamples": 48,
+  "medianMs": {
+    "batch": 32939.353068,
+    "pulseWithTableLoad": 7.834846999998263,
+    "warmComposition": 0.31307599999854574,
+    "pulseWithOneFullRecheck": 1291.5879080000013
+  },
+  "speedup": {
+    "allDirectVsCompositionIncludingLoad": 4204.21139915142,
+    "allDirectVsWarmComposition": 105201.07014320162,
+    "allDirectVsCompositionAndOneFullRecheck": 25.50298966409955
+  },
+  "freshLocalBuildMs": 8385.542080999992,
+  "warning": "Batch ranking alone already avoids full replays. The multipliers apply only to the stated review workload."
+}
