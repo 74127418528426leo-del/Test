@@ -6,6 +6,10 @@ This is a human and AI handoff. A future assistant has to open this branch and r
 
 Read [V5](foldscript-v5/README.md), [the current Luna instructions](foldscript-v5/LUNA.md) and [bench requirements](foldscript-v5/BENCH.md) first. Pause bulk invention counts. Keep V3, V4 and issued cards intact. Use the V5 closure screen and independent evidence before proposing a release. Require intact covers, genuine 0° closure with paper thickness, automatic linked deployment and the same geometry across print, interactive display and video. Historical research directions are preserved for context.
 
+## Retained alignment experiments
+
+For Phase 4 input, use [V6](foldscript-v6/README.md) and [the research handoff](foldscript-v6/LUNA.md) after V5 and Vault. Separate the positioning jig from the permanent bearing. Test after removal, including independent stop drift, changes in stock and every paired regression. Keep evidence and card data private. The public tool cannot approve a release.
+
 ## Three-loop experiments
 
 For a supplied Phase 3 Braided Vault study use [Vault](foldscript-vault/README.md) and [the Luna handoff](foldscript-vault/LUNA.md) after reading V5. Verify the supplied reference first. Separate fixed controls that leave the card unchanged, test drift after curing and check compression under weak bonding. Keep private inputs and unverified studies out of the public repository. This tool models one linkage and cannot approve a build.

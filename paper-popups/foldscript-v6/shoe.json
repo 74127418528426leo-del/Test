@@ -1,0 +1,15 @@
+{
+  "schema":"foldscript.return-shoe.1",
+  "units":"mm",
+  "padWidth":22.0, "padStart":15.0, "padEnd":20.5, "pivot":25.0,
+  "thickness":0.4, "halfIsland":1.25, "islandHalfHeight":0.62,
+  "lower":10.30, "upper":13.15, "outer":8.90, "turnWidth":0.55,
+  "guide":9.65, "railBase":8.25, "railHeight":0.47, "tailGap":0.60,
+  "keeperStart":8.65, "keeperEnd":14.10, "keeperThickness":0.22,
+  "toe":1.30, "toeHeight":0.36, "web":0.40, "preload":0.80,
+  "directions":[1,-1],
+  "E":1800.0, "retained":0.90, "seatK":350.0, "drag":0.012,
+  "strainLimit":0.016, "pressureLimit":0.9, "shearLimit":0.25,
+  "pull":0.10, "islandError":0.50, "webError":0.02, "stopError":0.0095,
+  "minSpace":0.10, "loadFactor":1.0
+}
