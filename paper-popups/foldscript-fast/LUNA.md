@@ -6,7 +6,7 @@ Copy the following prompt into the research chat.
 >
 > First reproduce the required V5 checks. In paper-popups/foldscript-fast run `node --test tests/*.test.cjs` and `node sprint.cjs`. Keep the scratch folder named in the output. Reuse that evidence within the same run for unchanged inputs. If the full checkout is unavailable, use the single fast.cjs file for binding research and identify missing checks explicitly.
 >
-> Investigate the first closed collision in stress.json. With link index 0 baseY reduced by 0.05 mm and link lengths held fixed, check the rear cover against the end of B. Reproduce all 20 dimensional errors and record both the 10 stop failures and the 18 cases with solid collisions. Keep the continuous wall, 3.8 mm rail and tight slot as negative controls. Design a physical repair with a measured tolerance budget. Do not move the stop or enlarge the book unless you disclose the tradeoff and retest the complete mechanism. Retain both covers, every link, bearing, attachment and actual working clearance. Inspect the 0.50 mm side gap and the break in the spine from edge views.
+> Investigate the first closed collision in stress.json. With link index 0 baseY reduced by 0.05 mm and link lengths held fixed, check the rear cover against the end of B. Reproduce all 20 dimensional errors and record both the 10 stop failures and the 18 cases with solid collisions. Keep the continuous wall, 3.8 mm rail and tight slot as negative controls. Run `node calibrate.cjs`. The ideal paired correction failed 20 of 32 sweeps with ±0.01 mm residual link error. Design a physical repair with a measured tolerance budget. Do not move the stop or enlarge the book unless you disclose the tradeoff and retest the complete mechanism. Retain both covers, every link, bearing, attachment and actual working clearance. Inspect the 0.50 mm side gap and the break in the spine from edge views.
 >
 > For the Orchard, use an editable copy of grid.json to coordinate several moving layers. State the desired visible motion first. Test which driver creates it by disconnecting or locking that driver in a separate control. Use the independent lane search only where its geometric assumptions apply. Recheck the best result on the whole card, at the eight material corners and with the official V5 rules. Every changed station needs new printed attachment marks. The original kit cannot serve a modified card.
 >
@@ -21,6 +21,7 @@ Copy the following prompt into the research chat.
 | Source parameters | `node fast.cjs template` |
 | One pose | `node fast.cjs pose 0.1` |
 | Existing binding | `node fast.cjs check` |
+| Check the stop correction, paired pivot fit and residual error | `node calibrate.cjs` |
 | Binding perturbations | `node fast.cjs stress` |
 | Editable binding | `node fast.cjs check variant.json` |
 | Full binding cycle | `node fast.cjs replay variant.json` |

@@ -1,0 +1,943 @@
+{
+  "study": "Sensitivity controls only. Each case has 2162 sampled poses. The edge gaps remain in every case.",
+  "allErrors": {
+    "unadjusted": {
+      "cases": 20,
+      "casesWithFailedSamples": 18,
+      "offTargetEndpoints": 20,
+      "maximumEndpointErrorMm": 0.18953406140265117
+    },
+    "stopsOnly": {
+      "cases": 20,
+      "casesWithFailedSamples": 14,
+      "offTargetEndpoints": 20,
+      "maximumEndpointErrorMm": 0.18953406140265117
+    }
+  },
+  "pivotErrorsOnly": {
+    "lengthOnly": {
+      "cases": 16,
+      "casesWithFailedSamples": 0,
+      "offTargetEndpoints": 16,
+      "maximumEndpointErrorMm": 0.23116747510954755
+    },
+    "paired": {
+      "cases": 16,
+      "casesWithFailedSamples": 0,
+      "offTargetEndpoints": 0,
+      "maximumEndpointErrorMm": 3.9968028886505635e-15
+    },
+    "residualLengthError": {
+      "cases": 32,
+      "casesWithFailedSamples": 20,
+      "offTargetEndpoints": 32,
+      "maximumEndpointErrorMm": 0.04114183532377225
+    },
+    "maximumSecondShiftMm": 0.08344148520493522
+  },
+  "certified": false,
+  "physicalBuilds": 0,
+  "inventionCredit": 0,
+  "rows": [
+    {
+      "field": "baseY",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 3,
+        "maximumEndpointErrorMm": 0.18629054927936128,
+        "openHeightErrorMm": 0.18629054927936128,
+        "closedRegistrationErrorMm": 0.02952318313559643
+      },
+      "stopsOnly": {
+        "failedSamples": 3,
+        "maximumEndpointErrorMm": 0.18629054927936128,
+        "openHeightErrorMm": 0.18629054927936128,
+        "closedRegistrationErrorMm": 0.02952318313559643
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.1454882879213485,
+        "openHeightErrorMm": 0.1454882879213485,
+        "closedRegistrationErrorMm": 8.881784197001252e-16
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": 0.03270592232813996,
+        "oldLengthMm": 2.473998671142853,
+        "targetLengthMm": 2.4568075619952756,
+        "lengthChangeMm": -0.0171911091475776
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 2.0539125955565396e-15,
+        "openHeightErrorMm": 2.0539125955565396e-15,
+        "closedRegistrationErrorMm": 8.881784197001252e-16
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03674286690724782,
+          "openHeightErrorMm": 0.03674286690724782,
+          "closedRegistrationErrorMm": 0.028342039839989286
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 3,
+          "maximumEndpointErrorMm": 0.03707776644956862,
+          "openHeightErrorMm": 0.03707776644956862,
+          "closedRegistrationErrorMm": 0.028529080138625762
+        }
+      ]
+    },
+    {
+      "field": "baseY",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 2,
+        "maximumEndpointErrorMm": 0.18064024351889568,
+        "openHeightErrorMm": 0.18064024351889568,
+        "closedRegistrationErrorMm": 0.029003908265290756
+      },
+      "stopsOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.18064024351889568,
+        "openHeightErrorMm": 0.18064024351889568,
+        "closedRegistrationErrorMm": 0.029003908265290756
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.13907738409699552,
+        "openHeightErrorMm": 0.13907738409699552,
+        "closedRegistrationErrorMm": 8.881784197001252e-16
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": -0.03060479503289426,
+        "oldLengthMm": 2.473998671142853,
+        "targetLengthMm": 2.493280091764106,
+        "lengthChangeMm": 0.01928142062125282
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 3.164135620181696e-15,
+        "openHeightErrorMm": 3.164135620181696e-15,
+        "closedRegistrationErrorMm": 1.1102230246251565e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.036941552580573245,
+          "openHeightErrorMm": 0.036941552580573245,
+          "closedRegistrationErrorMm": 0.024199637310845068
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03731005396077797,
+          "openHeightErrorMm": 0.03731005396077797,
+          "closedRegistrationErrorMm": 0.024340662206627006
+        }
+      ]
+    },
+    {
+      "field": "baseY",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 2,
+        "maximumEndpointErrorMm": 0.1806402435188965,
+        "openHeightErrorMm": 0.1806402435188965,
+        "closedRegistrationErrorMm": 0.020996091734709288
+      },
+      "stopsOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.1806402435188965,
+        "openHeightErrorMm": 0.1806402435188965,
+        "closedRegistrationErrorMm": 0.020996091734709288
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.21186006950469988,
+        "openHeightErrorMm": 0.21186006950469988,
+        "closedRegistrationErrorMm": 1.2212453270876722e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": 0.07336967665644889,
+        "oldLengthMm": 2.2742405997782065,
+        "targetLengthMm": 2.2973105280577415,
+        "lengthChangeMm": 0.023069928279535024
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 3.0531133177191805e-15,
+        "openHeightErrorMm": 3.0531133177191805e-15,
+        "closedRegistrationErrorMm": 2.6645352591003757e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03750595325816841,
+          "openHeightErrorMm": 0.03750595325816841,
+          "closedRegistrationErrorMm": 0.022835501247019385
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03748858858700557,
+          "openHeightErrorMm": 0.03748858858700557,
+          "closedRegistrationErrorMm": 0.022897184283442895
+        }
+      ]
+    },
+    {
+      "field": "baseY",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.18629054927936128,
+        "openHeightErrorMm": 0.18629054927936128,
+        "closedRegistrationErrorMm": 0.020476816864403613
+      },
+      "stopsOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.18629054927936128,
+        "openHeightErrorMm": 0.18629054927936128,
+        "closedRegistrationErrorMm": 0.020476816864403613
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.2146031805453722,
+        "openHeightErrorMm": 0.2146031805453722,
+        "closedRegistrationErrorMm": 2.55351295663786e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": -0.0659549321544124,
+        "oldLengthMm": 2.2742405997782065,
+        "targetLengthMm": 2.2584938520497593,
+        "lengthChangeMm": -0.015746747728447197
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 3.9968028886505635e-15,
+        "openHeightErrorMm": 3.9968028886505635e-15,
+        "closedRegistrationErrorMm": 3.4416913763379853e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 3,
+          "maximumEndpointErrorMm": 0.0371493732925276,
+          "openHeightErrorMm": 0.0371493732925276,
+          "closedRegistrationErrorMm": 0.029485625141614902
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03709882988382612,
+          "openHeightErrorMm": 0.03709882988382612,
+          "closedRegistrationErrorMm": 0.029533529387610558
+        }
+      ]
+    },
+    {
+      "field": "baseZ",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 23,
+        "maximumEndpointErrorMm": 0.126729321803272,
+        "openHeightErrorMm": 0.01972814934253911,
+        "closedRegistrationErrorMm": 0.126729321803272
+      },
+      "stopsOnly": {
+        "failedSamples": 23,
+        "maximumEndpointErrorMm": 0.126729321803272,
+        "openHeightErrorMm": 0.01972814934253911,
+        "closedRegistrationErrorMm": 0.126729321803272
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.22046743999831558,
+        "openHeightErrorMm": 0.22046743999831558,
+        "closedRegistrationErrorMm": 1.2212453270876722e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": 0.044468789083060734,
+        "oldLengthMm": 2.473998671142853,
+        "targetLengthMm": 2.513367123991378,
+        "lengthChangeMm": 0.03936845284852497
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 2.55351295663786e-15,
+        "openHeightErrorMm": 2.55351295663786e-15,
+        "closedRegistrationErrorMm": 1.1102230246251565e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03993965984259304,
+          "openHeightErrorMm": 0.03993965984259304,
+          "closedRegistrationErrorMm": 0.027511693439455476
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.04040506066621258,
+          "openHeightErrorMm": 0.04040506066621258,
+          "closedRegistrationErrorMm": 0.027704468503958468
+        }
+      ]
+    },
+    {
+      "field": "baseZ",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 92,
+        "maximumEndpointErrorMm": 0.12758030819980093,
+        "openHeightErrorMm": 0.020406919809076718,
+        "closedRegistrationErrorMm": 0.12758030819980093
+      },
+      "stopsOnly": {
+        "failedSamples": 92,
+        "maximumEndpointErrorMm": 0.12758030819980093,
+        "openHeightErrorMm": 0.020406919809076718,
+        "closedRegistrationErrorMm": 0.12758030819980093
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.184153894705888,
+        "openHeightErrorMm": 0.184153894705888,
+        "closedRegistrationErrorMm": 1.3322676295501878e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": -0.044468789083060734,
+        "oldLengthMm": 2.473998671142853,
+        "targetLengthMm": 2.435832403117575,
+        "lengthChangeMm": -0.03816626802527834
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 7.771561172376096e-16,
+        "openHeightErrorMm": 7.771561172376096e-16,
+        "closedRegistrationErrorMm": 5.551115123125783e-16
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03411509118955608,
+          "openHeightErrorMm": 0.03411509118955608,
+          "closedRegistrationErrorMm": 0.02471152703219459
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03438401034350996,
+          "openHeightErrorMm": 0.03438401034350996,
+          "closedRegistrationErrorMm": 0.02484655627224608
+        }
+      ]
+    },
+    {
+      "field": "baseZ",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 95,
+        "maximumEndpointErrorMm": 0.12758030819980137,
+        "openHeightErrorMm": 0.029593080190923327,
+        "closedRegistrationErrorMm": 0.12758030819980137
+      },
+      "stopsOnly": {
+        "failedSamples": 95,
+        "maximumEndpointErrorMm": 0.12758030819980137,
+        "openHeightErrorMm": 0.029593080190923327,
+        "closedRegistrationErrorMm": 0.12758030819980137
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.14105528397870049,
+        "openHeightErrorMm": 0.14105528397870049,
+        "closedRegistrationErrorMm": 1.6653345369377348e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": 0.050018519868274325,
+        "oldLengthMm": 2.274240599778206,
+        "targetLengthMm": 2.3320001226350375,
+        "lengthChangeMm": 0.0577595228568315
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 1.5543122344752192e-15,
+        "openHeightErrorMm": 3.3306690738754696e-16,
+        "closedRegistrationErrorMm": 1.5543122344752192e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03502477728318182,
+          "openHeightErrorMm": 0.03502477728318182,
+          "closedRegistrationErrorMm": 0.024698269836596398
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03505011402414035,
+          "openHeightErrorMm": 0.03505011402414035,
+          "closedRegistrationErrorMm": 0.024771305850250336
+        }
+      ]
+    },
+    {
+      "field": "baseZ",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 21,
+        "maximumEndpointErrorMm": 0.1267293218032715,
+        "openHeightErrorMm": 0.030271850657460936,
+        "closedRegistrationErrorMm": 0.1267293218032715
+      },
+      "stopsOnly": {
+        "failedSamples": 21,
+        "maximumEndpointErrorMm": 0.1267293218032715,
+        "openHeightErrorMm": 0.030271850657460936,
+        "closedRegistrationErrorMm": 0.1267293218032715
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.17009936115212015,
+        "openHeightErrorMm": 0.17009936115212015,
+        "closedRegistrationErrorMm": 1.9984014443252818e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": -0.05001851986827455,
+        "oldLengthMm": 2.274240599778206,
+        "targetLengthMm": 2.217232451514469,
+        "lengthChangeMm": -0.05700814826373701
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 1.7763568394002505e-15,
+        "openHeightErrorMm": 7.771561172376096e-16,
+        "closedRegistrationErrorMm": 1.7763568394002505e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.04004302300555379,
+          "openHeightErrorMm": 0.04004302300555379,
+          "closedRegistrationErrorMm": 0.027027384697137946
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.039909578851700905,
+          "openHeightErrorMm": 0.039909578851700905,
+          "closedRegistrationErrorMm": 0.027064988248104327
+        }
+      ]
+    },
+    {
+      "field": "rearY",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 2,
+        "maximumEndpointErrorMm": 0.18629054927936128,
+        "openHeightErrorMm": 0.18629054927936128,
+        "closedRegistrationErrorMm": 0.029003908265290756
+      },
+      "stopsOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.18629054927936128,
+        "openHeightErrorMm": 0.18629054927936128,
+        "closedRegistrationErrorMm": 0.029003908265290756
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.23116747510954755,
+        "openHeightErrorMm": 0.23116747510954755,
+        "closedRegistrationErrorMm": 8.881784197001252e-16
+      },
+      "adjustment": {
+        "secondCoordinate": "baseY",
+        "shiftMm": 0.08344148520493522,
+        "oldLengthMm": 2.473998671142853,
+        "targetLengthMm": 2.5072450636571038,
+        "lengthChangeMm": 0.033246392514250545
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 2.0539125955565396e-15,
+        "openHeightErrorMm": 2.0539125955565396e-15,
+        "closedRegistrationErrorMm": 4.440892098500626e-16
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03701661968858297,
+          "openHeightErrorMm": 0.03701661968858297,
+          "closedRegistrationErrorMm": 0.023146929609730083
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03739803012551296,
+          "openHeightErrorMm": 0.03739803012551296,
+          "closedRegistrationErrorMm": 0.02327751296595748
+        }
+      ]
+    },
+    {
+      "field": "rearY",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 3,
+        "maximumEndpointErrorMm": 0.18064024351889568,
+        "openHeightErrorMm": 0.18064024351889568,
+        "closedRegistrationErrorMm": 0.02952318313559643
+      },
+      "stopsOnly": {
+        "failedSamples": 3,
+        "maximumEndpointErrorMm": 0.18064024351889568,
+        "openHeightErrorMm": 0.18064024351889568,
+        "closedRegistrationErrorMm": 0.02952318313559643
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.21833994517970812,
+        "openHeightErrorMm": 0.21833994517970812,
+        "closedRegistrationErrorMm": 8.881784197001252e-16
+      },
+      "adjustment": {
+        "secondCoordinate": "baseY",
+        "shiftMm": -0.0751204850408238,
+        "oldLengthMm": 2.473998671142853,
+        "targetLengthMm": 2.4490282294189156,
+        "lengthChangeMm": -0.024970441723937586
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 2.0539125955565396e-15,
+        "openHeightErrorMm": 2.0539125955565396e-15,
+        "closedRegistrationErrorMm": 5.551115123125783e-16
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03669998870841726,
+          "openHeightErrorMm": 0.03669998870841726,
+          "closedRegistrationErrorMm": 0.02970683949697589
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 3,
+          "maximumEndpointErrorMm": 0.03702774357746641,
+          "openHeightErrorMm": 0.03702774357746641,
+          "closedRegistrationErrorMm": 0.029910953555918163
+        }
+      ]
+    },
+    {
+      "field": "rearY",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.1806402435188965,
+        "openHeightErrorMm": 0.1806402435188965,
+        "closedRegistrationErrorMm": 0.020476816864403613
+      },
+      "stopsOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.1806402435188965,
+        "openHeightErrorMm": 0.1806402435188965,
+        "closedRegistrationErrorMm": 0.020476816864403613
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.15327803171770896,
+        "openHeightErrorMm": 0.15327803171770896,
+        "closedRegistrationErrorMm": 2.55351295663786e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "baseY",
+        "shiftMm": 0.037422885889457524,
+        "oldLengthMm": 2.2742405997782065,
+        "targetLengthMm": 2.261827351894345,
+        "lengthChangeMm": -0.012413247883861445
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 2.1094237467877974e-15,
+        "openHeightErrorMm": 2.1094237467877974e-15,
+        "closedRegistrationErrorMm": 1.3322676295501878e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 3,
+          "maximumEndpointErrorMm": 0.03718021655597953,
+          "openHeightErrorMm": 0.03718021655597953,
+          "closedRegistrationErrorMm": 0.02846517634956114
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.037132482789790644,
+          "openHeightErrorMm": 0.037132482789790644,
+          "closedRegistrationErrorMm": 0.028516771880444325
+        }
+      ]
+    },
+    {
+      "field": "rearY",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 2,
+        "maximumEndpointErrorMm": 0.18629054927936128,
+        "openHeightErrorMm": 0.18629054927936128,
+        "closedRegistrationErrorMm": 0.020996091734709288
+      },
+      "stopsOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.18629054927936128,
+        "openHeightErrorMm": 0.18629054927936128,
+        "closedRegistrationErrorMm": 0.020996091734709288
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.15393769114218459,
+        "openHeightErrorMm": 0.15393769114218459,
+        "closedRegistrationErrorMm": 1.2212453270876722e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "baseY",
+        "shiftMm": -0.034661583172087784,
+        "oldLengthMm": 2.2742405997782065,
+        "targetLengthMm": 2.2893815944934044,
+        "lengthChangeMm": 0.01514099471519792
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 1.887379141862766e-15,
+        "openHeightErrorMm": 1.887379141862766e-15,
+        "closedRegistrationErrorMm": 1.4432899320127035e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03743357101694739,
+          "openHeightErrorMm": 0.03743357101694739,
+          "closedRegistrationErrorMm": 0.02366995087846613
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03740934744195146,
+          "openHeightErrorMm": 0.03740934744195146,
+          "closedRegistrationErrorMm": 0.02373118062852675
+        }
+      ]
+    },
+    {
+      "field": "rearDepth",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 23,
+        "maximumEndpointErrorMm": 0.126729321803272,
+        "openHeightErrorMm": 0.020406919809076718,
+        "closedRegistrationErrorMm": 0.126729321803272
+      },
+      "stopsOnly": {
+        "failedSamples": 23,
+        "maximumEndpointErrorMm": 0.126729321803272,
+        "openHeightErrorMm": 0.020406919809076718,
+        "closedRegistrationErrorMm": 0.126729321803272
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.15064916794642125,
+        "openHeightErrorMm": 0.15064916794642125,
+        "closedRegistrationErrorMm": 2.6645352591003757e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": 0.03555358005464726,
+        "oldLengthMm": 2.473998671142853,
+        "targetLengthMm": 2.515188959232061,
+        "lengthChangeMm": 0.04119028808920788
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 1.8318679906315083e-15,
+        "openHeightErrorMm": 1.8318679906315083e-15,
+        "closedRegistrationErrorMm": 1.7763568394002505e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03456612200171466,
+          "openHeightErrorMm": 0.03456612200171466,
+          "closedRegistrationErrorMm": 0.027265435315948217
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.034894719757852743,
+          "openHeightErrorMm": 0.034894719757852743,
+          "closedRegistrationErrorMm": 0.027454872414125253
+        }
+      ]
+    },
+    {
+      "field": "rearDepth",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 95,
+        "maximumEndpointErrorMm": 0.12758030819980093,
+        "openHeightErrorMm": 0.01972814934253911,
+        "closedRegistrationErrorMm": 0.12758030819980093
+      },
+      "stopsOnly": {
+        "failedSamples": 95,
+        "maximumEndpointErrorMm": 0.12758030819980093,
+        "openHeightErrorMm": 0.01972814934253911,
+        "closedRegistrationErrorMm": 0.12758030819980093
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.17087667519301358,
+        "openHeightErrorMm": 0.17087667519301358,
+        "closedRegistrationErrorMm": 1.3322676295501878e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": -0.03555358005464748,
+        "oldLengthMm": 2.4739986711428528,
+        "targetLengthMm": 2.433658041529201,
+        "lengthChangeMm": -0.040340629613651924
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 1.4710455076283324e-15,
+        "openHeightErrorMm": 1.4710455076283324e-15,
+        "closedRegistrationErrorMm": 1.1102230246251565e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.039536603107388185,
+          "openHeightErrorMm": 0.039536603107388185,
+          "closedRegistrationErrorMm": 0.024915092419689255
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03991070340086911,
+          "openHeightErrorMm": 0.03991070340086911,
+          "closedRegistrationErrorMm": 0.025051914385031515
+        }
+      ]
+    },
+    {
+      "field": "rearDepth",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 93,
+        "maximumEndpointErrorMm": 0.12758030819980137,
+        "openHeightErrorMm": 0.030271850657460936,
+        "closedRegistrationErrorMm": 0.12758030819980137
+      },
+      "stopsOnly": {
+        "failedSamples": 93,
+        "maximumEndpointErrorMm": 0.12758030819980137,
+        "openHeightErrorMm": 0.030271850657460936,
+        "closedRegistrationErrorMm": 0.12758030819980137
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.22885437393301544,
+        "openHeightErrorMm": 0.22885437393301544,
+        "closedRegistrationErrorMm": 6.661338147750939e-16
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": 0.06943928088595541,
+        "oldLengthMm": 2.274240599778206,
+        "targetLengthMm": 2.335540810367287,
+        "lengthChangeMm": 0.06130021058908097
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 6.661338147750939e-16,
+        "openHeightErrorMm": 4.440892098500626e-16,
+        "closedRegistrationErrorMm": 6.661338147750939e-16
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.04114183532377225,
+          "openHeightErrorMm": 0.04114183532377225,
+          "closedRegistrationErrorMm": 0.024235975239564334
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.041139897714353946,
+          "openHeightErrorMm": 0.041139897714353946,
+          "closedRegistrationErrorMm": 0.024308736010205334
+        }
+      ]
+    },
+    {
+      "field": "rearDepth",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 21,
+        "maximumEndpointErrorMm": 0.1267293218032715,
+        "openHeightErrorMm": 0.029593080190923327,
+        "closedRegistrationErrorMm": 0.1267293218032715
+      },
+      "stopsOnly": {
+        "failedSamples": 21,
+        "maximumEndpointErrorMm": 0.1267293218032715,
+        "openHeightErrorMm": 0.029593080190923327,
+        "closedRegistrationErrorMm": 0.1267293218032715
+      },
+      "lengthOnly": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 0.20037447314419532,
+        "openHeightErrorMm": 0.20037447314419532,
+        "closedRegistrationErrorMm": 1.9984014443252818e-15
+      },
+      "adjustment": {
+        "secondCoordinate": "rearY",
+        "shiftMm": -0.06943928088595563,
+        "oldLengthMm": 2.274240599778206,
+        "targetLengthMm": 2.214550374664776,
+        "lengthChangeMm": -0.05969022511342992
+      },
+      "paired": {
+        "failedSamples": 0,
+        "maximumEndpointErrorMm": 1.4432899320127035e-15,
+        "openHeightErrorMm": 5.551115123125783e-17,
+        "closedRegistrationErrorMm": 1.4432899320127035e-15
+      },
+      "residuals": [
+        {
+          "linkLengthErrorMm": -0.01,
+          "failedSamples": 2,
+          "maximumEndpointErrorMm": 0.03396493180995369,
+          "openHeightErrorMm": 0.03396493180995369,
+          "closedRegistrationErrorMm": 0.027651706649144736
+        },
+        {
+          "linkLengthErrorMm": 0.01,
+          "failedSamples": 0,
+          "maximumEndpointErrorMm": 0.03391187647089913,
+          "openHeightErrorMm": 0.03391187647089913,
+          "closedRegistrationErrorMm": 0.027686196554034148
+        }
+      ]
+    },
+    {
+      "field": "length",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 23,
+        "maximumEndpointErrorMm": 0.18075423158826928,
+        "openHeightErrorMm": 0.18075423158826928,
+        "closedRegistrationErrorMm": 0.12867067257095965
+      },
+      "stopsOnly": {
+        "failedSamples": 23,
+        "maximumEndpointErrorMm": 0.18075423158826928,
+        "openHeightErrorMm": 0.18075423158826928,
+        "closedRegistrationErrorMm": 0.12867067257095965
+      }
+    },
+    {
+      "field": "length",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 96,
+        "maximumEndpointErrorMm": 0.18953406140265117,
+        "openHeightErrorMm": 0.18953406140265117,
+        "closedRegistrationErrorMm": 0.13268667115079247
+      },
+      "stopsOnly": {
+        "failedSamples": 96,
+        "maximumEndpointErrorMm": 0.18953406140265117,
+        "openHeightErrorMm": 0.18953406140265117,
+        "closedRegistrationErrorMm": 0.13268667115079247
+      }
+    },
+    {
+      "field": "length",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "unadjusted": {
+        "failedSamples": 95,
+        "maximumEndpointErrorMm": 0.18688258749030978,
+        "openHeightErrorMm": 0.18688258749030978,
+        "closedRegistrationErrorMm": 0.12829753665412091
+      },
+      "stopsOnly": {
+        "failedSamples": 95,
+        "maximumEndpointErrorMm": 0.18688258749030978,
+        "openHeightErrorMm": 0.18688258749030978,
+        "closedRegistrationErrorMm": 0.12829753665412091
+      }
+    },
+    {
+      "field": "length",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "unadjusted": {
+        "failedSamples": 23,
+        "maximumEndpointErrorMm": 0.18594300439420083,
+        "openHeightErrorMm": 0.18594300439420083,
+        "closedRegistrationErrorMm": 0.12975934230866804
+      },
+      "stopsOnly": {
+        "failedSamples": 23,
+        "maximumEndpointErrorMm": 0.18594300439420083,
+        "openHeightErrorMm": 0.18594300439420083,
+        "closedRegistrationErrorMm": 0.12975934230866804
+      }
+    }
+  ]
+}
