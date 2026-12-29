@@ -1,0 +1,45 @@
+name: FoldScript Vault verification
+on:
+  push:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-vault/**'
+      - '.github/workflows/foldscript-vault.yml'
+  pull_request:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-vault/**'
+      - '.github/workflows/foldscript-vault.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REV: ${{ github.event.pull_request.head.sha || github.sha }}
+      VAULT_TREE: b2c75fe6cd030bfd85e3aea7dfadf7de7b1ebc49
+    steps:
+      - name: Verify the Vault source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REV" =~ ^[a-f0-9]{40}$ ]]
+          git init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --no-tags --filter=blob:none --depth=1 origin "$REV"
+          test "$(git rev-parse "$REV:paper-popups/foldscript-vault")" = "$VAULT_TREE"
+          git restore --source="$REV" --worktree -- paper-popups/foldscript-vault
+      - name: Check reference decisions, joints, stock, loads and independent contact controls
+        working-directory: paper-popups/foldscript-vault
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python3 -m pip install --quiet --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+          python3 -m unittest discover -s tests -v
+          g++ -std=c++17 -O2 -ffp-contract=off tests/test_contact.cpp -o "$RUNNER_TEMP/contact-test"
+          "$RUNNER_TEMP/contact-test"
+          python3 tests/fixture.py > "$RUNNER_TEMP/control.json"
+          python3 run.py "$RUNNER_TEMP/control.json" --brief

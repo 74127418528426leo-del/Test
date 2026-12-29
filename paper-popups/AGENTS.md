@@ -6,6 +6,10 @@ This is a human and AI handoff. A future assistant has to open this branch and r
 
 Read [V5](foldscript-v5/README.md), [the current Luna instructions](foldscript-v5/LUNA.md) and [bench requirements](foldscript-v5/BENCH.md) first. Pause bulk invention counts. Keep V3, V4 and issued cards intact. Use the V5 closure screen and independent evidence before proposing a release. Require intact covers, genuine 0° closure with paper thickness, automatic linked deployment and the same geometry across print, interactive display and video. Historical research directions are preserved for context.
 
+## Three-loop experiments
+
+For a supplied Phase 3 Braided Vault study use [Vault](foldscript-vault/README.md) and [the Luna handoff](foldscript-vault/LUNA.md) after reading V5. Verify the supplied reference first. Separate fixed controls that leave the card unchanged, test drift after curing and check compression under weak bonding. Keep private inputs and unverified studies out of the public repository. This tool models one linkage and cannot approve a build.
+
 ## Comparing multiple designs
 
 After the required V5 checks, start with [Pulse](foldscript-pulse/README.md) and its [instructions for Luna](foldscript-pulse/LUNA.md). Use `screen` for composed numerical reports, `review` for direct rechecking of the first choice and `fresh` for independent recomputation from the released code. For experimental unequal-arm data run `triage` for early closure failures, `relay` for control comparisons, `pair` for one pair at a time and `stack` for simultaneous dimensional errors. An already cut arm cannot be lengthened by trimming. Save the input hashes and the first actual failure, distinguish component results from whole-card replays and preserve all prior review requirements.
