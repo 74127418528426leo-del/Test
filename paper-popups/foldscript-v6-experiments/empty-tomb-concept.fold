@@ -1,0 +1,16 @@
+foldscript 1
+card "The Empty Tomb" 248 89
+ink chapel dawn
+caption "He is risen - Matthew 28:6"
+motion 10
+ridge A book 10 228 22 22 57
+plume B A.fore 47 left 29 25 85 34 41
+plume C A.fore 85 left 31 29 86 35 53
+plume D A.fore 123 left 25 25 88 37 62
+plume E A.fore 125 right 25 25 88 37 62
+plume F A.fore 163 right 31 29 86 35 53
+plume G A.fore 201 right 29 25 85 34 41
+plume H A.aft 69 left 33 27 83 44 52
+plume I A.aft 120 left 25 30 84 46 60
+plume J A.aft 128 right 25 30 84 46 60
+plume K A.aft 179 right 33 27 83 44 52
