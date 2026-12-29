@@ -1,0 +1,48 @@
+{
+  "scope": "sampled mechanical research",
+  "certified": false,
+  "physicalBuilds": 0,
+  "inventionCredit": 0,
+  "solids": 53,
+  "eligiblePairs": 176,
+  "cycle": {
+    "forward": {
+      "poses": 721,
+      "failed": 0,
+      "first_failure": [],
+      "min_B_margin": 0.3442805618581481,
+      "min_C_margin": 0.34772727052830205,
+      "min_abs_binding_det": 0.2666841776850924
+    },
+    "reverse": {
+      "poses": 721,
+      "failed": 0,
+      "first_failure": [],
+      "min_B_margin": 0.3442805618581481,
+      "min_C_margin": 0.34772727052830205,
+      "min_abs_binding_det": 0.2666841776850924
+    },
+    "midpoints": {
+      "poses": 720,
+      "failed": 0,
+      "first_failure": [],
+      "min_B_margin": 0.344471416717613,
+      "min_C_margin": 0.3477652738724368,
+      "min_abs_binding_det": 0.2671172011910683
+    }
+  },
+  "closure": {
+    "stackMm": 4.9,
+    "stopClearanceMm": 0,
+    "registrationMm": -6.661338147750939e-16,
+    "sideOpeningMm": 0.5,
+    "spineBreakMm": 4.3,
+    "exposed": [],
+    "withinStackBudget": true,
+    "closedOverlaps": 0
+  },
+  "errors": [
+    "edge openings remain"
+  ],
+  "decision": "RESEARCH BLOCKED"
+}

@@ -1,0 +1,87 @@
+{
+  "scope": "sampled mechanical research",
+  "certified": false,
+  "physicalBuilds": 0,
+  "inventionCredit": 0,
+  "seed": 61403,
+  "draws": 10000,
+  "uniqueInputs": 10000,
+  "coarseAngles": 37,
+  "coarseSurvivors": 389,
+  "coarseRejections": {
+    "A-B-pin x B-hub": 4069,
+    "end margin or determinant": 1269,
+    "B-C-pin x C-hub": 1650,
+    "closed bounds or alignment": 2045,
+    "A-B-pin x B-end": 505,
+    "weak event": 73
+  },
+  "denseReplays": 3,
+  "posesPerReplay": 2162,
+  "shortlist": [
+    {
+      "patch": {
+        "drive": 31.85,
+        "lever": 9.25,
+        "pivotB": 41.85,
+        "pivotC": 45.95
+      },
+      "event": {
+        "riseMm": 4.514887336483596,
+        "dropMm": 2.208409103068444,
+        "balancedMm": 2.208409103068444,
+        "from": 46.875,
+        "to": 77.625,
+        "minSlotEndMm": 0.48655621575443603,
+        "minDet": 0.2666841776850924
+      },
+      "unresolved": [
+        "edge openings remain"
+      ],
+      "failedReplaySamples": 0
+    },
+    {
+      "patch": {
+        "drive": 30.75,
+        "lever": 9.6,
+        "pivotB": 43.1,
+        "pivotC": 46.6
+      },
+      "event": {
+        "riseMm": 3.0302358921420662,
+        "dropMm": 1.5668658831242297,
+        "balancedMm": 1.5668658831242297,
+        "from": 47.5,
+        "to": 72.625,
+        "minSlotEndMm": 0.5541699454901476,
+        "minDet": 0.2666841776850924
+      },
+      "unresolved": [
+        "edge openings remain"
+      ],
+      "failedReplaySamples": 0
+    },
+    {
+      "patch": {
+        "drive": 30.45,
+        "lever": 9.6,
+        "pivotB": 41.85,
+        "pivotC": 45.05
+      },
+      "event": {
+        "riseMm": 2.548968196381985,
+        "dropMm": 1.3224982088091153,
+        "balancedMm": 1.3224982088091153,
+        "from": 52.125,
+        "to": 75.75,
+        "minSlotEndMm": 1.081218949762268,
+        "minDet": 0.2666841776850924
+      },
+      "unresolved": [
+        "edge openings remain"
+      ],
+      "failedReplaySamples": 0
+    }
+  ],
+  "status": "Variants only. Run stress on each changed design. Edge visibility, attachment and physical reliability unresolved."
+}

@@ -1,0 +1,42 @@
+{
+  "objective": "Smallest RMS target-height error at 180 degrees. Confirm up to the first three finalists.",
+  "groups": 11,
+  "sweeps": 27,
+  "combinations": 625,
+  "nominalSurvivors": 500,
+  "localFailures": [
+    {
+      "controls": [
+        "Y"
+      ],
+      "stations": [
+        16
+      ],
+      "reason": "Overlap at 0 degrees, Y-0 / W-0"
+    }
+  ],
+  "finalFailures": [],
+  "selection": {
+    "attachmentMm": {
+      "CL3": 11,
+      "AL3": 18,
+      "IL3": 20,
+      "Y": 22
+    },
+    "heightsMm": [
+      84.82528742261758,
+      92.86986478337505,
+      105.56030461593234,
+      139.7905512261367
+    ],
+    "rmseMm": 0.3183039863124388,
+    "angles": 765,
+    "reverse": 721,
+    "nominalInsetMm": 7.504092680276756,
+    "corners": 8
+  },
+  "physicalBuilds": 0,
+  "inventionCredit": 0,
+  "certified": false,
+  "warning": "Digital sensitivity study only. Any modification needs new print artwork and an independent physical test."
+}

@@ -1,0 +1,10 @@
+{
+  "node": "v24.24.0",
+  "scope": "Cold sprint including output files. Original tools had no corresponding combined run.",
+  "seconds": [
+    3.286578384,
+    3.0907060630000003,
+    3.337205849000001
+  ],
+  "medianSeconds": 3.286578384
+}

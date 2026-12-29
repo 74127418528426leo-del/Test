@@ -1,0 +1,35 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "node": "v24.24.0",
+  "platform": "Linux x86_64",
+  "reference_sha256": {
+    "work/integrated-cascade.py": "9c50d78d8c5255f38b53b7ae603535f91c30ff7f198253293e1c45e70725ee16",
+    "work/binding-solids.py": "415a19c275e26ded20c7ede9358883ce9e2e03aed5c8f9a8bcba194b865e0d18",
+    "work/binding-search.json": "2ecc942d9c7d98eea245f70ffc4ec00ccc20adbaaf370325fcb0ca8965ed775e",
+    "work/enclosed-binding.py": "ca49caa3d656266ab385020db27e0ee0452d126b19a30b26e0182c6a97ca08ba",
+    "work/full-cycle.py": "213fcd81ac47b4c24043f4b6b7eee0783ca7eeba3ade44988866553d37acc2c7",
+    "prior/FoldScript_V5_Evidence/slotted-cascade.py": "faa5c3919d2efe7b61e69726e1aea39239ddfd18f60770d87bf1091f4e3b3101"
+  },
+  "fast_sha256": "d615071a030b2477ca4f1564a1ad9bef93e8d6ef7a45730613a7dc995b5a154b",
+  "timed_work": "Cold child processes including runtime launch, 53 solids, 721 forward, 721 reverse, 720 midpoints and summary output. File extraction and extra parity tests excluded.",
+  "python_s": [
+    33.55152109799997,
+    31.7123254710001,
+    29.65685471000006
+  ],
+  "node_s": [
+    0.10163807900005395,
+    0.10242777100006606,
+    0.09142271500002153
+  ],
+  "median_speedup": 312.01224760439703,
+  "conservative_ratio_min_python_over_max_node": 289.53919840724575,
+  "included_eligible_pairs": 176,
+  "nominal_poses": 2162,
+  "deliberately_colliding_poses": 721,
+  "numeric_comparisons": {
+    "max_abs_error": 2.2115642650533118e-13,
+    "values": 31741
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "Y",
+  "objective": "maximum open ridge height for this strip on the requested grid",
+  "tried": 37,
+  "nominalSurvivors": 34,
+  "nominalRejections": [
+    {
+      "q": 16,
+      "reason": "Overlap at 0 degrees, Y-0 / W-0"
+    },
+    {
+      "q": 16.25,
+      "reason": "Overlap at 0 degrees, Y-0 / W-0"
+    },
+    {
+      "q": 16.5,
+      "reason": "Overlap at 0 degrees, Y-0 / W-0"
+    }
+  ],
+  "cornerRejections": [],
+  "selected": {
+    "q": 25,
+    "openHeight": 142.799700965746,
+    "margin": 4.503991602913686,
+    "tilt": 2.166576247980404,
+    "wholeCardAngles": 765,
+    "reverse": 721,
+    "materialCorners": [
+      {
+        "paper": 0.18000000000000002,
+        "gap": 3.9,
+        "mount": 0.42000000000000004,
+        "edge": 4.504502639534991,
+        "tilt": 2.1386073503635465
+      },
+      {
+        "paper": 0.18000000000000002,
+        "gap": 3.9,
+        "mount": 0.48,
+        "edge": 4.503919497891559,
+        "tilt": 2.0547036897617184
+      },
+      {
+        "paper": 0.18000000000000002,
+        "gap": 4.1,
+        "mount": 0.42000000000000004,
+        "edge": 4.5055418297208405,
+        "tilt": 2.278457070682103
+      },
+      {
+        "paper": 0.18000000000000002,
+        "gap": 4.1,
+        "mount": 0.48,
+        "edge": 4.504908222351389,
+        "tilt": 2.194545662126061
+      },
+      {
+        "paper": 0.22,
+        "gap": 3.9,
+        "mount": 0.42000000000000004,
+        "edge": 4.503068737056992,
+        "tilt": 2.1386073503635465
+      },
+      {
+        "paper": 0.22,
+        "gap": 3.9,
+        "mount": 0.48,
+        "edge": 4.502524199492825,
+        "tilt": 2.0547036897617184
+      },
+      {
+        "paper": 0.22,
+        "gap": 4.1,
+        "mount": 0.42000000000000004,
+        "edge": 4.504043585744199,
+        "tilt": 2.278457070682103
+      },
+      {
+        "paper": 0.22,
+        "gap": 4.1,
+        "mount": 0.48,
+        "edge": 4.503448583483589,
+        "tilt": 2.194545662126061
+      }
+    ]
+  },
+  "stats": {
+    "solvedGroups": 47,
+    "reusedGroups": 345
+  },
+  "caution": "Sensitivity experiment. The issued exterior spindle remains visible. Recompute the exact study, print lands and physical tests before review.",
+  "certified": false,
+  "inventionCredit": 0
+}

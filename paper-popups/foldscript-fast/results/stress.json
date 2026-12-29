@@ -1,0 +1,645 @@
+{
+  "scope": "sampled mechanical research",
+  "certified": false,
+  "physicalBuilds": 0,
+  "inventionCredit": 0,
+  "deltaMm": 0.05,
+  "profiles": 20,
+  "posesPerProfile": 2162,
+  "stopInterferences": 10,
+  "profilesWithCollision": 18,
+  "profilesUnsolved": 0,
+  "profilesWithClosedExposure": 20,
+  "rows": [
+    {
+      "field": "baseY",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "stopClearanceMm": 0.0046117493429598255,
+      "registrationMm": -0.02952318313559643,
+      "stackMm": 4.90461174934296,
+      "failures": 3,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover1",
+          "B-end",
+          0.10613035402920157
+        ]
+      },
+      "maxOverlapMm": 0.10613035402920157,
+      "exposed": [
+        "B-end",
+        "B-right",
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "baseY",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "stopClearanceMm": -0.004918804937958043,
+      "registrationMm": 0.029003908265290756,
+      "stackMm": 4.895081195062042,
+      "failures": 2,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "stop0",
+          "cover1",
+          0.0049188049379584875
+        ]
+      },
+      "maxOverlapMm": 0.0049188049379584875,
+      "exposed": [
+        "stop0",
+        "stop-rail0",
+        "stop85",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "baseY",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "stopClearanceMm": -0.004918804937958043,
+      "registrationMm": -0.020996091734709288,
+      "stackMm": 4.895081195062042,
+      "failures": 2,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "stop0",
+          "cover1",
+          0.0049188049379584875
+        ]
+      },
+      "maxOverlapMm": 0.0049188049379584875,
+      "exposed": [
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "baseY",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "stopClearanceMm": 0.0046117493429598255,
+      "registrationMm": 0.020476816864403613,
+      "stackMm": 4.90461174934296,
+      "failures": 0,
+      "invalid": 0,
+      "first": null,
+      "maxOverlapMm": 0,
+      "exposed": [
+        "stop-rail0",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "baseZ",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "stopClearanceMm": -0.024359521650386906,
+      "registrationMm": 0.126729321803272,
+      "stackMm": 4.875640478349613,
+      "failures": 23,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover0",
+          "A0",
+          0.10489994897834859
+        ]
+      },
+      "maxOverlapMm": 0.3314573943165642,
+      "exposed": [
+        "A0",
+        "B-hub",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-hub",
+        "C-end",
+        "C-left",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "A-flange",
+        "A-B-pin",
+        "B-C-pin",
+        "stop0",
+        "stop-rail0",
+        "stop85",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "baseZ",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "stopClearanceMm": 0.01709770783229647,
+      "registrationMm": -0.12758030819980093,
+      "stackMm": 4.917097707832297,
+      "failures": 92,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover1",
+          "A1",
+          0.07153247717157307
+        ]
+      },
+      "maxOverlapMm": 0.20000000000000284,
+      "exposed": [
+        "A1",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-end",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "baseZ",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "stopClearanceMm": -0.03290229216770335,
+      "registrationMm": -0.12758030819980137,
+      "stackMm": 4.867097707832297,
+      "failures": 95,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover1",
+          "A1",
+          0.12716233670881594
+        ]
+      },
+      "maxOverlapMm": 0.20000000000000284,
+      "exposed": [
+        "A1",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-end",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "baseZ",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "stopClearanceMm": 0.02564047834961336,
+      "registrationMm": 0.1267293218032715,
+      "stackMm": 4.925640478349614,
+      "failures": 21,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover0",
+          "A0",
+          0.04964018705379869
+        ]
+      },
+      "maxOverlapMm": 0.29541815901199064,
+      "exposed": [
+        "A0",
+        "B-hub",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-hub",
+        "C-end",
+        "C-left",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "A-flange",
+        "A-B-pin",
+        "B-C-pin",
+        "stop-rail0",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "rearY",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "stopClearanceMm": -0.004918804937958043,
+      "registrationMm": 0.029003908265290756,
+      "stackMm": 4.895081195062042,
+      "failures": 2,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "stop0",
+          "cover1",
+          0.0049188049379584875
+        ]
+      },
+      "maxOverlapMm": 0.0049188049379584875,
+      "exposed": [
+        "stop0",
+        "stop-rail0",
+        "stop85",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "rearY",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "stopClearanceMm": 0.0046117493429598255,
+      "registrationMm": -0.02952318313559643,
+      "stackMm": 4.90461174934296,
+      "failures": 3,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover1",
+          "B-end",
+          0.10613035402920157
+        ]
+      },
+      "maxOverlapMm": 0.10613035402920157,
+      "exposed": [
+        "B-end",
+        "B-right",
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "rearY",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "stopClearanceMm": 0.0046117493429598255,
+      "registrationMm": 0.020476816864403613,
+      "stackMm": 4.90461174934296,
+      "failures": 0,
+      "invalid": 0,
+      "first": null,
+      "maxOverlapMm": 0,
+      "exposed": [
+        "stop-rail0",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "rearY",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "stopClearanceMm": -0.004918804937958043,
+      "registrationMm": -0.020996091734709288,
+      "stackMm": 4.895081195062042,
+      "failures": 2,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "stop0",
+          "cover1",
+          0.0049188049379584875
+        ]
+      },
+      "maxOverlapMm": 0.0049188049379584875,
+      "exposed": [
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "rearDepth",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "stopClearanceMm": -0.024359521650386906,
+      "registrationMm": 0.126729321803272,
+      "stackMm": 4.875640478349613,
+      "failures": 23,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover0",
+          "A0",
+          0.10489994897834859
+        ]
+      },
+      "maxOverlapMm": 0.3314573943165642,
+      "exposed": [
+        "A0",
+        "B-hub",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-hub",
+        "C-end",
+        "C-left",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "A-flange",
+        "A-B-pin",
+        "B-C-pin",
+        "stop0",
+        "stop-rail0",
+        "stop85",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "rearDepth",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "stopClearanceMm": 0.01709770783229647,
+      "registrationMm": -0.12758030819980093,
+      "stackMm": 4.917097707832297,
+      "failures": 95,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover1",
+          "A1",
+          0.07153247717157307
+        ]
+      },
+      "maxOverlapMm": 0.20000000000000284,
+      "exposed": [
+        "A1",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-end",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "rearDepth",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "stopClearanceMm": -0.03290229216770335,
+      "registrationMm": -0.12758030819980137,
+      "stackMm": 4.867097707832297,
+      "failures": 93,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover1",
+          "A1",
+          0.12716233670881594
+        ]
+      },
+      "maxOverlapMm": 0.20000000000000284,
+      "exposed": [
+        "A1",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-end",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "rearDepth",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "stopClearanceMm": 0.02564047834961336,
+      "registrationMm": 0.1267293218032715,
+      "stackMm": 4.925640478349614,
+      "failures": 21,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover0",
+          "A0",
+          0.04964018705379869
+        ]
+      },
+      "maxOverlapMm": 0.29541815901199064,
+      "exposed": [
+        "A0",
+        "B-hub",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-hub",
+        "C-end",
+        "C-left",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "A-flange",
+        "A-B-pin",
+        "B-C-pin",
+        "stop-rail0",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "length",
+      "linkIndex": 0,
+      "delta": -0.05,
+      "stopClearanceMm": -0.024791024194834144,
+      "registrationMm": 0.12867067257095965,
+      "stackMm": 4.875208975805166,
+      "failures": 23,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover0",
+          "A0",
+          0.13432824936761356
+        ]
+      },
+      "maxOverlapMm": 0.3506499205962764,
+      "exposed": [
+        "A0",
+        "B-hub",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-hub",
+        "C-end",
+        "C-left",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "A-flange",
+        "A-B-pin",
+        "B-C-pin",
+        "stop0",
+        "stop-rail0",
+        "stop85",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    },
+    {
+      "field": "length",
+      "linkIndex": 0,
+      "delta": 0.05,
+      "stopClearanceMm": 0.017629604575938096,
+      "registrationMm": -0.13268667115079247,
+      "stackMm": 4.9176296045759385,
+      "failures": 96,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover1",
+          "A1",
+          0.14604687939058747
+        ]
+      },
+      "maxOverlapMm": 0.20000000000000284,
+      "exposed": [
+        "A1",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-end",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "length",
+      "linkIndex": 1,
+      "delta": -0.05,
+      "stopClearanceMm": -0.033107895318345015,
+      "registrationMm": -0.12829753665412091,
+      "stackMm": 4.866892104681655,
+      "failures": 95,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover1",
+          "A1",
+          0.13811637806958943
+        ]
+      },
+      "maxOverlapMm": 0.20000000000000284,
+      "exposed": [
+        "A1",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-end",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "stop0",
+        "stop85"
+      ]
+    },
+    {
+      "field": "length",
+      "linkIndex": 1,
+      "delta": 0.05,
+      "stopClearanceMm": 0.026169571585883844,
+      "registrationMm": 0.12975934230866804,
+      "stackMm": 4.926169571585884,
+      "failures": 23,
+      "invalid": 0,
+      "first": {
+        "leg": "forward",
+        "angle": 0,
+        "issue": [
+          "cover0",
+          "A0",
+          0.09350633131988861
+        ]
+      },
+      "maxOverlapMm": 0.32402671687391893,
+      "exposed": [
+        "A0",
+        "B-hub",
+        "B-end",
+        "B-left",
+        "B-right",
+        "C-hub",
+        "C-end",
+        "C-left",
+        "C-right",
+        "B-wing",
+        "C-wing",
+        "A-flange",
+        "A-B-pin",
+        "B-C-pin",
+        "stop-rail0",
+        "stop-rail85",
+        "stop-spine5",
+        "stop-spine10.8"
+      ]
+    }
+  ]
+}

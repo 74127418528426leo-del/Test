@@ -1,0 +1,49 @@
+{
+  "angle": 180,
+  "controls": [
+    {
+      "id": "CL3",
+      "stations": [
+        11,
+        13,
+        15,
+        17,
+        19
+      ],
+      "targetHeight": 85
+    },
+    {
+      "id": "AL3",
+      "stations": [
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "targetHeight": 93
+    },
+    {
+      "id": "IL3",
+      "stations": [
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "targetHeight": 105
+    },
+    {
+      "id": "Y",
+      "stations": [
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "targetHeight": 140
+    }
+  ]
+}

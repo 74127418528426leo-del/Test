@@ -1,0 +1,40 @@
+{
+  "status": "RESEARCH ONLY",
+  "certified": false,
+  "physicalTrials": 0,
+  "inventionCredit": 0,
+  "binding": {
+    "poses": 2162,
+    "nominalProblems": [
+      "edge openings remain"
+    ],
+    "clearanceCasesFailed": 10,
+    "collisionCasesFailed": 18,
+    "unsolvedCases": 0,
+    "stressCases": 20
+  },
+  "search": {
+    "draws": 10000,
+    "coarseSurvivors": 389,
+    "fullReplays": 3,
+    "selected": 3,
+    "betterBalancedMotion": 0,
+    "collisionCasesPerSelection": [
+      16,
+      18,
+      16
+    ]
+  },
+  "orchard": {
+    "combinations": 625,
+    "nominalSurvivors": 500,
+    "finalist": {
+      "CL3": 11,
+      "AL3": 18,
+      "IL3": 20,
+      "Y": 22
+    },
+    "materialCorners": 8
+  },
+  "next": "Resolve the first contact in stress.json. Recheck changed dimensions before adding artwork."
+}

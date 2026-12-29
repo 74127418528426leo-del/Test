@@ -1,5 +1,11 @@
 # The paper pop-up workshop
 
+## FoldScript Fast · Mechanical research
+
+[Start a research pass](foldscript-fast/LUNA.md) · [Run the accelerator](foldscript-fast/README.md) · [Benchmark evidence](foldscript-fast/results/)
+
+Try one combined search with `node sprint.cjs` inside `paper-popups/foldscript-fast`. It tests dimensional faults in the experimental moving binding and tunes independent V5 paper lanes. All research stays outside the issued collection.
+
 ## FoldScript V5 · The Orchard of Light
 
 [Open the 3D book](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript-v5/) · [Watch the film](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript-v5/Orchard.mp4) · [Make one gate](foldscript-v5/site/Orchard-Practice.pdf) · [Full kit and engineering](foldscript-v5/README.md) · [Current instructions for Luna](foldscript-v5/LUNA.md)

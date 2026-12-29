@@ -6,6 +6,10 @@ This is a human and AI handoff. A future assistant has to open this branch and r
 
 Read [V5](foldscript-v5/README.md), [the current Luna instructions](foldscript-v5/LUNA.md) and [bench requirements](foldscript-v5/BENCH.md) first. Pause bulk invention counts. Keep V3, V4 and issued cards intact. Use the V5 closure screen and independent evidence before proposing a release. Require intact covers, genuine 0° closure with paper thickness, automatic linked deployment and the same geometry across print, interactive display and video. Historical research directions are preserved for context.
 
+## Faster design exploration
+
+Use [FoldScript Fast](foldscript-fast/README.md) and its [research prompt](foldscript-fast/LUNA.md) for repeated mechanical searches. Run `node sprint.cjs` in that directory. The binding is experimental. Recheck proposed V5 changes with the issued V5 gate. Keep density of sampling, actual dimensional errors, blocked results, material edges and physical limitations visible. One search can explore many dimensions of the same mechanism. These are not separate inventions.
+
 ## What the owner means by a successful card
 
 The finished object should look like an elaborate paper sculpture and open flat on a table. The maker should be able to use ordinary scissors. Keep the geometry interesting and the individual cuts simple. A beautiful concept image is a design reference only. Produce the cutting patterns, instructions and a moving model of the SAME pieces. Never substitute a new concept render for a working file. A simple 90-degree stair with a picture on its front already failed this brief.

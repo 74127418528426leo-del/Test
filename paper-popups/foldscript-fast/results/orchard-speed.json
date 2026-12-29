@@ -1,0 +1,17 @@
+{
+  "node": "v24.24.0",
+  "scope": "37 different Y attachment stations, 16 through 25 mm in 0.25 mm steps. Nominal screens only. New group cache per round. Finalist confirmation and 8 corners separate.",
+  "fullSeconds": [
+    4.554472259,
+    3.952613750999999,
+    3.872428298000001
+  ],
+  "groupSeconds": [
+    0.5288293620000004,
+    0.4982253099999998,
+    0.5491833289999996
+  ],
+  "medianSpeedup": 7.47427059657099,
+  "exactAgreements": 111,
+  "passingPerBatch": 34
+}

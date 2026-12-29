@@ -1,0 +1,46 @@
+name: FoldScript Fast research checks
+on:
+  push:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-fast/**'
+      - '.github/workflows/foldscript-fast.yml'
+  pull_request:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-fast/**'
+      - '.github/workflows/foldscript-fast.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REV: ${{ github.event.pull_request.head.sha || github.sha }}
+      FAST_TREE: 07d113d5d59ed859d261bf91ccb930cb5387effe
+      V5_TREE: 82d092c818852b75c62ab853fdb3fcfc3e8847a4
+    steps:
+      - name: Verify source trees before execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REV" =~ ^[a-f0-9]{40}$ ]]
+          git init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --no-tags --filter=blob:none --depth=1 origin "$REV"
+          test "$(git rev-parse "$REV:paper-popups/foldscript-fast")" = "$FAST_TREE"
+          test "$(git rev-parse "$REV:paper-popups/foldscript-v5")" = "$V5_TREE"
+          git archive "$REV" paper-popups/foldscript-fast paper-popups/foldscript-v5/src/gate.js paper-popups/foldscript-v5/src/model.js paper-popups/foldscript-v5/orchard.json | tar -x
+          node --version
+      - name: Run geometry, interference and cache tests
+        working-directory: paper-popups/foldscript-fast
+        run: node --test tests/*.test.cjs
+      - name: Check the combined research pass and retained failures
+        working-directory: paper-popups/foldscript-fast
+        run: |
+          node sprint.cjs
+          node bench/sprint.cjs
+      - name: Compare every grid choice to the original full-card V5 solver
+        working-directory: paper-popups/foldscript-fast
+        run: node bench/grid.cjs

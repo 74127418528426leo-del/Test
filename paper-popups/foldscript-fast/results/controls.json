@@ -1,0 +1,8 @@
+{
+  "scope": "Cross-check at zero degrees only",
+  "scenarios": 20,
+  "profilesWithCollision": 18,
+  "stopsBelow4mm": 10,
+  "pairHits": 132,
+  "peakDifferenceMm": 1.9984014443252818e-15
+}

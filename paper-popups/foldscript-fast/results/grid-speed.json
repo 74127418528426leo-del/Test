@@ -1,0 +1,13 @@
+{
+  "node": "v24.24.0",
+  "scope": "Orchard grid of distinct attachment sets. Same V5 nominal screens and four tip heights. Excludes final whole-card confirmation, material corners and file I/O.",
+  "fullSeconds": 58.028161772,
+  "factoredSeconds": [
+    0.5292606069999999,
+    0.42572042099999996,
+    0.3090662789999999
+  ],
+  "exactMatchesPerRun": 625,
+  "rejected": 125,
+  "speedupVersusSlowestFactored": 109.64005445430782
+}
