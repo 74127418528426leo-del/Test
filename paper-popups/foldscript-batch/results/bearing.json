@@ -1,0 +1,183 @@
+{
+  "node": "v24.24.0",
+  "scope": "Elapsed ms in process. Same endpoint decisions. Only audit records every collision. Screen leaves skipped contacts unknown.",
+  "rawMs": {
+    "screen": [
+      166.22429399999965,
+      156.17181700000037,
+      169.61254999999983
+    ],
+    "audit": [
+      4593.431404,
+      4592.487563999999,
+      4449.5384079999985
+    ]
+  },
+  "speedupEndpointDecision": 27.628257299140696,
+  "audit": {
+    "classification": "numerical research only",
+    "physicalBuilds": 0,
+    "inventionCredit": 0,
+    "certified": false,
+    "mode": "audit",
+    "criterionMm": 1e-7,
+    "cases": 1056,
+    "skipped": 0,
+    "replays": 1056,
+    "posesPerReplay": 2162,
+    "counts": [
+      {
+        "mm": 0,
+        "cases": 32,
+        "boundRejects": 0,
+        "replays": 32,
+        "collisionCases": 0,
+        "unsolvedCases": 0,
+        "endpointFailures": 0,
+        "firstContact": null
+      },
+      {
+        "mm": 0.001,
+        "cases": 256,
+        "boundRejects": 256,
+        "replays": 256,
+        "collisionCases": 128,
+        "unsolvedCases": 0,
+        "endpointFailures": 256,
+        "firstContact": {
+          "leg": "forward",
+          "angle": 0,
+          "issue": [
+            "stop0",
+            "cover1",
+            0.00008808712383023831
+          ]
+        }
+      },
+      {
+        "mm": 0.005,
+        "cases": 256,
+        "boundRejects": 256,
+        "replays": 256,
+        "collisionCases": 128,
+        "unsolvedCases": 0,
+        "endpointFailures": 256,
+        "firstContact": {
+          "leg": "forward",
+          "angle": 0,
+          "issue": [
+            "stop0",
+            "cover1",
+            0.00044157591350701964
+          ]
+        }
+      },
+      {
+        "mm": 0.01,
+        "cases": 256,
+        "boundRejects": 256,
+        "replays": 256,
+        "collisionCases": 153,
+        "unsolvedCases": 0,
+        "endpointFailures": 256,
+        "firstContact": {
+          "leg": "forward",
+          "angle": 0,
+          "issue": [
+            "stop0",
+            "cover1",
+            0.0008860024408332556
+          ]
+        }
+      },
+      {
+        "mm": 0.02,
+        "cases": 256,
+        "boundRejects": 256,
+        "replays": 256,
+        "collisionCases": 224,
+        "unsolvedCases": 0,
+        "endpointFailures": 256,
+        "firstContact": {
+          "leg": "forward",
+          "angle": 0,
+          "issue": [
+            "stop0",
+            "cover1",
+            0.0017834067689794786
+          ]
+        }
+      }
+    ],
+    "decisionsSHA256": "75b55087aad06cf57fe3528c9e11b7f40d1f1266515f419fe5e12b1cae0b3996",
+    "elapsedMs": 4449.5384079999985,
+    "warning": "Exact endpoint criterion only. Untested contacts are null. The 0.50 mm side opening and 4.30 mm spine break remain at nominal fit. No physical measurements."
+  },
+  "screen": {
+    "classification": "numerical research only",
+    "physicalBuilds": 0,
+    "inventionCredit": 0,
+    "certified": false,
+    "mode": "screen",
+    "criterionMm": 1e-7,
+    "cases": 1056,
+    "skipped": 1024,
+    "replays": 32,
+    "posesPerReplay": 2162,
+    "counts": [
+      {
+        "mm": 0,
+        "cases": 32,
+        "boundRejects": 0,
+        "replays": 32,
+        "collisionCases": 0,
+        "unsolvedCases": 0,
+        "endpointFailures": 0,
+        "firstContact": null
+      },
+      {
+        "mm": 0.001,
+        "cases": 256,
+        "boundRejects": 256,
+        "replays": 0,
+        "collisionCases": null,
+        "unsolvedCases": null,
+        "endpointFailures": 256,
+        "firstContact": null
+      },
+      {
+        "mm": 0.005,
+        "cases": 256,
+        "boundRejects": 256,
+        "replays": 0,
+        "collisionCases": null,
+        "unsolvedCases": null,
+        "endpointFailures": 256,
+        "firstContact": null
+      },
+      {
+        "mm": 0.01,
+        "cases": 256,
+        "boundRejects": 256,
+        "replays": 0,
+        "collisionCases": null,
+        "unsolvedCases": null,
+        "endpointFailures": 256,
+        "firstContact": null
+      },
+      {
+        "mm": 0.02,
+        "cases": 256,
+        "boundRejects": 256,
+        "replays": 0,
+        "collisionCases": null,
+        "unsolvedCases": null,
+        "endpointFailures": 256,
+        "firstContact": null
+      }
+    ],
+    "decisionsSHA256": "75b55087aad06cf57fe3528c9e11b7f40d1f1266515f419fe5e12b1cae0b3996",
+    "elapsedMs": 169.61254999999983,
+    "warning": "Exact endpoint criterion only. Untested contacts are null. The 0.50 mm side opening and 4.30 mm spine break remain at nominal fit. No physical measurements."
+  }
+}

@@ -6,6 +6,10 @@ This is a human and AI handoff. A future assistant has to open this branch and r
 
 Read [V5](foldscript-v5/README.md), [the current Luna instructions](foldscript-v5/LUNA.md) and [bench requirements](foldscript-v5/BENCH.md) first. Pause bulk invention counts. Keep V3, V4 and issued cards intact. Use the V5 closure screen and independent evidence before proposing a release. Require intact covers, genuine 0° closure with paper thickness, automatic linked deployment and the same geometry across print, interactive display and video. Historical research directions are preserved for context.
 
+## Repeated AI searches and binding diagnosis
+
+Start with [FoldScript Batch](foldscript-batch/README.md) and [the current research handoff](foldscript-batch/LUNA.md) after reading the V5 requirements. Run `node run.cjs` in that directory. Use `rank` to compare target sets, `batch` to recheck the first choice, `fresh` to repeat with no precomputed entries and `probe` on the actual draft. Keep source hashes and failures. Use `audit` for contact counts. The fast endpoint screen leaves skipped contacts unknown. A search-space size earns zero design credit. All V5 checks and physical evidence rules still apply.
+
 ## Faster design exploration
 
 Use [FoldScript Fast](foldscript-fast/README.md) and its [research prompt](foldscript-fast/LUNA.md) for repeated mechanical searches. Run `node sprint.cjs` in that directory. The binding is experimental. Recheck proposed V5 changes with the issued V5 gate. Keep density of sampling, actual dimensional errors, blocked results, material edges and physical limitations visible. One search can explore many dimensions of the same mechanism. These are not separate inventions.

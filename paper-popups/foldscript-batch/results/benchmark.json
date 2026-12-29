@@ -1,0 +1,153 @@
+{
+  "node": "v24.24.0",
+  "referenceSource": "ab7a100e971754e4132ecca17978b6f595544709",
+  "scope": "Fresh Node process, build or read index, 256 target sets, one whole-card confirmation with all eight material corners, output and exit. Excludes checkout, prepublication table build and physical work.",
+  "targets": 256,
+  "uniqueWinners": 254,
+  "requestSHA256": "8db2b30c1c8abd4f0f8c74659378bf26f237d01a8867a9afbffd30d1c69b9b51",
+  "outputSHA256": "92712ed8f2228d044369a99721a7d0fb9a512c4bd0545ca1b9dbd42d932ee38d",
+  "confirmationSHA256": "2cacf2b8865f76f5befb701d500674dded2bb49895d760e4caec85a855a1df19",
+  "firstBrief": "Blocked. Y-0 / W-0 at 0 degrees, 0.22 mm paper, 3.9 mm gap, 0.48 mm mount. Seven other material corners passed.",
+  "exactMatchesPerRound": 256,
+  "combinations": 46656,
+  "survivors": 38880,
+  "rejected": 7776,
+  "localFailures": [
+    {
+      "controls": [
+        "BL3"
+      ],
+      "stations": [
+        13
+      ],
+      "issue": "Overlap at 0 degrees, BL3-0 / BL2-0"
+    }
+  ],
+  "localChecks": 41,
+  "cold": {
+    "rawMs": {
+      "fast": [
+        {
+          "setup": 1214.046456,
+          "rank": 25612.801806,
+          "confirm": 899.7112989999987,
+          "processMs": 27894.052392999998
+        },
+        {
+          "setup": 1195.94891,
+          "rank": 27859.616013,
+          "confirm": 1098.934154999999,
+          "processMs": 30303.065220999997
+        },
+        {
+          "setup": 981.871578,
+          "rank": 22784.775525999998,
+          "confirm": 1086.1372300000003,
+          "processMs": 24975.828062
+        }
+      ],
+      "packed": [
+        {
+          "setup": 1038.418064,
+          "rank": 47.743461000000025,
+          "confirm": 954.8929459999999,
+          "processMs": 2134.910211000002
+        },
+        {
+          "setup": 930.43002,
+          "rank": 46.292025999999964,
+          "confirm": 1261.754518,
+          "processMs": 2349.503150999997
+        },
+        {
+          "setup": 1411.252436,
+          "rank": 68.73170600000003,
+          "confirm": 1032.837445,
+          "processMs": 2629.8842310000036
+        }
+      ],
+      "fresh": [
+        {
+          "setup": 658.424431,
+          "rank": 2.3745839999999134,
+          "confirm": 945.364483,
+          "processMs": 1690.8580199999997
+        },
+        {
+          "setup": 808.058695,
+          "rank": 3.6139480000000503,
+          "confirm": 1069.753036,
+          "processMs": 1984.3531280000025
+        },
+        {
+          "setup": 896.366542,
+          "rank": 1.8869760000000042,
+          "confirm": 1150.7565050000003,
+          "processMs": 2156.978496999989
+        }
+      ],
+      "indexed": [
+        {
+          "setup": 7.091893999999996,
+          "rank": 1.8127369999999985,
+          "confirm": 1168.442681,
+          "processMs": 1281.3627869999982
+        },
+        {
+          "setup": 12.192047000000002,
+          "rank": 4.459880999999996,
+          "confirm": 1383.010059,
+          "processMs": 1498.5261389999941
+        },
+        {
+          "setup": 7.452847999999989,
+          "rank": 2.378770000000003,
+          "confirm": 1288.652739,
+          "processMs": 1396.451756999988
+        }
+      ]
+    },
+    "medianProcessMs": {
+      "fast": 27894.052392999998,
+      "packed": 2349.503150999997,
+      "fresh": 1984.3531280000025,
+      "indexed": 1396.451756999988
+    },
+    "speedupVsFast": 19.974948832407275,
+    "speedupVsPackedScan": 1.6824807153005124,
+    "speedupVsFastWithoutTable": 14.057000238215647
+  },
+  "warmRank": {
+    "scope": "Ranking only after geometry, per 256 target sets. No confirmation or I/O.",
+    "roundsPerSample": {
+      "fast": 1,
+      "packed": 1,
+      "indexed": 64
+    },
+    "outputSHA256": "92712ed8f2228d044369a99721a7d0fb9a512c4bd0545ca1b9dbd42d932ee38d",
+    "msPerBatch": {
+      "fast": [
+        22596.314547,
+        21269.760030999998,
+        20975.490007999993
+      ],
+      "packed": [
+        67.3584189999965,
+        44.673320000001695,
+        45.36039199997322
+      ],
+      "indexed": [
+        0.26096464062493396,
+        0.10167407812491547,
+        0.1152216875002523
+      ]
+    },
+    "medianMsPerBatch": {
+      "fast": 21269.760030999998,
+      "packed": 45.36039199997322,
+      "indexed": 0.1152216875002523
+    },
+    "speedupVsFast": 184598.58115646348,
+    "speedupVsPackedScan": 393.67928889145884
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "nominalMap": "4228321a51d25a9b7b074c2125f093584f7d5cecbf3a19915ba60e51cdf4e5f0",
+  "checks": 496,
+  "failures": [
+    {
+      "id": "BL3",
+      "q": 14,
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, BL3-0 / BL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, BL3-0 / BL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, BL3-0 / BL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, BL3-0 / BL2-0"
+        }
+      ]
+    },
+    {
+      "id": "DL3",
+      "q": 16,
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, DL3-0 / DL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, DL3-0 / DL2-0"
+        }
+      ]
+    },
+    {
+      "id": "Y",
+      "q": 17,
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        }
+      ]
+    },
+    {
+      "id": "Y",
+      "q": 18,
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        }
+      ]
+    },
+    {
+      "id": "FL3",
+      "q": 13,
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, FL3-0 / FL2-0"
+        }
+      ]
+    },
+    {
+      "id": "HL3",
+      "q": 10,
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, HL3-0 / HL2-0"
+        }
+      ]
+    },
+    {
+      "id": "JL3",
+      "q": 11,
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, JL3-0 / JL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, JL3-0 / JL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, JL3-0 / JL2-0"
+        }
+      ]
+    }
+  ]
+}

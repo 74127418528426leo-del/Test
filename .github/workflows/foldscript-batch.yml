@@ -1,0 +1,62 @@
+name: FoldScript Batch verification
+on:
+  push:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-batch/**'
+      - '.github/workflows/foldscript-batch.yml'
+  pull_request:
+    branches: [pop-up-cards]
+    paths:
+      - 'paper-popups/foldscript-batch/**'
+      - '.github/workflows/foldscript-batch.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REV: ${{ github.event.pull_request.head.sha || github.sha }}
+      BATCH_TREE: 417b860fc9444d778026ea0289215161f67c1fa8
+      FAST_TREE: a8b30d370b0e5c405c1674c8e7c631b38d4e0047
+      V5_TREE: 82d092c818852b75c62ab853fdb3fcfc3e8847a4
+    steps:
+      - name: Verify the three source trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REV" =~ ^[a-f0-9]{40}$ ]]
+          git init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --no-tags --filter=blob:none --depth=1 origin "$REV"
+          test "$(git rev-parse "$REV:paper-popups/foldscript-batch")" = "$BATCH_TREE"
+          test "$(git rev-parse "$REV:paper-popups/foldscript-fast")" = "$FAST_TREE"
+          test "$(git rev-parse "$REV:paper-popups/foldscript-v5")" = "$V5_TREE"
+          git restore --source="$REV" --worktree -- paper-popups/foldscript-batch paper-popups/foldscript-fast paper-popups/foldscript-v5/src/{gate,model,control,study}.js paper-popups/foldscript-v5/orchard.json
+          node --version
+      - name: Rebuild the tables and replay every bearing case
+        working-directory: paper-popups/foldscript-batch
+        run: node --test tests/*.test.cjs
+      - name: Check all 46656 decisions and the material failure
+        working-directory: paper-popups/foldscript-batch
+        run: node compare.cjs
+      - name: Compare indexed and fresh candidates byte for byte
+        working-directory: paper-popups/foldscript-batch
+        run: |
+          set -euo pipefail
+          node run.cjs batch | tee "$RUNNER_TEMP/indexed.json"
+          node run.cjs fresh | tee "$RUNNER_TEMP/fresh.json"
+          node <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const get=name=>{
+            const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+name+'.json','utf8'));
+            assert.equal(r.cornersPassed,8);
+            assert.equal(r.certified,false);
+            return fs.readFileSync(r.directory+'/candidate.json');
+          };
+          assert.deepEqual(get('indexed'),get('fresh'));
+          JS
+      - name: Measure cold workflows and warm queries with equal output checks
+        working-directory: paper-popups/foldscript-batch
+        run: node benchmark.cjs

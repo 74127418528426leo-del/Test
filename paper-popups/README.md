@@ -1,5 +1,11 @@
 # The paper pop-up workshop
 
+## FoldScript Batch · Search and review
+
+[Start a Luna session](foldscript-batch/LUNA.md) · [Use the tools](foldscript-batch/README.md) · [Check the measurements](foldscript-batch/results/)
+
+Run `node run.cjs` in `paper-popups/foldscript-batch` to tune the Orchard's heights across eleven moving strips. The search filters material failures before ranking and rechecks the first choice on the full book. The separate binding audit records every sampled contact. This is a numerical research workspace.
+
 ## FoldScript Fast · Mechanical research
 
 [Start a research pass](foldscript-fast/LUNA.md) · [Run the accelerator](foldscript-fast/README.md) · [Benchmark evidence](foldscript-fast/results/)

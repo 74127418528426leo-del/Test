@@ -1,0 +1,336 @@
+{
+  "classification": "numerical research only",
+  "physicalBuilds": 0,
+  "inventionCredit": 0,
+  "certified": false,
+  "action": "RESEARCH ONLY",
+  "briefs": 256,
+  "nominalConfigurations": "46656",
+  "nominalRejected": "7776",
+  "rejectedAtMaterialCorners": "18144",
+  "materialSurvivors": "20736",
+  "computed": {
+    "local": 0,
+    "corners": 0
+  },
+  "reused": {
+    "local": 41,
+    "corners": 320
+  },
+  "firstLocalFailure": {
+    "controls": [
+      "BL3"
+    ],
+    "stations": [
+      13
+    ],
+    "issue": "Overlap at 0 degrees, BL3-0 / BL2-0"
+  },
+  "attachmentMm": {
+    "AL3": 15,
+    "BL3": 17,
+    "CL3": 12,
+    "EL3": 17,
+    "IL3": 16,
+    "Y": 19
+  },
+  "firstErrorMm": 0.4472907045137412,
+  "wholeCardsChecked": 1,
+  "cornersPassed": 8,
+  "warning": "Only the first brief is eligible for a full recheck. Parameter variants need their own print marks and physical trials.",
+  "changedWinners": 145,
+  "targets": [
+    90.1122,
+    91.4358,
+    85.4094,
+    99.4841,
+    101.3272,
+    135.9238
+  ],
+  "original": {
+    "stations": [
+      15,
+      17,
+      12,
+      17,
+      16,
+      18
+    ],
+    "heights": [
+      89.85771001972341,
+      91.03641218165242,
+      85.82975171574523,
+      99.65275745733902,
+      101.52673454971881,
+      135.77444786697043
+    ],
+    "rmseMm": 0.2862215862240314
+  },
+  "firstThreeBlocked": [
+    {
+      "stations": [
+        15,
+        17,
+        12,
+        17,
+        16,
+        18
+      ],
+      "heights": [
+        89.85771001972341,
+        91.03641218165242,
+        85.82975171574523,
+        99.65275745733902,
+        101.52673454971881,
+        135.77444786697043
+      ],
+      "rmseMm": 0.2862215862240314
+    },
+    {
+      "stations": [
+        15,
+        18,
+        12,
+        17,
+        16,
+        18
+      ],
+      "heights": [
+        89.85771001972341,
+        92.04794034412126,
+        85.82975171574523,
+        99.65275745733902,
+        101.52673454971881,
+        135.77444786697043
+      ],
+      "rmseMm": 0.3432059512838849
+    },
+    {
+      "stations": [
+        16,
+        17,
+        12,
+        17,
+        16,
+        18
+      ],
+      "heights": [
+        90.86300860226783,
+        91.03641218165242,
+        85.82975171574523,
+        99.65275745733902,
+        101.52673454971881,
+        135.77444786697043
+      ],
+      "rmseMm": 0.4063014450917342
+    }
+  ],
+  "materialFailures": [
+    {
+      "controls": [
+        "BL3"
+      ],
+      "stations": [
+        14
+      ],
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, BL3-0 / BL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, BL3-0 / BL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, BL3-0 / BL2-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, BL3-0 / BL2-0"
+        }
+      ]
+    },
+    {
+      "controls": [
+        "Y"
+      ],
+      "stations": [
+        17
+      ],
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.42000000000000004,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        },
+        {
+          "paper": 0.22,
+          "gap": 4.1,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        }
+      ]
+    },
+    {
+      "controls": [
+        "Y"
+      ],
+      "stations": [
+        18
+      ],
+      "faults": [
+        {
+          "paper": 0.22,
+          "gap": 3.9,
+          "mount": 0.48,
+          "error": "Overlap at 0 degrees, Y-0 / W-0"
+        }
+      ]
+    }
+  ],
+  "replacement": {
+    "stations": [
+      15,
+      17,
+      12,
+      17,
+      16,
+      19
+    ],
+    "heights": [
+      89.85771001972341,
+      91.03641218165242,
+      85.82975171574523,
+      99.65275745733902,
+      101.52673454971881,
+      136.7788924670369
+    ],
+    "rmseMm": 0.4472907045137412,
+    "nominal": {
+      "status": "numerical screen only",
+      "physicalTrial": false,
+      "certified": false,
+      "foldedStrips": 76,
+      "panels": 152,
+      "roots": 11,
+      "stages": 4,
+      "plates": 180,
+      "screenedPairsPerPose": 1444,
+      "angles": 765,
+      "reversePoses": 721,
+      "overlaps": 0,
+      "spineMargin": 0.5,
+      "closure": {
+        "outsideThickness": 4.9,
+        "minEdgeMargin": 8.505275731742671,
+        "minZ": 0,
+        "maxZ": 4,
+        "maxTilt": 2.166576247980404
+      },
+      "minHingeSeparation": 1.2933925196020715,
+      "minCircleAltitude": 30.795804757800063,
+      "worstResidual": 1.1789554014197812e-12,
+      "reverseMismatch": 1.1795009413617663e-12,
+      "peakRidgeHeight": 138.23780985379062,
+      "minimumRidgeTravel": 39.44999430928851,
+      "maxJump": 0.3490682175071296
+    },
+    "corners": [
+      {
+        "paper": 0.18000000000000002,
+        "gap": 3.9,
+        "mount": 0.42000000000000004,
+        "angles": 765,
+        "reverse": 721,
+        "overlaps": 0,
+        "maxTilt": 2.1386073503635465
+      },
+      {
+        "paper": 0.18000000000000002,
+        "gap": 3.9,
+        "mount": 0.48,
+        "angles": 765,
+        "reverse": 721,
+        "overlaps": 0,
+        "maxTilt": 2.0547036897617184
+      },
+      {
+        "paper": 0.18000000000000002,
+        "gap": 4.1,
+        "mount": 0.42000000000000004,
+        "angles": 765,
+        "reverse": 721,
+        "overlaps": 0,
+        "maxTilt": 2.278457070682103
+      },
+      {
+        "paper": 0.18000000000000002,
+        "gap": 4.1,
+        "mount": 0.48,
+        "angles": 765,
+        "reverse": 721,
+        "overlaps": 0,
+        "maxTilt": 2.194545662126061
+      },
+      {
+        "paper": 0.22,
+        "gap": 3.9,
+        "mount": 0.42000000000000004,
+        "angles": 765,
+        "reverse": 721,
+        "overlaps": 0,
+        "maxTilt": 2.1386073503635465
+      },
+      {
+        "paper": 0.22,
+        "gap": 3.9,
+        "mount": 0.48,
+        "angles": 765,
+        "reverse": 721,
+        "overlaps": 0,
+        "maxTilt": 2.0547036897617184
+      },
+      {
+        "paper": 0.22,
+        "gap": 4.1,
+        "mount": 0.42000000000000004,
+        "angles": 765,
+        "reverse": 721,
+        "overlaps": 0,
+        "maxTilt": 2.278457070682103
+      },
+      {
+        "paper": 0.22,
+        "gap": 4.1,
+        "mount": 0.48,
+        "angles": 765,
+        "reverse": 721,
+        "overlaps": 0,
+        "maxTilt": 2.194545662126061
+      }
+    ]
+  }
+}
