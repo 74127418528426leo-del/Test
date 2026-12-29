@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 15
     env:
       REV: ${{ github.event.pull_request.head.sha || github.sha }}
-      PULSE_TREE: fc9d69bdb3c87e2fdebf539fe86c00dfe6e6f163
+      PULSE_TREE: a95ca24c295782d79443e979cf3a0a35ada5bb69
       BATCH_TREE: 417b860fc9444d778026ea0289215161f67c1fa8
       FAST_TREE: a8b30d370b0e5c405c1674c8e7c631b38d4e0047
       V5_TREE: 82d092c818852b75c62ab853fdb3fcfc3e8847a4

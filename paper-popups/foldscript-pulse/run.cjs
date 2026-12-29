@@ -30,6 +30,13 @@ function research(card,request,mode){
   exact(request,'changes grid');
   const {changes,grid}=request;
   check(Array.isArray(changes)&&changes.length>0&&changes.length<=256,'Expected 1..256 frozen proposals');
+  if(mode==='triage'||mode==='stack'){
+    const result=require('./stress.cjs').study(card,changes[0],mode);
+    const {commonMm,closedOnly,exhaustive,groups,limits}=result;
+    return {summary:{action:closedOnly?'CLOSURE ONLY':'SIMULTANEOUS ERROR STUDY',
+      commonMm,closedOnly,exhaustive,selected:0,fields:result.fields.length,
+      counts:groups.map(({samples,first,...r})=>r),firstFailure:groups.find(r=>r.first)?.first??null,limits},details:result};
+  }
   if(mode==='pair'){
     const result=pairing.paired(card,changes[0]);
     return {summary:{action:'PAIRED ERROR STUDY',offsetMm:result.mm,independentClosure:result.independent.counts,
@@ -64,13 +71,13 @@ function main(argv){
     const plan=load(args[0]??path.join(__dirname,'../foldscript-batch/plan.json'),'plan',2000000);
     const card=load(args[1]??path.join(__dirname,'../foldscript-v5/orchard.json'),'card');
     output=review(mode,card,plan);
-  }else if(['relay','pair'].includes(mode)&&args.length===2){
+  }else if(['relay','pair','triage','stack'].includes(mode)&&args.length===2){
     const card=load(args[0],'card'),request=load(args[1],'experiment',2000000);
     output=research(card,request,mode);
   }else if(mode==='hinge'&&!args.length){
     const result=hinge.diagnose();
     output={summary:{action:'BINDING BLOCKED',...result.summary,limits:result.limits},details:result};
-  }else throw Error('node run.cjs [screen|review|fresh [plan.json [card.json]] | relay|pair card.json experiment.json | hinge]');
+  }else throw Error('node run.cjs [screen|review|fresh [plan.json [card.json]] | relay|pair|triage|stack card.json experiment.json | hinge]');
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'foldscript-pulse-')),files={};
   function save(name,data){
     const bytes=Buffer.isBuffer(data)?data:Buffer.from(JSON.stringify(data)+'\n');
@@ -85,7 +92,7 @@ function main(argv){
     candidateSHA256:files['candidate.json']??null};
   save('summary.json',summary);
   const engine={};
-  for(const name of ['bridge','run','reports','controls','relay','hinge','pairing'])
+  for(const name of ['bridge','run','reports','controls','relay','hinge','pairing','stress'])
     engine[name]=hash(read(path.join(__dirname,name+'.cjs')));
   save('manifest.json',{node:process.version,engine,batchPins,pins,table:reports.tableHash,files:{...files}});
   return {...summary,directory:dir};

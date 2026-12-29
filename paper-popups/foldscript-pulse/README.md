@@ -20,6 +20,8 @@ node run.cjs hinge
 | `node run.cjs fresh [plan.json [card.json]]` | Regenerate component results and confirm the first choice on the full book. Compare the output candidate with review. |
 | `node run.cjs hinge` | Probe 64 fixed-length corrections and deliberately failing full-height rails and spine. Refine a detected transition between consecutive samples. |
 | `node run.cjs relay card.json experiment.json` | Compare every submitted change to an ordinary control grid. Test closure faults on all strips. Give the first submitted proposal a full two-direction numerical review, including eight stock cases. |
+| `node run.cjs triage card.json experiment.json` | Check simultaneous errors at 0° on the first proposal. Count nominal and eight stock cases separately. Use this inexpensive screen before motion studies. |
+| `node run.cjs stack card.json experiment.json` | Apply those same combined errors through the sampled opening and closing sequence. Keep all stock failures. |
 | `node run.cjs pair card.json experiment.json` | Test the first proposal with shared ±0.05 mm changes and six mismatches. This is a sensitivity experiment, not a fabrication tolerance. |
 
 A single JSON line points to a new private scratch directory containing the exact input bytes, script and dependency hashes, summary, detailed results and any eligible candidate. Save it before leaving a temporary environment. A blocked V5 plan exits with code 2. An input error exits with code 1. A successfully executed experiment can still contain serious mechanical failures. Diagnostic modes never emit a candidate.
@@ -62,6 +64,14 @@ The experimental solver uses complete rectangular plate envelopes. It retains al
 ## Error studies
 
 `relay` challenges each attachment or arm on each side independently by ±0.001, ±0.01 and ±0.05 mm at closure. `pair` instead adds ±0.05 mm to both corresponding distances, then adds 0 or a signed 0.001, 0.005 or 0.01 mm mismatch to side 1. Each test freezes the changed geometry before evaluating motion. It changes one pair at a time. Runs stop each failed sweep at the first detected problem and preserve the witness. An independent-error survival count at 0° and an all-corner motion count have different meanings.
+
+### When small errors accumulate
+
+Use `triage` first. It tests every attachment and both arm lengths together at closure. For each distance, side 0 receives ±0.05 mm. Side 1 receives the same shift plus a signed mismatch. The four studies use mismatches of 0, 0.001, 0.005 and 0.01 mm. Dimensions stay fixed for the whole test. A failure records the actual row, part names if available, stock, angle and cause. A passing result at 0° leaves the entire motion untested.
+
+Run `stack` for a motion study with the same inputs. Each row tests nominal stock and eight material extremes. Each individual test stops on its first detected problem. The detailed results give the number of poses actually reached and all failed conditions. A stock index of 0 indicates the nominal dimensions. For up to seven strips, a separate count covers every possible combination of common shift signs at nominal closure with zero mismatch. That count has no material or motion credit.
+
+Both commands use a deterministic two-level design. Read the strip order in `details.json`. Each attachment and length occupies a pair of columns in that order. For zero-based field i, the common sign uses column 2i+1 and the residual uses 2i+2. A sign is negative if an odd number of bits are set in the bitwise AND of the row and its column. Each pair of active columns visits all four sign combinations equally often. With seven strips there are 32 distinct patterns per magnitude. For larger mechanisms the number of rows increases. These rows can miss higher-order interactions. They do not predict yield or establish cutting tolerances. If a strip envelope fails, inspect the actual cut contours before concluding there is a physical collision.
 
 The moving binding uses Fast's separate two-link model. Filling the side rails or spine still collides. Bisection narrows a sampled contact bracket. It cannot exclude an earlier transient between samples or measure a real gap. A fixed-length fit presumes ideal measurements and locking. Tape, imposed bending, material grain, friction, wear, locking slip and actual assembly are untested.
 

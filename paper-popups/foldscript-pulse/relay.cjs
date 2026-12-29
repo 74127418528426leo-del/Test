@@ -98,11 +98,11 @@ function inspect(card,change,closureOnly=false) {
   finally {for(const k of ['minAltitudeMm','minSpanMm','minSpineMm'])if(!Number.isFinite(r[k]))r[k]=null}
   return r;
 }
-function fullStudy(card,change) {
-  const nominal=inspect(card,change),corners=[];
+function fullStudy(card,change,closedOnly=false) {
+  const nominal=inspect(card,change,closedOnly),corners=[];
   for(const p of [-.02,.02])for(const g of [-.1,.1])for(const a of [-.03,.03]){
     const stock={paper:card.paper+p,gap:card.gap+g,mount:card.mount+a};
-    corners.push({...stock,report:inspect({...card,...stock},change)});
+    corners.push({...stock,report:inspect({...card,...stock},change,closedOnly)});
   }
   return {nominal,corners};
 }

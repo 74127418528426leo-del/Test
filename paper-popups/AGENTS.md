@@ -8,7 +8,7 @@ Read [V5](foldscript-v5/README.md), [the current Luna instructions](foldscript-v
 
 ## Comparing multiple designs
 
-After the required V5 checks, start with [Pulse](foldscript-pulse/README.md) and its [instructions for Luna](foldscript-pulse/LUNA.md). Use `screen` for composed numerical reports, `review` for direct rechecking of the first choice and `fresh` for independent recomputation from the released code. Use `relay` and `pair` only for experimental unequal-arm data. Keep single-part errors separate from paired shifts. An already cut arm cannot be lengthened by trimming. Save the input hashes and the first actual failure, distinguish component results from whole-card replays and preserve all prior review requirements.
+After the required V5 checks, start with [Pulse](foldscript-pulse/README.md) and its [instructions for Luna](foldscript-pulse/LUNA.md). Use `screen` for composed numerical reports, `review` for direct rechecking of the first choice and `fresh` for independent recomputation from the released code. For experimental unequal-arm data run `triage` for early closure failures, `relay` for control comparisons, `pair` for one pair at a time and `stack` for simultaneous dimensional errors. An already cut arm cannot be lengthened by trimming. Save the input hashes and the first actual failure, distinguish component results from whole-card replays and preserve all prior review requirements.
 
 ## Repeated AI searches and binding diagnosis
 
