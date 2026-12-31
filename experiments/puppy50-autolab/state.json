@@ -3133,6 +3133,34 @@
         "uefi2": "no QEMU result.json collected"
       },
       "vm_passed": false
+    },
+    {
+      "at": "2026-12-31T08:03:49.056556+00:00",
+      "candidate_id": "nice-7_zstd5",
+      "frames": {
+        "bios1": 9.63,
+        "bios2": 8.43,
+        "uefi1": 13.34,
+        "uefi2": 13.53
+      },
+      "iso_sha256": "e27d4477d148bbe021737b4abbb7cf1d520200518c70cb58878df9eda274c203",
+      "matched_prefetch_control": null,
+      "post_eject_http200_by_boot": {
+        "bios1": true,
+        "bios2": true,
+        "uefi1": true,
+        "uefi2": true
+      },
+      "ram_ready_seconds": {
+        "bios1": 16.85,
+        "bios2": 15.64,
+        "uefi1": 20.55,
+        "uefi2": 20.21
+      },
+      "reason": "not all four Firefox frames strictly below five seconds; observed 4/4 frames, worst 13.53s; 0 functional diagnostics; NOT a passing VM experiment",
+      "run_id": "52927070666",
+      "vm_diagnostics": {},
+      "vm_passed": false
     }
   ],
   "schema": 1,
