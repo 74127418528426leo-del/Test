@@ -3245,6 +3245,32 @@
       "run_id": "53197772233",
       "vm_diagnostics": {},
       "vm_passed": false
+    },
+    {
+      "at": "2027-01-02T07:48:37.372015+00:00",
+      "candidate_id": "nice-7_zstd7",
+      "frames": {
+        "bios1": 7.33,
+        "uefi1": 10.34
+      },
+      "iso_sha256": null,
+      "matched_prefetch_control": null,
+      "post_eject_http200_by_boot": {
+        "bios1": true,
+        "uefi1": false
+      },
+      "ram_ready_seconds": {
+        "bios1": 14.05,
+        "uefi1": 17.45
+      },
+      "reason": "build/VM tests failed; observed 2/4 frames, worst 10.34s; 3 functional diagnostics; NOT a passing VM experiment",
+      "run_id": "53267566686",
+      "vm_diagnostics": {
+        "bios2": "no QEMU result.json collected",
+        "uefi1": "RuntimeError('Guest Firefox post-eject HTTP200 missing after three actual QMP navigation attempts; no fake host GET substituted')",
+        "uefi2": "no QEMU result.json collected"
+      },
+      "vm_passed": false
     }
   ],
   "schema": 1,
