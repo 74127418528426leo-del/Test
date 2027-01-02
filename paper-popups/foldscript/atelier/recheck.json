@@ -1,0 +1,46 @@
+[
+  {
+    "cycle": 1,
+    "seconds": 111.907,
+    "model": "c7f5962c65dafeacc2610b7d018b2690ba09141b1213bcdc9e03e3ad4c580b07",
+    "status": "SIMULATED · PAPER TEST REQUIRED",
+    "pieces": 275,
+    "sheets": 12,
+    "print_pages": 24,
+    "mode": "full",
+    "browser_checked": true,
+    "margin_mm": 8.993,
+    "overlap_layers": 55,
+    "physical_builds": 0,
+    "archive_members": 78,
+    "rechecked_pages": {
+      "Patterns": 24,
+      "Trial": 2,
+      "Guide": 16
+    },
+    "decoded_frames": 745,
+    "browser_rechecked": true
+  },
+  {
+    "cycle": 2,
+    "seconds": 102.807,
+    "model": "c7f5962c65dafeacc2610b7d018b2690ba09141b1213bcdc9e03e3ad4c580b07",
+    "status": "SIMULATED · PAPER TEST REQUIRED",
+    "pieces": 275,
+    "sheets": 12,
+    "print_pages": 24,
+    "mode": "full",
+    "browser_checked": true,
+    "margin_mm": 8.993,
+    "overlap_layers": 55,
+    "physical_builds": 0,
+    "archive_members": 78,
+    "rechecked_pages": {
+      "Patterns": 24,
+      "Trial": 2,
+      "Guide": 16
+    },
+    "decoded_frames": 745,
+    "browser_rechecked": true
+  }
+]

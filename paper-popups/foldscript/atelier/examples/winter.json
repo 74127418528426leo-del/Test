@@ -1,0 +1,12 @@
+{
+  "subject": "fir",
+  "palette": "aurora",
+  "foreground": "pines",
+  "border": "crystal",
+  "title": "Winter's First Light",
+  "greeting": [
+    "Peace on earth,",
+    "good will toward men."
+  ],
+  "min_parts": 267
+}

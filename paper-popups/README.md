@@ -1,5 +1,11 @@
 # The paper pop-up workshop
 
+## FoldScript Atelier · Design the next three-dimensional book
+
+[One-prompt handoff](foldscript/atelier/NEXT_CARD.md) · [Workshop and examples](foldscript/atelier/) · [Failures and repairs](foldscript/atelier/LESSONS.md)
+
+Create a cover-driven sculpture across both pages. Start with the 237-piece In Bloom, the 275-piece Sky Regatta or your own volume sections. Generate the viewer, film, Blender scene, printable nets, pilots and assembly guide from a single brief. Simulated prototypes require paper trials.
+
 ## FoldScript Pulse · Compare the shortlist
 
 [Research instructions for Luna](foldscript-pulse/LUNA.md) · [Commands and evidence](foldscript-pulse/README.md) · [Timing measurements](foldscript-pulse/results/benchmark.json)

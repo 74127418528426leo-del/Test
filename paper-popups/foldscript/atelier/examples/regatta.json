@@ -1,0 +1,88 @@
+{
+  "subject": "balloon",
+  "title": "The Sky Regatta",
+  "subtitle": "A festival at dusk",
+  "greeting": [
+    "Wherever you go,",
+    "carry the light."
+  ],
+  "palette": "midnight",
+  "density": "grand",
+  "border": "celestial",
+  "foreground": "boats",
+  "min_parts": 275,
+  "skyline": [
+    [
+      10,
+      1,
+      2,
+      81
+    ],
+    [
+      13,
+      0,
+      1,
+      49
+    ],
+    [
+      15,
+      1,
+      1,
+      37
+    ],
+    [
+      8,
+      2,
+      1,
+      51
+    ],
+    [
+      10,
+      4,
+      1,
+      43
+    ],
+    [
+      12,
+      3,
+      1,
+      57
+    ],
+    [
+      14,
+      2,
+      1,
+      48
+    ],
+    [
+      12,
+      5,
+      1,
+      33
+    ],
+    [
+      9,
+      6,
+      1,
+      37
+    ],
+    [
+      16,
+      0,
+      1,
+      25
+    ],
+    [
+      8,
+      0,
+      1,
+      38
+    ],
+    [
+      8,
+      4,
+      1,
+      54
+    ]
+  ]
+}

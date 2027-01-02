@@ -2,6 +2,10 @@
 
 This is a human and AI handoff. A future assistant has to open this branch and read it. A GitHub commit does not train a model. Preserve the working releases. Read the runbook, inspect the actual PDFs and note the current state of physical testing before making any changes.
 
+## Make a detailed two-page, 3D book
+
+For River of Life · In Bloom or a new sculpture of similar complexity, start with [FoldScript Atelier](foldscript/atelier/NEXT_CARD.md). Read the [repair history](foldscript/atelier/LESSONS.md), translate the request into a data brief and run a fresh build. Inspect the actual printable and moving outputs. Report the simulated status and open physical questions. Keep new cards and trial evidence private unless the owner requests publication. The research and release rules below still apply.
+
 ## FoldScript V5 takes priority for mechanical research
 
 Read [V5](foldscript-v5/README.md), [the current Luna instructions](foldscript-v5/LUNA.md) and [bench requirements](foldscript-v5/BENCH.md) first. Pause bulk invention counts. Keep V3, V4 and issued cards intact. Use the V5 closure screen and independent evidence before proposing a release. Require intact covers, genuine 0° closure with paper thickness, automatic linked deployment and the same geometry across print, interactive display and video. Historical research directions are preserved for context.

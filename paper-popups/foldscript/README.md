@@ -1,5 +1,11 @@
 # FoldScript Studio
 
+## Atelier · 3D paper sculptures across two pages
+
+[Start a new card](atelier/NEXT_CARD.md) · [Build from one brief](atelier/) · [Repair history](atelier/LESSONS.md)
+
+The separate Atelier workshop preserves the In Bloom geometry and adds custom solids, crossing ribs, articulated banks and paired roofs. Use its Python tools for a dense, illustrated paper book. Continue below for the original Studio language.
+
 [Open the studio](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/) · [Watch the fold and 360° view](site/Harbor.mp4) · [Read the engineering notes](ENGINEERING.md) · [Review the numerical checks](Checks.json)
 
 [![Moonlit Harbor, viewed from the front left with the book open flat](site/Preview.jpg)](https://74127418528426leo-del.github.io/Test/popup-gallery/foldscript/)
